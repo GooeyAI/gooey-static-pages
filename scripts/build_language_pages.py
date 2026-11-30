@@ -265,11 +265,22 @@ def language_list(current: str, href=None) -> str:
     cfg = json.loads((SRC / "languages.json").read_text())
     slug_of = {json.loads(p.read_text())["lang"]: p.parent.name for p in SRC.glob("*/page.json")}
     def item(n: str) -> str:
-        link = href(slug_of[n]) if href and n in slug_of else None
-        return f'<li><a href="{link}">{n}</a></li>' if link else f"<li>{n}</li>"
+        return language_pill(n, href(slug_of[n]) if href and n in slug_of else None, cfg)
     items = "".join(item(n) for n in cfg["languages"] if n != current)
     return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}'
-            f'<li><strong>{cfg["all"]}</strong></li></ul>')
+            f'<li class="lang-all">{cfg["all"]}</li></ul>')
+
+
+def language_pill(name: str, link: str | None, cfg: dict, asset: str = "assets/") -> str:
+    """One footer language: a pill with the country's round flag (`flags` in languages.json) and the name. A language
+    with a page links to it and shows an arrow; one without is a muted pill. `asset` is the assets folder relative to
+    the page's <base href>."""
+    code = cfg.get("flags", {}).get(name)
+    flag = f'<img class="lang-flag" src="{asset}flags/{code}.svg" alt="" width="24" height="24" />' if code else ""
+    if not link:
+        return f'<li><span class="lang-pill">{flag}<span>{name}</span></span></li>'
+    arrow = f'<img class="lang-arrow" src="{asset}kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" />'
+    return f'<li><a class="lang-pill" href="{link}">{flag}<span>{name}</span>{arrow}</a></li>'
 
 
 def ordinal_date(snapshot: str) -> str:
