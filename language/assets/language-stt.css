@@ -1,0 +1,630 @@
+/* /language/<name>/speech-to-text pages. Loaded after language-page.css (tokens, header, breadcrumb, buttons,
+   FAQ, footer) and language-agent.css (step rows, panels, cards); this file only adds what is specific to the
+   speech-to-text page. Sizes come from the Figma frame "3 · /language/kinyarwanda/speech-to-text"
+   (1440 wide, content column 1032, sections 72 px apart). */
+
+.stt {
+  --st-surface: #fbfaf8;
+  --st-dark: #0a1021;
+}
+.stt > section + section {
+  margin-top: 72px;
+}
+
+/* Type: the same scale and voice as the language page (the .hub rules in language-page.css): serif headings,
+   a quiet breadcrumb, and a lead whose key facts are set in <strong>. language-agent.css sets sans headings
+   for .agent; these come later in the cascade and win. */
+.stt h1,
+.stt h2 {
+  font-family: var(--gy-font-serif);
+  font-weight: 400;
+}
+.stt h1 {
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+.stt h2 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+.stt .crumbs {
+  gap: 6px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+.stt .crumbs strong {
+  color: var(--text-secondary);
+}
+.stt .crumbs img {
+  opacity: 0.7;
+}
+.stt .lead {
+  max-width: 640px;
+  line-height: 24px;
+}
+.stt .lead strong {
+  font-weight: 500;
+}
+/* The FAQ uses the language page's shared section (language/_src/faq.tmpl); spacing here is by section gap */
+.stt > .section {
+  padding-block: 0;
+  border-top: 0;
+}
+
+/* Hero: the language page's voice note and what the recommended recognizer heard, on a panel beside the title */
+.st-hero {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 24px;
+}
+.st-visual {
+  position: relative;
+  width: 492px;
+  height: 262px;
+  flex: none;
+  border-radius: 24px;
+  background: var(--bg-panel);
+}
+.stt .voice-note {
+  top: 25px;
+  left: 25px;
+  width: 282px;
+  gap: 8px;
+}
+.stt .voice-note .vn-text {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.stt .voice-note .vn-sub {
+  display: none;
+}
+.st-heard {
+  position: absolute;
+  right: 24px;
+  bottom: 25px;
+  display: flex;
+  width: 271px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border: 2px solid var(--brand-blue);
+  border-radius: 16px;
+  background: var(--bg-page);
+}
+.st-heard span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.st-heard p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.st-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Sample player (renderTranscriptPlayer in language-samples.js): voice notes and speech models on the left; the
+   sample cards' audio player and what the chosen model heard on the right. */
+.sp {
+  display: grid;
+  margin-top: 24px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--bg-panel);
+}
+.sp-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-label {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sp-clips {
+  display: grid;
+  gap: 8px;
+}
+.sp-clip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sp-clip span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.sp-clip small {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+.sp-clip:hover {
+  border-color: var(--line-strong);
+}
+.sp-clip[aria-pressed="true"] {
+  border-color: var(--gy-blue);
+  box-shadow: 0 0 0 1px var(--gy-blue);
+}
+.sp-models {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--gy-surface-200);
+}
+.sp-model {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sp-model em {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--gy-mint);
+  color: var(--gy-teal);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+}
+.sp-model[aria-pressed="true"] {
+  background: var(--bg-page);
+  box-shadow: 0 1px 2px rgba(10, 16, 33, 0.12);
+  color: var(--text-primary);
+}
+.sp-clip:focus-visible,
+.sp-model:focus-visible {
+  outline: 2px solid var(--gy-blue);
+  outline-offset: 2px;
+}
+.sp-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-page);
+}
+/* The sample cards' audio player (.voice in language-page.css), unchanged apart from its top margin */
+.sp-stage .voice {
+  margin-top: 0;
+}
+.sp-out {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.sp-out-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.sp-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.sp-score {
+  color: var(--text-tertiary);
+}
+.sp-score.perfect {
+  color: var(--gy-teal);
+}
+.stt .sp-text {
+  position: relative;
+  min-height: 2.8em;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.sp-text span {
+  opacity: 0.14;
+  transition: opacity 0.2s;
+}
+.sp-text span.on {
+  opacity: 1;
+}
+.sp-text span.miss.on {
+  text-decoration: underline;
+  text-decoration-color: var(--gy-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.sp-text.idle span {
+  opacity: 0;
+}
+.sp-text.idle::before {
+  content: "Press play to transcribe";
+  position: absolute;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  font-weight: 400;
+}
+.stt .sp-en {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.sp-expert {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.sp-expert summary {
+  cursor: pointer;
+}
+.stt .sp-expert p {
+  margin: 6px 0 0;
+  color: var(--text-primary);
+  font-size: 15px;
+}
+.sp-run {
+  color: var(--gy-blue);
+  font-size: 13px;
+}
+
+/* Which model works best */
+.st-models-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.st-models-head h2 {
+  max-width: 640px;
+}
+.st-models-head a {
+  flex: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.st-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.st-card {
+  display: flex;
+  min-height: 188px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--bg-page);
+}
+.st-card.rec {
+  border-color: #8b8f99;
+}
+.st-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.st-card.rec .st-tag {
+  color: var(--brand-blue);
+}
+.st-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.st-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 21px;
+}
+.st-card p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* How it works: the step rows come from language-agent.css */
+.st-steps.ag-steps {
+  margin-top: 72px;
+}
+.st-steps-head {
+  margin-bottom: 48px;
+}
+.stt .ag-step {
+  gap: 72px;
+}
+.stt .ag-step + .ag-step {
+  margin-top: 48px;
+}
+.stt .ag-step-text {
+  width: 460px;
+}
+.stt .ag-visual {
+  width: 500px;
+}
+.stt .ag-step .ag-art {
+  height: 339px;
+}
+.st-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+.st-settings h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+}
+.st-set {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.st-set > span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+}
+.st-fake-select,
+.st-fake-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-default);
+  border-radius: 8px;
+  background: var(--bg-page);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.st-caret {
+  margin-left: auto;
+}
+.st-fake-input {
+  color: var(--text-tertiary);
+}
+/* Step 3 is a step row like steps 1 and 2 */
+.stt .ag-step.st-step3 {
+  margin-top: 48px;
+}
+.st-convo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+.st-convo .voice {
+  margin-top: 0;
+}
+.st-bubble {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--bg-panel);
+}
+.st-answer {
+  background: #ece9e5;
+}
+.st-bubble span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.st-bubble p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 21px;
+}
+.st-bubble .st-en {
+  margin-top: 2px;
+  color: var(--text-secondary);
+}
+
+/* API */
+.st-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.st-api-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--st-dark);
+  color: #fff;
+}
+.st-api-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 1px;
+}
+.st-api-copy p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 21px;
+}
+.st-api-copy .st-buttons {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+.hero-btn.st-light {
+  background: #fff;
+  color: var(--text-primary);
+}
+.hero-btn.st-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.st-code {
+  width: 560px;
+  flex: none;
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1efec;
+  font: 13px/21px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* FAQ and closing call to action */
+.stt .faq {
+  max-width: 760px;
+}
+.st-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 48px 24px;
+  border-radius: 16px;
+  background: var(--bg-panel);
+}
+.st-cta-box p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+}
+.stt + .page-footer {
+  margin-top: 72px;
+}
+
+@media (max-width: 760px) {
+  .sp {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .sp-model em {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .st-hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .st-visual {
+    width: 100%;
+    max-width: 492px;
+  }
+  .st-api-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .st-code {
+    width: 100%;
+  }
+  .st-cards {
+    grid-template-columns: 1fr;
+  }
+  .st-card {
+    min-height: 0;
+  }
+  .stt .ag-step-text,
+  .stt .ag-visual {
+    width: 100%;
+  }
+  .stt .ag-step .ag-art {
+    height: clamp(180px, 50vw, 339px);
+  }
+}
+@media (max-width: 640px) {
+  .stt h1 {
+    font-size: 36px;
+  }
+  .stt h2 {
+    font-size: 26px;
+  }
+  .st-models-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Phones: the two cards stack in the panel instead of overlapping */
+  .st-visual {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  .stt .voice-note,
+  .st-heard {
+    position: static;
+    inset: auto;
+    width: auto;
+    margin: 0;
+  }
+  .st-heard {
+    margin-left: 32px;
+  }
+}
