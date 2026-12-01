@@ -167,7 +167,7 @@
       .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-secondary); font-size: var(--text-reading); }
       .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
       .btn, .print-letter, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
-      .btn:hover, .print-letter:hover, .bottom-cta:not(.disabled):hover { background: var(--bg-panel); }
+      .btn:hover, .print-letter:hover, .bottom-cta:hover { background: var(--bg-panel); }
       .btn.primary, .bottom-cta.primary { color: var(--action-on-primary); background: var(--action-primary); border-color: var(--action-primary); }
       .btn.primary:hover, .bottom-cta.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
       .founder-section { padding: var(--section-space) 0; border-bottom: 1px solid var(--line-soft); background: var(--bg-surface); }
@@ -232,9 +232,6 @@
       .bottom-ctas { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
       .bottom-cta { min-height: 28px; padding: var(--space-1) var(--space-2); font-size: var(--text-meta); }
       .bottom-cta strong { font-weight: 600; }
-      .bottom-cta.disabled { border-color: var(--line-soft); background: var(--bg-panel); color: var(--text-secondary); font-family: inherit; cursor: not-allowed; }
-      .contribute-action { display: grid; justify-items: start; gap: var(--space-2); }
-      .contribute-action small { font-size: var(--text-meta); color: var(--text-secondary); }
       .site-footer { padding: var(--space-6) 0; background: var(--bg-panel); border-top: 1px solid var(--line-soft); }
       .foot { display: flex; align-items: center; gap: var(--space-6); }
       .foot img { width: 116px; }
@@ -406,7 +403,7 @@
           </div>
           <div class="bottom-ctas" aria-label="Get involved with Gooey.AI">
             <a class="bottom-cta primary" href="https://gooey.ai/contact#book-demo"><strong>Schedule us</strong></a>
-            <div class="contribute-action"><button class="bottom-cta disabled" type="button" disabled aria-describedby="contribute-note">Contribute</button><small id="contribute-note">Contribution link not yet available</small></div>
+            <a class="bottom-cta" href="https://github.com/GooeyAI"><strong>Contribute</strong></a>
             <a class="bottom-cta" href="https://gooey.ai"><strong>Deploy it now</strong></a>
           </div>
         </div>
