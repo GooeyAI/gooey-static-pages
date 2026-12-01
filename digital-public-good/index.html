@@ -132,6 +132,14 @@
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 12px 20px; border: 1px solid var(--gy-line-strong); border-radius: 12px; background: var(--gy-white); font-weight: 700; text-decoration: none; transition: transform .15s ease, border-color .15s ease, background .15s ease; }
       .btn:hover { transform: translateY(-2px); border-color: var(--gy-teal-700); }
       .btn.primary { color: white; background: var(--gy-ink); border-color: var(--gy-ink); }
+      .founder-letter { grid-column: 1 / -1; margin-top: clamp(42px, 6vw, 72px); padding-top: clamp(36px, 5vw, 56px); border-top: 1px solid var(--gy-line); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(28px, 4vw, 54px); align-items: start; }
+      .founder-portrait { width: 142px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--gy-line); box-shadow: 0 14px 36px rgba(10,16,33,.1); }
+      .founder-letter h2 { margin: 0 0 22px; font-size: clamp(28px, 3vw, 40px); }
+      .founder-letter blockquote { margin: 0; }
+      .founder-letter blockquote p { margin: 0 0 18px; color: var(--gy-ink-muted); font-family: var(--gy-font-serif); font-size: 17px; line-height: 1.68; }
+      .founder-signoff { margin-top: 26px; }
+      .founder-signoff strong { display: block; font-family: var(--gy-font-serif); font-size: 18px; }
+      .founder-signoff span { color: var(--gy-ink-muted); font-size: 14px; }
       .badge-card { position: relative; width: min(100%, 380px); justify-self: end; background: white; border: 1px solid var(--gy-line-soft); border-radius: 22px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 18px 55px rgba(10,16,33,.08); }
       .badge-card img { width: 100%; height: auto; }
       .badge-note { margin: 20px 0 0; color: var(--gy-ink-muted); font-size: 14px; text-align: center; }
@@ -189,6 +197,8 @@
         .badge-card { max-width: 520px; }
         .recognition,.principles,.impact-grid { grid-template-columns: 1fr; }
         .requirements { grid-template-columns: repeat(2,1fr); }
+        .founder-letter { grid-template-columns: 112px minmax(0,1fr); }
+        .founder-portrait { width: 108px; }
         .recognition > div { border-right: 0; border-bottom: 1px solid var(--gy-line); }
         .recognition > div:last-child { border-bottom: 0; }
       }
@@ -197,6 +207,8 @@
         .site-header .login-btn { padding: 8px 15px; }
         .section-grid { grid-template-columns: 1fr; }
         .requirements { grid-template-columns: 1fr; }
+        .founder-letter { grid-template-columns: 1fr; }
+        .founder-portrait { width: 96px; }
         .actions { flex-direction: column; }
         .btn { width: 100%; }
         h1 { font-size: 40px; }
@@ -231,6 +243,21 @@
             <img src="images/dpg-badge.png" alt="Digital Public Goods badge" />
             <p class="badge-note">Recognised by the Digital Public Goods Alliance</p>
           </a>
+          <article class="founder-letter" aria-labelledby="founder-letter-title">
+            <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" />
+            <div>
+              <p class="eyebrow">A letter from our founder</p>
+              <h2 id="founder-letter-title">Why Digital Public Goods matter</h2>
+              <blockquote>
+                <p>Our mission at Gooey.AI is to facilitate AI solutions that improve the Sustainable Development Goals for the impact sector. Our own theory of change is that if we can abstract solutions into open, human-readable AI workflow recipes that run on top of the world’s best open and private models, then AI expertise can be democratized and the solutions that actually improve lives can spread.</p>
+                <p>Digital Public Goods are very much in line with our own vision of how AI should empower every nation and propel their own <a href="https://gooey.ai/sovereignty">sovereignty</a> rather than create new dependencies that can be surveilled or denied. DPGs push the industry to create shared assets and solutions that serve all of us in ways that do not create new monopolies and genuinely empower all their users.</p>
+                <p>We see the inheritance of modern life through the lens of these shared innovations. Writing and the printing press enabled great ideas of science and freedom (often inspired from New World thinkers) to spread and catalyze the Renaissance. The tradition of openly published and peer-reviewed papers has propelled forward humanity’s scientific, medicinal and technological advancements exponentially since then.</p>
+                <p>We view more recent open-source software movements as the progeny of these incredible efforts to advance, vet and spread hard-earned human wisdom.</p>
+                <p>As Digital Public Good, Gooey.AI commits and licenses its AI orchestration software to be freely modified, copied, deployed and sold without restriction. As importantly, every code dependency we now have is also licensed on similar open source terms. That means that by default when you install Gooey on your local server, every model, code dependency and service is open source with no license fee and can be run entirely on your computers.</p>
+              </blockquote>
+              <div class="founder-signoff"><strong>Sean Blagsvedt</strong><span>Founder &amp; CEO, Gooey.AI</span></div>
+            </div>
+          </article>
         </div>
       </section>
 
