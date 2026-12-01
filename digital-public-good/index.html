@@ -146,11 +146,11 @@
       .founder-signoff { margin-top: 26px; }
       .founder-signoff strong { display: block; font-family: var(--gy-font-serif); font-size: 18px; }
       .founder-signoff span { color: var(--gy-ink-muted); font-size: 14px; }
-      .badge-card { position: relative; isolation: isolate; width: min(100%, 380px); min-height: 330px; justify-self: end; display: flex; flex-direction: column; justify-content: center; background: var(--gy-white); border: 1px solid var(--gy-line-soft); border-radius: 22px; padding: clamp(20px, 3vw, 32px); overflow: hidden; box-shadow: 0 18px 55px rgba(10,16,33,.08); }
-      .badge-card::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("images/dpg-community-collage-clean.png") center / cover no-repeat; opacity: .38; }
-      .badge-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.46); }
+      .badge-card { position: relative; isolation: isolate; width: min(100%, 380px); min-height: 420px; justify-self: end; display: flex; align-items: center; justify-content: center; background: url("images/dpg-community-collage-clean.png") center / cover no-repeat; border: 1px solid var(--gy-line-soft); border-radius: 22px; padding: 26px; overflow: hidden; box-shadow: 0 18px 55px rgba(10,16,33,.08); }
+      .badge-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.18); }
+      .badge-foreground { display: block; width: 100%; padding: 24px 20px 19px; border: 1px solid rgba(255,255,255,.82); border-radius: 17px; background: rgba(255,255,255,.88); box-shadow: 0 14px 38px rgba(10,16,33,.14); backdrop-filter: blur(3px); }
       .badge-card img { width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgba(10,16,33,.08)); }
-      .badge-note { margin: 20px 0 0; color: var(--gy-ink); font-size: 14px; font-weight: 600; text-align: center; }
+      .badge-note { display: block; margin: 15px 0 0; color: var(--gy-ink); font-size: 14px; font-weight: 600; text-align: center; }
       .section { padding: clamp(52px, 6.5vw, 82px) 0; border-bottom: 1px solid var(--gy-line-soft); }
       .section.alt { background: var(--gy-surface-50); }
       .section-grid { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: clamp(32px, 5vw, 68px); align-items: start; }
@@ -254,8 +254,10 @@
             </div>
           </div>
           <a class="badge-card" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener" aria-label="Recognised by the Digital Public Goods Alliance — view Gooey.AI in the DPG Registry">
-            <img src="images/dpg-badge.png" alt="Digital Public Goods badge" />
-            <p class="badge-note">Recognised by the Digital Public Goods Alliance</p>
+            <span class="badge-foreground">
+              <img src="images/dpg-badge.png" alt="Digital Public Goods badge" />
+              <span class="badge-note">Recognised by the Digital Public Goods Alliance</span>
+            </span>
           </a>
           <article class="founder-letter" aria-labelledby="founder-letter-title">
             <div class="founder-media">
