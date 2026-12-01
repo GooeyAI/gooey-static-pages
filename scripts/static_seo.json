@@ -88,7 +88,7 @@
   },
   "digital-public-good/founder-letter": {
     "name": "Founder letter",
-    "title": "Why Digital Public Goods Matter — Gooey.AI",
+    "title": "Building AI as a Digital Public Good — Gooey.AI",
     "description": "Founder Sean Blagsvedt explains why Gooey.AI backs open AI infrastructure, digital sovereignty and reusable workflows that spread global impact.",
     "type": "Article",
     "section": "Digital Public Good",
@@ -99,7 +99,7 @@
     "parent": ["Digital Public Good", "digital-public-good"],
     "card": {
       "eyebrow": "Letter from our founder",
-      "title": "Why Digital Public Goods matter",
+      "title": "Building AI as a Digital Public Good",
       "banner": "digital-public-good/images/sean-blagsvedt.jpg",
       "position": "center 35%"
     },
