@@ -171,7 +171,9 @@
       .btn.primary, .bottom-cta.primary { color: var(--action-on-primary); background: var(--action-primary); border-color: var(--action-primary); }
       .btn.primary:hover, .bottom-cta.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
       .founder-section { padding: var(--section-space) 0; border-bottom: 1px solid var(--line-soft); background: var(--bg-surface); }
-      .founder-letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--column-gap); align-items: start; }
+      .founder-letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: auto 1fr; gap: var(--space-6) var(--column-gap); align-items: start; }
+      .founder-copy { grid-column: 2; grid-row: 1 / span 2; }
+      .founder-collage { grid-column: 1; grid-row: 2; align-self: end; width: 100%; height: auto; border-radius: var(--radius-big); }
       .founder-portrait { width: 80px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-full); }
       .founder-media { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
       .founder-caption strong { display: block; font-size: var(--text-reading); font-weight: 600; line-height: 1.2; }
@@ -238,6 +240,8 @@
       .foot small { color: var(--text-secondary); font-size: var(--text-meta); }
       @media (max-width: 991.98px) {
         .hero-grid, .section-grid, .founder-letter { grid-template-columns: 1fr; gap: 32px; }
+        .founder-copy, .founder-collage { grid-column: auto; grid-row: auto; }
+        .founder-collage { max-width: 400px; }
         .badge-card { justify-self: start; }
         .section-side-image, .impact-carousel { max-width: 400px; }
         .section-grid > div, .founder-letter > div { min-width: 0; }
@@ -290,7 +294,7 @@
             <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" />
             <div class="founder-caption"><strong>Sean Blagsvedt</strong><span>Founder &amp; CEO, Gooey.AI</span></div>
           </div>
-          <div>
+          <div class="founder-copy">
             <p class="eyebrow">A letter from our founder</p>
             <h2 id="founder-letter-title">Building AI as a Digital Public Good</h2>
             <blockquote>
@@ -302,6 +306,7 @@
             </blockquote>
             <div class="founder-signoff"><a class="print-letter" href="founder-letter/" target="_blank" rel="noopener">Print Letter</a></div>
           </div>
+          <img class="founder-collage" src="images/community-impact-collage.png" width="768" height="912" alt="Collage of healthcare, farming and education scenes, with people using phones and tablets in their communities." loading="lazy" />
         </article>
       </section>
 
