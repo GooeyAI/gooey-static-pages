@@ -25,6 +25,7 @@ PAGES = {
     "research/index.html": "Gooey.AI Research",
     "ecocost/index.html": "EcoCost",
     "lokalibrary/index.html": "LokaLibrary",
+    "digital-public-good/index.html": "Gooey.AI is a Digital Public Good!",
     "language-evaluation/index.html": "Low-Resource Language Evaluations",
     "language/kinyarwanda/index.html": "Best AI for Kinyarwanda",
     "language/swahili/index.html": "Best AI for Swahili",

@@ -72,5 +72,37 @@
       "banner": "language-evaluation/images/language-evaluation-workflow.png"
     },
     "image_alt": "How the evaluation works: an audio question goes through speech recognition and an LLM, and the answer is scored against a golden answer."
+  },
+  "digital-public-good": {
+    "name": "Digital Public Good",
+    "title": "Gooey.AI is a Digital Public Good!",
+    "description": "Gooey.AI is recognised by the Digital Public Goods Alliance as open software for building adaptable, inclusive AI solutions for global impact.",
+    "type": "WebPage",
+    "card": {
+      "eyebrow": "Open software · Global impact",
+      "title": "Gooey.AI is a Digital Public Good",
+      "banner": "digital-public-good/images/dpg-badge.png",
+      "position": "center"
+    },
+    "image_alt": "Gooey.AI's Digital Public Good badge, recognising its open AI orchestration software."
+  },
+  "digital-public-good/founder-letter": {
+    "name": "Founder letter",
+    "title": "Building AI as a Digital Public Good — Gooey.AI",
+    "description": "Founder Sean Blagsvedt explains why Gooey.AI backs open AI infrastructure, digital sovereignty and reusable workflows that spread global impact.",
+    "type": "Article",
+    "section": "Digital Public Good",
+    "updated": "2026-12-01",
+    "authors": [
+      ["Sean Blagsvedt", "https://www.linkedin.com/in/sean-blagsvedt"]
+    ],
+    "parent": ["Digital Public Good", "digital-public-good"],
+    "card": {
+      "eyebrow": "Letter from our founder",
+      "title": "Building AI as a Digital Public Good",
+      "banner": "digital-public-good/images/sean-blagsvedt.jpg",
+      "position": "center 35%"
+    },
+    "image_alt": "Sean Blagsvedt, Founder and CEO of Gooey.AI, in a garden."
   }
 }
