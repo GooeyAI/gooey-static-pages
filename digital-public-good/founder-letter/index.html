@@ -29,35 +29,47 @@
     <meta name="theme-color" content="#ffffff" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gooey.ai/#organization", "name": "Gooey.AI", "url": "https://gooey.ai/", "logo": {"@type": "ImageObject", "url": "https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png"}}, {"@type": "Article", "@id": "https://gooey.ai/digital-public-good/founder-letter/#article", "headline": "Why Digital Public Goods Matter", "description": "Founder Sean Blagsvedt explains why Gooey.AI backs open AI infrastructure, digital sovereignty and reusable workflows that spread global impact.", "url": "https://gooey.ai/digital-public-good/founder-letter/", "mainEntityOfPage": "https://gooey.ai/digital-public-good/founder-letter/", "inLanguage": "en", "publisher": {"@id": "https://gooey.ai/#organization"}, "image": {"@type": "ImageObject", "url": "https://gooey-static-pages.pages.dev/digital-public-good/founder-letter/og-6f5b053cad.jpg", "width": 1200, "height": 630}, "author": [{"@type": "Person", "name": "Sean Blagsvedt", "url": "https://www.linkedin.com/in/sean-blagsvedt"}], "articleSection": "Digital Public Good", "dateModified": "2026-12-01"}, {"@type": "BreadcrumbList", "@id": "https://gooey.ai/digital-public-good/founder-letter/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gooey.ai/"}, {"@type": "ListItem", "position": 2, "name": "Digital Public Good", "item": "https://gooey.ai/digital-public-good/"}, {"@type": "ListItem", "position": 3, "name": "Founder letter", "item": "https://gooey.ai/digital-public-good/founder-letter/"}]}]}</script>
     <!-- /SEO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
-      @font-face { font-family: "Domine"; src: url("../assets/fonts/Domine-VariableFont_wght.ttf") format("truetype-variations"), url("../assets/fonts/Domine-VariableFont_wght.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
-      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-      :root { --ink:#0a1021; --muted:#4b587a; --teal:#00998a; --teal-dark:#00766b; --line:#d9d9d9; --paper:#fffefd; --soft:#f7f5f2; --sans:"Inter",system-ui,sans-serif; --serif:"Domine",Georgia,serif; }
+      :root {
+        --ink:#0a1021; --muted:#4b587a; --line:#e6e6e6; --paper:#fffefd; --soft:#f7f5f2; --on-primary:#fff;
+        --sans:"Inter",system-ui,sans-serif;
+        --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
+        --radius-small:8px; --radius-big:16px;
+        --text-meta:.75rem; --text-body:.875rem; --text-reading:1rem; --text-h1:2.5rem;
+      }
       * { box-sizing:border-box; }
-      body { margin:0; color:var(--ink); background:var(--soft); font-family:var(--sans); line-height:1.65; }
-      a { color:var(--teal-dark); text-underline-offset:3px; }
-      .toolbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:18px; padding:14px max(22px,calc((100vw - 900px)/2)); background:rgba(247,245,242,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+      html { scroll-padding-top:100px; }
+      body { margin:0; color:var(--ink); background:var(--soft); font-family:var(--sans); font-size:var(--text-reading); line-height:1.5; }
+      a { color:inherit; text-underline-offset:3px; }
+      :focus-visible { outline:2px solid var(--muted); outline-offset:2px; }
+      .toolbar { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-3); padding:var(--space-3) max(var(--space-4),calc((100vw - 900px)/2)); background:var(--paper); border-bottom:1px solid var(--line); font-size:var(--text-body); }
       .toolbar a { color:var(--ink); font-weight:600; text-decoration:none; }
-      .print { min-height:40px; border:0; border-radius:8px; padding:10px 16px; background:var(--ink); color:white; font:600 14px var(--sans); cursor:pointer; }
-      main { width:min(900px,calc(100% - 36px)); margin:38px auto 64px; padding:clamp(28px,6vw,64px); background:var(--paper); border:1px solid var(--line); border-radius:16px; }
-      header { display:grid; grid-template-columns:130px minmax(0,1fr); gap:34px; align-items:center; padding-bottom:34px; border-bottom:1px solid var(--line); }
-      .portrait { width:130px; aspect-ratio:1; object-fit:cover; border-radius:50%; }
-      .eyebrow { margin:0 0 10px; color:var(--teal-dark); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-      h1 { margin:0 0 15px; font:500 clamp(32px,5vw,40px)/1.2 var(--sans); }
+      .toolbar a { display:inline-flex; align-items:center; min-height:36px; }
+      .toolbar a:hover { text-decoration:underline; }
+      .print { min-height:36px; border:0; border-radius:var(--radius-small); padding:var(--space-2) var(--space-3); background:var(--ink); color:var(--on-primary); font:600 var(--text-body)/1.2 var(--sans); cursor:pointer; }
+      .print:hover { background:var(--muted); }
+      main { width:min(900px,calc(100% - 2 * var(--space-4))); margin:32px auto 64px; padding:clamp(24px,6vw,64px); background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-big); }
+      header { display:grid; grid-template-columns:64px minmax(0,1fr); gap:var(--space-6); align-items:start; padding-bottom:32px; border-bottom:1px solid var(--line); }
+      .portrait { width:64px; aspect-ratio:1; object-fit:cover; border-radius:50%; }
+      .eyebrow { margin:0 0 var(--space-3); color:var(--muted); font-size:var(--text-meta); font-weight:500; }
+      h1 { margin:0 0 var(--space-4); font:500 var(--text-h1)/1.2 var(--sans); }
       .author { margin:0; color:var(--muted); }
       .author strong { color:var(--ink); }
-      article { padding-top:36px; }
-      article p { max-width:80ch; margin:0 0 22px; font:400 16px/1.5 var(--sans); color:var(--muted); }
-      .signoff { margin-top:36px; }
-      .signoff strong { display:block; font:600 18px var(--sans); }
+      article { padding-top:32px; }
+      article p { max-width:80ch; margin:0 0 var(--space-6); font:400 var(--text-reading)/1.5 var(--sans); color:var(--ink); }
+      .signoff { margin-top:32px; }
+      .signoff strong { display:block; font:600 var(--text-reading)/1.2 var(--sans); }
       .signoff span { color:var(--muted); }
-      @media(max-width:620px){ header{grid-template-columns:1fr}.portrait{width:96px} main{padding:28px 22px;margin-top:20px} article p{font-size:16.5px}.toolbar{padding:12px 18px} }
+      @media(max-width:620px){ header{grid-template-columns:1fr} main{padding:var(--space-6) var(--space-4);margin-top:var(--space-4)} h1{overflow-wrap:anywhere} }
       @media print { body{background:white}.toolbar{display:none}main{width:auto;margin:0;padding:15mm;border:0;border-radius:0;box-shadow:none}header{grid-template-columns:30mm 1fr}.portrait{width:28mm}article p{font-size:10.5pt;line-height:1.55} }
     </style>
   </head>
   <body>
     <nav class="toolbar" aria-label="Letter actions">
-      <a href="../">← Digital Public Good</a>
+      <a href="./">← Digital Public Good</a>
       <button class="print" type="button" onclick="window.print()">Print or save as PDF</button>
     </nav>
     <main>
