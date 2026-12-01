@@ -173,6 +173,13 @@
       .commitment { text-align: center; padding: clamp(60px,7vw,92px) 0; }
       .commitment h2 { max-width: 900px; margin: 0 auto 26px; font-size: clamp(34px,4.2vw,54px); }
       .commitment p { max-width: 780px; margin: 0 auto 36px; color: var(--gy-ink-muted); font-family: var(--gy-font-serif); font-size: 20px; }
+      .bottom-ctas { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 42px; }
+      .bottom-cta { display: flex; min-height: 148px; padding: 24px; flex-direction: column; align-items: flex-start; justify-content: space-between; border: 1px solid var(--gy-line); border-radius: 18px; background: var(--gy-white); text-align: left; text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
+      .bottom-cta:hover { transform: translateY(-2px); border-color: var(--gy-teal-700); }
+      .bottom-cta strong { font-family: var(--gy-font-serif); font-size: 22px; }
+      .bottom-cta span { color: var(--gy-teal-800); font-size: 14px; font-weight: 700; }
+      .bottom-cta.disabled { color: var(--gy-ink-muted); background: var(--gy-surface-100); cursor: not-allowed; }
+      .bottom-cta.disabled span { color: var(--gy-ink-muted); }
       .site-footer { padding: 26px 0; background: var(--gy-surface-100); border-top: 1px solid var(--gy-line-soft); }
       .foot { display: flex; align-items: center; gap: 22px; }
       .foot img { width: 116px; }
@@ -184,6 +191,7 @@
         .hero::after { width: 85vw; opacity: .45; }
         .badge-card { max-width: 520px; }
         .recognition,.principles,.impact-grid { grid-template-columns: 1fr; }
+        .bottom-ctas { grid-template-columns: 1fr; }
         .founder-letter { grid-template-columns: 112px minmax(0,1fr); }
         .founder-portrait { width: 108px; }
         .recognition > div { border-right: 0; border-bottom: 1px solid var(--gy-line); }
@@ -324,6 +332,11 @@
           <div class="actions" style="justify-content:center">
             <a class="btn primary" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">View our Registry profile ↗</a>
             <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Build with our open-source code ↗</a>
+          </div>
+          <div class="bottom-ctas" aria-label="Get involved with Gooey.AI">
+            <a class="bottom-cta" href="https://gooey.ai/contact#book-demo"><strong>Schedule us</strong><span>Book a demo →</span></a>
+            <div class="bottom-cta disabled" aria-disabled="true"><strong>Contribute</strong><span>Coming soon</span></div>
+            <a class="bottom-cta" href="https://gooey.ai"><strong>Deploy it now</strong><span>Go to Gooey.AI →</span></a>
           </div>
         </div>
       </section>
