@@ -122,8 +122,7 @@
       }
       .wrap { width: min(var(--maxw), calc(100% - 2 * var(--pad-x))); margin: 0 auto; }
       .hero { min-height: 84vh; padding: calc(var(--site-header-h) + clamp(38px, 5vw, 70px)) 0 clamp(44px, 5vw, 66px); display: flex; align-items: center; border-bottom: 1px solid var(--gy-line-soft); overflow: hidden; position: relative; }
-      .hero::before { content: none; }
-      .hero::after { content: none; }
+      .hero::after { content: ""; position: absolute; right: -9vw; top: 15%; width: 42vw; aspect-ratio: 1; border: 1px solid rgba(0,153,138,.22); border-radius: 50%; box-shadow: inset 0 0 0 5vw rgba(235,242,251,.48), inset 0 0 0 10vw rgba(255,254,253,.8); pointer-events: none; }
       .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .65fr); gap: clamp(44px, 7vw, 90px); align-items: center; }
       .eyebrow { margin: 0 0 14px; color: var(--gy-teal-800); font-weight: 700; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
       h1,h2,h3 { font-family: var(--gy-font-serif); line-height: 1.08; letter-spacing: -.015em; }
@@ -147,11 +146,9 @@
       .founder-signoff { margin-top: 26px; }
       .founder-signoff strong { display: block; font-family: var(--gy-font-serif); font-size: 18px; }
       .founder-signoff span { color: var(--gy-ink-muted); font-size: 14px; }
-      .badge-stage { width: min(100%, 520px); aspect-ratio: 1; justify-self: end; align-self: center; display: grid; place-items: center; background: linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)), url("images/dpg-community-collage-clean.png") center / cover no-repeat; box-shadow: 0 18px 55px rgba(10,16,33,.08); }
-      .badge-card { width: min(70%, 350px); min-height: 300px; display: flex; align-items: center; justify-content: center; background: var(--gy-white); border: 1px solid var(--gy-line-soft); border-radius: 22px; padding: clamp(20px,3vw,30px); overflow: hidden; box-shadow: 0 18px 55px rgba(10,16,33,.16); }
-      .badge-foreground { display: block; width: 100%; }
-      .badge-card img { width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgba(10,16,33,.08)); }
-      .badge-note { display: block; margin: 15px 0 0; color: var(--gy-ink); font-size: 14px; font-weight: 600; text-align: center; }
+      .badge-card { position: relative; width: min(100%, 380px); justify-self: end; background: white; border: 1px solid var(--gy-line-soft); border-radius: 22px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 18px 55px rgba(10,16,33,.08); }
+      .badge-card img { width: 100%; height: auto; }
+      .badge-note { display: block; margin: 20px 0 0; color: var(--gy-ink-muted); font-size: 14px; text-align: center; }
       .section { padding: clamp(52px, 6.5vw, 82px) 0; border-bottom: 1px solid var(--gy-line-soft); }
       .section.alt { background: var(--gy-surface-50); }
       .section-grid { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: clamp(32px, 5vw, 68px); align-items: start; }
@@ -210,7 +207,7 @@
         .section-grid { grid-template-columns: minmax(220px,.72fr) minmax(0,1.28fr); gap: 32px; }
         .hero { min-height: auto; }
         .hero::after { width: 85vw; opacity: .45; }
-        .badge-stage { justify-self: center; }
+        .badge-card { max-width: 520px; }
         .recognition,.principles,.impact-grid { grid-template-columns: 1fr; }
         .bottom-ctas { grid-template-columns: 1fr; }
         .founder-letter { grid-template-columns: 112px minmax(0,1fr); }
@@ -254,14 +251,10 @@
               <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Explore our open-source code ↗</a>
             </div>
           </div>
-          <div class="badge-stage">
-            <a class="badge-card" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener" aria-label="Recognised by the Digital Public Goods Alliance — view Gooey.AI in the DPG Registry">
-              <span class="badge-foreground">
-                <img src="images/dpg-badge.png" alt="Digital Public Goods badge" />
-                <span class="badge-note">Recognised by the Digital Public Goods Alliance</span>
-              </span>
-            </a>
-          </div>
+          <a class="badge-card" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener" aria-label="Recognised by the Digital Public Goods Alliance — view Gooey.AI in the DPG Registry">
+            <img src="images/dpg-badge.png" alt="Digital Public Goods badge" />
+            <span class="badge-note">Recognised by the Digital Public Goods Alliance</span>
+          </a>
           <article class="founder-letter" aria-labelledby="founder-letter-title">
             <div class="founder-media">
               <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" />
