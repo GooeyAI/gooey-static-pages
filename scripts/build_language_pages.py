@@ -217,6 +217,15 @@ def contact_faq(lang: str) -> tuple[str, str]:
             "to the evaluation.")
 
 
+def new_language_faq(lang: str) -> tuple[str, str]:
+    """FAQ question for visitors whose language has no page yet, or who want to test this one on their own data."""
+    return ("Can you evaluate a language that isn’t listed?",
+            "Yes. If you have spoken or written questions with expert answers in another language, "
+            f'<a href="{escape(NEW_LANGUAGE_URL, quote=True)}">propose a language</a> and we’ll build its evaluation with '
+            f"you. To test {lang} AI on your own questions, "
+            f'<a href="{eval_new_url(lang, "language-faq-build-eval")}">build your own eval</a>.')
+
+
 def pick_runs(frag: str, page: dict, csv_rows: list) -> str:
     """Fill each pick card's href="{{run}}" with a gooey.ai/new/ prompt for the chain the card names, read from the
     card's own model and speech labels (which must match an evaluated chain). Each matrix column holds a "Voice calls"
@@ -267,7 +276,10 @@ def language_list(current: str, href=None) -> str:
     def item(n: str) -> str:
         return language_pill(n, href(slug_of[n]) if href and n in slug_of else None, cfg)
     items = "".join(item(n) for n in cfg["languages"] if n != current)
-    return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}'
+    propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}">'
+               '<span class="lang-plus" aria-hidden="true">+</span><span>Your language</span>'
+               '<img class="lang-arrow" src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li>')
+    return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}{propose}'
             f'<li class="lang-all">{cfg["all"]}</li></ul>')
 
 
@@ -431,7 +443,7 @@ def render(slug: str) -> str:
         json.loads((data_dir / f"pricing-{page['snapshot']}.json").read_text()),
         json.loads((data_dir / f"ecocost-{page['snapshot']}.json").read_text()),
         faq_context, models_meta,
-    ) + [contact_faq(page["lang"])])
+    ) + [contact_faq(page["lang"]), new_language_faq(page["lang"])])
 
     slots = {
         "header": HEADER_HTML.format(title=f"Best AI for {page['lang']}").rstrip("\n"),

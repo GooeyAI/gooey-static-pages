@@ -2437,6 +2437,19 @@ span.lang-pill {
   flex: none;
   opacity: 0.7;
 }
+a.lang-pill.lang-pill-new {
+  border-style: dashed;
+}
+.lang-pill > .lang-plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gy-surface-50);
+  font-weight: 600;
+}
 .lang-all {
   display: flex;
   align-items: center;
