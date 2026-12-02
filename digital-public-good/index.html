@@ -165,7 +165,7 @@
       .eyebrow { margin: 0 0 var(--space-3); color: var(--text-secondary); font-weight: 500; font-size: var(--text-meta); line-height: 1.5; }
       h1,h2,h3 { font-family: var(--gy-font-serif); font-weight: 400; line-height: 1.2; letter-spacing: 0; overflow-wrap: anywhere; }
       h1 { max-width: 20ch; margin: 0 0 var(--space-6); font-size: var(--text-h1); }
-      .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-secondary); font-size: var(--text-reading); }
+      .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-reading); }
       .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
       .btn, .print-letter, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
       .btn:hover, .print-letter:hover, .bottom-cta:hover { background: var(--bg-panel); }
@@ -203,11 +203,11 @@
       .section-side-image { margin: var(--space-6) 0 0; border-radius: var(--radius-big); overflow: hidden; background: var(--bg-panel); }
       .section-side-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center; }
       .impact-carousel { margin: var(--space-6) 0 0; border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); }
-      .carousel-viewport { position: relative; aspect-ratio: 1; overflow: hidden; }
+      .carousel-viewport { position: relative; aspect-ratio: 1; overflow: hidden; touch-action: pan-y; }
       .carousel-slide { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--space-4); opacity: 0; visibility: hidden; }
       .carousel-slide.active { opacity: 1; visibility: visible; }
       .carousel-slide img,.carousel-slide video { width: 100%; height: 100%; object-fit: contain; }
-      .carousel-image-open { display: block; width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+      .carousel-image-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius-big) var(--radius-big) 0 0; background: transparent; cursor: zoom-in; }
       .image-viewer { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); color: var(--text-primary); }
       .image-viewer::backdrop { background: rgb(0 0 0 / 75%); }
       .image-viewer-close { display: flex; margin-left: auto; margin-bottom: var(--space-3); cursor: pointer; }
@@ -215,6 +215,9 @@
       .image-viewer p { margin: var(--space-3) 0 0; font-size: var(--text-body); }
       html:has(.image-viewer[open]) { overflow: hidden; }
       .carousel-caption { min-height: 66px; margin: 0; padding: var(--space-3) var(--space-4); color: var(--text-secondary); font-size: var(--text-body); border-top: 1px solid var(--line-soft); }
+      .impact-carousel .impact-grid { margin: 0; border-top: 1px solid var(--line-soft); }
+      .impact-carousel .impact-grid .impact { display: none; padding: var(--space-4); border-top: 0; }
+      .impact-carousel .impact-grid .impact.active { display: grid; }
       .carousel-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2); border-top: 1px solid var(--line-soft); }
       .carousel-arrow { min-width: var(--control-height); min-height: var(--control-height); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font: 500 var(--text-body)/1.2 var(--gy-font-sans); cursor: pointer; }
       .carousel-arrow:hover { background: var(--bg-panel); }
@@ -225,7 +228,7 @@
       .carousel-dot.active::after { background: var(--text-primary); border-color: var(--text-primary); }
       .section h2 { margin: 0 0 var(--space-6); font-size: var(--text-h2); }
       .prose p { max-width: 80ch; margin: 0 0 var(--space-5); font-size: var(--text-reading); }
-      .lede { color: var(--text-secondary); }
+      .lede { color: var(--text-primary); }
       .recognition { margin-top: var(--space-6); }
       .recognition > div { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line-soft); }
       .recognition .label { display: flex; align-items: baseline; gap: var(--space-2); color: var(--text-secondary); font-size: var(--text-body); }
@@ -238,14 +241,13 @@
       .impact-grid { margin-top: var(--space-6); }
       .impact { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); }
       .impact:last-child { padding-bottom: 0; }
-      .impact .sdgs { color: var(--text-secondary); font-size: var(--text-meta); font-weight: 500; }
       .impact h3 { margin: 0; font-size: var(--text-reading); }
-      .impact p { margin: 0; color: var(--text-secondary); font-size: var(--text-body); }
+      .impact p { margin: 0; color: var(--text-primary); font-size: var(--text-body); }
       .impact a { justify-self: start; min-height: var(--space-6); margin-top: var(--space-1); font-size: var(--text-body); font-weight: 600; }
       .commitment { padding: var(--section-space) 0; }
       .commitment h2 { max-width: 32ch; margin: 0 0 var(--space-6); font-size: var(--text-h2); }
-      .commitment p { max-width: 80ch; margin: 0 0 var(--space-6); color: var(--text-secondary); font-size: var(--text-reading); }
-      .commitment .eyebrow { font-size: var(--text-meta); margin-bottom: var(--space-3); }
+      .commitment p { max-width: 80ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-reading); }
+      .commitment .eyebrow { color: var(--text-secondary); font-size: var(--text-meta); margin-bottom: var(--space-3); }
       .commitment-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-bottom: 32px; font-size: var(--text-body); }
       .commitment-links a { min-height: var(--space-6); }
       .bottom-ctas { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
@@ -264,6 +266,8 @@
         .founder-collage { width: 75%; max-width: 300px; aspect-ratio: 3 / 4; }
         .badge-card { justify-self: start; }
         .section-side-image, .impact-carousel { max-width: 400px; }
+        .prose .impact-carousel { margin-bottom: 0; }
+        .carousel-image-open, .impact-carousel .carousel-caption { display: none; }
         .section-grid > div, .founder-letter > div { min-width: 0; }
       }
       @media (max-width: 520px) {
@@ -365,17 +369,15 @@
             <div class="impact-carousel" aria-label="Gooey.AI impact examples">
               <div class="carousel-viewport">
                 <figure class="carousel-slide active" data-caption="Afiya AI">
-                  <button class="carousel-image-open" type="button" aria-label="Open Afiya AI image in full view" aria-haspopup="dialog">
-                    <img src="images/afiya-ai.png" alt="Afiya AI providing multilingual healthcare assistance through phone, WhatsApp and web" loading="lazy" />
-                  </button>
+                  <img src="images/afiya-ai.png" alt="Afiya AI providing multilingual healthcare assistance through phone, WhatsApp and web" loading="lazy" />
+                  <button class="carousel-image-open" type="button" aria-label="Open Afiya AI image in full view" aria-haspopup="dialog"></button>
                 </figure>
                 <figure class="carousel-slide" data-caption="A video output created during the Beyond Bias project">
                   <video src="images/beyond-bias.mp4" controls muted loop playsinline preload="metadata" aria-label="A video output created during the Beyond Bias project"></video>
                 </figure>
                 <figure class="carousel-slide" data-caption="Low Resource Language Evalutions (Representative Image)">
-                  <button class="carousel-image-open" type="button" aria-label="Open language evaluations image in full view" aria-haspopup="dialog">
-                    <img src="images/language-evaluations-infographic.png" alt="Representative infographic of multilingual language models understanding Swahili, Kikuyu and Kinyarwanda directly, without intermediate translation." loading="lazy" />
-                  </button>
+                  <img src="images/language-evaluations-infographic.png" alt="Representative infographic of multilingual language models understanding Swahili, Kikuyu and Kinyarwanda directly, without intermediate translation." loading="lazy" />
+                  <button class="carousel-image-open" type="button" aria-label="Open language evaluations image in full view" aria-haspopup="dialog"></button>
                 </figure>
               </div>
               <p class="carousel-caption" aria-live="polite">Afiya AI</p>
@@ -394,9 +396,9 @@
             <p>We believe AI should not be limited by language, geography or access to technical resources. Through our open-source AI orchestration platform, we want to make it easier for organisations to build, adapt and deploy AI solutions that respond to local needs.</p>
             <p>This belief comes to life through our work:</p>
             <div class="impact-grid">
-              <article class="impact"><span class="sdgs">SDG 3 · SDG 10 · SDG 16 · SDG 17</span><h3>Afiya AI with UN-IOM</h3><p>A multilingual WhatsApp based health agent, recognised with the AI for Social Impact Initiative Grand Prize 2026 at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya AI →</a></article>
-              <article class="impact"><span class="sdgs">Culture · Participation</span><h3>Beyond Bias</h3><p>Developed with Goethe-Institut to explore how representative datasets and participatory design can make AI more inclusive.</p><a href="https://gooey.ai/research/papers/beyond-bias-participatory-and-reflective-approaches-to-cultural-ai/">Read the research →</a></article>
-              <article class="impact"><span class="sdgs">SDG 4 · SDG 9 · SDG 10</span><h3>Language evaluations</h3><p>Public evaluations of how AI models understand low-resource languages, addressing gaps in representation and access.</p><a href="https://gooey.ai/language-evaluation">Explore evaluations →</a></article>
+              <article class="impact"><h3>Afiya AI with UN-IOM</h3><p>A multilingual WhatsApp based health agent, recognised with the AI for Social Impact Initiative Grand Prize 2026 at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya AI →</a></article>
+              <article class="impact"><h3>Beyond Bias</h3><p>Developed with Goethe-Institut to explore how representative datasets and participatory design can make AI more inclusive.</p><a href="https://gooey.ai/research/papers/beyond-bias-participatory-and-reflective-approaches-to-cultural-ai/">Read the research →</a></article>
+              <article class="impact"><h3>Language evaluations</h3><p>Public evaluations of how AI models understand low-resource languages, addressing gaps in representation and access.</p><a href="https://gooey.ai/language-evaluation">Explore evaluations →</a></article>
             </div>
           </div>
         </div>
@@ -471,9 +473,12 @@
         var slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
         var dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
         var caption = carousel.querySelector(".carousel-caption");
+        var grid = document.querySelector(".impact-grid");
+        var impacts = grid ? Array.from(grid.querySelectorAll(".impact")) : [];
         var index = 0;
         var show = function (next) {
           slides[index].classList.remove("active");
+          if (impacts[index]) impacts[index].classList.remove("active");
           dots[index].classList.remove("active");
           dots[index].setAttribute("aria-pressed", "false");
           var oldVideo = slides[index].querySelector("video");
@@ -482,6 +487,7 @@
           slides[index].classList.add("active");
           dots[index].classList.add("active");
           dots[index].setAttribute("aria-pressed", "true");
+          if (impacts[index]) impacts[index].classList.add("active");
           caption.textContent = slides[index].dataset.caption;
           var video = slides[index].querySelector("video");
           if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -490,12 +496,51 @@
         carousel.querySelector(".prev").addEventListener("click", function () { show(index - 1); });
         carousel.querySelector(".next").addEventListener("click", function () { show(index + 1); });
         dots.forEach(function (dot, i) { dot.addEventListener("click", function () { show(i); }); });
+
+        // Tablet and phone: the columns stack, so move the carousel to where the
+        // case studies were and show the active slide's case study under its
+        // controls (below them, so the arrows don't move when the text length changes).
+        if (grid && impacts.length === slides.length) {
+          impacts[0].classList.add("active");
+          var carouselHome = carousel.parentNode;
+          var gridHome = grid.parentNode;
+          var stacked = matchMedia("(max-width: 991.98px)");
+          var place = function () {
+            if (stacked.matches) {
+              gridHome.insertBefore(carousel, grid);
+              carousel.appendChild(grid);
+              grid.setAttribute("aria-live", "polite");
+            } else {
+              gridHome.appendChild(grid);
+              carouselHome.appendChild(carousel);
+              grid.removeAttribute("aria-live");
+            }
+          };
+          place();
+          stacked.addEventListener("change", place);
+        }
+
+        // Swipe between slides on touch screens.
+        var viewport = carousel.querySelector(".carousel-viewport");
+        var startX = null, startY = 0;
+        viewport.addEventListener("touchstart", function (event) {
+          if (event.touches.length !== 1) { startX = null; return; }
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+        }, { passive: true });
+        viewport.addEventListener("touchend", function (event) {
+          if (startX === null) return;
+          var dx = event.changedTouches[0].clientX - startX;
+          var dy = event.changedTouches[0].clientY - startY;
+          startX = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+        }, { passive: true });
         var viewer = document.querySelector(".image-viewer");
         var fullImage = viewer.querySelector("img");
         var fullCaption = viewer.querySelector("p");
         carousel.querySelectorAll(".carousel-image-open").forEach(function (button) {
           button.addEventListener("click", function () {
-            var image = button.querySelector("img");
+            var image = button.parentNode.querySelector("img");
             fullImage.src = image.currentSrc || image.src;
             fullImage.alt = image.alt;
             fullCaption.textContent = button.closest(".carousel-slide").dataset.caption;
