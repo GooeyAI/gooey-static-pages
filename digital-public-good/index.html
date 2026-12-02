@@ -167,8 +167,8 @@
       h1 { max-width: 20ch; margin: 0 0 var(--space-6); font-size: var(--text-h1); }
       .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-secondary); font-size: var(--text-reading); }
       .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-      .btn, .print-letter, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
-      .btn:hover, .print-letter:hover, .bottom-cta:hover { background: var(--bg-panel); }
+      .btn, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+      .btn:hover, .bottom-cta:hover { background: var(--bg-panel); }
       .btn.primary, .bottom-cta.primary { color: var(--action-on-primary); background: var(--action-primary); border-color: var(--action-primary); }
       .btn.primary:hover, .bottom-cta.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
       .founder-section { padding: var(--section-space) 0; border-bottom: 1px solid var(--line-soft); background: var(--bg-surface); }
@@ -190,7 +190,6 @@
       .founder-letter h2 { margin: 0; font-size: var(--text-h2); }
       .founder-letter blockquote { margin: 0; }
       .founder-letter blockquote p { max-width: 80ch; margin: 0; color: var(--text-primary); font-size: var(--text-reading); }
-      .founder-signoff { grid-column: 2; grid-row: 7; margin-top: var(--space-1); }
       .badge-card { width: min(100%, 320px); justify-self: end; background: var(--gy-white); border: 1px solid var(--line-soft); border-radius: var(--radius-big); padding: var(--space-6); text-decoration: none; }
       .badge-card:hover { border-color: var(--control-edge); }
       .badge-card img { width: 100%; height: auto; }
@@ -238,7 +237,6 @@
       .impact-grid { margin-top: var(--space-6); }
       .impact { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); }
       .impact:last-child { padding-bottom: 0; }
-      .impact .sdgs { color: var(--text-secondary); font-size: var(--text-meta); font-weight: 500; }
       .impact h3 { margin: 0; font-size: var(--text-reading); font-weight: 600; }
       .impact p { margin: 0; color: var(--text-secondary); font-size: var(--text-body); }
       .impact a { justify-self: start; min-height: var(--space-6); margin-top: var(--space-1); font-size: var(--text-body); font-weight: 600; }
@@ -326,7 +324,6 @@
               <p>We view more recent open-source software movements as the progeny of these incredible efforts to advance, vet and spread hard-earned human wisdom.</p>
               <p>As Digital Public Good, Gooey.AI commits and licenses its AI orchestration software to be freely modified, copied, deployed and sold without restriction. As importantly, every code dependency we now have is also licensed on similar open source terms. That means that by default when you install Gooey on your local server, every model, code dependency and service is open source with no license fee and can be run entirely on your computers.</p>
             </blockquote>
-            <div class="founder-signoff"><a class="print-letter" href="founder-letter/" target="_blank" rel="noopener">Print Letter</a></div>
           </div>
           <figure class="founder-collage"><img src="images/community-impact-collage-2.png" width="768" height="912" alt="Collage of healthcare, farming and education scenes, with people using phones and tablets in their communities." loading="lazy" /></figure>
         </article>
@@ -394,9 +391,9 @@
             <p>We believe AI should not be limited by language, geography or access to technical resources. Through our open-source AI orchestration platform, we want to make it easier for organisations to build, adapt and deploy AI solutions that respond to local needs.</p>
             <p>This belief comes to life through our work:</p>
             <div class="impact-grid">
-              <article class="impact"><span class="sdgs">SDG 3 · SDG 10 · SDG 16 · SDG 17</span><h3>Afiya AI with UN-IOM</h3><p>A multilingual WhatsApp based health agent, recognised with the AI for Social Impact Initiative Grand Prize 2026 at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya AI →</a></article>
-              <article class="impact"><span class="sdgs">Culture · Participation</span><h3>Beyond Bias</h3><p>Developed with Goethe-Institut to explore how representative datasets and participatory design can make AI more inclusive.</p><a href="https://gooey.ai/research/papers/beyond-bias-participatory-and-reflective-approaches-to-cultural-ai/">Read the research →</a></article>
-              <article class="impact"><span class="sdgs">SDG 4 · SDG 9 · SDG 10</span><h3>Language evaluations</h3><p>Public evaluations of how AI models understand low-resource languages, addressing gaps in representation and access.</p><a href="https://gooey.ai/language-evaluation">Explore evaluations →</a></article>
+              <article class="impact"><h3>Afiya AI with UN-IOM</h3><p>A multilingual WhatsApp based health agent, recognised with the AI for Social Impact Initiative Grand Prize 2026 at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya AI →</a></article>
+              <article class="impact"><h3>Beyond Bias</h3><p>Developed with Goethe-Institut to explore how representative datasets and participatory design can make AI more inclusive.</p><a href="https://gooey.ai/research/papers/beyond-bias-participatory-and-reflective-approaches-to-cultural-ai/">Read the research →</a></article>
+              <article class="impact"><h3>Language evaluations</h3><p>Public evaluations of how AI models understand low-resource languages, addressing gaps in representation and access.</p><a href="https://gooey.ai/language-evaluation">Explore evaluations →</a></article>
             </div>
           </div>
         </div>
