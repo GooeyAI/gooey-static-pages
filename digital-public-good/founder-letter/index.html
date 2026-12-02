@@ -33,9 +33,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
+      @font-face { font-family:"Domine"; src:url("assets/fonts/Domine-VariableFont_wght.ttf") format("truetype-variations"), url("assets/fonts/Domine-VariableFont_wght.ttf") format("truetype"); font-weight:400 700; font-style:normal; font-display:swap; }
       :root {
         --ink:#0a1021; --muted:#4b587a; --line:#e6e6e6; --paper:#fffefd; --soft:#f7f5f2; --on-primary:#fff;
         --sans:"Inter",system-ui,sans-serif;
+        --serif:"Domine","Source Serif Pro",Georgia,"Times New Roman",serif;
         --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
         --radius-small:8px; --radius-big:16px;
         --text-meta:.75rem; --text-body:.875rem; --text-reading:1rem; --text-h1:2.5rem;
@@ -55,7 +57,7 @@
       header { display:grid; grid-template-columns:64px minmax(0,1fr); gap:var(--space-6); align-items:start; padding-bottom:32px; border-bottom:1px solid var(--line); }
       .portrait { width:64px; aspect-ratio:1; object-fit:cover; border-radius:50%; }
       .eyebrow { margin:0 0 var(--space-3); color:var(--muted); font-size:var(--text-meta); font-weight:500; }
-      h1 { margin:0 0 var(--space-4); font:500 var(--text-h1)/1.2 var(--sans); }
+      h1 { margin:0 0 var(--space-4); font:400 var(--text-h1)/1.2 var(--serif); }
       .author { margin:0; color:var(--muted); }
       .author strong { color:var(--ink); }
       article { padding-top:32px; }
