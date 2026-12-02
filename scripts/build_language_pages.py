@@ -445,6 +445,7 @@ def render(slug: str) -> str:
         "featured_section": featured_labs((d / "featured.frag").read_text().rstrip("\n"), page["lang"]),
         "faq_section": faq,
         "contact_url": CONTACT_URL, "partner_url": escape(partner_url(page["lang"]), quote=True),
+        "eval_new_url": eval_new_url(page["lang"]),
         "scatter_aria": " " + page["scatter"]["aria"],
         "score_front": metrics["score"]["front"], "score_note": metrics["score"]["note"],
         "model_nav": model_nav, "samples_intro": page["samples_intro"],
@@ -647,6 +648,13 @@ def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot", cta: s
         if c["speech"] != DIRECT_AUDIO:
             text += f" and {c['speech']}"
     return "https://gooey.ai/new/?text=" + quote_plus(text) + utm(lang, cta)
+
+
+def eval_new_url(lang: str) -> str:
+    """The chains table's "Build your own eval" button: gooey.ai/new/ asked to build this language's evaluation
+    from the visitor's own dataset."""
+    return ("https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
+            + utm(lang, "language-build-eval"))
 
 
 def utm(lang: str, cta: str) -> str:
