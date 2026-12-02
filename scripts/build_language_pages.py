@@ -446,6 +446,8 @@ def render(slug: str) -> str:
         "faq_section": faq,
         "contact_url": CONTACT_URL, "partner_url": escape(partner_url(page["lang"]), quote=True),
         "eval_new_url": eval_new_url(page["lang"]),
+        "cta_eval_url": eval_new_url(page["lang"], "language-cta-build-eval"),
+        "new_language_url": escape(NEW_LANGUAGE_URL, quote=True),
         "scatter_aria": " " + page["scatter"]["aria"],
         "score_front": metrics["score"]["front"], "score_note": metrics["score"]["note"],
         "model_nav": model_nav, "samples_intro": page["samples_intro"],
@@ -650,11 +652,18 @@ def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot", cta: s
     return "https://gooey.ai/new/?text=" + quote_plus(text) + utm(lang, cta)
 
 
-def eval_new_url(lang: str) -> str:
-    """The chains table's "Build your own eval" button: gooey.ai/new/ asked to build this language's evaluation
-    from the visitor's own dataset."""
+def eval_new_url(lang: str, cta: str = "language-build-eval") -> str:
+    """The "Build your own eval" buttons (chains table and CTA band): gooey.ai/new/ asked to build this language's
+    evaluation from the visitor's own dataset."""
     return ("https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
-            + utm(lang, "language-build-eval"))
+            + utm(lang, cta))
+
+
+# The CTA band's "Propose a language" card: an email to the research team with the details we need already asked.
+NEW_LANGUAGE_URL = "mailto:research@gooey.ai?subject=" + quote("New language evaluation: <your language>") + "&body=" + quote(
+    "Hi Gooey.AI team,\n\nWe'd like to build an AI evaluation for a language you don't cover yet.\n\n"
+    "Language:\nCountry / region:\nNumber of question + expert answer pairs:\nDo you have audio recordings? (yes / no)\n"
+    "Can the data be shared back publicly? (yes / no / need to discuss)\nOrganisation:\n\nThanks!")
 
 
 def utm(lang: str, cta: str) -> str:
