@@ -11,5 +11,17 @@
     "Hindi",
     "Urdu"
   ],
+  "flags": {
+    "Kinyarwanda": "rw",
+    "Swahili": "ke",
+    "Hausa": "ng",
+    "Yoruba": "ng",
+    "Igbo": "ng",
+    "Nigerian Pidgin": "ng",
+    "Kikuyu": "ke",
+    "Amharic": "et",
+    "Hindi": "in",
+    "Urdu": "pk"
+  },
   "all": "All 37 languages"
 }

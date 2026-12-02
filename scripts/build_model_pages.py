@@ -626,11 +626,9 @@ def render_model(model: str, lslug: str) -> str:
         if name == lang:
             continue
         s = slug_by_name.get(name)
-        if s and model in langs[s]["best"]:
-            items.append(f'<li><a href="{mslug}/{s}/">{name}</a></li>')
-        else:
-            items.append(f"<li>{name}</li>")
-    items.append(f'<li><strong>{cfg_langs["all"]}</strong></li>')
+        link = f"{mslug}/{s}/" if s and model in langs[s]["best"] else None
+        items.append(b.language_pill(name, link, cfg_langs, ASSET))
+    items.append(f'<li class="lang-all">{cfg_langs["all"]}</li>')
     other_languages = f'<ul class="language-list" aria-label="{esc(model)} in other languages">{"".join(items)}</ul>'
 
     slots = {

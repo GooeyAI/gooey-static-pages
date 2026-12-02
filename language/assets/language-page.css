@@ -2381,17 +2381,67 @@ main {
   letter-spacing: 0;
   line-height: 19px;
 }
+/* Footer languages: GAIDS chips (32px radius, hairline border, Inter 14 medium) with a round flag. */
 .language-list {
   display: grid;
-  grid-template-columns: repeat(7, 150px);
-  gap: 8px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: 14px;
-  line-height: 21px;
+  line-height: 1;
 }
-.language-list strong {
+.lang-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px 0 10px;
+  border: 1px solid var(--gy-line);
+  border-radius: 32px;
+  background: var(--gy-white);
+  color: var(--gy-ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease-out;
+}
+.lang-pill > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.lang-pill:hover {
+  border-color: var(--gy-line-strong);
+}
+a.lang-pill:focus-visible {
+  outline: 2px solid var(--gy-ink);
+  outline-offset: 2px;
+}
+span.lang-pill {
+  border-color: var(--gy-line-soft);
+  background: var(--gy-surface-50);
+  color: var(--gy-ink-muted);
+}
+.lang-flag {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gy-line-soft);
+}
+.lang-arrow {
+  flex: none;
+  opacity: 0.7;
+}
+.lang-all {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-left: 4px;
+  color: var(--gy-ink-muted);
   font-weight: 600;
 }
 .legal {
