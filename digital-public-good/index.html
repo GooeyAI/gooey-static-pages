@@ -183,8 +183,9 @@
       .founder-letter blockquote p:nth-child(5) { grid-row: 6; }
       .founder-collage { grid-column: 1; grid-row: 4 / 7; align-self: stretch; position: relative; width: 75%; min-height: 0; margin: 0; overflow: hidden; border-radius: var(--radius-small); }
       .founder-collage img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-      .founder-portrait { width: 80px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-full); }
+      .founder-portrait { width: 160px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-full); margin-bottom: var(--space-4); }
       .founder-media { grid-column: 1; grid-row: 1 / 4; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+      .founder-profile { color: inherit; text-decoration: none; }
       .founder-caption strong { display: block; font-size: var(--text-reading); font-weight: 600; line-height: 1.2; }
       .founder-caption span { display: block; margin-top: var(--space-1); color: var(--text-secondary); font-size: var(--text-meta); }
       .founder-letter h2 { margin: 0; font-size: var(--text-h2); }
@@ -296,10 +297,11 @@
           <div>
             <p class="eyebrow">Digital Public Goods Alliance · Open Software</p>
             <h1>Gooey.AI is a Digital Public Good!</h1>
-            <p class="hero-dek">Gooey is proud to be recognised as a Digital Public Good in the Open Software category by the Digital Public Goods Alliance. This recognition reflects our commitment to building AI that is accessible, adaptable, sovereign, and inclusive.</p>
+            <p class="hero-dek">Gooey.AI is proud to be certified as a <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">Digital Public Good</a> by the <a href="https://www.digitalpublicgoods.net/" target="_blank" rel="noopener">Digital Public Goods Alliance</a>. This recognition reflects our commitment to building AI that is accessible, adaptable, sovereign, inclusive and builds on the best work of all of us.</p>
             <div class="actions">
-              <a class="btn primary" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">View DPG Certification ↗</a>
+              <a class="btn" href="https://gooey.ai"><strong>Build with Gooey.AI</strong></a>
               <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Gooey.AI on Github ↗</a>
+              <a class="btn primary" href="https://gooey.ai/contact#book-demo"><strong>Talk with Us</strong></a>
             </div>
           </div>
           <a class="badge-card" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener" aria-label="Recognised by the Digital Public Goods Alliance — view Gooey.AI in the DPG Registry">
@@ -312,20 +314,25 @@
       <section class="founder-section">
         <article class="wrap founder-letter" aria-labelledby="founder-letter-title">
           <div class="founder-media">
-            <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" />
-            <div class="founder-caption"><strong>Sean Blagsvedt</strong><span>Founder &amp; CEO, Gooey.AI</span></div>
+            <a class="founder-profile" href="https://gooey.ai/sean" aria-label="Visit Sean Blagsvedt's Gooey.AI profile">
+              <img class="founder-portrait" src="images/sean-blagsvedt.jpg" alt="Sean Blagsvedt, Founder and CEO of Gooey.AI" />
+              <div class="founder-caption"><strong>Sean Blagsvedt</strong><span>Founder &amp; CEO, Gooey.AI</span></div>
+            </a>
           </div>
           <div class="founder-copy">
             <div class="founder-heading">
             <p class="eyebrow">A letter from our founder</p>
-            <h2 id="founder-letter-title">Building AI as a Digital Public Good</h2>
+            <h2 id="founder-letter-title">Why Gooey.AI is a DPG</h2>
             </div>
             <blockquote>
-              <p>Our mission at Gooey.AI is to facilitate AI solutions that improve the Sustainable Development Goals for the impact sector. Our own theory of change is that if we can abstract solutions into open, human-readable AI workflow recipes that run on top of the world’s best open and private models, then AI expertise can be democratized and the solutions that actually improve lives can spread.</p>
-              <p>Digital Public Goods are very much in line with our own vision of how AI should empower every nation and propel their own <a href="https://gooey.ai/sovereignty">sovereignty</a> rather than create new dependencies that can be surveilled or denied. DPGs push the industry to create shared assets and solutions that serve all of us in ways that do not create new monopolies and genuinely empower all their users.</p>
-              <p>We see the inheritance of modern life through the lens of these shared innovations. Writing and the printing press enabled great ideas of science and freedom (often inspired from New World thinkers) to spread and catalyze the Renaissance. The tradition of openly published and peer-reviewed papers has propelled forward humanity’s scientific, medicinal and technological advancements exponentially since then.</p>
+              <p>Our mission at Gooey.AI is to facilitate AI solutions that improve the <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">Sustainable Development Goals</a> for the impact sector. Our own theory of change is that if we can abstract solutions into open, human-readable AI workflow recipes that run on top of the world’s best open and private models, then AI expertise can be democratized and the solutions that actually improve lives can spread.</p>
+              <p>Digital Public Goods (DPGs) are very much in line with our <a href="https://gooey.ai/opensource">original open source vision</a> of how AI should empower every nation and propel their own <a href="https://gooey.ai/sovereignty">sovereignty</a> rather than create new dependencies that can be surveilled or denied. DPGs push the industry to create shared assets and solutions that serve all of us in ways that do not create new monopolies and genuinely empower all their users.</p>
+              <p>We see the inheritance of modern life through the lens of these shared innovations. Writing and the printing press enabled great ideas of science and freedom (often inspired from <a href="https://www.penguin.co.uk/books/314162/the-dawn-of-everything-by-wengrow-david-graeber-and-david/9780141991061" target="_blank" rel="noopener">New World thinkers</a>) to spread and catalyze the Renaissance. The tradition of openly published and peer-reviewed papers has propelled forward humanity’s scientific, medicinal and technological advancements exponentially since then.</p>
               <p>We view more recent open-source software movements as the progeny of these incredible efforts to advance, vet and spread hard-earned human wisdom.</p>
-              <p>As Digital Public Good, Gooey.AI commits and licenses its AI orchestration software to be freely modified, copied, deployed and sold without restriction. As importantly, every code dependency we now have is also licensed on similar open source terms. That means that by default when you install Gooey on your local server, every model, code dependency and service is open source with no license fee and can be run entirely on your computers.</p>
+              <p>As a certified <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">Digital Public Good</a>, Gooey.AI commits and licenses all of AI orchestration software to be freely modified, copied, deployed and sold without restriction. As importantly, every code dependency we now have is also licensed on similar open source terms. That means that by default when you install Gooey on your local server, every model, code dependency and service is open source with no license fee and can be run entirely on your computers.</p>
+              <p>We look forward to working with more incredible universities, governments, foundations and companies across the <a href="https://gooey.ai/impact">impact space</a> to make AI that works for all of us. And if you’d like to talk more, please get in touch - <a href="https://gooey.ai/contact/">I’d love to chat</a>.</p>
+              <p>Cheers,<br />Sean Blagsvedt<br />CEO and &amp; Founder<br />Gooey.AI</p>
+              <p>PS. And if you are curious about our next DPG and how we can push the industry towards environmentally cleaner AI, check out <a href="https://gooey.ai/ecocost/">EcoCost labeling for AI inference</a>.</p>
             </blockquote>
           </div>
           <figure class="founder-collage"><img src="images/community-impact-collage-2.png" width="768" height="912" alt="Collage of healthcare, farming and education scenes, with people using phones and tablets in their communities." loading="lazy" /></figure>
@@ -348,8 +355,8 @@
               <p>They adhere to applicable laws and best practices, do no harm, and are designed so others can use, adapt and extend them. The Digital Public Goods Alliance (DPGA) is a multi-stakeholder initiative that promotes the discovery, development and use of DPGs to help create a more equitable world. A DPG status can't be self-declared. Every solution is reviewed against the DPG Standard, which makes it a trusted signal for governments, NGOs and funders.</p>
               <p>For Gooey.AI, this means we are open source, with no licence fee, and we stay that way. We spent a year rearchitecting our platform to meet the Standard, and in doing so gave up our ability to monopolise our own technology. For AI to be accessible and inclusive, the communities who depend on it need to be able to own it, and shape it and not merely remain its end users.</p>
               <div class="recognition" aria-label="Our DPG recognition">
-                <div><span class="label"><i class="fa-regular fa-book recognition-icon" aria-hidden="true"></i>Registry</span><strong>Digital Public Goods Alliance</strong></div>
-                <div><span class="label"><i class="fa-regular fa-folder recognition-icon" aria-hidden="true"></i>Category</span><strong>Open Software</strong></div>
+                <div><span class="label"><i class="fa-regular fa-book recognition-icon" aria-hidden="true"></i>Registry</span><strong><a href="https://www.digitalpublicgoods.net/" target="_blank" rel="noopener">Digital Public Goods Alliance</a></strong></div>
+                <div><span class="label"><i class="fa-regular fa-folder recognition-icon" aria-hidden="true"></i>Category</span><strong><a href="https://www.digitalpublicgoods.net/registry?category=1" target="_blank" rel="noopener">Open Software</a></strong></div>
                 <div><span class="label"><i class="fa-regular fa-clipboard-check recognition-icon" aria-hidden="true"></i>Standard</span><strong><a href="https://www.digitalpublicgoods.net/standard/" target="_blank" rel="noopener">Digital Public Goods Standard</a></strong></div>
               </div>
             </div>
@@ -392,7 +399,7 @@
             <p>We believe AI should not be limited by language, geography or access to technical resources. Through our open-source AI orchestration platform, we want to make it easier for organisations to build, adapt and deploy AI solutions that respond to local needs.</p>
             <p>This belief comes to life through our work:</p>
             <div class="impact-grid">
-              <article class="impact"><h3>Afiya AI with UN-IOM</h3><p>A multilingual WhatsApp based health agent, recognised with the AI for Social Impact Initiative Grand Prize 2026 at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya AI →</a></article>
+              <article class="impact"><h3>Afiya AI with UN-IOM</h3><p>A multilingual WhatsApp based health agent, recognised with the <a href="https://ars.electronica.art/prix/en/ai-for-social-impact-initiative/" target="_blank" rel="noopener">AI for Social Impact Initiative Grand Prize 2026</a> at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya AI →</a></article>
               <article class="impact"><h3>Beyond Bias</h3><p>Developed with Goethe-Institut to explore how representative datasets and participatory design can make AI more inclusive.</p><a href="https://gooey.ai/research/papers/beyond-bias-participatory-and-reflective-approaches-to-cultural-ai/">Read the research →</a></article>
               <article class="impact"><h3>Language evaluations</h3><p>Public evaluations of how AI models understand low-resource languages, addressing gaps in representation and access.</p><a href="https://gooey.ai/language-evaluation">Explore evaluations →</a></article>
             </div>
@@ -427,10 +434,9 @@
           <h2>Technology should be shaped by the communities it serves.</h2>
           <p>Being recognised as a digital public good reinforces our commitment to building technology that can be shared, adapted and extended across communities and contexts.</p>
           <div class="bottom-ctas" aria-label="Get involved with Gooey.AI">
-            <a class="bottom-cta" href="https://gooey.ai"><strong>Use Gooey</strong></a>
+            <a class="bottom-cta" href="https://gooey.ai"><strong>Build with Gooey.AI</strong></a>
             <a class="bottom-cta" href="https://github.com/GooeyAI"><strong>Gooey.AI on GitHub</strong></a>
             <a class="bottom-cta primary" href="https://gooey.ai/contact#book-demo"><strong>Talk with Us</strong></a>
-            <a class="bottom-cta" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener"><strong>View DPG Certification</strong></a>
           </div>
         </div>
       </section>
