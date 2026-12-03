@@ -61,6 +61,8 @@
         --bg-page: var(--gy-bg);
         --bg-surface: var(--gy-surface-50);
         --bg-panel: var(--gy-surface-100);
+        /* Approved marketing exception: pale teal quote surface, not a GAIDS status token. */
+        --bg-field-quote: #e1f7f7;
         --action-primary: var(--gy-ink);
         --action-on-primary: var(--gy-white);
         --action-hover: var(--gy-ink-muted);
@@ -225,6 +227,12 @@
       .section h2 { margin: 0 0 var(--space-6); font-size: var(--text-h2); }
       .prose p { max-width: 80ch; margin: 0 0 var(--space-5); font-size: var(--text-reading); }
       .lede { color: var(--text-secondary); }
+      .field-quote { margin: 0; padding: var(--space-6); border-radius: var(--radius-big); background: var(--bg-field-quote); color: var(--gy-ink); }
+      .field-quote p:last-child { margin-bottom: 0; }
+      .field-quote a { text-decoration-thickness: 1px; }
+      .field-quote a:hover { text-decoration-thickness: 2px; }
+      .field-quote a:focus-visible { outline-color: var(--gy-ink); }
+      .field-quote + .actions { margin-top: var(--space-5); }
       .recognition { margin-top: var(--space-6); }
       .recognition > div { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line-soft); }
       .recognition .label { display: flex; align-items: baseline; gap: var(--space-2); color: var(--text-secondary); font-size: var(--text-body); }
@@ -397,10 +405,28 @@
         </div>
       </section>
 
-      <section class="section alt" id="open-ai">
+      <section class="section" id="proof-from-the-field" aria-labelledby="proof-from-the-field-title">
         <div class="wrap section-grid">
           <div>
             <span class="section-num">03</span>
+          </div>
+          <div class="prose">
+            <h2 id="proof-from-the-field-title">Proof from the field</h2>
+            <p class="lede">From the AIEP paper, <cite>Building AI-based advisory services for smallholder farmers</cite>:</p>
+            <blockquote class="field-quote">
+              <p>The most successful example of building on existing tech is the example of the fifth AIEP cohort consisting of <a href="https://gooey.ai/farmer-ai">Opportunity International, Safaricom Digifarm and Gooey.AI</a>. Opportunity International had been working on developing AI-based information systems, but was able to substantially accelerate their development first in Malawi and then in Kenya in cooperation with SafariCom Digifarm by partnering with <a href="https://gooey.ai/farmer-chat">Gooey.AI</a> who were able to reuse what they had in part already developed in cooperation with <a href="https://gooey.ai/farmer-chat">Digital Green</a> as part of the AIEP initiative.</p>
+            </blockquote>
+            <div class="actions">
+              <a class="btn" href="https://arxiv.org/pdf/2601.11537" target="_blank" rel="noopener">AIEP Paper</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="open-ai">
+        <div class="wrap section-grid">
+          <div>
+            <span class="section-num">04</span>
             <p class="eyebrow">What we believe</p>
             <figure class="section-side-image">
               <img src="images/agricultural-collaboration.png" alt="Farmers and a researcher collaborating with open digital tools for locally relevant agricultural knowledge" loading="lazy" />
