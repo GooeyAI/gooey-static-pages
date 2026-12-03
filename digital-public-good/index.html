@@ -167,8 +167,8 @@
       h1 { max-width: 20ch; margin: 0 0 var(--space-6); font-size: var(--text-h1); }
       .hero-dek { max-width: 60ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-reading); }
       .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-      .btn, .print-letter, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
-      .btn:hover, .print-letter:hover, .bottom-cta:hover { background: var(--bg-panel); }
+      .btn, .bottom-cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-3); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font-size: var(--text-body); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+      .btn:hover, .bottom-cta:hover { background: var(--bg-panel); }
       .btn.primary, .bottom-cta.primary { color: var(--action-on-primary); background: var(--action-primary); border-color: var(--action-primary); }
       .btn.primary:hover, .bottom-cta.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
       .founder-section { padding: var(--section-space) 0; border-bottom: 1px solid var(--line-soft); background: var(--bg-surface); }
@@ -190,7 +190,6 @@
       .founder-letter h2 { margin: 0; font-size: var(--text-h2); }
       .founder-letter blockquote { margin: 0; }
       .founder-letter blockquote p { max-width: 80ch; margin: 0; color: var(--text-primary); font-size: var(--text-reading); }
-      .founder-signoff { grid-column: 2; grid-row: 7; margin-top: var(--space-1); }
       .badge-card { width: min(100%, 320px); justify-self: end; background: var(--gy-white); border: 1px solid var(--line-soft); border-radius: var(--radius-big); padding: var(--space-6); text-decoration: none; }
       .badge-card:hover { border-color: var(--control-edge); }
       .badge-card img { width: 100%; height: auto; }
@@ -248,8 +247,6 @@
       .commitment h2 { max-width: 32ch; margin: 0 0 var(--space-6); font-size: var(--text-h2); }
       .commitment p { max-width: 80ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-reading); }
       .commitment .eyebrow { color: var(--text-secondary); font-size: var(--text-meta); margin-bottom: var(--space-3); }
-      .commitment-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-bottom: 32px; font-size: var(--text-body); }
-      .commitment-links a { min-height: var(--space-6); }
       .bottom-ctas { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
       .bottom-cta { min-height: 28px; padding: var(--space-1) var(--space-2); font-size: var(--text-meta); }
       .bottom-cta strong { font-weight: 600; }
@@ -301,8 +298,8 @@
             <h1>Gooey.AI is a Digital Public Good!</h1>
             <p class="hero-dek">Gooey is proud to be recognised as a Digital Public Good in the Open Software category by the Digital Public Goods Alliance. This recognition reflects our commitment to building AI that is accessible, adaptable, sovereign, and inclusive.</p>
             <div class="actions">
-              <a class="btn primary" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">DPG Registry ↗</a>
-              <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Open-source Code ↗</a>
+              <a class="btn primary" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">View DPG Certification ↗</a>
+              <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Gooey.AI on Github ↗</a>
             </div>
           </div>
           <a class="badge-card" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener" aria-label="Recognised by the Digital Public Goods Alliance — view Gooey.AI in the DPG Registry">
@@ -330,7 +327,6 @@
               <p>We view more recent open-source software movements as the progeny of these incredible efforts to advance, vet and spread hard-earned human wisdom.</p>
               <p>As Digital Public Good, Gooey.AI commits and licenses its AI orchestration software to be freely modified, copied, deployed and sold without restriction. As importantly, every code dependency we now have is also licensed on similar open source terms. That means that by default when you install Gooey on your local server, every model, code dependency and service is open source with no license fee and can be run entirely on your computers.</p>
             </blockquote>
-            <div class="founder-signoff"><a class="print-letter" href="founder-letter/" target="_blank" rel="noopener">Print Letter</a></div>
           </div>
           <figure class="founder-collage"><img src="images/community-impact-collage-2.png" width="768" height="912" alt="Collage of healthcare, farming and education scenes, with people using phones and tablets in their communities." loading="lazy" /></figure>
         </article>
@@ -430,14 +426,11 @@
           <p class="eyebrow">Our commitment</p>
           <h2>Technology should be shaped by the communities it serves.</h2>
           <p>Being recognised as a digital public good reinforces our commitment to building technology that can be shared, adapted and extended across communities and contexts.</p>
-            <div class="commitment-links">
-              <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">DPG Registry ↗</a>
-              <a href="https://github.com/GooeyAI" target="_blank" rel="noopener">Open-source Code ↗</a>
-          </div>
           <div class="bottom-ctas" aria-label="Get involved with Gooey.AI">
-            <a class="bottom-cta primary" href="https://gooey.ai/contact#book-demo"><strong>Schedule us</strong></a>
-            <a class="bottom-cta" href="https://github.com/GooeyAI"><strong>Contribute</strong></a>
-            <a class="bottom-cta" href="https://gooey.ai"><strong>Deploy it now</strong></a>
+            <a class="bottom-cta" href="https://gooey.ai"><strong>Use Gooey</strong></a>
+            <a class="bottom-cta" href="https://github.com/GooeyAI"><strong>Gooey.AI on GitHub</strong></a>
+            <a class="bottom-cta primary" href="https://gooey.ai/contact#book-demo"><strong>Talk with Us</strong></a>
+            <a class="bottom-cta" href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener"><strong>View DPG Certification</strong></a>
           </div>
         </div>
       </section>
