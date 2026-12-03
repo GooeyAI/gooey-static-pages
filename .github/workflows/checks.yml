@@ -10,13 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # check_links.py --base needs history to find the PR's changed pages
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - name: Check Gooey URL route clashes
         run: python3 scripts/check_route_clashes.py
       - name: Check links (no dummy/placeholder/dead links)
-        run: python3 scripts/check_links.py
+        # On a PR, a dead external link only fails on a page the PR changed (elsewhere it's a
+        # warning), so a third-party outage doesn't turn every open PR red. Pushes to master
+        # check every page strictly.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            python3 scripts/check_links.py --base "$BASE_SHA"
+          else
+            python3 scripts/check_links.py
+          fi
       - name: Check header/button consistency across pages
         run: python3 scripts/check_site_header.py
       - name: Check language pages match their template
