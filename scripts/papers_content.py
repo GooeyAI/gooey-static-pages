@@ -436,7 +436,7 @@ PAPERS = [
                     ("ul", [
                         "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency*, 610–623. [dl.acm.org](https://dl.acm.org/doi/10.1145/3442188.3445922)",
                         "Benjamin, W. (2008). *The work of art in the age of mechanical reproduction* (J. A. Underwood, Trans.). Penguin Books. (Original work published 1935)",
-                        "Birhane, A. (2021). Algorithmic colonization of Africa. *SCRIPTed*, 17(2), 389–409. [script-ed.org](https://script-ed.org/article/algorithmic-colonization-of-africa/)",
+                        "Birhane, A. (2021). Algorithmic colonization of Africa. *SCRIPTed*, 17(2), 389–409. [doi.org/10.2966/scrip.170220.389](https://doi.org/10.2966/scrip.170220.389)",
                         "Buolamwini, J., & Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. *Proceedings of Machine Learning Research*, 81, 1–15. [proceedings.mlr.press](https://proceedings.mlr.press/v81/buolamwini18a.html)",
                         "Costanza-Chock, S. (2020). *Design justice: Community-led practices to build the worlds we need.* MIT Press. [doi.org/10.7551/mitpress/12255.001.0001](https://doi.org/10.7551/mitpress/12255.001.0001)",
                         "Couldry, N., & Mejias, U. A. (2019). *The costs of connection: How data is colonizing human life and appropriating it for capitalism.* Stanford University Press. [sup.org](https://www.sup.org/books/sociology/costs-connection/excerpts)",
