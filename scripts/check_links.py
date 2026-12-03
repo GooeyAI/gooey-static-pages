@@ -6,6 +6,7 @@ Run this before opening a PR that adds or edits a page:
     python3 scripts/check_links.py            # full check, hits the network
     python3 scripts/check_links.py --offline  # skip live HTTP checks (CI-safe, no network flakiness)
     python3 scripts/check_links.py sovereignty/index.html research/index.html
+    python3 scripts/check_links.py --base origin/master  # dead external links fail only on changed pages
 
 It scans every `href="..."` in the given files (default: every *.html in the
 repo) and fails if a link is:
@@ -18,6 +19,13 @@ repo) and fails if a link is:
     resolves it, honoring a page's own `<base href>` if it sets one
   * an external http(s) link that doesn't actually load (unless --offline)
 
+With --base REF, a dead external link only fails the check on a page that
+changed since REF (its merge-base with HEAD, plus uncommitted and untracked
+files); on untouched pages it is printed as a warning. A third-party domain
+dying shouldn't turn every open PR red, only the PR that touches the page
+citing it. Placeholder links and broken internal links fail on every page
+regardless. CI passes the PR's base branch here.
+
 It does NOT require external links to be on a gooey.ai domain — pages here
 cite outside sources (news coverage, papers, orgs) all the time, and that's
 fine. "related to Gooey, not dummy" means real, reachable, non-placeholder
@@ -29,6 +37,7 @@ from __future__ import annotations
 import argparse
 import pathlib
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -201,6 +210,23 @@ def check_url_live(url: str) -> tuple[bool, str | None]:
     return _try(url, "GET")
 
 
+def changed_files(base: str) -> set[pathlib.Path] | None:
+    """Files changed since the merge-base of `base` and HEAD (committed,
+    uncommitted or untracked). None if git can't work it out."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+    try:
+        merge_base = git("merge-base", base, "HEAD").strip()
+        names = git("diff", "--name-only", merge_base).splitlines()
+        names += git("ls-files", "--others", "--exclude-standard").splitlines()
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        detail = getattr(e, "stderr", "") or str(e)
+        print(f"warning: can't diff against {base!r} ({detail.strip()}); checking every page strictly", file=sys.stderr)
+        return None
+    return {(ROOT / n).resolve() for n in names if n}
+
+
 def _rel(path: pathlib.Path) -> pathlib.Path | str:
     try:
         return path.relative_to(ROOT)
@@ -212,6 +238,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs="*", help="specific HTML files to check (default: every *.html)")
     ap.add_argument("--offline", action="store_true", help="skip live HTTP checks of external links")
+    ap.add_argument("--base", metavar="REF",
+                    help="only fail on dead external links in pages changed since REF (e.g. origin/master); "
+                         "elsewhere they're warnings")
     args = ap.parse_args()
 
     pages = find_pages(args.paths)
@@ -227,16 +256,26 @@ def main() -> int:
             print(f"{_rel(page)}:{line}: {reason} -> {href!r}")
 
     if not args.offline:
+        changed = changed_files(args.base) if args.base else None
         by_url = collect_external_links(pages)
         with ThreadPoolExecutor(max_workers=12) as pool:
             results = dict(zip(by_url, pool.map(check_url_live, by_url)))
+        untouched_dead = 0
         for url, (fatal, message) in results.items():
             if message is None:
                 continue
-            ok = ok and not fatal
-            label = "" if fatal else "warning: "
             for page, line in by_url[url]:
+                page_fatal = fatal and (changed is None or page in changed)
+                ok = ok and not page_fatal
+                if fatal and not page_fatal:
+                    untouched_dead += 1
+                    label = "warning (page not changed in this PR): "
+                else:
+                    label = "" if fatal else "warning: "
                 print(f"{_rel(page)}:{line}: {label}{message} -> {url!r}")
+        if untouched_dead:
+            print(f"note: {untouched_dead} dead external link(s) on pages this change didn't touch; "
+                  f"not failing the check for them, but they need fixing in their own PR")
 
     if ok:
         print(f"ok: checked {len(pages)} page(s)")

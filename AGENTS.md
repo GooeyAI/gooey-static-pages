@@ -33,7 +33,7 @@ external — must actually resolve.
 Before opening a PR that adds or edits a page, run:
 
 ```bash
-python3 scripts/check_links.py
+python3 scripts/check_links.py --base origin/master
 ```
 
 This checks every `<a href>` on every page: placeholder patterns fail
@@ -48,6 +48,14 @@ check; rate-limiting/5xx/timeouts from someone else's server are printed as
 warnings but don't fail it, since blocking a PR on a third party's flaky
 server helps no one — use `--offline` to skip live checks entirely (e.g. if
 you have no network).
+
+With `--base origin/master` (what CI passes on a PR), a dead external link
+only fails the check on a page **your branch changed**. On pages you didn't
+touch it is printed as a warning: when an outside site dies (as script-ed.org
+did on 2026-12-03), it would otherwise turn every open PR red and look like a
+merge conflict. Fix those in their own PR. Placeholder links and broken
+internal links still fail on every page. Without `--base`, every page is
+checked strictly (as CI does on pushes to master).
 
 This runs in CI on every PR (`.github/workflows/checks.yml`) — but run it
 yourself first, it's faster than waiting on CI.
@@ -231,9 +239,10 @@ app (gooey-server), which should list this file.
 1. Before making any change, run `git status` and `git pull --ff-only` as
    described above.
 2. `python3 scripts/check_route_clashes.py`
-3. `python3 scripts/check_links.py`
+3. `python3 scripts/check_links.py --base origin/master`
 4. `python3 scripts/check_site_header.py` (if the page has the shared header)
-   `python3 scripts/check_language_pages.py` (for `/language/<name>` pages)
+   `python3 scripts/check_language_pages.py` and `python3 scripts/test_language_faq.py`
+   (for `/language/<name>` pages, or any change to `language/_src/` or `scripts/language_faq.py`)
    `python3 scripts/build_static_seo.py --check`, `python3 scripts/check_og_images.py` and
    `python3 scripts/build_sitemap.py --check` (every page)
 5. Actually load the page in a browser and check it — these scripts catch
