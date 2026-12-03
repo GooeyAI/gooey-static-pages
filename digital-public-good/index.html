@@ -242,6 +242,14 @@
       .principle { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line-soft); }
       .principle b { color: var(--text-secondary); font-size: var(--text-meta); font-weight: 500; font-variant-numeric: tabular-nums; }
       .principle h3 { margin: 0; font-size: var(--text-reading); }
+      .technology-heading { margin-bottom: var(--space-6); }
+      .technology-heading h2 { margin-bottom: 0; }
+      .technology-image { margin: 0 0 var(--space-6); overflow: hidden; border-radius: var(--radius-big); background: var(--bg-panel); }
+      .technology-image a { display: block; }
+      .technology-image img { width: 100%; height: auto; }
+      .technology-list { max-width: 80ch; margin: 0 0 var(--space-5); padding-left: var(--space-6); }
+      .technology-list li { margin-bottom: var(--space-3); padding-left: var(--space-1); }
+      .technology-list li:last-child { margin-bottom: 0; }
       .impact-grid { margin-top: var(--space-6); }
       .impact { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); }
       .impact:last-child { padding-bottom: 0; }
@@ -252,6 +260,7 @@
       .case-study-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: var(--space-6); padding: var(--space-6) 0; border-bottom: 1px solid var(--line-soft); }
       .case-study-row:last-child { border-bottom: 0; padding-bottom: 0; }
       .case-study-media { margin: 0; }
+      .case-study-media > a { display: block; }
       .case-study-media img { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-small); background: var(--bg-panel); object-fit: cover; }
       .case-study-media.rca img { object-fit: contain; padding: var(--space-4); }
       .case-study-media figcaption { margin-top: var(--space-2); color: var(--text-secondary); font-size: var(--text-meta); line-height: 1.5; }
@@ -396,20 +405,20 @@
             <p>This belief comes to life through our work:</p>
             <div class="case-study-table" aria-label="Five Gooey.AI case studies">
               <article class="case-study-row">
-                <figure class="case-study-media"><img src="images/farmer-ai.png" alt="Farmer.AI analysing a photo of a maize plant in WhatsApp" loading="lazy" /><figcaption>Farmer.AI</figcaption></figure>
-                <div class="case-study-copy"><h3>Farmer.CHAT to Farmer.AI</h3><p>Farmer.CHAT, built by Gooey.AI and Digital Green, laid the foundations for AI agri-advisory. Opportunity International then built on it, partnering with Gooey.AI to launch a multilingual AI agri-advisory agent in Malawi and Kenya. <a href="https://arxiv.org/pdf/2601.11537" target="_blank" rel="noopener">An AIEP paper</a> calls it the most successful example of building on existing tech.</p><div class="case-study-links"><a href="https://gooey.ai/farmer-ai">Explore Farmer.AI →</a><a class="btn" href="https://arxiv.org/pdf/2601.11537" target="_blank" rel="noopener">Read the Paper</a></div></div>
+                <figure class="case-study-media"><a href="https://gooey.ai/farmer-ai"><img src="images/farmer-ai.png" alt="Farmer.AI analysing a photo of a maize plant in WhatsApp" loading="lazy" /></a><figcaption>Farmer.AI</figcaption></figure>
+                <div class="case-study-copy"><h3>Farmer.CHAT to Farmer.AI</h3><p><a href="https://gooey.ai/farmer-chat">Farmer.CHAT</a>, built in 2023 by Gooey.AI and <a href="https://digitalgreen.org/" target="_blank" rel="noopener">Digital Green</a>, laid the foundations for AI-based agriculture advisory. Opportunity International then forked its <a href="https://gooey.ai/agent/farmerchat-ag-advisory-agent-nuwsqmzp/">agriculture advisory AI recipe</a> to create <a href="https://gooey.ai/farmer-ai">Farmer.AI</a> as a multilingual AI agri-advisory WhatsApp bot in Malawi and Kenya. A <a href="https://arxiv.org/pdf/2601.11537" target="_blank" rel="noopener">Gates Foundation and GIZ authored paper</a> calls it the most successful example of building on existing tech in agriculture.</p><div class="case-study-links"><a href="https://gooey.ai/farmer-ai">Explore Farmer.AI →</a></div></div>
               </article>
               <article class="case-study-row">
-                <figure class="case-study-media"><img src="images/seamore.png" alt="SEAmore Voice assistant for common City of Seattle questions" loading="lazy" /><figcaption>SEAmore — Seattle Non-Emergency Citizen Helpline</figcaption></figure>
+                <figure class="case-study-media"><a href="https://gooey.ai/city-of-seattle"><img src="images/seamore.png" alt="SEAmore Voice assistant for common City of Seattle questions" loading="lazy" /></a><figcaption>SEAmore — Seattle Non-Emergency Citizen Helpline</figcaption></figure>
                 <div class="case-study-copy"><h3>SEAmore — Seattle Non-Emergency Citizen Helpline</h3><p>SEAmore is a multilingual, voice-based AI assistant built with the City of Seattle that connects residents, visitors and businesses to over 40 city departments and answers common civic questions.</p><a href="https://gooey.ai/city-of-seattle">Explore SEAmore →</a></div>
               </article>
               <article class="case-study-row">
-                <figure class="case-study-media"><img src="images/afiya-migrants.png" alt="UN IOM staff supporting migrants arriving at a port in Tunisia" loading="lazy" /><figcaption>Extending IOM Tunisia's health support to migrants with Afiya AI</figcaption></figure>
-                <div class="case-study-copy"><h3>Afiya — Helping Tunisia Migrants Find Health Services with the UN</h3><p>A multilingual WhatsApp based health agent, recognised with the AI for Social Impact Initiative Grand Prize 2026 at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya →</a></div>
+                <figure class="case-study-media"><a href="https://gooey.ai/un-iom"><img src="images/afiya-migrants.png" alt="UN IOM staff supporting migrants arriving at a port in Tunisia" loading="lazy" /></a><figcaption>Extending IOM Tunisia's health support to migrants with Afiya AI</figcaption></figure>
+                <div class="case-study-copy"><h3>Afiya — Helping Tunisia Migrants Find Health Services with the UN</h3><p>A multilingual WhatsApp based health agent, recognised with the <a href="https://ars.electronica.art/prix/en/ai-for-social-impact-initiative/" target="_blank" rel="noopener">AI for Social Impact Initiative Grand Prize 2026</a> at Ars Electronica, improving migrants’ access to healthcare in Tunisia.</p><a href="https://gooey.ai/un-iom">Explore Afiya →</a></div>
               </article>
               <article class="case-study-row">
-                <figure class="case-study-media"><img src="images/hausa-language-evaluation.png" alt="Hausa evaluation chart showing Gemini 3.1 Pro as the most accurate tested model" loading="lazy" /><figcaption>Hausa language evaluation: Gemini 3.1 Pro as the most accurate model</figcaption></figure>
-                <div class="case-study-copy"><h3>Language evaluations</h3><p>We assess how well state-of-the-art AI models understand low-resource languages such as Kikuyu, Swahili and Kinyarwanda. The method combines audio inputs, expert-provided answers (Golden Q&amp;A) and LLM-as-a-judge scoring.</p><a href="https://gooey.ai/language/hausa">Explore language evaluations →</a></div>
+                <figure class="case-study-media"><a href="https://gooey.ai/language-evaluation"><img src="images/hausa-language-evaluation.png" alt="Hausa evaluation chart showing Gemini 3.1 Pro as the most accurate tested model" loading="lazy" /></a><figcaption>Hausa language evaluation: Gemini 3.1 Pro as the most accurate model</figcaption></figure>
+                <div class="case-study-copy"><h3>Language evaluations</h3><p>We assess how well state-of-the-art AI models understand low-resource languages such as Kikuyu, Swahili and Kinyarwanda. The method combines audio inputs, expert-provided answers (Golden Q&amp;A) and LLM-as-a-judge scoring.</p><a href="https://gooey.ai/language-evaluation">Explore language evaluations →</a></div>
               </article>
               <article class="case-study-row">
                 <figure class="case-study-media rca"><img src="images/royal-college-of-art.png" alt="Royal College of Art logo" loading="lazy" /><figcaption>Royal College of Art: A Sovereign AI Stack for Students</figcaption></figure>
@@ -420,10 +429,35 @@
         </div>
       </section>
 
-      <section class="section alt" id="open-ai">
+      <section class="section alt" id="technology">
+        <div class="wrap">
+          <div class="technology-heading">
+            <span class="section-num">03</span>
+            <p class="eyebrow">Technology</p>
+            <h2>AI Orchestration as an Open Source DPG</h2>
+          </div>
+          <div class="prose">
+            <p class="lede">Gooey.AI is one of the few open-source AI orchestration platforms and the first to be a certified DPG. We are a particularly strong multilingual agent builder, along the lines of <a href="https://www.microsoft.com/en-gb/copilot/products/copilot-studio" target="_blank" rel="noopener">Microsoft’s Copilot Studio</a> or <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google’s AI Studio</a>, with the important distinctions of:</p>
+            <ul class="technology-list">
+              <li>Built-in analytics and theory of change dashboards to map AI usage to beneficiary SDG impact.</li>
+              <li>Unified billing to run every major open and private model, including <a href="https://gooey.ai/llm">LLMs</a>, <a href="https://gooey.ai/speech">speech recognition</a>, <a href="https://gooey.ai/image-gen/">image</a>, <a href="https://gooey.ai/video">video</a> and more.</li>
+              <li>Incredible multilingual support through built-in <a href="https://gooey.ai/language">evaluations</a> and <a href="https://gooey.ai/speech">speech models</a> from local AI labs across the world.</li>
+              <li>Running locally and/or sovereignly.</li>
+              <li>Abstracting AI workflows into collaborative, human-readable AI recipes that can be publicly shared for sister organisations to learn from and reuse.</li>
+              <li>Running <a href="https://docs.gooey.ai/tools/evaluations" target="_blank" rel="noopener">bespoke evaluations</a> of all models against your own datasets.</li>
+            </ul>
+            <figure class="technology-image">
+              <a href="https://docs.gooey.ai/" target="_blank" rel="noopener"><img src="images/Gooey_orchestration.png" alt="Gooey.AI open-source AI orchestration platform" loading="lazy" /></a>
+            </figure>
+            <p>Hence, if you are building agents such as a multilingual WhatsApp bot for farmers, a voice service for healthcare workers or a collaborative AI platform for students, we hope you’ll consider Gooey.AI and, importantly, share the AI recipes that create impact back with your sector.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="open-ai">
         <div class="wrap section-grid">
           <div>
-            <span class="section-num">03</span>
+            <span class="section-num">04</span>
             <p class="eyebrow">What we believe</p>
             <figure class="section-side-image">
               <img src="images/agricultural-collaboration.png" alt="Farmers and a researcher collaborating with open digital tools for locally relevant agricultural knowledge" loading="lazy" />
