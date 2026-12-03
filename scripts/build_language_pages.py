@@ -217,6 +217,15 @@ def contact_faq(lang: str) -> tuple[str, str]:
             "to the evaluation.")
 
 
+def new_language_faq(lang: str) -> tuple[str, str]:
+    """FAQ question for visitors whose language has no page yet, or who want to test this one on their own data."""
+    return ("Can you evaluate a language that isn’t listed?",
+            "Yes. If you have spoken or written questions with expert answers in another language, "
+            f'<a href="{escape(NEW_LANGUAGE_URL, quote=True)}">propose a language</a> and we’ll build its evaluation with '
+            f"you. To test {lang} AI on your own questions, "
+            f'<a href="{eval_new_url(lang, "language-faq-build-eval")}">build your own eval</a>.')
+
+
 def pick_runs(frag: str, page: dict, csv_rows: list) -> str:
     """Fill each pick card's href="{{run}}" with a gooey.ai/new/ prompt for the chain the card names, read from the
     card's own model and speech labels (which must match an evaluated chain). Each matrix column holds a "Voice calls"
@@ -267,7 +276,10 @@ def language_list(current: str, href=None) -> str:
     def item(n: str) -> str:
         return language_pill(n, href(slug_of[n]) if href and n in slug_of else None, cfg)
     items = "".join(item(n) for n in cfg["languages"] if n != current)
-    return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}'
+    propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}">'
+               '<span class="lang-plus" aria-hidden="true">+</span><span>Your language</span>'
+               '<img class="lang-arrow" src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li>')
+    return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}{propose}'
             f'<li class="lang-all">{cfg["all"]}</li></ul>')
 
 
@@ -431,7 +443,7 @@ def render(slug: str) -> str:
         json.loads((data_dir / f"pricing-{page['snapshot']}.json").read_text()),
         json.loads((data_dir / f"ecocost-{page['snapshot']}.json").read_text()),
         faq_context, models_meta,
-    ) + [contact_faq(page["lang"])])
+    ) + [contact_faq(page["lang"]), new_language_faq(page["lang"])])
 
     slots = {
         "header": HEADER_HTML.format(title=f"Best AI for {page['lang']}").rstrip("\n"),
@@ -445,6 +457,9 @@ def render(slug: str) -> str:
         "featured_section": featured_labs((d / "featured.frag").read_text().rstrip("\n"), page["lang"]),
         "faq_section": faq,
         "contact_url": CONTACT_URL, "partner_url": escape(partner_url(page["lang"]), quote=True),
+        "eval_new_url": eval_new_url(page["lang"]),
+        "cta_eval_url": eval_new_url(page["lang"], "language-cta-build-eval"),
+        "new_language_url": escape(NEW_LANGUAGE_URL, quote=True),
         "scatter_aria": " " + page["scatter"]["aria"],
         "score_front": metrics["score"]["front"], "score_note": metrics["score"]["note"],
         "model_nav": model_nav, "samples_intro": page["samples_intro"],
@@ -647,6 +662,20 @@ def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot", cta: s
         if c["speech"] != DIRECT_AUDIO:
             text += f" and {c['speech']}"
     return "https://gooey.ai/new/?text=" + quote_plus(text) + utm(lang, cta)
+
+
+def eval_new_url(lang: str, cta: str = "language-build-eval") -> str:
+    """The "Build your own eval" buttons (chains table and CTA band): gooey.ai/new/ asked to build this language's
+    evaluation from the visitor's own dataset."""
+    return ("https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
+            + utm(lang, cta))
+
+
+# The CTA band's "Propose a language" card: an email to the research team with the details we need already asked.
+NEW_LANGUAGE_URL = "mailto:research@gooey.ai?subject=" + quote("New language evaluation: <your language>") + "&body=" + quote(
+    "Hi Gooey.AI team,\n\nWe'd like to build an AI evaluation for a language you don't cover yet.\n\n"
+    "Language:\nCountry / region:\nNumber of question + expert answer pairs:\nDo you have audio recordings? (yes / no)\n"
+    "Can the data be shared back publicly? (yes / no / need to discuss)\nOrganisation:\n\nThanks!")
 
 
 def utm(lang: str, cta: str) -> str:

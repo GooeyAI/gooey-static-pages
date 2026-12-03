@@ -1041,6 +1041,7 @@ main {
 .sec-head h2,
 .more h2,
 .faq h2,
+.cta-band h2,
 .chains h2 {
   margin: 0;
   font-family: var(--gy-font-sans);
@@ -2436,6 +2437,19 @@ span.lang-pill {
   flex: none;
   opacity: 0.7;
 }
+a.lang-pill.lang-pill-new {
+  border-style: dashed;
+}
+.lang-pill > .lang-plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gy-surface-50);
+  font-weight: 600;
+}
 .lang-all {
   display: flex;
   align-items: center;
@@ -3037,7 +3051,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
    Hub page redesign (Figma "Language pages", frame "2 · /language/kinyarwanda (hub)", node 969:8213).
    Everything here is scoped to body.hub, the /language/<name> page: the ai-agent and model pages link this
    stylesheet too and keep the rules above. */
-.hub .top h1, .hub .board h2, .hub .pick h2, .hub .sec-head h2, .hub .more h2, .hub .faq h2, .hub .chains h2, .hub .chart-title { font-family: var(--gy-font-serif); font-weight: 400; }
+.hub .top h1, .hub .board h2, .hub .pick h2, .hub .sec-head h2, .hub .more h2, .hub .faq h2, .hub .cta-band h2, .hub .chains h2, .hub .chart-title { font-family: var(--gy-font-serif); font-weight: 400; }
 
 /* Hero: map on the left, copy and the recommended chain on the right */
 .hub .top { align-items: stretch; }
@@ -3576,6 +3590,27 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .cta-card.dark .hero-btn.primary {
   background: var(--bg-page);
   color: var(--text-primary);
+}
+.cta-band h2 {
+  margin-bottom: 20px;
+}
+.cta-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.cta-eyebrow {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cta-card.dark .cta-eyebrow {
+  color: #9aa0b0;
+}
+@media (max-width: 1000px) {
+  .cta-grid-3 {
+    grid-template-columns: 1fr;
+  }
 }
 .footer-ctas {
   display: flex;

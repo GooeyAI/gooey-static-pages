@@ -72,7 +72,7 @@
       <section class="section" id="all-chains" aria-labelledby="chains-title">
         <div class="container chains">
           <div class="chains-head">
-            <div class="chains-title"><h2 id="chains-title">All {{n}} AI chains</h2><a class="hero-btn secondary" href="{{bulk_url}}" target="_blank" rel="noopener noreferrer">View the {{lang}} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></div>
+            <div class="chains-title"><h2 id="chains-title">All {{n}} AI chains</h2><a class="hero-btn secondary" href="{{eval_new_url}}" target="_blank" rel="noopener noreferrer">Build your own eval<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></div>
             <div class="sort"><span>Sort by</span><div class="segment" role="group" aria-label="Sort chains"><button class="active" type="button" data-sort="accuracy">Index</button><button type="button" data-sort="speed">Speed</button></div></div>
           </div>
           <div class="chain-table" role="table" aria-label="All {{n}} AI chains">
@@ -113,17 +113,25 @@
 
       <section class="section cta-band" id="work-with-us" aria-labelledby="cta-title">
         <div class="container">
-          <h2 id="cta-title" class="sr-only">Work with Gooey.AI</h2>
-          <div class="cta-grid">
+          <h2 id="cta-title">Work with Gooey.AI</h2>
+          <div class="cta-grid cta-grid-3">
             <div class="cta-card dark">
-              <h3>Put {{lang}} AI in front of your users</h3>
-              <p>We help NGOs, governments and companies take the best-scoring chain to a WhatsApp bot, phone line or app, and run it on their own servers if needed.</p>
+              <span class="cta-eyebrow">Deploy</span>
+              <h3>Launch {{lang}} AI</h3>
+              <p>We help NGOs, governments and companies turn the best-scoring chain into a WhatsApp bot, phone line or app, hosted in your country or on your own servers if you need it.</p>
               <a class="hero-btn primary" href="{{contact_url}}" target="_blank" rel="noopener noreferrer">Contact us</a>
             </div>
             <div class="cta-card">
-              <h3>Add your model, data or language</h3>
-              <p>Labs, dataset owners and language communities: partner with us to add {{lang}} questions, evaluate your model, or bring the next language into the index.</p>
-              <a class="hero-btn secondary" href="{{partner_url}}">Partner with us<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+              <span class="cta-eyebrow">Evaluate</span>
+              <h3>Test it on your data</h3>
+              <p>Use your users’ real questions and expert answers, and see how the same {{n}} AI chains score on them. Add other models to the comparison too.</p>
+              <a class="hero-btn secondary" href="{{cta_eval_url}}" target="_blank" rel="noopener noreferrer">Build your own eval<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+            </div>
+            <div class="cta-card">
+              <span class="cta-eyebrow">New language</span>
+              <h3>Add your language</h3>
+              <p>Send us questions and expert answers in your language and we’ll build its evaluation with you. If you can share the data openly, we’ll publish the results as a page like this one.</p>
+              <a class="hero-btn secondary" href="{{new_language_url}}">Propose a language<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
             </div>
           </div>
         </div>
