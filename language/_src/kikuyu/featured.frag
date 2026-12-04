@@ -22,7 +22,7 @@
                   <span class="lab-country"><a class="site-link" href="https://huggingface.co/collections/Sunbird/kikuyu" target="_blank" rel="noopener noreferrer">huggingface.co<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></span>
                 </div>
                 <p class="lab-blurb">A Kikuyu-specific speech-recognition step, tested before six language models.</p>
-                <a class="lab-btn" href="https://gooey.ai/bulk/25qs-kikuyu-audio-to-text-benchmark-claude-sonnet-5-gpt-56-sol-deepseek-v4-gemini-31-pro-kimi-k3-gemini-37-flash-w-omnilingual-kikuyu-whisper-v2-g10xcrobgrvl/" data-cta="language-lab-eval">Open the evaluation</a>
+                <a class="lab-btn" href="https://gooey.ai/bulk/25qs-kikuyu-audio-to-text-benchmark-claude-sonnet-5-gpt-56-sol-deepseek-v4-gemini-31-pro-kimi-k3-gemini-37-flash-w-omnilingual-kikuyu-whisper-v2-g10xcrobgrvl/" data-cta="language-lab-eval">Open evaluation</a>
               </div>
               <div class="lab-points">
                   <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-language.svg" alt="" width="14" height="14" /></span><div><strong>Built for Kikuyu</strong><span>Used before six different language models</span></div></div>

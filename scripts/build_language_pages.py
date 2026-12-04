@@ -351,8 +351,8 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[
 {"" if PRICING_COMING_SOON else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
                 </div>
                 <div class="top-actions">
-                  <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)})}" data-cta="language-top-card" target="_blank" rel="noopener noreferrer">Build a {lang} agent</a>
-                  <a class="hero-btn secondary" href="{page["hero"]["bulk_url"]}" data-cta="language-top-eval" target="_blank" rel="noopener noreferrer">View the {lang} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+                  <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)})}" data-cta="language-top-card" target="_blank" rel="noopener noreferrer">Build {lang} agent</a>
+                  <a class="hero-btn secondary" href="{page["hero"]["bulk_url"]}" data-cta="language-top-eval" target="_blank" rel="noopener noreferrer">View {lang} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
                 </div>
               </div>"""
     return lead, card
@@ -677,7 +677,7 @@ def eval_new_url(lang: str) -> str:
     return "https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
 
 
-# The CTA band's "Propose a language" card: an email to the research team with the details we need already asked.
+# The CTA band's "Propose language" card: an email to the research team with the details we need already asked.
 NEW_LANGUAGE_URL = "mailto:research@gooey.ai?subject=" + quote("New language evaluation: <your language>") + "&body=" + quote(
     "Hi Gooey.AI team,\n\nWe'd like to build an AI evaluation for a language you don't cover yet.\n\n"
     "Language:\nCountry / region:\nNumber of question + expert answer pairs:\nDo you have audio recordings? (yes / no)\n"

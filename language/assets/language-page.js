@@ -196,7 +196,7 @@ tip.setAttribute("role", "tooltip");
 tip.hidden = true;
 document.body.appendChild(tip);
 
-// "Build an agent with this" opens gooey.ai/new/ with a prompt for the selected chain, e.g.
+// "Build agent with this" opens gooey.ai/new/ with a prompt for the selected chain, e.g.
 // "Build Kinyarwanda WhatsApp bot with Claude and Intron" (same wording as new_url in build_language_pages.py).
 function buildUrl(c) {
   let text = `Build ${P.lang} WhatsApp bot with ${SHORT[c.model] || c.model}`;
@@ -215,7 +215,7 @@ function renderPanel() {
     <div class="p-stats"><div class="p-stat"><span>${INDEX}</span><b>${c.score}</b><small>#${scoreRankOf(c)} of ${chains.length}</small></div><div class="p-stat"><span>Response</span><b>${c.time.toFixed(1)} s</b><small>#${timeRankOf(c)} of ${chains.length}</small></div></div>
     <p class="p-desc">${fast}${dominated ? "" : " No other chain is both faster and higher on the Index."}</p>
     ${PANEL_DETAILS(c)}
-    <a class="p-btn" href="${buildUrl(c)}" data-cta="language-chain-panel" target="_blank" rel="noopener noreferrer">Build an agent with this</a>`;
+    <a class="p-btn" href="${buildUrl(c)}" data-cta="language-chain-panel" target="_blank" rel="noopener noreferrer">Build agent with this</a>`;
 }
 
 // The panel's content varies with the selected chain (EcoCost text can wrap), but the scatter card and
