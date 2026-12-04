@@ -201,7 +201,7 @@ def featured_labs(frag: str, lang: str) -> str:
           </div>
           <div class="lab-partner">
             <p><strong>Building speech or language models for {lang}?</strong>Get your lab evaluated and featured on this page.</p>
-            <a class="hero-btn secondary" href="{escape(partner_url(lang), quote=True)}">Partner with us<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+            <a class="hero-btn secondary" href="{escape(partner_url(lang), quote=True)}" data-cta="language-labs-partner">Partner with us<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
           </div>
         </div>
       </section>"""
@@ -212,8 +212,9 @@ def contact_faq(lang: str) -> tuple[str, str]:
     """Last FAQ question on a language page: how to get help deploying, or to join the evaluation."""
     return (f"Can Gooey.AI help us deploy {lang} AI?",
             "Yes. The Gooey.AI team helps organisations turn a benchmarked chain into a WhatsApp bot, phone line or web "
-            f'agent, including self-hosted setups. <a href="{CONTACT_URL}">Contact us</a> to talk about your use case, '
-            f'or <a href="{escape(partner_url(lang), quote=True)}">partner with us</a> to add your own model or dataset '
+            f'agent, including self-hosted setups. <a href="{CONTACT_URL}" data-cta="language-faq-contact">Contact us</a> '
+            f'to talk about your use case, or <a href="{escape(partner_url(lang), quote=True)}" '
+            'data-cta="language-faq-partner">partner with us</a> to add your own model or dataset '
             "to the evaluation.")
 
 
@@ -221,16 +222,19 @@ def new_language_faq(lang: str) -> tuple[str, str]:
     """FAQ question for visitors whose language has no page yet, or who want to test this one on their own data."""
     return ("Can you evaluate a language that isn’t listed?",
             "Yes. If you have spoken or written questions with expert answers in another language, "
-            f'<a href="{escape(NEW_LANGUAGE_URL, quote=True)}">propose a language</a> and we’ll build its evaluation with '
-            f"you. To test {lang} AI on your own questions, "
-            f'<a href="{eval_new_url(lang, "language-faq-build-eval")}">build your own eval</a>.')
+            f'<a href="{escape(NEW_LANGUAGE_URL, quote=True)}" data-cta="language-faq-new-language">propose a language</a> '
+            f"and we’ll build its evaluation with you. To test {lang} AI on your own questions, "
+            f'<a href="{eval_new_url(lang)}" data-cta="language-faq-build-eval">build your own eval</a>.')
 
 
 def pick_runs(frag: str, page: dict, csv_rows: list) -> str:
     """Fill each pick card's href="{{run}}" with a gooey.ai/new/ prompt for the chain the card names, read from the
     card's own model and speech labels (which must match an evaluated chain). Each matrix column holds a "Voice calls"
-    card then a "WhatsApp" card, so even cards get a voice-agent prompt and odd ones a WhatsApp-bot prompt."""
+    card then a "WhatsApp" card, so even cards get a voice-agent prompt and odd ones a WhatsApp-bot prompt. Each link's
+    data-cta names its column and row, e.g. language-pick-private-api-voice; column titles differ between languages."""
     runs = dict(zip(((norm(r[0]), r[1]) for r in csv_rows), workflow_urls(page, csv_rows)))
+    cols = [(c.start(), re.sub(r"[^a-z0-9]+", "-", c.group(1).lower()).strip("-"))
+            for c in re.finditer(r'class="col-title">.*?<strong>([^<]+)</strong>', frag, flags=re.S)]
     seen = [0]
 
     def card(m: re.Match) -> str:
@@ -243,9 +247,13 @@ def pick_runs(frag: str, page: dict, csv_rows: list) -> str:
             raise SystemExit(f"{page['slug']}: picks.frag card '{model} + {speech}' matches {len(hit)} evaluated chains")
         if 'href="{{run}}"' not in m.group(0):
             raise SystemExit(f"{page['slug']}: picks.frag card '{model} + {speech}' must link href=\"{{{{run}}}}\"")
+        col = [slug for pos, slug in cols if pos < m.start()]
+        if not col:
+            raise SystemExit(f"{page['slug']}: picks.frag card '{model} + {speech}' has no column title before it")
         kind = "voice agent" if seen[0] % 2 == 0 else "WhatsApp bot"
         seen[0] += 1
-        return m.group(0).replace('href="{{run}}"', f'href="{new_url(page["lang"], {"model": model, "speech": speech}, kind, "language-pick-" + ("voice" if kind == "voice agent" else "whatsapp"))}"')
+        cta = f'language-pick-{col[-1]}-{"voice" if kind == "voice agent" else "whatsapp"}'
+        return m.group(0).replace('href="{{run}}"', f'href="{new_url(page["lang"], {"model": model, "speech": speech}, kind)}" data-cta="{cta}"')
 
     out = re.sub(r'<article class="pick-card">\s*(<div class="chain">.*?</div>).*?</article>', card, frag, flags=re.S)
     if seen[0] % 2:
@@ -276,7 +284,7 @@ def language_list(current: str, href=None) -> str:
     def item(n: str) -> str:
         return language_pill(n, href(slug_of[n]) if href and n in slug_of else None, cfg)
     items = "".join(item(n) for n in cfg["languages"] if n != current)
-    propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}">'
+    propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}" data-cta="footer-new-language">'
                '<span class="lang-plus" aria-hidden="true">+</span><span>Your language</span>'
                '<img class="lang-arrow" src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li>')
     return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}{propose}'
@@ -343,8 +351,8 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[
 {"" if PRICING_COMING_SOON else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
                 </div>
                 <div class="top-actions">
-                  <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)}, cta="language-top-card")}" target="_blank" rel="noopener noreferrer">Build a {lang} agent</a>
-                  <a class="hero-btn secondary" href="{page["hero"]["bulk_url"]}" target="_blank" rel="noopener noreferrer">View the {lang} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+                  <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)})}" data-cta="language-top-card" target="_blank" rel="noopener noreferrer">Build {lang} agent</a>
+                  <a class="hero-btn secondary" href="{page["hero"]["bulk_url"]}" data-cta="language-top-eval" target="_blank" rel="noopener noreferrer">View {lang} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
                 </div>
               </div>"""
     return lead, card
@@ -458,7 +466,6 @@ def render(slug: str) -> str:
         "faq_section": faq,
         "contact_url": CONTACT_URL, "partner_url": escape(partner_url(page["lang"]), quote=True),
         "eval_new_url": eval_new_url(page["lang"]),
-        "cta_eval_url": eval_new_url(page["lang"], "language-cta-build-eval"),
         "new_language_url": escape(NEW_LANGUAGE_URL, quote=True),
         "scatter_aria": " " + page["scatter"]["aria"],
         "score_front": metrics["score"]["front"], "score_note": metrics["score"]["note"],
@@ -655,34 +662,26 @@ SHORT_MODEL = {"DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.
                "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi"}
 
 
-def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot", cta: str = "") -> str:
+def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot") -> str:
     text = f"Build {lang} {kind}"
     if c:
         text += f" with {SHORT_MODEL.get(c['model'], c['model'])}"
         if c["speech"] != DIRECT_AUDIO:
             text += f" and {c['speech']}"
-    return "https://gooey.ai/new/?text=" + quote_plus(text) + utm(lang, cta)
+    return "https://gooey.ai/new/?text=" + quote_plus(text)
 
 
-def eval_new_url(lang: str, cta: str = "language-build-eval") -> str:
-    """The "Build your own eval" buttons (chains table and CTA band): gooey.ai/new/ asked to build this language's
-    evaluation from the visitor's own dataset."""
-    return ("https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
-            + utm(lang, cta))
+def eval_new_url(lang: str) -> str:
+    """The "Build your own eval" buttons (chains table, CTA band and FAQ): gooey.ai/new/ asked to build this
+    language's evaluation from the visitor's own dataset."""
+    return "https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
 
 
-# The CTA band's "Propose a language" card: an email to the research team with the details we need already asked.
+# The CTA band's "Propose language" card: an email to the research team with the details we need already asked.
 NEW_LANGUAGE_URL = "mailto:research@gooey.ai?subject=" + quote("New language evaluation: <your language>") + "&body=" + quote(
     "Hi Gooey.AI team,\n\nWe'd like to build an AI evaluation for a language you don't cover yet.\n\n"
     "Language:\nCountry / region:\nNumber of question + expert answer pairs:\nDo you have audio recordings? (yes / no)\n"
     "Can the data be shared back publicly? (yes / no / need to discuss)\nOrganisation:\n\nThanks!")
-
-
-def utm(lang: str, cta: str) -> str:
-    """UTM tags on every CTA, so analytics on gooey.ai can tell which page and button sent a visit.
-    utm_content is "<page kind>-<button>", e.g. language-top-card or ai-agent-hero. Keep in step with utm() in
-    language-page.js and the Intron buttons in language/_src/<slug>/featured.frag."""
-    return f"&amp;utm_source=gooey-pages&amp;utm_medium=cta&amp;utm_campaign={quote_plus(lang.lower())}&amp;utm_content={cta}"
 
 
 def money(v: float) -> str:
@@ -816,7 +815,7 @@ def render_agent(slug: str) -> str:
     slots = {
         "header": HEADER_HTML.format(title=f"Build a {lang} AI agent").rstrip("\n"),
         "slug": slug, "lang": lang, "art_hero": art("hero"), "art_channel": art("channel"),
-        "build_url": new_url(lang, top, cta="ai-agent-hero"),
+        "build_url": new_url(lang, top),
         "chain_rows": "\n".join(chain_rows), "model_rows": "\n".join(model_rows), "file_rows": file_rows,
         "channel_whatsapp": channels["whatsapp"],
         "top_label": chain_label(top), "top_logo": logos[top["model"]], "top_cost": money(top["cost"]),
@@ -1104,7 +1103,7 @@ def render_stt(slug: str) -> str:
         "api_curl": esc(curl), "api_prompt": esc(prompt),
         "faq_section": faq_section, "lead_html": lead_html,
         "cta_text": f"Start from {name(top)}, the chain with the highest {lang} Index.",
-        "build_url": new_url(lang, top, cta="stt-step3"), "voice_build_url": new_url(lang, top, "voice agent", "stt-footer"),
+        "build_url": new_url(lang, top), "voice_build_url": new_url(lang, top, "voice agent"),
         "language_list": language_list(lang, lambda s: f"{s}/speech-to-text/" if (SRC / s / "stt.json").exists() else None),
     }
     body = (SRC / "stt.tmpl").read_text()

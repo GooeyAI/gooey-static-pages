@@ -29,8 +29,8 @@
               <h1 id="md-title">{{model}} in {{lang}}: Accuracy, Speed &amp; Cost.</h1>
               <p class="md-lead">{{lead}}</p>
               <div class="md-actions">
-                <a class="hero-btn primary" href="{{agent}}">Build an agent with this</a>
-                <a class="hero-btn secondary" href="{{bulk_url}}" target="_blank" rel="noopener noreferrer">View the {{lang}} AI evaluation<img src="../language/assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+                <a class="hero-btn primary" href="{{agent}}">Build agent with this</a>
+                <a class="hero-btn secondary" href="{{bulk_url}}" data-cta="model-hero-eval" target="_blank" rel="noopener noreferrer">View {{lang}} AI evaluation<img src="../language/assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
               </div>
             </div>
           </div>
@@ -55,11 +55,11 @@
           {{table}}
           <div class="md-table-foot">
             <p>Best chain for each model. The answer score is the match with the expert answer, from 0 to 100, averaged over {{questions}} questions; speed and cost are shown separately. Arrows compare each column with {{model}}. Green marks the best value among these columns. Blue marks a chain every step of which can run in your own country; grey is a private API.</p>
-            <span class="md-table-links"><a href="{{bulk_url}}">Every answer</a></span>
+            <span class="md-table-links"><a href="{{bulk_url}}" data-cta="model-table-answers">Every answer</a></span>
           </div>
           <div class="md-table-actions">
-            <a class="md-btn" href="{{docs_eval}}">Test these models on your own questions</a>
-            <a class="md-btn" href="{{contact}}">Built a {{lang}} model? Get it evaluated</a>
+            <a class="md-btn" href="{{docs_eval}}" data-cta="model-docs-eval">Test these models on your own questions</a>
+            <a class="md-btn" href="{{contact}}" data-cta="model-get-evaluated">Built a {{lang}} model? Get it evaluated</a>
           </div>
         </div>
       </section>
@@ -106,8 +106,8 @@
             <h2 id="cta-title">{{cta_title}}</h2>
             <p>{{cta_text}}</p>
             <div class="md-actions">
-              <a class="hero-btn primary" href="{{agent}}">Build an agent with this</a>
-              <a class="md-textlink" href="{{api}}">Use via API</a>
+              <a class="hero-btn primary" href="{{agent}}">Build agent with this</a>
+              <a class="md-textlink" href="{{api}}" data-cta="model-api">Use via API</a>
             </div>
           </div>
         </div>
