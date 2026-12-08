@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify every page's header still matches the canonical one in site_header.py.
 
+    npm run build
     python3 scripts/check_site_header.py
 
 Run this before opening a PR that touches a page's header, or that adds a
@@ -20,9 +21,10 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import site_paths  # noqa: E402
 from site_header import HEADER_CSS, HEADER_HTML, PAGES  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = site_paths.built()
 
 
 def check(rel_path: str, title: str) -> list[str]:
