@@ -1,11 +1,11 @@
 // Shared engine for the /language/<name> evaluation pages.
-// Each page sets window.LANG_PAGE (chains, chart geometry, axis ranges) before loading this file;
+// Each page sets window.LANG_PAGE (chains, axis ranges) before loading this file;
 // scripts/build_language_pages.py writes that object. Nothing language-specific lives here.
+// The leaderboard's bar charts are written into the page by the build (metric_charts()); this script only adds
+// their hover cards. The build also reads the model and speech registries below (LOGO_FILES, SPEECH_FILES,
+// MAKERS, LABEL_BOX), so a new model or speech engine is still added here once.
 const P = window.LANG_PAGE;
 const CSV_DATA = P.csv, PRICING_DATA = P.pricing, ECOCOST_DATA = P.eco;
-const G = P.geometry;
-const WIDE = P.layout === "wide";
-const Q = P.questions;
 const PRICING_COMING_SOON = P.pricingComingSoon === true;
 let chains = CSV_DATA.map(([model, speech, acc, time, sovereign], index) => {
   const eco = ECOCOST_DATA[index];
@@ -24,90 +24,20 @@ const LOGO_FILES = { "DeepSeek V4": "logo-deepseek", "Gemini 3.1 Pro": "logo-gem
 const SPEECH_FILES = { Omnilingual: "logo-meta", Intron: "logo-intron", "GPT Transcribe": "logo-openai", "Kikuyu Whisper v2": "icon-mic-legend", Mbaza: "icon-mic-legend", Sunbird: "icon-mic-legend", "Mbaza + Translate": "icon-mic-legend", "Built-in audio": "icon-mic" };
 const MAKERS = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Google", "Gemini 3.7 Flash": "Google", "GPT-5.6 Sol": "OpenAI", "Claude Sonnet 5": "Anthropic", "Kimi K3": "Moonshot AI", "GPT-5.1": "OpenAI", "GPT Realtime": "OpenAI", "Gemini 3 Pro": "Google", "Gemini 3 Flash": "Google" };
 const SHORT = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.7 Flash": "Gemini Flash", "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi", "GPT-5.1": "GPT", "GPT Realtime": "GPT Realtime", "Gemini 3 Pro": "Gemini Pro", "Gemini 3 Flash": "Gemini Flash" };
-// Rotated-label box [size, offset past the column centre] for a 12px label at -45 degrees.
+// Rotated-label box [size, offset past the column centre] for a 12px label at -45 degrees (used by the build).
 const LABEL_BOX = { "DeepSeek V4": [65.054, 4.49], "Gemini 3.1 Pro": [67.175, 4.59], "Gemini 3.7 Flash": [75.2, 4.7], "Claude Sonnet 5": [77.075, 4.68], "GPT-5.6 Sol": [58.69, 4.95], "Kimi K3": [41.012, 5.31] };
 const model = (name, size) => `<img src="assets/kinyarwanda/${LOGO_FILES[name]}.svg" alt="" width="${size}" height="${size}" />`;
 const speechIcon = (name, size = 16) => `<img src="assets/kinyarwanda/${SPEECH_FILES[name] === "icon-mic" ? "icon-mic-legend" : SPEECH_FILES[name]}.svg" alt="" width="${size}" height="${size}" />`;
 
 const INDEX = P.lang + " Index";
 const icon = (name, size = 16) => `<img src="assets/kinyarwanda/${name}.svg" alt="" width="${size}" height="${size}" />`;
-const ICONS = { score: icon("icon-bullseye"), time: icon("icon-stopwatch"), cost: icon("icon-dollar"), carbon: icon("icon-leaf") };
-const CHARTS = [
-  { icon: "score", title: INDEX, sub: `Out of 100, averaged over ${Q} questions. Higher is better.`, order: (a, b) => b.acc - a.acc || a.time - b.time, height: c => c.exact * G.score, value: c => String(c.score), lines: G.lines.score,
-    best: [bestOf(chains.filter(c => c.sovereign), "acc", true), bestOf(chains.filter(c => !c.sovereign), "acc", true)], show: c => String(c.score) },
-  { icon: "time", title: "Response time", sub: "Median seconds, voice note to answer. Lower is better. Calls need under 10 s.", order: (a, b) => a.time - b.time, height: c => c.time * G.time, value: c => c.time.toFixed(1) + " s", lines: G.lines.time, limit: true,
-    best: [bestOf(chains.filter(c => c.sovereign), "time", false), bestOf(chains.filter(c => !c.sovereign), "time", false)], show: c => c.time.toFixed(1) + " s" },
-  { icon: "cost", title: "Cost per 1,000 questions", sub: `Observed Gooey.AI charge in USD; ${Q} runs per chain.`, order: (a, b) => a.cost - b.cost || b.acc - a.acc, height: c => G.costBase + (c.cost - 40) * G.costPerDollar, value: c => "$" + (chains.every(o => Number.isInteger(o.cost)) ? String(c.cost) : c.cost.toFixed(G.costDecimals ?? 2)), lines: G.lines.cost,
-    best: [bestOf(chains.filter(c => c.sovereign), "cost", false), bestOf(chains.filter(c => !c.sovereign), "cost", false)], show: c => "$" + c.cost.toFixed(2) },
-  { icon: "carbon", title: "CO₂e per 1,000 questions", sub: "Grams, LLM step only (EcoCost estimate). Lower is better.", order: (a, b) => (a.carbon ?? Infinity) - (b.carbon ?? Infinity), height: c => Number.isFinite(c.carbon) ? c.carbon * G.carbon : 0, value: c => Number.isFinite(c.carbon) ? c.carbon.toFixed(G.carbonDecimals ?? 1) + " g" : "N/A", lines: G.lines.carbon,
-    best: [bestOf(chains.filter(c => c.sovereign && Number.isFinite(c.carbon)), "carbon", false), bestOf(chains.filter(c => !c.sovereign && Number.isFinite(c.carbon)), "carbon", false)], show: c => c.carbon.toFixed(1) + " g" }
-];
-// Chart coordinates are drawn in a 470 px plot (fluid, as percentages) or, for wide layouts, in pixels.
-const COL_PITCH = G.pitch;
-const LIMIT_Y = Math.round(212 - 10 * G.time);
-const at = WIDE ? (x => x + "px") : (x => (x / 470 * 100).toFixed(3) + "%");
-// Figma leaves gaps in the dashed line under the value labels; wide layouts just skip colliding dashes.
-const LIMIT_DASHES = WIDE ? [...Array(138).keys()].map(i => i * 7) : [...Array(41).keys()].map(i => i * 7).concat([364], [406, 413, 420, 427, 434, 441]);
-
 let barTipTimer;
 // Hover cards are for mouse users on wide screens; on a phone a tap would leave one stuck over the chart.
 const CAN_HOVER = matchMedia("(hover: hover) and (min-width: 761px)");
-function renderMetrics() {
-  const grid = document.getElementById("metricGrid");
-  CHARTS.forEach(chart => {
-    const cols = [...chains].sort(chart.order);
-    const plot = [];
-    const labelBoxes = [];
-    // Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
-    const tight = Math.max(...cols.map(c => chart.value(c).length)) * 6.6 > COL_PITCH + 2;
-    const limitOnTop = chart.limit && 212 - chart.height(cols[0]) < LIMIT_Y + 24;
-    cols.forEach((c, i) => {
-      const h = Math.round(chart.height(c));
-      const center = 60 + i * COL_PITCH;
-      const text = chart.value(c);
-      labelBoxes.push([center - text.length * 3.4, center + text.length * 3.4, 212 - h - 18, 212 - h - 4]);
-    });
-    if (chart.limit) {
-      plot.push('<div class="zone"></div><span class="zone-label">Async only</span>');
-      LIMIT_DASHES.forEach(x => {
-        const l = 26 + x;
-        if (labelBoxes.some(([x1, x2, y1, y2]) => l + 4 > x1 && l < x2 && y1 <= LIMIT_Y + 1 && y2 >= LIMIT_Y)) return;
-        plot.push(`<i class="dash" style="left:${l}px"></i>`);
-      });
-      plot.push(`<span class="limit${limitOnTop ? " top" : ""}"><img src="assets/kinyarwanda/icon-phone.svg" alt="" width="12" height="12" />10 s limit for calls</span>`);
-    }
-    chart.lines.forEach(top => plot.push(`<i class="gl" style="top:${top}px"></i>`));
-    plot.push('<i class="gl base" style="top:212px"></i>');
-    const labels = [];
-    cols.forEach((c, i) => {
-      const h = Math.round(chart.height(c));
-      const left = 48 + i * COL_PITCH;
-      const center = left + 12;
-      plot.push(`<i class="col${c.sovereign ? " sov" : ""}" data-g="${group(c)}" data-i="${chains.indexOf(c)}" style="left:${at(left)};width:${at(24)};top:${212 - h}px;height:${h}px" aria-label="${fullName(c)}"></i><span class="val" data-g="${group(c)}" style="left:calc(${at(center)} - 24px);top:${212 - h - 18}px">${chart.value(c).replace(/\s+([a-z]+)$/i, '<span class="u"> $1</span>')}</span>`);
-      const [size, offset] = LABEL_BOX[c.model];
-      labels.push(`<img src="assets/kinyarwanda/${SPEECH_FILES[c.speech]}.svg" alt="" width="16" height="16" style="left:calc(${at(left)} + 4px);top:4px" /><img src="assets/kinyarwanda/${LOGO_FILES[c.model]}.svg" alt="" width="20" height="20" style="left:calc(${at(left)} + 2px);top:26px" /><div class="name" style="left:calc(${at(center)} + ${(offset - size).toFixed(2)}px);width:${size}px;height:${size}px"><a href="${c.workflow}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${fullName(c)} ${P.lang} run on Gooey.AI"><span>${c.model}</span></a></div>`);
-    });
-    labels.push('<span class="axis-tag" style="top:5.5px">ASR</span><span class="axis-tag" style="top:29.5px">LLM</span>');
-    // Always name the full chain (LLM + ASR) and link to the run the evaluation scored, as the chains table does.
-    const best = (c, label, cls) => (c ? `<div><i${cls}></i><span>${label} · <a href="${c.workflow}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${c.model} + ${c.speech} ${P.lang} run on Gooey.AI"><em>${c.model} + ${c.speech}</em></a></span><b>${chart.show(c)}</b></div>` : "");
-    const article = document.createElement("article");
-    const pending = PRICING_COMING_SOON && chart.icon === "cost";
-    article.className = "chart-card" + (pending ? " pricing-pending" : "");
-    article.dataset.metric = chart.icon;
-    article.innerHTML = `<div class="chart-head"><h3 class="chart-title">${ICONS[chart.icon]}${chart.title}</h3><p class="chart-sub">${chart.sub}</p></div><div class="chart-body"><div class="plot${tight ? " tight" : ""}" style="--ly:${LIMIT_Y}px">${plot.join("")}</div><div class="labels">${labels.join("")}</div></div><div class="chart-foot"><hr /><div class="best">${best(chart.best[0], "Best sovereign", ' class="sov"')}${best(chart.best[1], "Private", "")}</div></div>`;
-    if (pending) {
-      article.querySelector(".chart-sub").textContent = "Pricing comparisons are coming soon.";
-      article.querySelectorAll(".val, .best b").forEach(value => { value.textContent = "—"; });
-      article.querySelectorAll(".chart-body, .chart-foot").forEach(part => { part.inert = true; part.setAttribute("aria-hidden", "true"); });
-      const status = document.createElement("p");
-      status.className = "coming-soon-label";
-      status.textContent = "Coming soon";
-      article.appendChild(status);
-    }
-    grid.appendChild(article);
-    if (pending) return; // Keep the chart markup, but do not attach price hover interactions.
+function enhanceMetrics() {
+  document.querySelectorAll("#metricGrid .chart-card:not(.pricing-pending)").forEach(article => {
     // Hovering a column shows the same card as the scatter, judged on this chart's metric (speed charts use the Index).
-    const key = { cost: "cost", carbon: "carbon" }[chart.icon] || "score";
+    const key = { cost: "cost", carbon: "carbon" }[article.dataset.metric] || "score";
     article.querySelectorAll(".col[data-i]").forEach(col => {
       col.addEventListener("pointerenter", () => { clearTimeout(barTipTimer); if (!CAN_HOVER.matches) return; barTipTimer = setTimeout(() => withSnapshot(LATEST, () => showTip(col, key)), 300); });
       col.addEventListener("pointerleave", () => { clearTimeout(barTipTimer); hideTip(); });
@@ -514,7 +444,7 @@ async function loadSamples() {
   }
 }
 
-renderMetrics();
+enhanceMetrics();
 renderTable();
 renderLabRank();
 initLabCarousel();

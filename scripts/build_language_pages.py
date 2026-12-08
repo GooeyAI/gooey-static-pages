@@ -12,7 +12,7 @@ Layout and behaviour live in two shared files that every page links to:
 
 What is specific to one language lives in language/_src/<slug>/:
 
-    page.json      names, hero voice note, chart geometry, axis ranges, notes
+    page.json      names, hero voice note, chart geometry (metric_charts), axis ranges, notes
     picks.frag     "Which chain should you pick?" section (editorial); each card's link is href="{{run}}",
                    filled with a gooey.ai/new/ build prompt for that chain by pick_runs()
     featured.frag  featured lab carousel, one <article class="lab-slide"> per lab; {{labs_title}}
@@ -38,9 +38,11 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import pathlib
 import re
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 from urllib.parse import quote, quote_plus
 
@@ -421,7 +423,6 @@ def render(slug: str) -> str:
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
         "pricingComingSoon": PRICING_COMING_SOON,
-        "geometry": page["geometry"],
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -472,6 +473,7 @@ def render(slug: str) -> str:
         "model_nav": model_nav, "samples_intro": page["samples_intro"],
         "language_list": language_list(page["lang"], lambda s: f"{s}/"), "slug": slug,
         "speech_card": speech_card(slug, page["lang"]),
+        "metric_charts": metric_charts(page, csv_rows, pricing, ecocost, config["workflows"]),
     }
     body = (SRC / "body.tmpl").read_text()
     for key, value in slots.items():
@@ -483,6 +485,154 @@ def render(slug: str) -> str:
     head = HEAD.format(layout=page["layout"], header_css=HEADER_CSS, seo=hub_seo(page, csv_rows, body))
     cfg_json = json.dumps(config, ensure_ascii=False, separators=(", ", ": "))
     return head + body.rstrip("\n") + "\n" + TAIL.format(config=cfg_json)
+
+
+SOV_CLASS = ' class="sov"'
+
+
+def js_round(x: float) -> int:
+    """JavaScript's Math.round: halves round up."""
+    return math.floor(x + 0.5)
+
+
+def js_fixed(x: float, digits: int) -> str:
+    """JavaScript's Number.prototype.toFixed: the float's exact value, halves rounded away from zero."""
+    return str(Decimal(x).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
+def js_num(x: float) -> str:
+    """JavaScript's String(number) for the plain decimals the charts use: 4 not 4.0, 65.054 not 65.05400."""
+    return str(int(x)) if float(x).is_integer() else repr(float(x))
+
+
+def js_label_boxes() -> dict:
+    """LABEL_BOX in language-page.js: a model's rotated-name box, {model: (size, offset past the column centre)}."""
+    text = (LANG / "assets" / "language-page.js").read_text(encoding="utf-8")
+    m = re.search(r"const LABEL_BOX = \{(.*?)\};", text, re.S)
+    return {k: (float(a), float(b)) for k, a, b in re.findall(r'"([^"]+)"\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]', m.group(1))}
+
+
+def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, workflows: list) -> str:
+    """The leaderboard's four bar charts (Index, response time, cost, CO2e), written into the page so the scores,
+    chain names and logos are in the HTML that search engines and AI crawlers read, not drawn later by script.
+
+    Each chart's columns are an <ol>, best first. A column's value is its --v (the Index, seconds, dollars or grams),
+    scaled to pixels by the list's --k (and --b for the cost chart, whose axis does not start at zero). Positions
+    follow page.json's "geometry". language-page.js only adds the hover cards."""
+    lang, g, q = page["lang"], page["geometry"], page["questions"]
+    wide = page["layout"] == "wide"
+    logos, speech_files, makers, boxes = js_dict("LOGO_FILES"), js_dict("SPEECH_FILES"), js_dict("MAKERS"), js_label_boxes()
+    chains = []
+    for i, (m, speech, acc, time, sov) in enumerate(csv_rows):
+        e = ecocost[i]
+        chains.append({"i": i, "model": m.replace("GPT 5.6 Sol", "GPT-5.6 Sol", 1), "speech": speech, "acc": acc,
+                       "exact": acc * 100, "score": js_round(acc * 100 + 1e-9), "time": time, "cost": pricing[i],
+                       "carbon": e.get("value"), "sov": sov, "workflow": workflows[i]})
+    full = lambda c: c["model"] + ("" if c["speech"] == DIRECT_AUDIO else " + " + c["speech"])
+    has_carbon = lambda c: c["carbon"] is not None
+
+    def best(key: str, desc: bool, ok=lambda c: True) -> list:
+        """bestOf() for each group: the first chain (in CSV order) with the best value, or None."""
+        out = []
+        for sov in (True, False):
+            group = [c for c in chains if c["sov"] == sov and ok(c)]
+            out.append(sorted(group, key=lambda c: -c[key] if desc else c[key])[0] if group else None)
+        return out
+
+    all_int = all(float(c["cost"]).is_integer() for c in chains)
+    charts = [
+        {"key": "score", "icon": "icon-bullseye", "title": f"{lang} Index",
+         "sub": f"Out of 100, averaged over {q} questions. Higher is better.",
+         "order": lambda c: (-c["acc"], c["time"]), "v": lambda c: c["exact"], "k": g["score"], "b": 0,
+         "value": lambda c: str(c["score"]), "best": best("acc", True), "show": lambda c: str(c["score"])},
+        {"key": "time", "icon": "icon-stopwatch", "title": "Response time",
+         "sub": "Median seconds, voice note to answer. Lower is better. Calls need under 10 s.",
+         "order": lambda c: c["time"], "v": lambda c: c["time"], "k": g["time"], "b": 0, "limit": True,
+         "value": lambda c: js_fixed(c["time"], 1) + " s", "best": best("time", False),
+         "show": lambda c: js_fixed(c["time"], 1) + " s"},
+        {"key": "cost", "icon": "icon-dollar", "title": "Cost per 1,000 questions",
+         "sub": f"Observed Gooey.AI charge in USD; {q} runs per chain.",
+         "order": lambda c: (c["cost"], -c["acc"]), "v": lambda c: c["cost"], "k": g["costPerDollar"],
+         "b": g["costBase"] - 40 * g["costPerDollar"],
+         "value": lambda c: "$" + (js_num(c["cost"]) if all_int else js_fixed(c["cost"], g.get("costDecimals", 2))),
+         "best": best("cost", False), "show": lambda c: "$" + js_fixed(c["cost"], 2)},
+        {"key": "carbon", "icon": "icon-leaf", "title": "CO₂e per 1,000 questions",
+         "sub": "Grams, LLM step only (EcoCost estimate). Lower is better.",
+         "order": lambda c: c["carbon"] if has_carbon(c) else math.inf, "v": lambda c: c["carbon"] or 0,
+         "k": g["carbon"], "b": 0,
+         "value": lambda c: js_fixed(c["carbon"], g.get("carbonDecimals", 1)) + " g" if has_carbon(c) else "N/A",
+         "best": best("carbon", False, has_carbon), "show": lambda c: js_fixed(c["carbon"], 1) + " g"},
+    ]
+    pitch = g["pitch"]
+    limit_y = js_round(212 - 10 * g["time"])
+    at = (lambda x: f"{js_num(x)}px") if wide else (lambda x: js_fixed(x / 470 * 100, 3) + "%")
+    # Figma leaves gaps in the dashed line under the value labels; wide layouts just skip colliding dashes.
+    dashes = [i * 7 for i in range(138)] if wide else [i * 7 for i in range(41)] + [364, 406, 413, 420, 427, 434, 441]
+    icon = lambda name: f'<img src="assets/kinyarwanda/{name}.svg" alt="" width="16" height="16" />'
+    run_link = lambda c, text: (f'<a href="{escape(c["workflow"], quote=True)}" target="_blank" rel="noopener noreferrer" '
+                                f'aria-label="Open the {escape(full(c))} {escape(lang)} run on Gooey.AI">{text}</a>')
+
+    out = []
+    for ch in charts:
+        cols = sorted(chains, key=ch["order"])
+        height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
+        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
+        tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
+        plot = []
+        if ch.get("limit"):
+            limit_top = 212 - height(cols[0]) < limit_y + 24
+            label_boxes = []
+            for i, c in enumerate(cols):
+                h, center, n = js_round(height(c)), 60 + i * pitch, len(ch["value"](c))
+                label_boxes.append((center - n * 3.4, center + n * 3.4, 212 - h - 18, 212 - h - 4))
+            plot.append('<div class="zone"></div><span class="zone-label">Async only</span>')
+            for x in dashes:
+                left = 26 + x
+                if not any(left + 4 > x1 and left < x2 and y1 <= limit_y + 1 and y2 >= limit_y for x1, x2, y1, y2 in label_boxes):
+                    plot.append(f'<i class="dash" style="left:{left}px"></i>')
+            plot.append(f'<span class="limit{" top" if limit_top else ""}"><img src="assets/kinyarwanda/icon-phone.svg" alt="" '
+                        'width="12" height="12" />10 s limit for calls</span>')
+        plot += [f'<i class="gl" style="top:{top}px"></i>' for top in g["lines"][ch["key"]]]
+        plot.append('<i class="gl base" style="top:212px"></i>')
+
+        scale = f"--k:{js_num(ch['k'])}px" + (f";--b:{js_num(ch['b'])}px" if ch["b"] else "")
+        items = []
+        for i, c in enumerate(cols):
+            size, offset = boxes[c["model"]]
+            grp = "sov" if c["sov"] else "priv"
+            value = "—" if pending else re.sub(r"\s+([a-z]+)$", r'<span class="u"> \1</span>', ch["value"](c), flags=re.I)
+            speech = "" if c["speech"] == DIRECT_AUDIO else f'<span class="sr-only"> + {escape(c["speech"])}</span>'
+            items.append(
+                f'<li class="{grp}" style="left:{at(48 + i * pitch)};width:{at(24)};--v:{js_num(round(ch["v"](c), 4))}">'
+                f'<div class="name" style="left:calc(50% + {js_fixed(offset - size, 2)}px);width:{js_num(size)}px;height:{js_num(size)}px">'
+                f'{run_link(c, "<span>" + escape(c["model"]) + "</span>" + speech)}</div>'
+                f'<img src="assets/kinyarwanda/{speech_files[c["speech"]]}.svg" alt="{escape(c["speech"], quote=True)}" width="16" height="16" class="asr" />'
+                f'<img src="assets/kinyarwanda/{logos[c["model"]]}.svg" alt="{escape(makers[c["model"]], quote=True)}" width="20" height="20" class="llm" />'
+                f'<i class="col" data-g="{grp}" data-i="{c["i"]}" aria-hidden="true"></i>'
+                f'<span class="val" data-g="{grp}">{value}</span></li>')
+        plot.append(f'<ol class="bars" style="{scale}" aria-label="{escape(ch["title"], quote=True)}, best first">{"".join(items)}</ol>')
+        labels = '<span class="axis-tag" style="top:5.5px">ASR</span><span class="axis-tag" style="top:29.5px">LLM</span>'
+
+        def best_line(c, label, cls):
+            if not c:
+                return ""
+            shown = "—" if pending else ch["show"](c)
+            em = "<em>" + escape(c["model"]) + " + " + escape(c["speech"]) + "</em>"
+            return (f'<div><i{cls}></i><span>{label} · {run_link(c, em)}'
+                    f'</span><b>{shown}</b></div>')
+
+        hidden = ' inert aria-hidden="true"' if pending else ""
+        sub = "Pricing comparisons are coming soon." if pending else ch["sub"]
+        out.append(
+            f'<article class="chart-card{" pricing-pending" if pending else ""}" data-metric="{ch["key"]}">'
+            f'<div class="chart-head"><h3 class="chart-title">{icon(ch["icon"])}{ch["title"]}</h3><p class="chart-sub">{sub}</p></div>'
+            f'<div class="chart-body"{hidden}><div class="plot{" tight" if tight else ""}" style="--ly:{limit_y}px">{"".join(plot)}</div>'
+            f'<div class="labels">{labels}</div></div>'
+            f'<div class="chart-foot"{hidden}><hr /><div class="best">{best_line(ch["best"][0], "Best sovereign", SOV_CLASS)}'
+            f'{best_line(ch["best"][1], "Private", "")}</div></div>'
+            + ('<p class="coming-soon-label">Coming soon</p>' if pending else "") + "</article>")
+    return "\n            ".join(out)
 
 
 def eco_tile(eco: dict, ecos: list) -> list | None:
