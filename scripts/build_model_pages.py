@@ -509,14 +509,14 @@ def render_model(model: str, lslug: str) -> str:
             <h3>{ICONS['globe']}In-region or sovereign cloud</h3>
             <p>Data stays in a named country.</p>
             <p class="note">{esc(meta.get('in_region_note') or f'Ask us whether {model} can run in {L["country"]}.')}</p>
-            <a class="md-link" href="{CONTACT}">Talk to us about on-prem{ICONS['chev']}</a>
+            <a class="md-link" href="{CONTACT}" data-cta="model-onprem-contact">Talk to us about on-prem{ICONS['chev']}</a>
           </article>
           <article class="md-run">
             <div class="md-diagram md-dg-self"><span class="md-region"><span>{ICONS['lock']}Your network</span></span><span class="md-chip{' ok' if own_sov else ''}">{'Open weights' if own_sov else 'Not for ' + esc(model)}</span><span class="md-node md-a">{ICONS['mic']}<small>Your app</small></span><i class="md-arrow"></i><span class="md-node md-b">{ICONS['server']}<small>Your servers</small></span></div>
             <h3>{ICONS['shield']}Self-hosted on your own servers</h3>
             <p>Nothing leaves your network. Open-weight chains only.</p>
             {('<div class="md-best"><small>Best chain you can host yourself</small><a href="' + mlink(host['model']) + '"><img src="' + ASSET + 'kinyarwanda/' + b.logo24(host['model']) + '.svg" alt="" width="16" height="16" />' + esc(host_label) + '</a><small>Score ' + str(host['score']) + ', open weights</small></div>') if (host and not own_sov) else ('<div class="md-best"><small>You can host this chain yourself</small><b>' + esc(label) + '</b><small>Score ' + str(c['score']) + ', open weights</small></div>' if own_sov else '')}
-            <a class="md-link" href="{CONTACT}">Ask us about hardware and cost{ICONS['chev']}</a>
+            <a class="md-link" href="{CONTACT}" data-cta="model-hardware-contact">Ask us about hardware and cost{ICONS['chev']}</a>
           </article>"""
 
     # ---- planet

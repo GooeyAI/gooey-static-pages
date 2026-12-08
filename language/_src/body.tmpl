@@ -24,7 +24,7 @@
               <h1 id="hero-title">Best AI for {{lang}}</h1>
               <p class="lead">{{lead_html}}</p>
               {{rec_card}}
-              <p class="hero-help">Deploying {{lang}} AI for your organisation? <a href="{{contact_url}}" target="_blank" rel="noopener noreferrer">Talk to us</a></p>
+              <p class="hero-help">Deploying {{lang}} AI for your organisation? <a href="{{contact_url}}" data-cta="language-hero-contact" target="_blank" rel="noopener noreferrer">Talk to us</a></p>
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@
       <section class="section" id="all-chains" aria-labelledby="chains-title">
         <div class="container chains">
           <div class="chains-head">
-            <div class="chains-title"><h2 id="chains-title">All {{n}} AI chains</h2><a class="hero-btn secondary" href="{{eval_new_url}}" target="_blank" rel="noopener noreferrer">Build your own eval<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></div>
+            <div class="chains-title"><h2 id="chains-title">All {{n}} AI chains</h2><a class="hero-btn secondary" href="{{eval_new_url}}" data-cta="language-build-eval" target="_blank" rel="noopener noreferrer">Build your own eval<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></div>
             <div class="sort"><span>Sort by</span><div class="segment" role="group" aria-label="Sort chains"><button class="active" type="button" data-sort="accuracy">Index</button><button type="button" data-sort="speed">Speed</button></div></div>
           </div>
           <div class="chain-table" role="table" aria-label="All {{n}} AI chains">
@@ -101,11 +101,11 @@
           <h2 id="more-title">More for {{lang}}</h2>
           <div class="more-grid">
             {{speech_card}}
-            <a class="more-card" href="{{slug}}/ai-agent/">
+            <a class="more-card" href="{{slug}}/ai-agent/" data-cta="language-more-agent">
               <img class="more-art" src="assets/more/ai-agent.png" alt="" width="800" height="600" loading="lazy" />
               <div class="more-body"><div class="more-h"><span class="more-title"><img src="assets/kinyarwanda/icon-bolt.svg" alt="" width="16" height="17" />AI agent</span><img src="assets/kinyarwanda/icon-arrow-right.svg" alt="" width="16" height="16" /></div><p>A WhatsApp bot or phone line</p></div>
             </a>
-            <a class="more-card" href="https://gooey.ai/compare-text-to-speech-engines/" target="_blank" rel="noopener noreferrer">
+            <a class="more-card" href="https://gooey.ai/compare-text-to-speech-engines/" data-cta="language-more-tts" target="_blank" rel="noopener noreferrer">
               <img class="more-art" src="assets/more/text-to-speech.png" alt="" width="800" height="600" loading="lazy" />
               <div class="more-body"><div class="more-h"><span class="more-title"><img src="assets/kinyarwanda/icon-volume.svg" alt="" width="16" height="16" />Text to speech</span><img src="assets/kinyarwanda/icon-arrow-right.svg" alt="" width="16" height="16" /></div><p>Compare text-to-speech engines</p></div>
             </a>
@@ -121,19 +121,19 @@
               <span class="cta-eyebrow">Deploy</span>
               <h3>Launch {{lang}} AI</h3>
               <p>We help NGOs, governments and companies turn the best-scoring chain into a WhatsApp bot, phone line or app, hosted in your country or on your own servers if you need it.</p>
-              <a class="hero-btn primary" href="{{contact_url}}" target="_blank" rel="noopener noreferrer">Contact us</a>
+              <a class="hero-btn primary" href="{{contact_url}}" data-cta="language-cta-contact" target="_blank" rel="noopener noreferrer">Contact us</a>
             </div>
             <div class="cta-card">
               <span class="cta-eyebrow">Evaluate</span>
               <h3>Test it on your data</h3>
               <p>Use your users’ real questions and expert answers, and see how the same {{n}} AI chains score on them. Add other models to the comparison too.</p>
-              <a class="hero-btn secondary" href="{{cta_eval_url}}" target="_blank" rel="noopener noreferrer">Build your own eval<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+              <a class="hero-btn secondary" href="{{eval_new_url}}" data-cta="language-cta-build-eval" target="_blank" rel="noopener noreferrer">Build your own eval<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
             </div>
             <div class="cta-card">
               <span class="cta-eyebrow">New language</span>
               <h3>Add your language</h3>
               <p>Send us questions and expert answers in your language and we’ll build its evaluation with you. If you can share the data openly, we’ll publish the results as a page like this one.</p>
-              <a class="hero-btn secondary" href="{{new_language_url}}">Propose a language<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+              <a class="hero-btn secondary" href="{{new_language_url}}" data-cta="language-cta-new-language">Propose language<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
             </div>
           </div>
         </div>
@@ -145,5 +145,5 @@
     <footer class="page-footer">
       <h2>Other languages</h2>
       {{language_list}}
-      <div class="legal"><span>Gooey Language Index v1.0 · Source chart, {{updated}}</span><span class="footer-ctas"><a href="{{contact_url}}" target="_blank" rel="noopener noreferrer">Contact us</a><a href="{{partner_url}}">Partner with us</a></span></div>
+      <div class="legal"><span>Gooey Language Index v1.0 · Source chart, {{updated}}</span><span class="footer-ctas"><a href="{{contact_url}}" data-cta="language-footer-contact" target="_blank" rel="noopener noreferrer">Contact us</a><a href="{{partner_url}}" data-cta="language-footer-partner">Partner with us</a></span></div>
     </footer>
