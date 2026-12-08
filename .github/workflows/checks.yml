@@ -11,10 +11,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # check_links.py --base needs history to find the PR's changed pages
+          fetch-depth: 0  # check_links.py --base needs history to find the PR's changed pages; compare_tree.py needs origin/master
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Install dependencies
+        run: npm ci
+      # Checks of what the site serves (links, header, share images, sitemap, routes) read dist/.
+      - name: Build the site
+        run: npm run build
       - name: Check Gooey URL route clashes
         run: python3 scripts/check_route_clashes.py
       - name: Check links (no dummy/placeholder/dead links)
@@ -41,3 +50,10 @@ jobs:
         run: python3 scripts/check_og_images.py
       - name: Check the sitemap lists every page
         run: python3 scripts/build_sitemap.py --check
+      # Phase 1 of docs/astro-migration.md: the build must serve exactly the files master serves.
+      - name: Compare the built site's files with master's
+        run: python3 scripts/compare_tree.py --ref origin/master
+      - name: Install the browser for the proxy smoke test
+        run: npx playwright install --with-deps chromium
+      - name: Load every page through the gooey.ai proxy imitation
+        run: node scripts/compare_pages.mjs --check-only
