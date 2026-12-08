@@ -51,7 +51,8 @@ called last by `recipe_or_handle_or_static` in `routers/root.py`, after workflow
 For a path that no Gooey route matched:
 
 1. **`pages-sitemap.xml`:** fetched and returned from gooey.ai itself (crawlers only accept a sitemap from the host
-   its URLs are on). Returns 503 if the fetch fails or the response's content type doesn't contain `xml`.
+   its URLs are on). Returns 503 if the fetch fails, the body is empty, or the response's content type doesn't
+   contain `xml`.
 2. **Any other path with a file extension:** 308 redirect to `CLOUDFLARE_PAGES_URL/<path>`.
 3. **No extension:** `GET CLOUDFLARE_PAGES_URL/<path>` (following redirects, `Cache-Control: no-cache`). Non-2xx
    becomes a 404. Then:
