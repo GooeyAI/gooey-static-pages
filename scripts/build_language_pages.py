@@ -713,7 +713,7 @@ def speech_card(slug: str, lang: str) -> str:
              '              <div class="more-body"><div class="more-h"><span class="more-title"><img src="assets/kinyarwanda/icon-microphone.svg" alt="" width="16" height="16" />Speech to text</span>{arrow}</div><p>{sub}</p></div>')
     if (SRC / slug / "stt.json").exists():
         arrow = '<img src="assets/kinyarwanda/icon-arrow-right.svg" alt="" width="16" height="16" />'
-        return (f'<a class="more-card" href="{slug}/speech-to-text/">\n              '
+        return (f'<a class="more-card" href="{slug}/speech-to-text/" data-cta="language-more-stt">\n              '
                 + inner.format(arrow=arrow, sub=f"Transcribe {lang} audio") + "\n            </a>")
     return ('<article class="more-card disabled">\n              ' + inner.format(arrow="", sub="Results coming soon")
             + "\n            </article>")
