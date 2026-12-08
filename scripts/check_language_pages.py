@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_language_pages as build  # noqa: E402
+import site_paths  # noqa: E402
 from site_header import HEADER_CSS  # noqa: E402
 
 LANG = build.LANG
@@ -133,6 +134,8 @@ def resolve(page: pathlib.Path, text: str, href: str) -> pathlib.Path:
     else:
         base = (page.parent / m.group(1)).resolve() if m else page.parent
     target = (base / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+    if build.ROOT in target.parents:  # a link to a hand-written page: the repo keeps those in public/
+        target = site_paths.source(target.relative_to(build.ROOT).as_posix())
     return target / "index.html" if target.is_dir() else target
 
 

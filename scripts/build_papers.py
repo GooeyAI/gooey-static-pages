@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the /research paper pages from papers_content.py.
 
-Each paper becomes a standalone page at research/papers/<slug>/index.html —
+Each paper becomes a standalone page at public/research/papers/<slug>/index.html —
 served at /research/papers/<slug>/ — laid out to match the "Shaping AI Paper"
 artboard in the Gooey.AI design canvas.
 
@@ -15,13 +15,13 @@ Pages host.
 
     python3 scripts/build_papers.py
 
-It also rewrites the PAPER_PAGES manifest inside research/index.html, which is
+It also rewrites the PAPER_PAGES manifest inside public/research/index.html, which is
 what makes a row in the papers list clickable. A paper with no hosted PDF gets
 no page and no link.
 
 Assets it expects (committed, not generated here):
-    research/pdf/<slug>.pdf              the hosted paper
-    research/papers/<slug>/fig-N.jpg     figures pulled out of that PDF
+    public/research/pdf/<slug>.pdf              the hosted paper
+    public/research/papers/<slug>/fig-N.jpg     figures pulled out of that PDF
 """
 
 from __future__ import annotations
@@ -36,9 +36,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from papers_content import PAPERS  # noqa: E402
 import seo  # noqa: E402
+import site_paths  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-RESEARCH = ROOT / "research"
+RESEARCH = site_paths.source("research")
 INDEX = RESEARCH / "index.html"
 
 MANIFEST_RE = re.compile(
@@ -758,7 +758,7 @@ def main() -> int:
         slug = paper["slug"]
         pdf = RESEARCH / "pdf" / f"{slug}.pdf"
         if not pdf.exists():
-            print(f"  SKIP {slug}: no research/pdf/{slug}.pdf")
+            print(f"  SKIP {slug}: no public/research/pdf/{slug}.pdf")
             continue
         missing = [
             b[1]

@@ -19,7 +19,7 @@ HEADER_CSS/HEADER_HTML into its <head>/<body> like the existing pages do.
 
 from __future__ import annotations
 
-# folder/index.html -> the page's <span class="h-title"> text
+# served path (dist/<path>; the repo keeps it in public/, language/ or models/) -> the page's <span class="h-title"> text
 PAGES = {
     "sovereignty/index.html": "How Middle Powers Cooperate for AI Sovereignty",
     "research/index.html": "Gooey.AI Research",
@@ -135,7 +135,7 @@ HEADER_HTML = """    <header class="site-header" id="siteHeader">
 
 # A page also needs a `--site-header-h: 60px` custom property in its :root, and
 # a scroll listener toggling `.scrolled` on #siteHeader so the title fades in
-# — see the bottom of research/index.html for the simplest version:
+# — see the bottom of public/research/index.html for the simplest version:
 #
 #   const header = document.getElementById("siteHeader");
 #   const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 220);
