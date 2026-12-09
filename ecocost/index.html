@@ -551,7 +551,7 @@
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 20px;
         margin-top: 28px;
-        max-width: 840px;
+        max-width: 1260px;
       }
       .cta-card {
         display: flex;
@@ -582,7 +582,7 @@
         color: var(--gy-white);
       }
       .cta-card p {
-        margin: 0;
+        margin: 0 0 10px;
         font-size: 14px;
         line-height: 155%;
         color: var(--gy-ink-muted);
@@ -601,7 +601,11 @@
         border-radius: 32px;
         background: var(--gy-ink);
         color: #fff;
-        margin-top: 6px;
+        margin-top: auto;
+      }
+      .cta-card.primary .cta-btn {
+        background: var(--gy-white);
+        color: var(--gy-ink);
       }
       .cta-btn:hover {
         text-decoration: none;
@@ -1610,6 +1614,17 @@
             </p>
             <a class="cta-btn" href="https://github.com/GooeyAI/ecocost"
               >github.com/GooeyAI/ecocost</a
+            >
+          </div>
+          <div class="cta-card primary">
+            <i class="ic fa-brands fa-discord" aria-hidden="true"></i>
+            <h3>Join the community</h3>
+            <p>
+              Talk to the maintainers and other contributors in the #ecocost
+              channel on the Gooey.AI Discord.
+            </p>
+            <a class="cta-btn" href="https://discord.gg/7C84UyzVDg"
+              >Join our Discord</a
             >
           </div>
         </div>
