@@ -65,6 +65,9 @@
         --action-on-primary: var(--gy-white);
         --action-hover: var(--gy-ink-muted);
         --line-soft: var(--gy-line-soft);
+        /* GAIDS line/default and line/strong: the small Button's edge at rest and on hover. */
+        --line-default: rgb(209, 211, 217);
+        --line-strong: rgb(140, 143, 153);
         /* Secondary ink as a control edge: >=6.3:1 on the page's neutral surfaces. */
         --control-edge: var(--gy-ink-muted);
         --focus-ring: var(--gy-ink-muted);
@@ -74,6 +77,7 @@
         --space-4: 16px;
         --space-5: 20px;
         --space-6: 24px;
+        --radius-tiny: 4px;
         --radius-small: 8px;
         --radius-big: 16px;
         --radius-full: 50%;
@@ -85,6 +89,7 @@
         --section-space: clamp(48px, 6vw, 80px);
         --column-gap: clamp(32px, 5vw, 64px);
         --control-height: 36px;
+        --control-height-small: 28px;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-h) + var(--space-6)); }
@@ -275,8 +280,16 @@
       .commitment p { max-width: 80ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-reading); }
       .commitment .eyebrow { color: var(--text-secondary); font-size: var(--text-meta); margin-bottom: var(--space-3); }
       .bottom-ctas { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
-      .bottom-cta { min-height: 28px; padding: var(--space-1) var(--space-2); font-size: var(--text-meta); }
-      .bottom-cta strong { font-weight: 600; }
+      /* GAIDS Button size=small: 28 tall, 0/8 padding, 4 gap, radius/tiny, Meta label (Inter Medium 12).
+         Secondary hover darkens the edge to line/strong; primary hover lays 20% white over the ink. */
+      .bottom-cta { height: var(--control-height-small); min-height: 0; padding: 0 var(--space-2); gap: var(--space-1); border-color: var(--line-default); border-radius: var(--radius-tiny); font-size: var(--text-meta); font-weight: 500; white-space: nowrap; }
+      .bottom-cta strong { font-weight: inherit; }
+      .bottom-cta:hover { background: var(--bg-page); border-color: var(--line-strong); }
+      .bottom-cta.primary { border-color: var(--action-primary); }
+      .bottom-cta.primary:hover { background: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)) var(--action-primary); border-color: transparent; }
+      .btn-github .fa-github { display: none; }
+      .principle-icon { display: none; }
+      .case-study-controls { display: none; }
       .site-footer { padding: var(--space-6) 0; background: var(--bg-panel); border-top: 1px solid var(--line-soft); }
       .foot { display: flex; align-items: center; gap: var(--space-6); }
       .foot img { width: 116px; }
@@ -297,11 +310,42 @@
       @media (max-width: 520px) {
         .site-header { padding: 0 18px; }
         .site-header .login-btn { padding: 8px 15px; }
-        .actions { flex-direction: column; }
-        .btn { width: 100%; }
+        /* Hero: no eyebrow, a two-line title, and the three CTAs on one row as GAIDS small Buttons
+           (the same as the closing CTAs), with GitHub as an icon-secondary Button. */
+        .hero .eyebrow { display: none; }
+        /* About 34px at 375 wide, scaling with the column so the title stays on two lines down to 320. */
+        h1 { font-size: min(2.1875rem, calc((100vw - 2 * var(--pad-x)) / 9.8)); }
+        .actions { flex-wrap: nowrap; gap: var(--space-2); }
+        .actions .btn { height: var(--control-height-small); min-height: 0; padding: 0 var(--space-2); gap: var(--space-1); border-color: var(--line-default); border-radius: var(--radius-tiny); font-size: var(--text-meta); font-weight: 500; white-space: nowrap; }
+        .actions .btn strong { font-weight: inherit; }
+        .actions .btn:hover { background: var(--bg-page); border-color: var(--line-strong); }
+        .actions .btn.primary { border-color: var(--action-primary); }
+        .actions .btn.primary:hover { background: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)) var(--action-primary); border-color: transparent; }
+        .actions .btn-github { flex: none; width: var(--control-height-small); padding: 0; }
+        .btn-github .fa-github { display: block; font-size: var(--text-meta); }
+        .btn-github .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        /* Founder letter: Sean centred, collage left out. */
+        .founder-media { align-items: center; text-align: center; }
+        .founder-portrait { margin-inline: auto; }
+        .founder-collage { display: none; }
+        /* Recognition and beliefs: cards in a row that scrolls sideways, running to the screen edges.
+           Each card is 42% wide, so the third one peeks in at the right. */
+        .recognition, .principles { display: flex; gap: var(--space-3); margin: var(--space-6) calc(-1 * var(--pad-x)) 0; padding: 0 var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
+        .recognition::-webkit-scrollbar, .principles::-webkit-scrollbar { display: none; }
+        .recognition > div, .principle { flex: 0 0 42%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); scroll-snap-align: start; }
+        .principle-label { display: flex; align-items: baseline; gap: var(--space-2); }
+        .principle-icon { display: block; width: var(--space-4); color: var(--text-secondary); font-size: var(--space-4); text-align: center; }
+        /* Case studies: one card at a time (image, controls, then its text), as the carousel was. */
+        .case-study-table.has-carousel { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); touch-action: pan-y; }
+        .has-carousel .case-study-row { display: none; }
+        .has-carousel .case-study-row.active { display: contents; }
+        .has-carousel .case-study-media { order: 1; }
+        .has-carousel .case-study-media img { border-radius: 0; }
+        .has-carousel .case-study-media figcaption { display: none; }
+        .has-carousel .case-study-controls { display: flex; order: 2; }
+        .has-carousel .case-study-copy { order: 3; padding: var(--space-4); border-top: 1px solid var(--line-soft); }
         .case-study-row { grid-template-columns: 1fr; }
         .bottom-ctas { flex-direction: column; align-items: flex-start; }
-        .recognition > div { grid-template-columns: 1fr; gap: var(--space-1); }
         .foot { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
         h1 { overflow-wrap: anywhere; }
       }
@@ -327,7 +371,7 @@
             <p class="hero-dek">Gooey.AI is proud to be certified as a <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">Digital Public Good</a> by the <a href="https://www.digitalpublicgoods.net/" target="_blank" rel="noopener">Digital Public Goods Alliance</a>. This recognition reflects our commitment to building AI that is accessible, adaptable, sovereign, inclusive and builds on the best work of all of us.</p>
             <div class="actions">
               <a class="btn" href="https://gooey.ai"><strong>Build with Gooey.AI</strong></a>
-              <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Gooey.AI on Github ↗</a>
+              <a class="btn btn-github" href="https://github.com/GooeyAI" target="_blank" rel="noopener" title="Gooey.AI on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="btn-label">Gooey.AI on GitHub <span aria-hidden="true">↗</span></span></a>
               <a class="btn primary" href="https://gooey.ai/contact#book-demo"><strong>Talk with Us</strong></a>
             </div>
           </div>
@@ -467,9 +511,9 @@
             <h2>AI should be open, accessible and built for everyone.</h2>
             <p class="lede">We are building the infrastructure that enables organisations, communities and innovators to create AI applications that speak their languages, understand their contexts and address their needs.</p>
             <div class="principles">
-              <article class="principle"><b>01</b><h3>Open by design</h3></article>
-              <article class="principle"><b>02</b><h3>Locally relevant</h3></article>
-              <article class="principle"><b>03</b><h3>Shared for impact</h3></article>
+              <article class="principle"><span class="principle-label"><i class="fa-regular fa-lock-open principle-icon" aria-hidden="true"></i><b>01</b></span><h3>Open by design</h3></article>
+              <article class="principle"><span class="principle-label"><i class="fa-regular fa-location-dot principle-icon" aria-hidden="true"></i><b>02</b></span><h3>Locally relevant</h3></article>
+              <article class="principle"><span class="principle-label"><i class="fa-regular fa-hand-holding-heart principle-icon" aria-hidden="true"></i><b>03</b></span><h3>Shared for impact</h3></article>
             </div>
           </div>
         </div>
@@ -598,6 +642,76 @@
           var bounds = viewer.getBoundingClientRect();
           if (event.target === viewer && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) viewer.close();
         });
+      })();
+
+      // Phones: the case studies become one card at a time, with arrows, dots and swiping.
+      // The CSS (max-width: 520px, .has-carousel) does the layout; wider screens keep the list.
+      (function () {
+        var table = document.querySelector(".case-study-table");
+        if (!table) return;
+        var rows = Array.prototype.slice.call(table.querySelectorAll(".case-study-row"));
+        if (rows.length < 2) return;
+        var index = 0;
+        var controls = document.createElement("div");
+        controls.className = "carousel-controls case-study-controls";
+        var button = function (className, label, icon) {
+          var el = document.createElement("button");
+          el.type = "button";
+          el.className = className;
+          el.setAttribute("aria-label", label);
+          if (icon) el.innerHTML = '<i class="fa-regular ' + icon + '" aria-hidden="true"></i>';
+          controls.appendChild(el);
+          return el;
+        };
+        var prev = button("carousel-arrow prev", "Previous case study", "fa-arrow-left");
+        var dots = rows.map(function (row, i) {
+          var dot = button("carousel-dot", "Show case study " + (i + 1) + " of " + rows.length + ": " + row.querySelector("h3").textContent);
+          dot.setAttribute("aria-pressed", "false");
+          dot.addEventListener("click", function () { show(i); });
+          return dot;
+        });
+        var next = button("carousel-arrow next", "Next case study", "fa-arrow-right");
+        var show = function (i) {
+          rows[index].classList.remove("active");
+          dots[index].classList.remove("active");
+          dots[index].setAttribute("aria-pressed", "false");
+          index = (i + rows.length) % rows.length;
+          rows[index].classList.add("active");
+          dots[index].classList.add("active");
+          dots[index].setAttribute("aria-pressed", "true");
+        };
+        prev.addEventListener("click", function () { show(index - 1); });
+        next.addEventListener("click", function () { show(index + 1); });
+        table.appendChild(controls);
+        table.classList.add("has-carousel");
+        show(0);
+
+        var phone = matchMedia("(max-width: 520px)");
+        var announce = function () {
+          if (phone.matches) {
+            table.setAttribute("aria-roledescription", "carousel");
+            table.setAttribute("aria-live", "polite");
+          } else {
+            table.removeAttribute("aria-roledescription");
+            table.removeAttribute("aria-live");
+          }
+        };
+        announce();
+        phone.addEventListener("change", announce);
+
+        var startX = null, startY = 0;
+        table.addEventListener("touchstart", function (event) {
+          if (!phone.matches || event.touches.length !== 1) { startX = null; return; }
+          startX = event.touches[0].clientX;
+          startY = event.touches[0].clientY;
+        }, { passive: true });
+        table.addEventListener("touchend", function (event) {
+          if (startX === null) return;
+          var dx = event.changedTouches[0].clientX - startX;
+          var dy = event.changedTouches[0].clientY - startY;
+          startX = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+        }, { passive: true });
       })();
     </script>
   </body>
