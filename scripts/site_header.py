@@ -26,7 +26,7 @@ PAGES = {
     "ecocost/index.html": "EcoCost",
     "lokalibrary/index.html": "LokaLibrary",
     "digital-public-good/index.html": "Gooey.AI is a Digital Public Good!",
-    "aijf/index.html": "AI Journalism Fellowship",
+    "rural-journalism/index.html": "AI Journalism Fellowship",
     "language-evaluation/index.html": "Low-Resource Language Evaluations",
     "language/kinyarwanda/index.html": "Best AI for Kinyarwanda",
     "language/swahili/index.html": "Best AI for Swahili",
