@@ -290,6 +290,39 @@
         max-width: 68ch;
         text-wrap: pretty;
       }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+      }
+      .hero-btn {
+        display: inline-flex;
+        height: 36px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .hero-btn:hover {
+        text-decoration: none;
+        opacity: 0.88;
+      }
+      .hero-btn.primary {
+        background: var(--gy-ink);
+        color: var(--gy-white);
+      }
+      .hero-btn.secondary {
+        border: 1px solid var(--gy-line);
+        background: var(--gy-white);
+        color: var(--gy-ink);
+      }
 
       /* ---------- prose ---------- */
       .prose {
@@ -998,6 +1031,22 @@
         consumption of frontier AI models and the datacenters that run them, allowing any AI tool to display environmental costs
         alongside model price and performance. The open-source Python library, <a href="https://github.com/GooeyAI/ecocost">ecocost</a>, is available now.
       </p>
+      <div class="hero-actions">
+        <a
+          class="hero-btn primary"
+          href="https://github.com/GooeyAI/ecocost"
+          target="_blank"
+          rel="noopener"
+          ><i class="fa-regular fa-star" aria-hidden="true"></i> Star repo</a
+        >
+        <a
+          class="hero-btn secondary"
+          href="https://discord.com/channels/643360566970155029/1580251163327205497"
+          target="_blank"
+          rel="noopener"
+          ><i class="fa-brands fa-discord" aria-hidden="true"></i> Join Discord</a
+        >
+      </div>
     </header>
 
     <!-- the problem / theory of change / how it works -->
@@ -1623,8 +1672,12 @@
               Talk to the maintainers and other contributors in the #ecocost
               channel on the Gooey.AI Discord.
             </p>
-            <a class="cta-btn" href="https://discord.gg/7C84UyzVDg"
-              >Join our Discord</a
+            <a
+              class="cta-btn"
+              href="https://discord.com/channels/643360566970155029/1580251163327205497"
+              target="_blank"
+              rel="noopener"
+              >Join Discord</a
             >
           </div>
         </div>
