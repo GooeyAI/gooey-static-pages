@@ -366,6 +366,9 @@
         text-align: right;
       }
       .paper-type {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.06em;
@@ -1432,7 +1435,15 @@
               : "";
             return `<li class="paper">
               <div class="paper-meta">
-                ${p.type ? `<span class="paper-type">${esc(p.type)}</span>` : ""}
+                 ${
+                   p.type
+                     ? `<span class="paper-type">${
+                         p.type.toLowerCase() === "runner-up"
+                           ? '<i class="fa-regular fa-trophy" aria-hidden="true"></i>'
+                           : ""
+                       }${esc(p.type)}</span>`
+                     : ""
+                 }
                 ${where ? `<span class="paper-where">${esc(where)}</span>` : ""}
                 ${
                   logo
