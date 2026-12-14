@@ -12,7 +12,7 @@ Layout and behaviour live in two shared files that every page links to:
 
 What is specific to one language lives in language/_src/<slug>/:
 
-    page.json      names, hero voice note, chart geometry, axis ranges, notes
+    page.json      names, hero voice note, chart geometry (metric_charts), axis ranges, notes
     picks.frag     "Which chain should you pick?" section (editorial); each card's link is href="{{run}}",
                    filled with a gooey.ai/new/ build prompt for that chain by pick_runs()
     featured.frag  featured lab carousel, one <article class="lab-slide"> per lab; {{labs_title}}
@@ -38,9 +38,11 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import pathlib
 import re
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from html import escape
 from urllib.parse import quote, quote_plus
 
@@ -201,7 +203,7 @@ def featured_labs(frag: str, lang: str) -> str:
           </div>
           <div class="lab-partner">
             <p><strong>Building speech or language models for {lang}?</strong>Get your lab evaluated and featured on this page.</p>
-            <a class="hero-btn secondary" href="{escape(partner_url(lang), quote=True)}">Partner with us<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+            <a class="hero-btn secondary" href="{escape(partner_url(lang), quote=True)}" data-cta="language-labs-partner">Partner with us<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
           </div>
         </div>
       </section>"""
@@ -212,8 +214,9 @@ def contact_faq(lang: str) -> tuple[str, str]:
     """Last FAQ question on a language page: how to get help deploying, or to join the evaluation."""
     return (f"Can Gooey.AI help us deploy {lang} AI?",
             "Yes. The Gooey.AI team helps organisations turn a benchmarked chain into a WhatsApp bot, phone line or web "
-            f'agent, including self-hosted setups. <a href="{CONTACT_URL}">Contact us</a> to talk about your use case, '
-            f'or <a href="{escape(partner_url(lang), quote=True)}">partner with us</a> to add your own model or dataset '
+            f'agent, including self-hosted setups. <a href="{CONTACT_URL}" data-cta="language-faq-contact">Contact us</a> '
+            f'to talk about your use case, or <a href="{escape(partner_url(lang), quote=True)}" '
+            'data-cta="language-faq-partner">partner with us</a> to add your own model or dataset '
             "to the evaluation.")
 
 
@@ -221,16 +224,19 @@ def new_language_faq(lang: str) -> tuple[str, str]:
     """FAQ question for visitors whose language has no page yet, or who want to test this one on their own data."""
     return ("Can you evaluate a language that isn’t listed?",
             "Yes. If you have spoken or written questions with expert answers in another language, "
-            f'<a href="{escape(NEW_LANGUAGE_URL, quote=True)}">propose a language</a> and we’ll build its evaluation with '
-            f"you. To test {lang} AI on your own questions, "
-            f'<a href="{eval_new_url(lang, "language-faq-build-eval")}">build your own eval</a>.')
+            f'<a href="{escape(NEW_LANGUAGE_URL, quote=True)}" data-cta="language-faq-new-language">propose a language</a> '
+            f"and we’ll build its evaluation with you. To test {lang} AI on your own questions, "
+            f'<a href="{eval_new_url(lang)}" data-cta="language-faq-build-eval">build your own eval</a>.')
 
 
 def pick_runs(frag: str, page: dict, csv_rows: list) -> str:
     """Fill each pick card's href="{{run}}" with a gooey.ai/new/ prompt for the chain the card names, read from the
     card's own model and speech labels (which must match an evaluated chain). Each matrix column holds a "Voice calls"
-    card then a "WhatsApp" card, so even cards get a voice-agent prompt and odd ones a WhatsApp-bot prompt."""
+    card then a "WhatsApp" card, so even cards get a voice-agent prompt and odd ones a WhatsApp-bot prompt. Each link's
+    data-cta names its column and row, e.g. language-pick-private-api-voice; column titles differ between languages."""
     runs = dict(zip(((norm(r[0]), r[1]) for r in csv_rows), workflow_urls(page, csv_rows)))
+    cols = [(c.start(), re.sub(r"[^a-z0-9]+", "-", c.group(1).lower()).strip("-"))
+            for c in re.finditer(r'class="col-title">.*?<strong>([^<]+)</strong>', frag, flags=re.S)]
     seen = [0]
 
     def card(m: re.Match) -> str:
@@ -243,9 +249,13 @@ def pick_runs(frag: str, page: dict, csv_rows: list) -> str:
             raise SystemExit(f"{page['slug']}: picks.frag card '{model} + {speech}' matches {len(hit)} evaluated chains")
         if 'href="{{run}}"' not in m.group(0):
             raise SystemExit(f"{page['slug']}: picks.frag card '{model} + {speech}' must link href=\"{{{{run}}}}\"")
+        col = [slug for pos, slug in cols if pos < m.start()]
+        if not col:
+            raise SystemExit(f"{page['slug']}: picks.frag card '{model} + {speech}' has no column title before it")
         kind = "voice agent" if seen[0] % 2 == 0 else "WhatsApp bot"
         seen[0] += 1
-        return m.group(0).replace('href="{{run}}"', f'href="{new_url(page["lang"], {"model": model, "speech": speech}, kind, "language-pick-" + ("voice" if kind == "voice agent" else "whatsapp"))}"')
+        cta = f'language-pick-{col[-1]}-{"voice" if kind == "voice agent" else "whatsapp"}'
+        return m.group(0).replace('href="{{run}}"', f'href="{new_url(page["lang"], {"model": model, "speech": speech}, kind)}" data-cta="{cta}"')
 
     out = re.sub(r'<article class="pick-card">\s*(<div class="chain">.*?</div>).*?</article>', card, frag, flags=re.S)
     if seen[0] % 2:
@@ -276,7 +286,7 @@ def language_list(current: str, href=None) -> str:
     def item(n: str) -> str:
         return language_pill(n, href(slug_of[n]) if href and n in slug_of else None, cfg)
     items = "".join(item(n) for n in cfg["languages"] if n != current)
-    propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}">'
+    propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}" data-cta="footer-new-language">'
                '<span class="lang-plus" aria-hidden="true">+</span><span>Your language</span>'
                '<img class="lang-arrow" src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li>')
     return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}{propose}'
@@ -343,8 +353,8 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[
 {"" if PRICING_COMING_SOON else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
                 </div>
                 <div class="top-actions">
-                  <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)}, cta="language-top-card")}" target="_blank" rel="noopener noreferrer">Build a {lang} agent</a>
-                  <a class="hero-btn secondary" href="{page["hero"]["bulk_url"]}" target="_blank" rel="noopener noreferrer">View the {lang} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
+                  <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)})}" data-cta="language-top-card" target="_blank" rel="noopener noreferrer">Build {lang} agent</a>
+                  <a class="hero-btn secondary" href="{page["hero"]["bulk_url"]}" data-cta="language-top-eval" target="_blank" rel="noopener noreferrer">View {lang} AI evaluation<img src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a>
                 </div>
               </div>"""
     return lead, card
@@ -413,7 +423,6 @@ def render(slug: str) -> str:
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
         "pricingComingSoon": PRICING_COMING_SOON,
-        "geometry": page["geometry"],
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -458,13 +467,13 @@ def render(slug: str) -> str:
         "faq_section": faq,
         "contact_url": CONTACT_URL, "partner_url": escape(partner_url(page["lang"]), quote=True),
         "eval_new_url": eval_new_url(page["lang"]),
-        "cta_eval_url": eval_new_url(page["lang"], "language-cta-build-eval"),
         "new_language_url": escape(NEW_LANGUAGE_URL, quote=True),
         "scatter_aria": " " + page["scatter"]["aria"],
         "score_front": metrics["score"]["front"], "score_note": metrics["score"]["note"],
         "model_nav": model_nav, "samples_intro": page["samples_intro"],
         "language_list": language_list(page["lang"], lambda s: f"{s}/"), "slug": slug,
         "speech_card": speech_card(slug, page["lang"]),
+        "metric_charts": metric_charts(page, csv_rows, pricing, ecocost, config["workflows"]),
     }
     body = (SRC / "body.tmpl").read_text()
     for key, value in slots.items():
@@ -476,6 +485,154 @@ def render(slug: str) -> str:
     head = HEAD.format(layout=page["layout"], header_css=HEADER_CSS, seo=hub_seo(page, csv_rows, body))
     cfg_json = json.dumps(config, ensure_ascii=False, separators=(", ", ": "))
     return head + body.rstrip("\n") + "\n" + TAIL.format(config=cfg_json)
+
+
+SOV_CLASS = ' class="sov"'
+
+
+def js_round(x: float) -> int:
+    """JavaScript's Math.round: halves round up."""
+    return math.floor(x + 0.5)
+
+
+def js_fixed(x: float, digits: int) -> str:
+    """JavaScript's Number.prototype.toFixed: the float's exact value, halves rounded away from zero."""
+    return str(Decimal(x).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
+def js_num(x: float) -> str:
+    """JavaScript's String(number) for the plain decimals the charts use: 4 not 4.0, 65.054 not 65.05400."""
+    return str(int(x)) if float(x).is_integer() else repr(float(x))
+
+
+def js_label_boxes() -> dict:
+    """LABEL_BOX in language-page.js: a model's rotated-name box, {model: (size, offset past the column centre)}."""
+    text = (LANG / "assets" / "language-page.js").read_text(encoding="utf-8")
+    m = re.search(r"const LABEL_BOX = \{(.*?)\};", text, re.S)
+    return {k: (float(a), float(b)) for k, a, b in re.findall(r'"([^"]+)"\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]', m.group(1))}
+
+
+def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, workflows: list) -> str:
+    """The leaderboard's four bar charts (Index, response time, cost, CO2e), written into the page so the scores,
+    chain names and logos are in the HTML that search engines and AI crawlers read, not drawn later by script.
+
+    Each chart's columns are an <ol>, best first. A column's value is its --v (the Index, seconds, dollars or grams),
+    scaled to pixels by the list's --k (and --b for the cost chart, whose axis does not start at zero). Positions
+    follow page.json's "geometry". language-page.js only adds the hover cards."""
+    lang, g, q = page["lang"], page["geometry"], page["questions"]
+    wide = page["layout"] == "wide"
+    logos, speech_files, makers, boxes = js_dict("LOGO_FILES"), js_dict("SPEECH_FILES"), js_dict("MAKERS"), js_label_boxes()
+    chains = []
+    for i, (m, speech, acc, time, sov) in enumerate(csv_rows):
+        e = ecocost[i]
+        chains.append({"i": i, "model": m.replace("GPT 5.6 Sol", "GPT-5.6 Sol", 1), "speech": speech, "acc": acc,
+                       "exact": acc * 100, "score": js_round(acc * 100 + 1e-9), "time": time, "cost": pricing[i],
+                       "carbon": e.get("value"), "sov": sov, "workflow": workflows[i]})
+    full = lambda c: c["model"] + ("" if c["speech"] == DIRECT_AUDIO else " + " + c["speech"])
+    has_carbon = lambda c: c["carbon"] is not None
+
+    def best(key: str, desc: bool, ok=lambda c: True) -> list:
+        """bestOf() for each group: the first chain (in CSV order) with the best value, or None."""
+        out = []
+        for sov in (True, False):
+            group = [c for c in chains if c["sov"] == sov and ok(c)]
+            out.append(sorted(group, key=lambda c: -c[key] if desc else c[key])[0] if group else None)
+        return out
+
+    all_int = all(float(c["cost"]).is_integer() for c in chains)
+    charts = [
+        {"key": "score", "icon": "icon-bullseye", "title": f"{lang} Index",
+         "sub": f"Out of 100, averaged over {q} questions. Higher is better.",
+         "order": lambda c: (-c["acc"], c["time"]), "v": lambda c: c["exact"], "k": g["score"], "b": 0,
+         "value": lambda c: str(c["score"]), "best": best("acc", True), "show": lambda c: str(c["score"])},
+        {"key": "time", "icon": "icon-stopwatch", "title": "Response time",
+         "sub": "Median seconds, voice note to answer. Lower is better. Calls need under 10 s.",
+         "order": lambda c: c["time"], "v": lambda c: c["time"], "k": g["time"], "b": 0, "limit": True,
+         "value": lambda c: js_fixed(c["time"], 1) + " s", "best": best("time", False),
+         "show": lambda c: js_fixed(c["time"], 1) + " s"},
+        {"key": "cost", "icon": "icon-dollar", "title": "Cost per 1,000 questions",
+         "sub": f"Observed Gooey.AI charge in USD; {q} runs per chain.",
+         "order": lambda c: (c["cost"], -c["acc"]), "v": lambda c: c["cost"], "k": g["costPerDollar"],
+         "b": g["costBase"] - 40 * g["costPerDollar"],
+         "value": lambda c: "$" + (js_num(c["cost"]) if all_int else js_fixed(c["cost"], g.get("costDecimals", 2))),
+         "best": best("cost", False), "show": lambda c: "$" + js_fixed(c["cost"], 2)},
+        {"key": "carbon", "icon": "icon-leaf", "title": "CO₂e per 1,000 questions",
+         "sub": "Grams, LLM step only (EcoCost estimate). Lower is better.",
+         "order": lambda c: c["carbon"] if has_carbon(c) else math.inf, "v": lambda c: c["carbon"] or 0,
+         "k": g["carbon"], "b": 0,
+         "value": lambda c: js_fixed(c["carbon"], g.get("carbonDecimals", 1)) + " g" if has_carbon(c) else "N/A",
+         "best": best("carbon", False, has_carbon), "show": lambda c: js_fixed(c["carbon"], 1) + " g"},
+    ]
+    pitch = g["pitch"]
+    limit_y = js_round(212 - 10 * g["time"])
+    at = (lambda x: f"{js_num(x)}px") if wide else (lambda x: js_fixed(x / 470 * 100, 3) + "%")
+    # Figma leaves gaps in the dashed line under the value labels; wide layouts just skip colliding dashes.
+    dashes = [i * 7 for i in range(138)] if wide else [i * 7 for i in range(41)] + [364, 406, 413, 420, 427, 434, 441]
+    icon = lambda name: f'<img src="assets/kinyarwanda/{name}.svg" alt="" width="16" height="16" />'
+    run_link = lambda c, text: (f'<a href="{escape(c["workflow"], quote=True)}" target="_blank" rel="noopener noreferrer" '
+                                f'aria-label="Open the {escape(full(c))} {escape(lang)} run on Gooey.AI">{text}</a>')
+
+    out = []
+    for ch in charts:
+        cols = sorted(chains, key=ch["order"])
+        height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
+        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
+        tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
+        plot = []
+        if ch.get("limit"):
+            limit_top = 212 - height(cols[0]) < limit_y + 24
+            label_boxes = []
+            for i, c in enumerate(cols):
+                h, center, n = js_round(height(c)), 60 + i * pitch, len(ch["value"](c))
+                label_boxes.append((center - n * 3.4, center + n * 3.4, 212 - h - 18, 212 - h - 4))
+            plot.append('<div class="zone"></div><span class="zone-label">Async only</span>')
+            for x in dashes:
+                left = 26 + x
+                if not any(left + 4 > x1 and left < x2 and y1 <= limit_y + 1 and y2 >= limit_y for x1, x2, y1, y2 in label_boxes):
+                    plot.append(f'<i class="dash" style="left:{left}px"></i>')
+            plot.append(f'<span class="limit{" top" if limit_top else ""}"><img src="assets/kinyarwanda/icon-phone.svg" alt="" '
+                        'width="12" height="12" />10 s limit for calls</span>')
+        plot += [f'<i class="gl" style="top:{top}px"></i>' for top in g["lines"][ch["key"]]]
+        plot.append('<i class="gl base" style="top:212px"></i>')
+
+        scale = f"--k:{js_num(ch['k'])}px" + (f";--b:{js_num(ch['b'])}px" if ch["b"] else "")
+        items = []
+        for i, c in enumerate(cols):
+            size, offset = boxes[c["model"]]
+            grp = "sov" if c["sov"] else "priv"
+            value = "—" if pending else re.sub(r"\s+([a-z]+)$", r'<span class="u"> \1</span>', ch["value"](c), flags=re.I)
+            speech = "" if c["speech"] == DIRECT_AUDIO else f'<span class="sr-only"> + {escape(c["speech"])}</span>'
+            items.append(
+                f'<li class="{grp}" style="left:{at(48 + i * pitch)};width:{at(24)};--v:{js_num(round(ch["v"](c), 4))}">'
+                f'<div class="name" style="left:calc(50% + {js_fixed(offset - size, 2)}px);width:{js_num(size)}px;height:{js_num(size)}px">'
+                f'{run_link(c, "<span>" + escape(c["model"]) + "</span>" + speech)}</div>'
+                f'<img src="assets/kinyarwanda/{speech_files[c["speech"]]}.svg" alt="{escape(c["speech"], quote=True)}" width="16" height="16" class="asr" />'
+                f'<img src="assets/kinyarwanda/{logos[c["model"]]}.svg" alt="{escape(makers[c["model"]], quote=True)}" width="20" height="20" class="llm" />'
+                f'<i class="col" data-g="{grp}" data-i="{c["i"]}" aria-hidden="true"></i>'
+                f'<span class="val" data-g="{grp}">{value}</span></li>')
+        plot.append(f'<ol class="bars" style="{scale}" aria-label="{escape(ch["title"], quote=True)}, best first">{"".join(items)}</ol>')
+        labels = '<span class="axis-tag" style="top:5.5px">ASR</span><span class="axis-tag" style="top:29.5px">LLM</span>'
+
+        def best_line(c, label, cls):
+            if not c:
+                return ""
+            shown = "—" if pending else ch["show"](c)
+            em = "<em>" + escape(c["model"]) + " + " + escape(c["speech"]) + "</em>"
+            return (f'<div><i{cls}></i><span>{label} · {run_link(c, em)}'
+                    f'</span><b>{shown}</b></div>')
+
+        hidden = ' inert aria-hidden="true"' if pending else ""
+        sub = "Pricing comparisons are coming soon." if pending else ch["sub"]
+        out.append(
+            f'<article class="chart-card{" pricing-pending" if pending else ""}" data-metric="{ch["key"]}">'
+            f'<div class="chart-head"><h3 class="chart-title">{icon(ch["icon"])}{ch["title"]}</h3><p class="chart-sub">{sub}</p></div>'
+            f'<div class="chart-body"{hidden}><div class="plot{" tight" if tight else ""}" style="--ly:{limit_y}px">{"".join(plot)}</div>'
+            f'<div class="labels">{labels}</div></div>'
+            f'<div class="chart-foot"{hidden}><hr /><div class="best">{best_line(ch["best"][0], "Best sovereign", SOV_CLASS)}'
+            f'{best_line(ch["best"][1], "Private", "")}</div></div>'
+            + ('<p class="coming-soon-label">Coming soon</p>' if pending else "") + "</article>")
+    return "\n            ".join(out)
 
 
 def eco_tile(eco: dict, ecos: list) -> list | None:
@@ -556,7 +713,7 @@ def speech_card(slug: str, lang: str) -> str:
              '              <div class="more-body"><div class="more-h"><span class="more-title"><img src="assets/kinyarwanda/icon-microphone.svg" alt="" width="16" height="16" />Speech to text</span>{arrow}</div><p>{sub}</p></div>')
     if (SRC / slug / "stt.json").exists():
         arrow = '<img src="assets/kinyarwanda/icon-arrow-right.svg" alt="" width="16" height="16" />'
-        return (f'<a class="more-card" href="{slug}/speech-to-text/">\n              '
+        return (f'<a class="more-card" href="{slug}/speech-to-text/" data-cta="language-more-stt">\n              '
                 + inner.format(arrow=arrow, sub=f"Transcribe {lang} audio") + "\n            </a>")
     return ('<article class="more-card disabled">\n              ' + inner.format(arrow="", sub="Results coming soon")
             + "\n            </article>")
@@ -655,34 +812,26 @@ SHORT_MODEL = {"DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.
                "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi"}
 
 
-def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot", cta: str = "") -> str:
+def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot") -> str:
     text = f"Build {lang} {kind}"
     if c:
         text += f" with {SHORT_MODEL.get(c['model'], c['model'])}"
         if c["speech"] != DIRECT_AUDIO:
             text += f" and {c['speech']}"
-    return "https://gooey.ai/new/?text=" + quote_plus(text) + utm(lang, cta)
+    return "https://gooey.ai/new/?text=" + quote_plus(text)
 
 
-def eval_new_url(lang: str, cta: str = "language-build-eval") -> str:
-    """The "Build your own eval" buttons (chains table and CTA band): gooey.ai/new/ asked to build this language's
-    evaluation from the visitor's own dataset."""
-    return ("https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
-            + utm(lang, cta))
+def eval_new_url(lang: str) -> str:
+    """The "Build your own eval" buttons (chains table, CTA band and FAQ): gooey.ai/new/ asked to build this
+    language's evaluation from the visitor's own dataset."""
+    return "https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
 
 
-# The CTA band's "Propose a language" card: an email to the research team with the details we need already asked.
+# The CTA band's "Propose language" card: an email to the research team with the details we need already asked.
 NEW_LANGUAGE_URL = "mailto:research@gooey.ai?subject=" + quote("New language evaluation: <your language>") + "&body=" + quote(
     "Hi Gooey.AI team,\n\nWe'd like to build an AI evaluation for a language you don't cover yet.\n\n"
     "Language:\nCountry / region:\nNumber of question + expert answer pairs:\nDo you have audio recordings? (yes / no)\n"
     "Can the data be shared back publicly? (yes / no / need to discuss)\nOrganisation:\n\nThanks!")
-
-
-def utm(lang: str, cta: str) -> str:
-    """UTM tags on every CTA, so analytics on gooey.ai can tell which page and button sent a visit.
-    utm_content is "<page kind>-<button>", e.g. language-top-card or ai-agent-hero. Keep in step with utm() in
-    language-page.js and the Intron buttons in language/_src/<slug>/featured.frag."""
-    return f"&amp;utm_source=gooey-pages&amp;utm_medium=cta&amp;utm_campaign={quote_plus(lang.lower())}&amp;utm_content={cta}"
 
 
 def money(v: float) -> str:
@@ -816,7 +965,7 @@ def render_agent(slug: str) -> str:
     slots = {
         "header": HEADER_HTML.format(title=f"Build a {lang} AI agent").rstrip("\n"),
         "slug": slug, "lang": lang, "art_hero": art("hero"), "art_channel": art("channel"),
-        "build_url": new_url(lang, top, cta="ai-agent-hero"),
+        "build_url": new_url(lang, top),
         "chain_rows": "\n".join(chain_rows), "model_rows": "\n".join(model_rows), "file_rows": file_rows,
         "channel_whatsapp": channels["whatsapp"],
         "top_label": chain_label(top), "top_logo": logos[top["model"]], "top_cost": money(top["cost"]),
@@ -1104,7 +1253,7 @@ def render_stt(slug: str) -> str:
         "api_curl": esc(curl), "api_prompt": esc(prompt),
         "faq_section": faq_section, "lead_html": lead_html,
         "cta_text": f"Start from {name(top)}, the chain with the highest {lang} Index.",
-        "build_url": new_url(lang, top, cta="stt-step3"), "voice_build_url": new_url(lang, top, "voice agent", "stt-footer"),
+        "build_url": new_url(lang, top), "voice_build_url": new_url(lang, top, "voice agent"),
         "language_list": language_list(lang, lambda s: f"{s}/speech-to-text/" if (SRC / s / "stt.json").exists() else None),
     }
     body = (SRC / "stt.tmpl").read_text()

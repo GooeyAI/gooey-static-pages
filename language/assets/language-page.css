@@ -718,9 +718,64 @@ main {
   text-align: center;
   white-space: nowrap;
 }
-.labels img {
+/* Each chart's columns are one <ol class="bars"> written by the build (metric_charts() in
+   scripts/build_language_pages.py), so scores and chain names are in the page's HTML. The list covers the plot and
+   the label strip below it; each <li> is one column's strip (left and width set inline), and its value --v times the
+   list's scale --k (plus --b where the axis does not start at zero) is the bar's height in pixels. */
+.labels {
+  pointer-events: none;
+}
+.bars {
+  --label-top: 221px; /* the plot's 213px plus the chart body's 8px gap */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 357px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bars li {
+  --h: calc(var(--b, 0px) + var(--v) * var(--k));
   position: absolute;
+  top: 0;
+  height: 100%;
+}
+/* Whole-pixel bars, as the charts were drawn before the build wrote them; older browsers keep the exact height. */
+@supports (height: round(1.5px, 1px)) {
+  .bars li {
+    --h: round(calc(var(--b, 0px) + var(--v) * var(--k)), 1px);
+  }
+}
+.bars li > * {
+  position: absolute;
+}
+.bars .col {
+  top: calc(212px - var(--h));
+  left: 0;
+  width: 100%;
+  height: var(--h);
+}
+.bars .sov > .col {
+  background: var(--brand-blue);
+}
+.bars .val {
+  top: calc(194px - var(--h));
+  left: calc(50% - 24px);
+}
+.bars img {
   max-width: none;
+}
+.bars img.asr {
+  top: calc(var(--label-top) + 4px);
+  left: 4px;
+}
+.bars img.llm {
+  top: calc(var(--label-top) + 26px);
+  left: 2px;
+}
+.bars .name {
+  top: calc(var(--label-top) + 51.05px);
 }
 .name {
   top: 51.05px;
@@ -3406,7 +3461,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .chart-sub { white-space: normal; }
   .hub .plot .val { font-size: 10px; letter-spacing: -0.2px; }
   .hub .plot .val .u { display: none; }
-  .hub .labels .name { transform: scale(0.82); transform-origin: 100% 0; }
+  .hub .bars .name { transform: scale(0.82); transform-origin: 100% 0; }
   .hub .col[data-i] { cursor: auto; }
   .hub .best { flex-direction: column; align-items: flex-start; gap: 6px; }
   .hub .speech-label { flex-basis: 100%; }
