@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/models/" />
+    <!-- GOOEY-BASE-HREF -->
+    <title>Claude Sonnet 5: EcoCost and Language Scores | Gooey.AI</title>
+    <meta name="description" content="Claude Sonnet 5 by Anthropic: about 375 g CO₂e and 1.0 kWh per 1,000 conversation turns in the United States, and its scores in 4 languages." />
+    <link rel="canonical" href="https://gooey.ai/models/claude-sonnet-5/" />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gooey.AI" />
+    <meta property="og:url" content="https://gooey.ai/models/claude-sonnet-5/" />
+    <meta property="og:title" content="Claude Sonnet 5: EcoCost and where it runs" />
+    <meta property="og:description" content="Claude Sonnet 5 by Anthropic: about 375 g CO₂e and 1.0 kWh per 1,000 conversation turns in the United States, and its scores in 4 languages." />
+    <meta property="og:image" content="https://gooey-static-pages.pages.dev/models/claude-sonnet-5/og-f903e160c4.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Claude Sonnet 5: about 375 g CO₂e and 1.0 kWh per 1,000 conversation turns." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="Claude Sonnet 5: about 375 g CO₂e and 1.0 kWh per 1,000 conversation turns." />
+    <link rel="icon" href="https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png" />
+    <link rel="apple-touch-icon" href="https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gooey.ai/#organization", "name": "Gooey.AI", "url": "https://gooey.ai/", "logo": {"@type": "ImageObject", "url": "https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png"}}, {"@type": "WebPage", "@id": "https://gooey.ai/models/claude-sonnet-5/", "url": "https://gooey.ai/models/claude-sonnet-5/", "name": "Claude Sonnet 5: EcoCost and Language Scores | Gooey.AI", "description": "Claude Sonnet 5 by Anthropic: about 375 g CO₂e and 1.0 kWh per 1,000 conversation turns in the United States, and its scores in 4 languages.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Gooey.AI", "url": "https://gooey.ai/"}, "publisher": {"@id": "https://gooey.ai/#organization"}, "breadcrumb": {"@id": "https://gooey.ai/models/claude-sonnet-5/#breadcrumb"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://gooey-static-pages.pages.dev/models/claude-sonnet-5/og-f903e160c4.jpg", "width": 1200, "height": 630}, "dateModified": "2026-12-15", "about": {"@type": "SoftwareApplication", "name": "Claude Sonnet 5", "applicationCategory": "Large language model", "author": {"@type": "Organization", "name": "Anthropic"}}}, {"@type": "BreadcrumbList", "@id": "https://gooey.ai/models/claude-sonnet-5/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gooey.ai/"}, {"@type": "ListItem", "position": 2, "name": "Claude Sonnet 5", "item": "https://gooey.ai/models/claude-sonnet-5/"}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 55;
+        height: var(--site-header-h);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 26px;
+        background: rgba(255, 254, 253, 0.82);
+        backdrop-filter: saturate(140%) blur(8px);
+        border-bottom: 1px solid var(--gy-line-soft);
+      }
+      .site-header .logo-link {
+        display: flex;
+        align-items: center;
+      }
+      .site-header .logo {
+        height: 24px;
+        width: auto;
+        display: block;
+      }
+      .site-header .h-title {
+        font-family: var(--gy-font-serif);
+        font-size: 14px;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .site-header.scrolled .h-title {
+        opacity: 1;
+      }
+      .site-header .login-btn {
+        margin-left: auto;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        padding: 9px 22px;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--gy-ink);
+        border: 1.5px solid var(--gy-line);
+        font-family: var(--gy-font-sans);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+      .site-header .login-btn:hover {
+        border-color: var(--gy-line-strong);
+        background: var(--gy-surface-100);
+        text-decoration: none;
+      }    </style>
+    <link rel="stylesheet" href="../language/assets/language-page.css" />
+    <link rel="stylesheet" href="../language/assets/model-overview.css" />
+  </head>
+  <body class="mo-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" id="siteHeader">
+      <a class="logo-link" href="https://gooey.ai/" aria-label="Gooey.AI home">
+        <img class="logo" src="assets/gooey-logo.png" alt="Gooey.AI" />
+      </a>
+      <span class="h-title">Claude Sonnet 5</span>
+      <a class="login-btn" href="https://gooey.ai/login/">Login</a>
+    </header>
+
+    <main id="main" class="mo">
+      <section class="mo-hero" aria-labelledby="mo-title">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <span>Models</span>
+            <img src="../language/assets/kinyarwanda/chevron-right.svg" alt="" width="12" height="12" />
+            <span>Anthropic</span>
+            <img src="../language/assets/kinyarwanda/chevron-right.svg" alt="" width="12" height="12" />
+            <strong>Claude Sonnet 5</strong>
+          </nav>
+          <div class="mo-hero-row">
+            <div class="mo-hero-card">
+              <div class="mo-card-head"><span class="mo-card-title"><img src="../language/assets/models/picture-leaf.png" alt="" width="24" height="24" />EcoCost</span><span class="mo-badge low"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.8M8 5h.01"/></svg>Low confidence</span></div>
+              <p class="mo-big"><b>375 g</b><small>CO₂e</small></p>
+              <p class="mo-big-sub">per 1,000 conversation turns · likely 127 g to 976 g</p>
+              <ul class="mo-card-facts">
+                <li><img src="../language/assets/models/picture-bolt.png" alt="" width="24" height="24" /><span><b>1.0 kWh of electricity</b><small>About 4.3 days of a 10 W LED bulb</small></span></li>
+                <li><img src="../language/assets/models/picture-drop.png" alt="" width="24" height="24" /><span><b>5.0 L of water</b><small>Cooling plus the power plants that feed the data centre</small></span></li>
+              </ul>
+              <a class="mo-link" href="#method">How we calculate this ↓</a>
+            </div>
+            <div class="mo-hero-copy">
+              <p class="mo-meta"><img src="../language/assets/kinyarwanda/logo-claude.svg" alt="" width="16" height="16" />Anthropic<span>·</span>Proprietary<span>·</span>293B parameters</p>
+              <h1 id="mo-title">Claude Sonnet 5<span>EcoCost, language scores and where it runs</span></h1>
+              <p class="mo-lead">A proprietary model from Anthropic. 1,000 conversation turns use about 1.0 kWh and emit about 375 g of CO₂e when it runs in the United States.</p>
+              <div class="mo-actions">
+                <a class="mo-btn primary" href="../language/swahili/ai-agent/" data-cta="model-overview-hero-agent">Build an agent with this</a>
+                <a class="mo-btn secondary" href="../language-evaluation/" data-cta="model-overview-compare"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5v8M4 10.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zM12 13.5v-8M12 5.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM6.5 4.5h3.5l-1.5-1.5M9.5 11.5H6l1.5 1.5"/></svg>Compare</a>
+              </div>
+            </div>
+          </div>
+          <div class="mo-tiles" style="--n:1">
+            <div class="mo-tile"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.7 1.8 2.5 3.8 2.5 6S9.7 12.2 8 14c-1.7-1.8-2.5-3.8-2.5-6S6.3 3.8 8 2z"/></svg>Made in</span><b>US</b><small>Anthropic, San Francisco, California</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" id="ecocost" aria-labelledby="eco-title">
+        <div class="container">
+          <h2 id="eco-title">EcoCost</h2>
+          <p class="mo-sub">The same estimate Gooey shows after every run. Move the slider to see it at your volume.</p>
+          <div class="mo-controls">
+            <div class="mo-slider">
+              <input id="moTurns" type="range" min="0" max="6" step="0.01" value="3" aria-label="Conversation turns" />
+              <div class="mo-ticks" aria-hidden="true"><span>1</span><span>10</span><span>100</span><span>1k</span><span>10k</span><span>100k</span><span>1M</span></div>
+            </div>
+            <span class="mo-control-label"><output id="moTurnsOut" for="moTurns">1,000</output> conversation turns <span class="mo-tip" tabindex="0" aria-label="A turn is 10k input and 500 output tokens"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.8M8 5h.01"/></svg><span role="tooltip">A turn is 10k input and 500 output tokens.</span></span></span>
+            <span class="mo-control-label"><span class="mo-in">in</span><svg class="md-flag" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="fus"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fus)"><rect width="16" height="16" fill="#fff"/><rect y="0" width="16" height="1.25" fill="#d22f27"/><rect y="2.5" width="16" height="1.25" fill="#d22f27"/><rect y="5" width="16" height="1.25" fill="#d22f27"/><rect y="7.5" width="16" height="1.25" fill="#d22f27"/><rect y="10" width="16" height="1.25" fill="#d22f27"/><rect y="12.5" width="16" height="1.25" fill="#d22f27"/><rect y="15" width="16" height="1.25" fill="#d22f27"/><rect width="8" height="8.75" fill="#1e50a0"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/></svg>United States</span>
+          </div>
+          <div class="mo-eco-tiles">
+            <div class="mo-eco-tile" data-k="carbon"><img src="../language/assets/models/picture-leaf.png" alt="" width="56" height="56" loading="lazy" /><p class="mo-eco-v green"><b>375 g</b><small>CO₂e</small></p><p class="mo-eco-eq">About 6.5 days of a tree’s CO₂ uptake</p><p class="mo-eco-sub">Likely 127 g to 976 g</p></div>
+            <div class="mo-eco-tile" data-k="water"><img src="../language/assets/models/picture-drop.png" alt="" width="56" height="56" loading="lazy" /><p class="mo-eco-v"><b>5.0 L</b><small>water</small></p><p class="mo-eco-eq">Estimated water footprint</p><p class="mo-eco-sub">Mostly power plants; hydro counts reservoir evaporation</p></div>
+            <div class="mo-eco-tile" data-k="energy"><img src="../language/assets/models/picture-bolt.png" alt="" width="56" height="56" loading="lazy" /><p class="mo-eco-v"><b>1.0 kWh</b><small>electricity</small></p><p class="mo-eco-eq">About 4.3 days of a 10 W LED bulb</p><p class="mo-eco-sub">At the meter, data centre included</p></div>
+          </div>
+          <div class="mo-formula">
+            <div><small>Energy per 1,000 turns</small><b>1.0 kWh</b><span>The model’s part.</span></div>
+            <i aria-hidden="true">×</i>
+            <div><small>Grid carbon intensity</small><b>352 g CO₂e per kWh</b><span>The region’s part. See Where it runs.</span></div>
+            <i aria-hidden="true">=</i>
+            <div><small>EcoCost</small><b class="green">375 g CO₂e</b><span>Per 1,000 turns, point estimate.</span></div>
+          </div>
+          <p class="mo-confidence"><span class="mo-badge low"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.8M8 5h.01"/></svg>Low confidence</span><span>Low: the likely range spans a factor of 7.7, mainly because the provider is assumed from the maker.</span><a class="mo-link" href="#method">How we calculate EcoCost ↓</a></p>
+        </div>
+      </section>
+
+      <section class="mo-section" id="where" aria-labelledby="where-title">
+        <div class="container">
+          <h2 id="where-title">Where it runs</h2>
+          <div class="mo-places">
+            <article class="mo-place">
+              <h3><svg class="md-flag" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="fus"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fus)"><rect width="16" height="16" fill="#fff"/><rect y="0" width="16" height="1.25" fill="#d22f27"/><rect y="2.5" width="16" height="1.25" fill="#d22f27"/><rect y="5" width="16" height="1.25" fill="#d22f27"/><rect y="7.5" width="16" height="1.25" fill="#d22f27"/><rect y="10" width="16" height="1.25" fill="#d22f27"/><rect y="12.5" width="16" height="1.25" fill="#d22f27"/><rect y="15" width="16" height="1.25" fill="#d22f27"/><rect width="8" height="8.75" fill="#1e50a0"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/></svg><span>United States (national average)</span></h3>
+              <p class="mo-place-co2"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5C2.5 7 6 3 13.5 2.5c0 7-4 11-11 11zM2.5 13.5c1.8-3.2 4-5.3 6.5-6.8"/></svg><b>375 g CO₂e per 1,000 turns</b><span class="mo-tip" tabindex="0" aria-label="Likely 127 g to 976 g"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.8M8 5h.01"/></svg><span role="tooltip">Likely 127 g to 976 g</span></span></p>
+              <span class="mo-mix" role="img" aria-label="Natural gas 40%, Nuclear 17%, Coal 16%, Wind 10%, Solar 9%, Hydro 5%, Biomass 1%, Oil 1%"><i style="flex:0.400;background:#d9a441" title="Natural gas 40%"></i><i style="flex:0.174;background:#7b61ff" title="Nuclear 17%"></i><i style="flex:0.163;background:#5c5f66" title="Coal 16%"></i><i style="flex:0.103;background:#4dbf91" title="Wind 10%"></i><i style="flex:0.086;background:#f0c75e" title="Solar 9%"></i><i style="flex:0.053;background:#4a8fe0" title="Hydro 5%"></i><i style="flex:0.010;background:#8db45a" title="Biomass 1%"></i><i style="flex:0.007;background:#9b8f7f" title="Oil 1%"></i></span>
+              <p class="mo-place-sub">352 g CO₂e per kWh (195–525) · led by natural gas and nuclear</p>
+              <p class="mo-place-sub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="11" height="4.5" rx="1.2"/><path d="M5 4.8h.01M5 11.3h.01"/></svg>Anthropic (direct API)</p>
+              
+              
+            </article>
+          </div>
+          <ul class="mo-legend" aria-label="Grid energy sources"><li><i style="background:#d9a441"></i>Natural gas</li><li><i style="background:#7b61ff"></i>Nuclear</li><li><i style="background:#5c5f66"></i>Coal</li><li><i style="background:#4dbf91"></i>Wind</li><li><i style="background:#f0c75e"></i>Solar</li><li><i style="background:#4a8fe0"></i>Hydro</li><li><i style="background:#8db45a"></i>Biomass</li><li><i style="background:#9b8f7f"></i>Oil</li></ul>
+          <p class="mo-note">EcoCost is for 1,000 turns of 10k input and 500 output tokens. Grid intensity is location-based (Ember 2025).</p>
+        </div>
+      </section>
+
+      <section class="mo-section" aria-labelledby="gooey-title">
+        <div class="container">
+          <h2 id="gooey-title">EcoCost in Gooey</h2>
+          <div class="mo-gooey">
+            <figure class="mo-shot">
+              <img src="../language/assets/models/ecocost-run-dialog.png" alt="Gooey.AI's Run Cost and Environment Impact panel: total cost, EcoCost with its range, a conversation-turns slider, CO₂e, water and LED-bulb equivalents, the region's grid mix and a confidence label" width="608" height="593" loading="lazy" decoding="async" />
+              <span class="mo-pin" style="left:50%;top:21%">1</span>
+              <span class="mo-pin" style="left:2%;top:41%">2</span>
+              <span class="mo-pin" style="left:2%;top:54%">3</span>
+              <span class="mo-pin" style="left:2%;top:82%">4</span>
+            </figure>
+            <ol class="mo-steps">
+              <li><b>EcoCost next to the price</b><span>Each run shows CO₂e with its likely range, beside what it cost.</span></li>
+              <li><b>One slider for your volume</b><span>Scale a single turn up to a million to see cost and EcoCost together.</span></li>
+              <li><b>Equivalents people know</b><span>A tree’s CO₂ uptake, water, and hours of an LED bulb.</span></li>
+              <li><b>Where it ran</b><span>The region, its grid mix and its carbon intensity per kWh.</span></li>
+              <li><b>How sure we are</b><span>A confidence label and a link to how it is estimated.</span></li>
+            </ol>
+            <a class="mo-link mo-try" href="../ecocost/" data-cta="model-overview-try-ecocost">Try EcoCost on your own run ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" id="method" aria-labelledby="method-title">
+        <div class="container">
+          <h2 id="method-title">How we calculate EcoCost</h2>
+          <ol class="mo-pipeline">
+            <li><small>Tokens</small><b class="">10k in + 500 out</b><span>one conversation turn</span></li>
+            <li><small>H100-seconds</small><b class="">2.9 s</b><span>2 FLOPs per active parameter per token, at assumed utilisation</span></li>
+            <li><small>Energy at the meter</small><b class="">1.0 Wh</b><span>× ~700 W × serving overhead 1.6 × PUE 1.12</span></li>
+            <li><small>Carbon</small><b class="green">375 mg CO₂e</b><span>× grid intensity, 352 g per kWh</span></li>
+            <li><small>Water</small><b class="green">5.0 mL</b><span>data-centre cooling + power-plant water</span></li>
+          </ol>
+          <p class="mo-note">One turn of Claude Sonnet 5, run by Anthropic (direct API). The totals above are this × 1,000 turns.</p>
+          <div class="mo-table-scroll">
+            <table class="mo-table">
+              <thead><tr><th scope="col">Input</th><th scope="col">Value for Claude Sonnet 5</th><th scope="col">Evidence</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Active parameters</th><td>60B (29–100B)</td><td><span class="mo-tier t2">Derived · tier 2</span></td><td><a href="https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json" target="_blank" rel="noopener noreferrer">EcoLogits (GenAI Impact) ↗</a></td></tr>
+                <tr><th scope="row">Decode</th><td>12% of H100 peak (5%–35%)</td><td><span class="mo-tier t3">Assumed · tier 3</span></td><td><a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/" target="_blank" rel="noopener noreferrer">technologyreview.com ↗</a></td></tr>
+                <tr><th scope="row">Prefill</th><td>50% of H100 peak (30%–70%)</td><td><span class="mo-tier t3">Assumed · tier 3</span></td><td><a href="https://zeroentropy.dev/concepts/mfu/" target="_blank" rel="noopener noreferrer">zeroentropy.dev ↗</a></td></tr>
+                <tr><th scope="row">Serving overhead</th><td>× 1.6 (1.3–2.2): host CPU, memory, network, idle</td><td><span class="mo-tier t3">Assumed · tier 3</span></td><td><a href="https://arxiv.org/abs/2508.15734" target="_blank" rel="noopener noreferrer">arXiv 2508.15734 ↗</a></td></tr>
+                <tr><th scope="row">PUE</th><td>× 1.12 (1.06–1.3)</td><td><span class="mo-tier t2">Derived · tier 2</span></td><td><a href="https://sustainability.aboutamazon.com/products-services/aws-cloud" target="_blank" rel="noopener noreferrer">sustainability.aboutamazon.com ↗</a></td></tr>
+                <tr><th scope="row">Grid carbon intensity</th><td>352 g CO₂e per kWh (195–525), United States (national average)</td><td><span class="mo-tier t1">Published · tier 1</span></td><td><a href="https://ourworldindata.org/grapher/carbon-intensity-electricity" target="_blank" rel="noopener noreferrer">Our World in Data, electricity carbon intensity and mix ↗</a></td></tr>
+                <tr><th scope="row">Water</th><td>Data-centre WUE 0.5 L/kWh + power-plant water</td><td><span class="mo-tier t2">Derived · tier 2</span></td><td><a href="https://sustainability.aboutamazon.com/products-services/aws-cloud" target="_blank" rel="noopener noreferrer">sustainability.aboutamazon.com ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mo-boxes">
+            <div class="mo-box"><h3>How confidence is set</h3><p>Divide the top of the likely carbon range by the bottom. Under 2 is high, 2 to 5 medium, above 5 low.</p><p><b>This model: Low: the likely range spans a factor of 7.7, mainly because the provider is assumed from the maker.</b></p></div>
+            <div class="mo-box"><h3>What it covers</h3><p>Inference only: no training, network or user devices. Grid carbon is location-based, so renewable certificates don’t lower it. GPU manufacturing (embodied carbon) is included, spread over the chips’ lifetime.</p></div>
+          </div>
+          <div class="mo-method-foot">
+            <p>Drafted Sep 18, 2026 · Draft · Recheck by Mar 31, 2027 · Method 0.3.0</p>
+            <span><a class="mo-link" href="https://github.com/GooeyAI/ecocost" target="_blank" rel="noopener noreferrer">Open-source code ↗</a><a class="mo-link" href="../ecocost/">Full methodology at gooey.ai/ecocost ↗</a></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" id="languages" aria-labelledby="lang-title">
+        <div class="container">
+          <div class="mo-ability">
+            <div class="mo-ability-head">
+              <div>
+                <h2 id="lang-title">Language ability</h2>
+                <p>Tested in 4 languages of the Gooey Language Index. Each score is how well its best chain’s answers to spoken questions match an expert’s, out of 100.</p>
+              </div>
+              <a class="mo-btn secondary" href="../language-evaluation/" data-cta="model-overview-leaderboard">See the language leaderboard →</a>
+            </div>
+            <ul class="mo-lang-list">
+              <li><a href="claude-sonnet-5/swahili/"><span class="mo-lang">Swahili</span><b>91<small>/100</small></b><span class="mo-rank">#3 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Omnilingual · 6.7 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/kinyarwanda/"><span class="mo-lang">Kinyarwanda</span><b>87<small>/100</small></b><span class="mo-rank">#3 of 5 models</span><span class="mo-chain">Claude Sonnet 5 + Intron · 8.8 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/kikuyu/"><span class="mo-lang">Kikuyu</span><b>63<small>/100</small></b><span class="mo-rank">#4 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Kikuyu Whisper v2 · 6.3 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/hausa/"><span class="mo-lang">Hausa</span><b>50<small>/100</small></b><span class="mo-rank">#5 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Omnilingual · 13.6 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="mo-cta">
+            <h2 id="cta-title">Build an agent with Claude Sonnet 5</h2>
+            <p>Start from Claude Sonnet 5 (it scores highest in Swahili), then add your own tools, data and a WhatsApp number. Free to start.</p>
+            <div class="mo-actions">
+              <a class="mo-btn primary" href="../language/swahili/ai-agent/" data-cta="model-overview-cta-agent">Build an agent with this</a>
+              <a class="mo-btn ghost" href="https://gooey.ai/api/" data-cta="model-overview-api">Use via API</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <h2>Claude Sonnet 5 in other languages</h2>
+      <ul class="language-list" aria-label="Claude Sonnet 5 in other languages"><li><a class="lang-pill" href="claude-sonnet-5/kinyarwanda/"><img class="lang-flag" src="../language/assets/flags/rw.svg" alt="" width="24" height="24" /><span>Kinyarwanda</span><img class="lang-arrow" src="../language/assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li><li><a class="lang-pill" href="claude-sonnet-5/swahili/"><img class="lang-flag" src="../language/assets/flags/ke.svg" alt="" width="24" height="24" /><span>Swahili</span><img class="lang-arrow" src="../language/assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li><li><a class="lang-pill" href="claude-sonnet-5/hausa/"><img class="lang-flag" src="../language/assets/flags/ng.svg" alt="" width="24" height="24" /><span>Hausa</span><img class="lang-arrow" src="../language/assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li><li><span class="lang-pill"><img class="lang-flag" src="../language/assets/flags/ng.svg" alt="" width="24" height="24" /><span>Yoruba</span></span></li><li><span class="lang-pill"><img class="lang-flag" src="../language/assets/flags/ng.svg" alt="" width="24" height="24" /><span>Igbo</span></span></li><li><span class="lang-pill"><img class="lang-flag" src="../language/assets/flags/ng.svg" alt="" width="24" height="24" /><span>Nigerian Pidgin</span></span></li><li><a class="lang-pill" href="claude-sonnet-5/kikuyu/"><img class="lang-flag" src="../language/assets/flags/ke.svg" alt="" width="24" height="24" /><span>Kikuyu</span><img class="lang-arrow" src="../language/assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li><li><span class="lang-pill"><img class="lang-flag" src="../language/assets/flags/et.svg" alt="" width="24" height="24" /><span>Amharic</span></span></li><li><span class="lang-pill"><img class="lang-flag" src="../language/assets/flags/in.svg" alt="" width="24" height="24" /><span>Hindi</span></span></li><li><span class="lang-pill"><img class="lang-flag" src="../language/assets/flags/pk.svg" alt="" width="24" height="24" /><span>Urdu</span></span></li><li class="lang-all"><a href="../language-evaluation/">All 37 languages</a></li></ul>
+      <div class="legal"><span>Gooey Language Index v1.0 · EcoCost method 0.3.0 · With support from the Gates Foundation</span><span>Email me when Claude Sonnet 5 results change</span></div>
+    </footer>
+
+    <script>
+      window.MODEL_OVERVIEW = {"turn": {"input": 10000, "output": 500}, "places": [{"label": "United States (national average)", "carbon": {"value": 0.375, "min": 0.127, "max": 0.976}, "energy": {"value": 1.02, "min": 0.415, "max": 2.41}, "water": {"value": 4.98, "min": 0.809, "max": 20.9}, "ci": 352.0}]};
+    </script>
+    <script src="../language/assets/model-overview.js"></script>
+    <script src="../language/assets/language-links.js"></script>
+  </body>
+</html>

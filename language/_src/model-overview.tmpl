@@ -1,0 +1,140 @@
+    <a class="skip-link" href="#main">Skip to main content</a>
+{{header}}
+
+    <main id="main" class="mo">
+      <section class="mo-hero" aria-labelledby="mo-title">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <span>Models</span>
+            <img src="../language/assets/kinyarwanda/chevron-right.svg" alt="" width="12" height="12" />
+            <span>{{maker}}</span>
+            <img src="../language/assets/kinyarwanda/chevron-right.svg" alt="" width="12" height="12" />
+            <strong>{{model}}</strong>
+          </nav>
+          <div class="mo-hero-row">
+            <div class="mo-hero-card">
+{{hero_card}}
+            </div>
+            <div class="mo-hero-copy">
+              <p class="mo-meta">{{meta_line}}</p>
+              <h1 id="mo-title">{{model}}<span>{{subtitle}}</span></h1>
+              <p class="mo-lead">{{lead}}</p>
+              <div class="mo-actions">
+                <a class="mo-btn primary" href="{{agent}}" data-cta="model-overview-hero-agent">Build an agent with this</a>
+                <a class="mo-btn secondary" href="{{compare}}" data-cta="model-overview-compare">{{icon_compare}}Compare</a>
+              </div>
+            </div>
+          </div>
+{{tiles}}
+        </div>
+      </section>
+
+      <section class="mo-section" id="ecocost" aria-labelledby="eco-title">
+        <div class="container">
+          <h2 id="eco-title">EcoCost</h2>
+          <p class="mo-sub">The same estimate Gooey shows after every run. {{eco_pick}}</p>
+          <div class="mo-controls">
+            <div class="mo-slider">
+              <input id="moTurns" type="range" min="0" max="6" step="0.01" value="3" aria-label="Conversation turns" />
+              <div class="mo-ticks" aria-hidden="true"><span>1</span><span>10</span><span>100</span><span>1k</span><span>10k</span><span>100k</span><span>1M</span></div>
+            </div>
+            <span class="mo-control-label"><output id="moTurnsOut" for="moTurns">1,000</output> conversation turns <span class="mo-tip" tabindex="0" aria-label="A turn is {{turn_text}}">{{icon_info}}<span role="tooltip">A turn is {{turn_text}}.</span></span></span>
+{{region_control}}
+          </div>
+          <div class="mo-eco-tiles">
+{{eco_tiles}}
+          </div>
+          <div class="mo-formula">
+{{formula}}
+          </div>
+          <p class="mo-confidence">{{confidence}}<a class="mo-link" href="#method">How we calculate EcoCost ↓</a></p>
+        </div>
+      </section>
+
+      <section class="mo-section" id="where" aria-labelledby="where-title">
+        <div class="container">
+          <h2 id="where-title">Where it runs</h2>
+          <div class="mo-places">
+{{places}}
+          </div>
+          <ul class="mo-legend" aria-label="Grid energy sources">{{legend}}</ul>
+          <p class="mo-note">{{places_note}}</p>
+        </div>
+      </section>
+
+      <section class="mo-section" aria-labelledby="gooey-title">
+        <div class="container">
+          <h2 id="gooey-title">EcoCost in Gooey</h2>
+          <div class="mo-gooey">
+            <figure class="mo-shot">
+              <img src="../language/assets/models/ecocost-run-dialog.png" alt="Gooey.AI's Run Cost and Environment Impact panel: total cost, EcoCost with its range, a conversation-turns slider, CO₂e, water and LED-bulb equivalents, the region's grid mix and a confidence label" width="608" height="593" loading="lazy" decoding="async" />
+              <span class="mo-pin" style="left:50%;top:21%">1</span>
+              <span class="mo-pin" style="left:2%;top:41%">2</span>
+              <span class="mo-pin" style="left:2%;top:54%">3</span>
+              <span class="mo-pin" style="left:2%;top:82%">4</span>
+            </figure>
+            <ol class="mo-steps">
+              <li><b>EcoCost next to the price</b><span>Each run shows CO₂e with its likely range, beside what it cost.</span></li>
+              <li><b>One slider for your volume</b><span>Scale a single turn up to a million to see cost and EcoCost together.</span></li>
+              <li><b>Equivalents people know</b><span>A tree’s CO₂ uptake, water, and hours of an LED bulb.</span></li>
+              <li><b>Where it ran</b><span>The region, its grid mix and its carbon intensity per kWh.</span></li>
+              <li><b>How sure we are</b><span>A confidence label and a link to how it is estimated.</span></li>
+            </ol>
+            <a class="mo-link mo-try" href="../ecocost/" data-cta="model-overview-try-ecocost">Try EcoCost on your own run ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" id="method" aria-labelledby="method-title">
+        <div class="container">
+          <h2 id="method-title">How we calculate EcoCost</h2>
+          <ol class="mo-pipeline">
+{{pipeline}}
+          </ol>
+          <p class="mo-note">{{pipeline_note}}</p>
+          <div class="mo-table-scroll">
+            <table class="mo-table">
+              <thead><tr><th scope="col">Input</th><th scope="col">Value for {{model}}</th><th scope="col">Evidence</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+{{inputs}}
+              </tbody>
+            </table>
+          </div>
+          <div class="mo-boxes">
+            <div class="mo-box"><h3>How confidence is set</h3><p>Divide the top of the likely carbon range by the bottom. Under 2 is high, 2 to 5 medium, above 5 low.</p><p><b>{{confidence_this}}</b></p></div>
+            <div class="mo-box"><h3>What it covers</h3><p>Inference only: no training, network or user devices. Grid carbon is location-based, so renewable certificates don’t lower it. GPU manufacturing (embodied carbon) is included, spread over the chips’ lifetime.</p></div>
+          </div>
+          <div class="mo-method-foot">
+            <p>{{provenance}}</p>
+            <span><a class="mo-link" href="https://github.com/GooeyAI/ecocost" target="_blank" rel="noopener noreferrer">Open-source code ↗</a><a class="mo-link" href="../ecocost/">Full methodology at gooey.ai/ecocost ↗</a></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" id="languages" aria-labelledby="lang-title">
+        <div class="container">
+          <div class="mo-ability">
+{{ability}}
+          </div>
+        </div>
+      </section>
+
+      <section class="mo-section" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="mo-cta">
+            <h2 id="cta-title">Build an agent with {{model}}</h2>
+            <p>{{cta_text}}</p>
+            <div class="mo-actions">
+              <a class="mo-btn primary" href="{{agent}}" data-cta="model-overview-cta-agent">Build an agent with this</a>
+              <a class="mo-btn ghost" href="{{api}}" data-cta="model-overview-api">Use via API</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <h2>{{model}} in other languages</h2>
+      {{other_languages}}
+      <div class="legal"><span>Gooey Language Index v1.0 · EcoCost method {{method}} · With support from the Gates Foundation</span><span>Email me when {{model}} results change</span></div>
+    </footer>

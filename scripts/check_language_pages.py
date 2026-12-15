@@ -140,18 +140,23 @@ def check_model(path: pathlib.Path, expected: str) -> list[str]:
     problems = []
     rel = str(path.relative_to(build.ROOT))
     actual = path.read_text(encoding="utf-8") if path.exists() else ""
+    overview = len(path.relative_to(build.ROOT).parts) == 3   # models/<model>/index.html
     if actual != expected:
-        return [f"{rel}: differs from the generator's output; run `python3 scripts/build_language_pages.py {path.parent.name}`"]
+        return [f"{rel}: differs from the generator's output; run `python3 scripts/build_language_pages.py"
+                f"{'' if overview else ' ' + path.parent.name}`"]
     styles = re.findall(r"<style>(.*?)</style>", actual, re.S)
     if len(styles) != 1 or styles[0].strip() != HEADER_CSS.strip():
-        problems.append(f"{rel}: has CSS other than the shared header; put it in language/assets/language-model.css")
+        problems.append(f"{rel}: has CSS other than the shared header; put it in language/assets/"
+                        f"{'model-overview' if overview else 'language-model'}.css")
     scripts = re.findall(r"<script(?: [^>]*)?>", actual)
-    want = [LD_JSON, "<script>", '<script src="../language/assets/language-samples.js">', '<script src="../language/assets/language-model.js">',
-            '<script src="../language/assets/language-links.js">']
+    want = ([LD_JSON, "<script>", '<script src="../language/assets/model-overview.js">', '<script src="../language/assets/language-links.js">']
+            if overview else
+            [LD_JSON, "<script>", '<script src="../language/assets/language-samples.js">', '<script src="../language/assets/language-model.js">',
+             '<script src="../language/assets/language-links.js">'])
     if scripts != want:
         problems.append(f"{rel}: unexpected <script> tags {scripts}")
     for ref in sorted(set(re.findall(r'(?:src|href)="((?:\.\./language/|assets/)[^"?#]+)"', actual))):
-        if not (path.parents[2] / ref).resolve().exists():
+        if not (build.ROOT / "models" / ref).resolve().exists():   # every /models/ page has <base href="/models/">
             problems.append(f"{rel}: {ref} does not exist")
     return problems
 
@@ -176,9 +181,14 @@ def check_links(pages: dict[pathlib.Path, str]) -> list[str]:
     for page in pages:
         parts = page.relative_to(build.ROOT).parts
         want = []
-        if parts[0] == "models":
+        if parts[0] == "models" and len(parts) == 3:   # a model's overview: every page of that model
+            want = [q for q in pages if q.relative_to(build.ROOT).parts[:2] == parts[:2] and q != page]
+        elif parts[0] == "models":
             lslug = parts[2]
             want = [build.LANG / lslug / "index.html", build.LANG / lslug / "ai-agent" / "index.html"]
+            overview = build.ROOT / "models" / parts[1] / "index.html"
+            if overview in pages:
+                want.append(overview)
         elif len(parts) == 4 and parts[1] != "assets" and parts[3] == "index.html" and parts[2] == "ai-agent":
             want = [build.LANG / parts[1] / "index.html"]
         elif len(parts) == 4 and parts[3] == "index.html" and parts[2] == "speech-to-text":

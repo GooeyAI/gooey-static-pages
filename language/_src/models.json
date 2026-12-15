@@ -1,12 +1,39 @@
 {
-  "DeepSeek V4": {"slug": "deepseek-v4", "maker": "DeepSeek", "kind": "Open-weight model", "open": true},
+  "DeepSeek V4": {
+    "slug": "deepseek-v4", "maker": "DeepSeek", "kind": "Open-weight model", "open": true,
+    "ecocost": "deepseek-v4-pro",
+    "made_in": {"country": "China", "place": "DeepSeek, Hangzhou"}
+  },
   "GPT-5.6 Sol": {
     "slug": "gpt-5-6-sol", "maker": "OpenAI", "kind": "Proprietary model", "open": false,
     "hosted_in": ["Global", "US"], "zdr_in": ["Germany", "France"],
-    "in_region_note": "No African data centre offers GPT-5.6 Sol yet. We’ll list one when it does."
+    "in_region_note": "No African data centre offers GPT-5.6 Sol yet. We’ll list one when it does.",
+    "ecocost": "gpt-5.6-sol",
+    "runs_in": [
+      {"label": "US", "provider": "openai"},
+      {"label": "EU · Germany", "provider": "openai", "region": "DE", "zdr": true},
+      {"label": "EU · France", "provider": "openai", "region": "FR", "zdr": true}
+    ],
+    "made_in": {"country": "US", "place": "OpenAI, San Francisco, California"}
   },
-  "Gemini 3.1 Pro": {"slug": "gemini-3-1-pro", "maker": "Google", "kind": "Proprietary model", "open": false},
-  "Gemini 3.7 Flash": {"slug": "gemini-3-7-flash", "maker": "Google", "kind": "Proprietary model", "open": false},
-  "Claude Sonnet 5": {"slug": "claude-sonnet-5", "maker": "Anthropic", "kind": "Proprietary model", "open": false},
-  "Kimi K3": {"slug": "kimi-k3", "maker": "Moonshot AI", "kind": "Open-weight model", "open": true}
+  "Gemini 3.1 Pro": {
+    "slug": "gemini-3-1-pro", "maker": "Google", "kind": "Proprietary model", "open": false,
+    "ecocost": "gemini-3.1-pro-preview",
+    "made_in": {"country": "US", "place": "Google, Mountain View, California"}
+  },
+  "Gemini 3.7 Flash": {
+    "slug": "gemini-3-7-flash", "maker": "Google", "kind": "Proprietary model", "open": false,
+    "ecocost": "gemini-3.7-flash",
+    "made_in": {"country": "US", "place": "Google, Mountain View, California"}
+  },
+  "Claude Sonnet 5": {
+    "slug": "claude-sonnet-5", "maker": "Anthropic", "kind": "Proprietary model", "open": false,
+    "ecocost": "claude-sonnet-5",
+    "made_in": {"country": "US", "place": "Anthropic, San Francisco, California"}
+  },
+  "Kimi K3": {
+    "slug": "kimi-k3", "maker": "Moonshot AI", "kind": "Open-weight model", "open": true,
+    "ecocost": "kimi-k3",
+    "made_in": {"country": "China", "place": "Moonshot AI, Beijing"}
+  }
 }
