@@ -211,22 +211,6 @@
       .section-num + .eyebrow { display: inline; }
       .section-side-image { margin: var(--space-6) 0 0; border-radius: var(--radius-big); overflow: hidden; background: var(--bg-panel); }
       .section-side-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center; }
-      .impact-carousel { margin: var(--space-6) 0 0; border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); }
-      .carousel-viewport { position: relative; aspect-ratio: 1; overflow: hidden; touch-action: pan-y; }
-      .carousel-slide { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--space-4); opacity: 0; visibility: hidden; }
-      .carousel-slide.active { opacity: 1; visibility: visible; }
-      .carousel-slide img,.carousel-slide video { width: 100%; height: 100%; object-fit: contain; }
-      .carousel-image-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius-big) var(--radius-big) 0 0; background: transparent; cursor: zoom-in; }
-      .image-viewer { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); color: var(--text-primary); }
-      .image-viewer::backdrop { background: rgb(0 0 0 / 75%); }
-      .image-viewer-close { display: flex; margin-left: auto; margin-bottom: var(--space-3); cursor: pointer; }
-      .image-viewer img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 180px); object-fit: contain; }
-      .image-viewer p { margin: var(--space-3) 0 0; font-size: var(--text-body); }
-      html:has(.image-viewer[open]) { overflow: hidden; }
-      .carousel-caption { min-height: 66px; margin: 0; padding: var(--space-3) var(--space-4); color: var(--text-secondary); font-size: var(--text-body); border-top: 1px solid var(--line-soft); }
-      .impact-carousel .impact-grid { margin: 0; border-top: 1px solid var(--line-soft); }
-      .impact-carousel .impact-grid .impact { display: none; padding: var(--space-4); border-top: 0; }
-      .impact-carousel .impact-grid .impact.active { display: grid; }
       .carousel-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2); border-top: 1px solid var(--line-soft); }
       .carousel-arrow { min-width: var(--control-height); min-height: var(--control-height); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font: 500 var(--text-body)/1.2 var(--gy-font-sans); cursor: pointer; }
       .carousel-arrow:hover { background: var(--bg-panel); }
@@ -255,12 +239,6 @@
       .technology-list { max-width: 80ch; margin: 0 0 var(--space-5); padding-left: var(--space-6); }
       .technology-list li { margin-bottom: var(--space-3); padding-left: var(--space-1); }
       .technology-list li:last-child { margin-bottom: 0; }
-      .impact-grid { margin-top: var(--space-6); }
-      .impact { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); }
-      .impact:last-child { padding-bottom: 0; }
-      .impact h3 { margin: 0; font-size: var(--text-reading); }
-      .impact p { margin: 0; color: var(--text-primary); font-size: var(--text-body); }
-      .impact a { justify-self: start; min-height: var(--space-6); margin-top: var(--space-1); font-size: var(--text-body); font-weight: 600; }
       .case-study-table { margin-top: var(--space-6); border-top: 1px solid var(--line-soft); }
       .case-study-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: var(--space-6); padding: var(--space-6) 0; border-bottom: 1px solid var(--line-soft); }
       .case-study-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
@@ -302,9 +280,7 @@
         .founder-letter blockquote p { margin-bottom: var(--space-5); }
         .founder-collage { width: 75%; max-width: 300px; aspect-ratio: auto; }
         .badge-card { justify-self: start; }
-        .section-side-image, .impact-carousel { max-width: 400px; }
-        .prose .impact-carousel { margin-bottom: 0; }
-        .carousel-image-open, .impact-carousel .carousel-caption { display: none; }
+        .section-side-image { max-width: 400px; }
         .section-grid > div, .founder-letter > div { min-width: 0; }
       }
       @media (max-width: 520px) {
@@ -544,11 +520,6 @@
         <small>© 2026 Gooey.AI · Recognised as a Digital Public Good in the Open Software category.</small>
       </div>
     </footer>
-    <dialog class="image-viewer" aria-label="Full image view" aria-describedby="image-viewer-caption">
-      <button class="btn image-viewer-close" type="button" autofocus>Close ✕</button>
-      <img alt="" />
-      <p id="image-viewer-caption"></p>
-    </dialog>
     <script>
       (function () {
         var header = document.getElementById("siteHeader");
@@ -561,93 +532,6 @@
         };
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
-      })();
-
-      (function () {
-        var carousel = document.querySelector(".impact-carousel");
-        if (!carousel) return;
-        var slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
-        var dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
-        var caption = carousel.querySelector(".carousel-caption");
-        var grid = document.querySelector(".impact-grid");
-        var impacts = grid ? Array.from(grid.querySelectorAll(".impact")) : [];
-        var index = 0;
-        var show = function (next) {
-          slides[index].classList.remove("active");
-          if (impacts[index]) impacts[index].classList.remove("active");
-          dots[index].classList.remove("active");
-          dots[index].setAttribute("aria-pressed", "false");
-          var oldVideo = slides[index].querySelector("video");
-          if (oldVideo) oldVideo.pause();
-          index = (next + slides.length) % slides.length;
-          slides[index].classList.add("active");
-          dots[index].classList.add("active");
-          dots[index].setAttribute("aria-pressed", "true");
-          if (impacts[index]) impacts[index].classList.add("active");
-          caption.textContent = slides[index].dataset.caption;
-          var video = slides[index].querySelector("video");
-          if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-            video.play().catch(function () {});
-        };
-        carousel.querySelector(".prev").addEventListener("click", function () { show(index - 1); });
-        carousel.querySelector(".next").addEventListener("click", function () { show(index + 1); });
-        dots.forEach(function (dot, i) { dot.addEventListener("click", function () { show(i); }); });
-
-        // Tablet and phone: the columns stack, so move the carousel to where the
-        // case studies were and show the active slide's case study under its
-        // controls (below them, so the arrows don't move when the text length changes).
-        if (grid && impacts.length === slides.length) {
-          impacts[0].classList.add("active");
-          var carouselHome = carousel.parentNode;
-          var gridHome = grid.parentNode;
-          var stacked = matchMedia("(max-width: 991.98px)");
-          var place = function () {
-            if (stacked.matches) {
-              gridHome.insertBefore(carousel, grid);
-              carousel.appendChild(grid);
-              grid.setAttribute("aria-live", "polite");
-            } else {
-              gridHome.appendChild(grid);
-              carouselHome.appendChild(carousel);
-              grid.removeAttribute("aria-live");
-            }
-          };
-          place();
-          stacked.addEventListener("change", place);
-        }
-
-        // Swipe between slides on touch screens.
-        var viewport = carousel.querySelector(".carousel-viewport");
-        var startX = null, startY = 0;
-        viewport.addEventListener("touchstart", function (event) {
-          if (event.touches.length !== 1) { startX = null; return; }
-          startX = event.touches[0].clientX;
-          startY = event.touches[0].clientY;
-        }, { passive: true });
-        viewport.addEventListener("touchend", function (event) {
-          if (startX === null) return;
-          var dx = event.changedTouches[0].clientX - startX;
-          var dy = event.changedTouches[0].clientY - startY;
-          startX = null;
-          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
-        }, { passive: true });
-        var viewer = document.querySelector(".image-viewer");
-        var fullImage = viewer.querySelector("img");
-        var fullCaption = viewer.querySelector("p");
-        carousel.querySelectorAll(".carousel-image-open").forEach(function (button) {
-          button.addEventListener("click", function () {
-            var image = button.parentNode.querySelector("img");
-            fullImage.src = image.currentSrc || image.src;
-            fullImage.alt = image.alt;
-            fullCaption.textContent = button.closest(".carousel-slide").dataset.caption;
-            viewer.showModal();
-          });
-        });
-        viewer.querySelector("button").addEventListener("click", function () { viewer.close(); });
-        viewer.addEventListener("click", function (event) {
-          var bounds = viewer.getBoundingClientRect();
-          if (event.target === viewer && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) viewer.close();
-        });
       })();
 
       // Phones: the case studies become one card at a time, with arrows, dots and swiping.
