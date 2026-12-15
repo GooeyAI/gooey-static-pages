@@ -1,6 +1,6 @@
-/* /models/<model>/ (the model overview), Figma "Language pages", frame "Model page", node 1312:3233.
+/* /models/<model>/ecocost/ (a model's EcoCost page), Figma "Language pages", frame "Model page", node 1312:3233.
    Loaded after language-page.css, which gives the tokens, fonts, header, crumbs and footer; everything here is
-   scoped to main.mo. Written by scripts/build_model_overview.py. */
+   scoped to main.mo. Written by scripts/build_model_ecocost.py. */
 
 .mo-page {
   --green: #00665c;
@@ -456,13 +456,12 @@
   line-height: 1.4;
   white-space: normal;
   transform: translateX(-50%);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s;
+  display: none;   /* not just transparent: a hidden tooltip near the edge would still widen the page */
 }
 .mo-tip:hover [role="tooltip"],
 .mo-tip:focus [role="tooltip"] {
-  opacity: 1;
+  display: block;
 }
 .mo-eco-tiles {
   display: grid;

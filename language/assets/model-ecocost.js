@@ -1,7 +1,7 @@
-// Interactions for the /models/<model>/ overview pages (HTML from scripts/build_model_overview.py): the EcoCost
+// Interactions for the /models/<model>/ecocost/ pages (HTML from scripts/build_model_ecocost.py): the EcoCost
 // section's conversation-turns slider (1 to 1M, log scale) and region picker rescale the three tiles and the formula.
-// Figures are per turn in window.MODEL_OVERVIEW and are formatted exactly as the build formats them.
-const O = window.MODEL_OVERVIEW;
+// Figures are per turn in window.MODEL_ECOCOST and are formatted exactly as the build formats them.
+const O = window.MODEL_ECOCOST;
 const UNITS = {
   carbon: [[1e-3, "mg"], [1, "g"], [1e3, "kg"], [1e6, "t"]],
   energy: [[1e-3, "mWh"], [1, "Wh"], [1e3, "kWh"], [1e6, "MWh"]],

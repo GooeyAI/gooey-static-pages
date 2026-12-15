@@ -51,7 +51,7 @@
     <loc>https://gooey.ai/lokalibrary/</loc>
   </url>
   <url>
-    <loc>https://gooey.ai/models/claude-sonnet-5/</loc>
+    <loc>https://gooey.ai/models/claude-sonnet-5/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -71,7 +71,7 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
-    <loc>https://gooey.ai/models/deepseek-v4/</loc>
+    <loc>https://gooey.ai/models/deepseek-v4/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -91,7 +91,7 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
-    <loc>https://gooey.ai/models/gemini-3-1-pro/</loc>
+    <loc>https://gooey.ai/models/gemini-3-1-pro/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -111,7 +111,7 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
-    <loc>https://gooey.ai/models/gemini-3-7-flash/</loc>
+    <loc>https://gooey.ai/models/gemini-3-7-flash/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -127,7 +127,7 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
-    <loc>https://gooey.ai/models/gpt-5-6-sol/</loc>
+    <loc>https://gooey.ai/models/gpt-5-6-sol/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
@@ -147,7 +147,7 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
-    <loc>https://gooey.ai/models/kimi-k3/</loc>
+    <loc>https://gooey.ai/models/kimi-k3/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>

@@ -628,8 +628,8 @@ def render_model(model: str, lslug: str) -> str:
         s = slug_by_name.get(name)
         link = f"{mslug}/{s}/" if s and model in langs[s]["best"] else None
         items.append(b.language_pill(name, link, cfg_langs, ASSET))
-    if meta.get("ecocost"):   # the model's overview page (scripts/build_model_overview.py)
-        items.append(f'<li class="lang-all"><a href="{mslug}/">{esc(model)} overview</a></li>')
+    if meta.get("ecocost"):   # the model's EcoCost page (scripts/build_model_ecocost.py)
+        items.append(f'<li class="lang-all"><a href="{mslug}/ecocost/">{esc(model)} EcoCost</a></li>')
     items.append(f'<li class="lang-all">{cfg_langs["all"]}</li>')
     other_languages = f'<ul class="language-list" aria-label="{esc(model)} in other languages">{"".join(items)}</ul>'
 
@@ -690,9 +690,9 @@ def render_model(model: str, lslug: str) -> str:
 
 
 def pages() -> dict[pathlib.Path, str]:
-    """Every /models/ page: each model's overview (scripts/build_model_overview.py) and its page per language."""
-    import build_model_overview  # imported here: it imports this module
-    out = dict(build_model_overview.pages())
+    """Every /models/ page: each model's EcoCost page (scripts/build_model_ecocost.py) and its page per language."""
+    import build_model_ecocost  # imported here: it imports this module
+    out = dict(build_model_ecocost.pages())
     for model, lslug in model_slugs():
         out[ROOT / "models" / MODELS[model]["slug"] / lslug / "index.html"] = render_model(model, lslug)
     return out

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the /models/<model>/ overview pages ("Claude Sonnet 5: EcoCost, language scores and where it runs").
+"""Build the /models/<model>/ecocost/ pages ("Claude Sonnet 5 EcoCost: carbon, energy and water per turn").
 
 Called by scripts/build_language_pages.py through build_model_pages.pages() (run that one; it builds every generated
 page). The layout follows the Figma frame "Model page" (file "Language pages", node 1312:3233). One page is written for
-every model in language/_src/models.json that has EcoCost data, at models/<model-slug>/index.html, the parent of the
-existing models/<model-slug>/<language-slug>/ pages.
+every model in language/_src/models.json that has EcoCost data, at models/<model-slug>/ecocost/index.html, beside the
+model's models/<model-slug>/<language-slug>/ pages.
 
 Inputs:
 
@@ -18,8 +18,8 @@ Inputs:
                                                       (USD per 1M tokens), "url"}
     language/_src/models-ecocost.json  EcoCost per place, the inputs behind it and their sources; written by
                                        scripts/fetch_model_ecocost.py (needs the ecocost package; the build does not)
-    language/_src/model-overview.tmpl  the page skeleton
-    language/assets/model-overview.{css,js}   layout and the EcoCost slider / region picker
+    language/_src/model-ecocost.tmpl  the page skeleton
+    language/assets/model-ecocost.{css,js}   layout and the EcoCost slider / region picker
     language/assets/models/            the leaf, drop and bolt pictures and the Run Cost dialog screenshot
 
 A section without data is left out or says so: no "aa" means no Intelligence, Speed or Price tiles; a model with no
@@ -89,7 +89,7 @@ def eco() -> dict:
 
 
 # ---------------------------------------------------------------------------------------------------------
-# formatting (language/assets/model-overview.js formats the same way when the slider moves)
+# formatting (language/assets/model-ecocost.js formats the same way when the slider moves)
 
 UNITS = {"carbon": [(1e-3, "mg"), (1, "g"), (1e3, "kg"), (1e6, "t")],
          "energy": [(1e-3, "mWh"), (1, "Wh"), (1e3, "kWh"), (1e6, "MWh")],
@@ -194,7 +194,7 @@ def reason_text(place: dict, proxy: bool) -> str:
     return f"{head}, mainly because {REASONS[reasons[0]]}."
 
 
-def render_overview(model: str, data: dict, method: str, turn: dict) -> str:
+def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
     meta = mp.MODELS[model]
     mslug = meta["slug"]
     places = data["places"]
@@ -379,7 +379,7 @@ def render_overview(model: str, data: dict, method: str, turn: dict) -> str:
                 <h2 id="lang-title">Language ability</h2>
                 <p>Tested in {n} language{'s' * (n != 1)} of the Gooey Language Index. Each score is how well its best chain’s answers to spoken questions match an expert’s, out of 100.</p>
               </div>
-              <a class="mo-btn secondary" href="{LEADERBOARD}" data-cta="model-overview-leaderboard">See the language leaderboard →</a>
+              <a class="mo-btn secondary" href="{LEADERBOARD}" data-cta="model-ecocost-leaderboard">See the language leaderboard →</a>
             </div>
             <ul class="mo-lang-list">
 {rows}
@@ -390,7 +390,7 @@ def render_overview(model: str, data: dict, method: str, turn: dict) -> str:
                 <h2 id="lang-title">Language ability</h2>
                 <p>Not tested yet. {esc(model)} joins the Gooey Language Index in a coming round. Results will show here for every language, not just one.</p>
               </div>
-              <a class="mo-btn secondary" href="{LEADERBOARD}" data-cta="model-overview-leaderboard">See the language leaderboard →</a>
+              <a class="mo-btn secondary" href="{LEADERBOARD}" data-cta="model-ecocost-leaderboard">See the language leaderboard →</a>
             </div>"""
 
     # ---- footer: this model in each language
@@ -418,14 +418,14 @@ def render_overview(model: str, data: dict, method: str, turn: dict) -> str:
                      "data and a WhatsApp number. Free to start."),
         "api": API, "other_languages": other, "method": esc(method),
     }
-    body = mp.fill((SRC / "model-overview.tmpl").read_text(), slots)
+    body = mp.fill((SRC / "model-ecocost.tmpl").read_text(), slots)
 
     # ---- SEO
-    path = f"models/{mslug}"
-    title = seo.fit(f"{model}: EcoCost, Language Scores & Where It Runs{seo.BRAND}",
-                    f"{model}: EcoCost and Language Scores{seo.BRAND}",
-                    f"{model}: EcoCost and Where It Runs{seo.BRAND}", f"{model} EcoCost{seo.BRAND}",
-                    hi=seo.TITLE_MAX, what=f"{model} overview title")
+    path = f"models/{mslug}/ecocost"
+    title = seo.fit(f"{model} EcoCost: Carbon, Energy and Water Per Turn{seo.BRAND}",
+                    f"{model} EcoCost: Carbon, Energy and Water{seo.BRAND}",
+                    f"{model} EcoCost and Where It Runs{seo.BRAND}", f"{model} EcoCost{seo.BRAND}",
+                    hi=seo.TITLE_MAX, what=f"{model} EcoCost title")
     c_text = span(min(carbon), max(carbon), "carbon", " to ")
     where = "depending on where it runs" if many else in_region(places[0]["region_label"])
     langs_bit = f", and its scores in {len(results)} languages" if results else ""
@@ -434,7 +434,7 @@ def render_overview(model: str, data: dict, method: str, turn: dict) -> str:
         f"{model} by {meta['maker']}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns{langs_bit}.",
         f"{model} by {meta['maker']}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns, with sources.",
         f"The EcoCost of {model} by {meta['maker']}: {c_text} CO₂e per 1,000 conversation turns, how it is estimated and where it runs.",
-        lo=seo.DESC_MIN, hi=seo.DESC_MAX, what=f"{model} overview description")
+        lo=seo.DESC_MIN, hi=seo.DESC_MAX, what=f"{model} EcoCost description")
     card = {"eyebrow": f"EcoCost · {meta['maker']}", "title": model, "date": f"Method {method}",
             "stats": [["CO₂e", *amount_pair(min(carbon), max(carbon), "carbon"), "per 1,000 turns"],
                       ["Energy", *amount(energy[0] if same_energy else max(energy), "energy"), "per 1,000 turns"],
@@ -443,7 +443,7 @@ def render_overview(model: str, data: dict, method: str, turn: dict) -> str:
     image = seo.og_image(path, card, f"{model}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns.")
     graph = [seo.ORG, seo.webpage(path, title, description, image, eco_date(), about={"@type": "SoftwareApplication",
              "name": model, "applicationCategory": "Large language model", "author": {"@type": "Organization", "name": meta["maker"]}}),
-             seo.breadcrumbs(path, [("Home", seo.SITE), (model, None)])]
+             seo.breadcrumbs(path, [("Home", seo.SITE), (f"{model} EcoCost", None)])]
     tags = seo.head(path=path, title=title, description=description, og_title=f"{model}: EcoCost and where it runs",
                     image=image, graph=graph)
     head = HEAD.format(seo=tags, header_css=b.HEADER_CSS)
@@ -473,13 +473,13 @@ def eco_date() -> str | None:
 
 
 HEAD = mp.HEAD.replace('    <link rel="stylesheet" href="../language/assets/language-model.css" />\n',
-                       '    <link rel="stylesheet" href="../language/assets/model-overview.css" />\n').replace("<body>", '<body class="mo-page">')
+                       '    <link rel="stylesheet" href="../language/assets/model-ecocost.css" />\n').replace("<body>", '<body class="mo-page">')
 
 TAIL = """
     <script>
-      window.MODEL_OVERVIEW = {config};
+      window.MODEL_ECOCOST = {config};
     </script>
-    <script src="../language/assets/model-overview.js"></script>
+    <script src="../language/assets/model-ecocost.js"></script>
     <script src="../language/assets/language-links.js"></script>
   </body>
 </html>
@@ -493,5 +493,5 @@ def pages() -> dict[pathlib.Path, str]:
         d = data["models"].get(model)
         if not meta.get("ecocost") or not d:
             continue
-        out[ROOT / "models" / meta["slug"] / "index.html"] = render_overview(model, d, data["method_version"], data["turn"])
+        out[ROOT / "models" / meta["slug"] / "ecocost" / "index.html"] = render_ecocost_page(model, d, data["method_version"], data["turn"])
     return out
