@@ -263,7 +263,7 @@
       .impact a { justify-self: start; min-height: var(--space-6); margin-top: var(--space-1); font-size: var(--text-body); font-weight: 600; }
       .case-study-table { margin-top: var(--space-6); border-top: 1px solid var(--line-soft); }
       .case-study-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: var(--space-6); padding: var(--space-6) 0; border-bottom: 1px solid var(--line-soft); }
-      .case-study-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .case-study-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
       .case-study-media { margin: 0; }
       .case-study-media > a { display: block; }
       .case-study-media img { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-small); background: var(--bg-panel); object-fit: cover; }
@@ -287,7 +287,7 @@
       .bottom-cta:hover { background: var(--bg-page); border-color: var(--line-strong); }
       .bottom-cta.primary { border-color: var(--action-primary); }
       .bottom-cta.primary:hover { background: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)) var(--action-primary); border-color: transparent; }
-      .btn-github .fa-github { display: none; }
+      .btn-github .github-mark { display: none; }
       .principle-icon { display: none; }
       .case-study-controls { display: none; }
       .site-footer { padding: var(--space-6) 0; background: var(--bg-panel); border-top: 1px solid var(--line-soft); }
@@ -313,16 +313,19 @@
         /* Hero: no eyebrow, a two-line title, and the three CTAs on one row as GAIDS small Buttons
            (the same as the closing CTAs), with GitHub as an icon-secondary Button. */
         .hero .eyebrow { display: none; }
-        /* About 34px at 375 wide, scaling with the column so the title stays on two lines down to 320. */
-        h1 { font-size: min(2.1875rem, calc((100vw - 2 * var(--pad-x)) / 9.8)); }
-        .actions { flex-wrap: nowrap; gap: var(--space-2); }
+        /* At the default text size the vw term sets it (about 33.6px at 375) and the title stays on two
+           lines from 320 up. The 1.75rem floor follows the reader's text-size setting, so with larger text
+           the title grows with the body and wraps to a third line instead of staying fixed. */
+        h1 { font-size: clamp(1.75rem, 0.25rem + 7.9vw, 2.1875rem); }
+        /* One row from 320 up; on narrower screens or with larger text the last button wraps. */
+        .actions { gap: var(--space-2); }
         .actions .btn { height: var(--control-height-small); min-height: 0; padding: 0 var(--space-2); gap: var(--space-1); border-color: var(--line-default); border-radius: var(--radius-tiny); font-size: var(--text-meta); font-weight: 500; white-space: nowrap; }
         .actions .btn strong { font-weight: inherit; }
         .actions .btn:hover { background: var(--bg-page); border-color: var(--line-strong); }
         .actions .btn.primary { border-color: var(--action-primary); }
         .actions .btn.primary:hover { background: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)) var(--action-primary); border-color: transparent; }
         .actions .btn-github { flex: none; width: var(--control-height-small); padding: 0; }
-        .btn-github .fa-github { display: block; font-size: var(--text-meta); }
+        .btn-github .github-mark { display: block; }
         .btn-github .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         /* Founder letter: Sean centred, collage left out. */
         .founder-media { align-items: center; text-align: center; }
@@ -332,6 +335,9 @@
            Each card is 42% wide, so the third one peeks in at the right. */
         .recognition, .principles { display: flex; gap: var(--space-3); margin: var(--space-6) calc(-1 * var(--pad-x)) 0; padding: 0 var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
         .recognition::-webkit-scrollbar, .principles::-webkit-scrollbar { display: none; }
+        /* The beliefs row has no links, so on phones it takes focus itself (set in the script) to be
+           scrolled with the arrow keys; the ring sits inside because the row runs to the screen edges. */
+        .principles:focus-visible { outline-offset: -2px; }
         .recognition > div, .principle { flex: 0 0 42%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); scroll-snap-align: start; }
         .principle-label { display: flex; align-items: baseline; gap: var(--space-2); }
         .principle-icon { display: block; width: var(--space-4); color: var(--text-secondary); font-size: var(--space-4); text-align: center; }
@@ -371,7 +377,7 @@
             <p class="hero-dek">Gooey.AI is proud to be certified as a <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">Digital Public Good</a> by the <a href="https://www.digitalpublicgoods.net/" target="_blank" rel="noopener">Digital Public Goods Alliance</a>. This recognition reflects our commitment to building AI that is accessible, adaptable, sovereign, inclusive and builds on the best work of all of us.</p>
             <div class="actions">
               <a class="btn" href="https://gooey.ai"><strong>Build with Gooey.AI</strong></a>
-              <a class="btn btn-github" href="https://github.com/GooeyAI" target="_blank" rel="noopener" title="Gooey.AI on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="btn-label">Gooey.AI on GitHub <span aria-hidden="true">↗</span></span></a>
+              <a class="btn btn-github" href="https://github.com/GooeyAI" target="_blank" rel="noopener" title="Gooey.AI on GitHub"><svg class="github-mark" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="btn-label">Gooey.AI on GitHub <span aria-hidden="true">↗</span></span></a>
               <a class="btn primary" href="https://gooey.ai/contact#book-demo"><strong>Talk with Us</strong></a>
             </div>
           </div>
@@ -654,23 +660,24 @@
         var index = 0;
         var controls = document.createElement("div");
         controls.className = "carousel-controls case-study-controls";
-        var button = function (className, label, icon) {
+        // Text arrows, not icon-font glyphs, so the controls still read if Font Awesome fails to load.
+        var button = function (className, label, glyph) {
           var el = document.createElement("button");
           el.type = "button";
           el.className = className;
           el.setAttribute("aria-label", label);
-          if (icon) el.innerHTML = '<i class="fa-regular ' + icon + '" aria-hidden="true"></i>';
+          if (glyph) el.innerHTML = '<span aria-hidden="true">' + glyph + "</span>";
           controls.appendChild(el);
           return el;
         };
-        var prev = button("carousel-arrow prev", "Previous case study", "fa-arrow-left");
+        var prev = button("carousel-arrow prev", "Previous case study", "←");
         var dots = rows.map(function (row, i) {
           var dot = button("carousel-dot", "Show case study " + (i + 1) + " of " + rows.length + ": " + row.querySelector("h3").textContent);
           dot.setAttribute("aria-pressed", "false");
           dot.addEventListener("click", function () { show(i); });
           return dot;
         });
-        var next = button("carousel-arrow next", "Next case study", "fa-arrow-right");
+        var next = button("carousel-arrow next", "Next case study", "→");
         var show = function (i) {
           rows[index].classList.remove("active");
           dots[index].classList.remove("active");
@@ -686,18 +693,28 @@
         table.classList.add("has-carousel");
         show(0);
 
+        // APG carousel roles, on phones only: the table is a named region described as a carousel,
+        // and each case study is a group described as a slide. Wider screens keep a plain list.
         var phone = matchMedia("(max-width: 520px)");
-        var announce = function () {
+        var setRoles = function () {
           if (phone.matches) {
+            table.setAttribute("role", "region");
             table.setAttribute("aria-roledescription", "carousel");
             table.setAttribute("aria-live", "polite");
+            rows.forEach(function (row, i) {
+              row.setAttribute("role", "group");
+              row.setAttribute("aria-roledescription", "slide");
+              row.setAttribute("aria-label", (i + 1) + " of " + rows.length);
+            });
           } else {
-            table.removeAttribute("aria-roledescription");
-            table.removeAttribute("aria-live");
+            ["role", "aria-roledescription", "aria-live"].forEach(function (name) { table.removeAttribute(name); });
+            rows.forEach(function (row) {
+              ["role", "aria-roledescription", "aria-label"].forEach(function (name) { row.removeAttribute(name); });
+            });
           }
         };
-        announce();
-        phone.addEventListener("change", announce);
+        setRoles();
+        phone.addEventListener("change", setRoles);
 
         var startX = null, startY = 0;
         table.addEventListener("touchstart", function (event) {
@@ -712,6 +729,25 @@
           startX = null;
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
         }, { passive: true });
+      })();
+
+      // Phones: the beliefs row scrolls sideways but holds no links, so it takes focus itself and
+      // keyboard and switch users can scroll it with the arrow keys. Wider screens show it whole.
+      (function () {
+        var row = document.querySelector(".principles");
+        if (!row) return;
+        var phone = matchMedia("(max-width: 520px)");
+        var setFocusable = function () {
+          if (phone.matches) {
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("role", "region");
+            row.setAttribute("aria-label", "What we believe");
+          } else {
+            ["tabindex", "role", "aria-label"].forEach(function (name) { row.removeAttribute(name); });
+          }
+        };
+        setFocusable();
+        phone.addEventListener("change", setFocusable);
       })();
     </script>
   </body>
