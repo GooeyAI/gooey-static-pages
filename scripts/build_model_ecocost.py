@@ -50,8 +50,6 @@ LED_W = 10
 # Cross-language leaderboard: the /language/ index once it exists, the evaluation page until then.
 LEADERBOARD = "../language/" if (ROOT / "language" / "_src" / "index.tmpl").exists() else "../language-evaluation/"
 
-COMPARE = ('<svg width="16" height="16" viewBox="0 0 16 16.0016" fill="currentColor" aria-hidden="true">'   # Figma "Button · Compare" leading icon (node I1312:3253;164:50)
-           '<path d="M5.97031 0.220312C6.26406 -0.0734375 6.73906 -0.0734375 7.02969 0.220312L8.77969 1.97031C9.07344 2.26406 9.07344 2.73906 8.77969 3.02969L7.02969 4.77969C6.73594 5.07344 6.26094 5.07344 5.97031 4.77969C5.67969 4.48594 5.67656 4.01094 5.97031 3.72031L6.43906 3.25156H4.99844C4.30781 3.25156 3.74844 3.81094 3.74844 4.50156V11.1172C4.76406 11.4359 5.49844 12.3828 5.49844 13.5016C5.49844 14.8828 4.37969 16.0016 2.99844 16.0016C1.61719 16.0016 0.498437 14.8828 0.498437 13.5016C0.498437 12.3828 1.23281 11.4359 2.24844 11.1172L2.25156 4.50156C2.25156 2.98281 3.48281 1.75156 5.00156 1.75156H6.44219L5.97344 1.28281C5.67969 0.989062 5.67969 0.514063 5.97344 0.223437L5.97031 0.220312ZM12.0016 2.50156C12.0016 2.76678 12.1069 3.02113 12.2945 3.20867C12.482 3.39621 12.7363 3.50156 13.0016 3.50156C13.2668 3.50156 13.5211 3.39621 13.7087 3.20867C13.8962 3.02113 14.0016 2.76678 14.0016 2.50156C14.0016 2.23635 13.8962 1.98199 13.7087 1.79446C13.5211 1.60692 13.2668 1.50156 13.0016 1.50156C12.7363 1.50156 12.482 1.60692 12.2945 1.79446C12.1069 1.98199 12.0016 2.23635 12.0016 2.50156ZM12.2516 4.88594C11.2359 4.56719 10.5016 3.62031 10.5016 2.50156C10.5016 1.12031 11.6203 0.00156249 13.0016 0.00156249C14.3828 0.00156249 15.5016 1.12031 15.5016 2.50156C15.5016 3.62031 14.7672 4.56719 13.7516 4.88594V11.5016C13.7516 13.0203 12.5203 14.2516 11.0016 14.2516H9.56094L10.0297 14.7203C10.3234 15.0141 10.3234 15.4891 10.0297 15.7797C9.73594 16.0703 9.26094 16.0734 8.97031 15.7797L7.22031 14.0297C6.92656 13.7359 6.92656 13.2609 7.22031 12.9703L8.97031 11.2203C9.26406 10.9266 9.73906 10.9266 10.0297 11.2203C10.3203 11.5141 10.3234 11.9891 10.0297 12.2797L9.56094 12.7484H11.0016C11.6922 12.7484 12.2516 12.1891 12.2516 11.4984V4.88281V4.88594ZM2.00156 13.5016C2.00156 13.7668 2.10692 14.0211 2.29446 14.2087C2.48199 14.3962 2.73635 14.5016 3.00156 14.5016C3.26678 14.5016 3.52113 14.3962 3.70867 14.2087C3.89621 14.0211 4.00156 13.7668 4.00156 13.5016C4.00156 13.2363 3.89621 12.982 3.70867 12.7945C3.52113 12.6069 3.26678 12.5016 3.00156 12.5016C2.73635 12.5016 2.48199 12.6069 2.29446 12.7945C2.10692 12.982 2.00156 13.2363 2.00156 13.5016Z"/></svg>')
 TILE_ICONS = {
     "brain": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5a2 2 0 0 0-2 2v.2A2.2 2.2 0 0 0 2.5 7a2.2 2.2 0 0 0 .8 1.7A2.2 2.2 0 0 0 4.5 12 2 2 0 0 0 8 13V3.6A2 2 0 0 0 6 2.5zM10 2.5a2 2 0 0 1 2 2v.2A2.2 2.2 0 0 1 13.5 7a2.2 2.2 0 0 1-.8 1.7A2.2 2.2 0 0 1 11.5 12 2 2 0 0 1 8 13"/></svg>',
     "stopwatch": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="5.25"/><path d="M8 9V6.5M6.5 1.75h3M12 4.5l1-1"/></svg>',
@@ -241,12 +239,13 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
     meta_line = "<span>·</span>".join(meta_bits)
     kind = "open-weights model" if open_w else "proprietary model"
     an = "An" if kind[0] in "aeiou" else "A"
+    define = "EcoCost is Gooey.AI’s estimate of the carbon, energy and water an AI model uses. "
     if many:
-        lead = (f"{an} {kind} from {esc(meta['maker'])}. 1,000 conversation turns use about {esc(e_text)} and emit "
-                f"{esc(span(min(carbon), max(carbon), 'carbon', ' to '))} of CO₂e, depending on where it runs.")
+        lead = (f"{define}{esc(model)} is {an.lower()} {kind} from {esc(meta['maker'])}: 1,000 conversation turns use about "
+                f"{esc(e_text)} and emit {esc(span(min(carbon), max(carbon), 'carbon', ' to '))} of CO₂e, depending on where it runs.")
     else:
-        lead = (f"{an} {kind} from {esc(meta['maker'])}. 1,000 conversation turns use about {esc(e_text)} and emit about "
-                f"{esc(amt(carbon[0], 'carbon'))} of CO₂e when it runs {esc(in_region(places[0]['region_label']))}.")
+        lead = (f"{define}{esc(model)} is {an.lower()} {kind} from {esc(meta['maker'])}: 1,000 conversation turns use about "
+                f"{esc(e_text)} and emit about {esc(amt(carbon[0], 'carbon'))} of CO₂e when it runs {esc(in_region(places[0]['region_label']))}.")
 
     # ---- languages this model was tested in (best chain per language, as on the language pages)
     langs = mp.languages()
@@ -329,7 +328,7 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
         who = p["provider_label"] if p["provider_named"] else "Provider not named; US grid assumed"
         build = (f'<a class="mo-btn secondary wide" href="{esc(rin["build_url"])}">Build here</a>' if rin.get("build_url") else "")
         cards.append(f"""            <article class="mo-place">
-              <h3>{flag(p)}<span>{esc(p['label'])}</span>{lowest}</h3>
+              <div class="mo-place-head"><h3>{flag(p)}<span>{esc(p['label'])}</span></h3>{lowest}</div>
               {price}<p class="mo-place-co2">{ICONS['leaf']}<b>{esc(amt(p['carbon_g']['value'] * per, 'carbon'))} CO₂e per 1,000 turns</b><span class="mo-tip" tabindex="0" aria-label="Likely {esc(span(p['carbon_g']['min'] * per, p['carbon_g']['max'] * per, 'carbon', ' to '))}">{ICONS['info']}<span role="tooltip">Likely {esc(span(p['carbon_g']['min'] * per, p['carbon_g']['max'] * per, 'carbon', ' to '))}</span></span></p>
               {mix_bar(p['grid']['mix'])}
               <p class="mo-place-sub">{ci['value']:.0f} g CO₂e per kWh ({ci['min']:.0f}–{ci['max']:.0f}) · {led_by(p['grid']['mix'])}</p>
@@ -390,7 +389,7 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
         n = len(results)
         ability = f"""            <div class="mo-ability-head">
               <div>
-                <h2 id="lang-title">Language ability</h2>
+                <h2 id="lang-title">{esc(model)} language scores</h2>
                 <p>Tested in {n} language{'s' * (n != 1)} of the Gooey Language Index. Each score is how well its best chain’s answers to spoken questions match an expert’s, out of 100.</p>
               </div>
               <a class="mo-btn secondary" href="{LEADERBOARD}" data-cta="model-ecocost-leaderboard">See the language leaderboard →</a>
@@ -401,7 +400,7 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
     else:
         ability = f"""            <div class="mo-ability-head">
               <div>
-                <h2 id="lang-title">Language ability</h2>
+                <h2 id="lang-title">{esc(model)} language scores</h2>
                 <p>Not tested yet. {esc(model)} joins the Gooey Language Index in a coming round. Results will show here for every language, not just one.</p>
               </div>
               <a class="mo-btn secondary" href="{LEADERBOARD}" data-cta="model-ecocost-leaderboard">See the language leaderboard →</a>
@@ -416,13 +415,50 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
     other = f'<ul class="language-list" aria-label="{esc(model)} in other languages">{"".join(items)}</ul>'
 
     best_lang = results[0]["lang"] if results else None
-    subtitle_bits = ["EcoCost"] + (["intelligence", "speed"] if aa.get("intelligence") is not None else []) + (
-        ["language scores"] if results else []) + ["where it runs"]
-    subtitle = esc(subtitle_bits[0] + ", " + and_join(subtitle_bits[1:]) if len(subtitle_bits) > 1 else subtitle_bits[0])
+    subtitle = "Carbon footprint, energy and water use"
+
+    # ---- the other models' EcoCost pages (links between the six pages)
+    others = [(m, mm["slug"]) for m, mm in mp.MODELS.items() if m != model and mm.get("ecocost") and eco()["models"].get(m)]
+    other_models = "".join(f'<a href="{s}/ecocost/">{esc(m)}</a>' for m, s in others)
+
+    # ---- FAQ, answered from this page's own figures (FAQPage structured data is read back from it by seo.faq)
+    turn_def = f"one turn is {turn['input']:,} input and {turn['output']} output tokens"
+    c_range = span(min(carbon), max(carbon), "carbon", " to ")
+    w_range = span(min(water), max(water), "water", " to ")
+    faq = [
+        (f"How much energy does {model} use?",
+         f"About {e_text} of electricity per 1,000 conversation turns ({turn_def}), measured at the data centre’s meter"
+         f"{' and the same in every region' if many and same_energy else ''}. That is about {led} of a {LED_W} W LED bulb."),
+        (f"What is the carbon footprint of {model}?",
+         (f"About {c_range} CO₂e per 1,000 conversation turns, depending on where it runs: "
+          f"{amt(p0['carbon_g']['value'] * per, 'carbon')} {in_region(p0['region_label'])} and "
+          f"{amt(p1['carbon_g']['value'] * per, 'carbon')} {in_region(p1['region_label'])}."
+          if many else
+          f"About {amt(carbon[0], 'carbon')} CO₂e per 1,000 conversation turns when it runs {in_region(places[0]['region_label'])}, "
+          f"likely between {span(places[0]['carbon_g']['min'] * per, places[0]['carbon_g']['max'] * per, 'carbon', ' and ')}.")),
+        (f"How much water does {model} use?",
+         f"About {w_range} per 1,000 conversation turns. That counts water for cooling the data centre and water used by the "
+         f"power plants that supply it{', most of it at the power plants' if water_main == 'power plants' else ', most of it for cooling'}."),
+    ]
+    if many and same_energy:
+        lo_in, hi_in = in_region(p0["region_label"]), in_region(p1["region_label"])
+        faq.append((f"Why is {model}’s carbon footprint lower {lo_in}?",
+                    f"It uses the same energy everywhere; the grid is what changes. The grid {lo_in} emits about "
+                    f"{p0['grid']['ci']['value']:.0f} g CO₂e per kWh, {led_by(p0['grid']['mix'])}, against "
+                    f"{p1['grid']['ci']['value']:.0f} g {hi_in}, {led_by(p1['grid']['mix'])}."))
+    faq += [
+        ("How is EcoCost calculated?",
+         "Tokens are turned into GPU time on an H100, then into electricity with the GPU’s power, serving overhead and the "
+         "data centre’s PUE. Electricity times the local grid’s carbon intensity gives CO₂e, and its water use gives water. "
+         f"The method (version {method}) is open source."),
+        (f"How confident is this estimate for {model}?", reason_text(p1, proxy)),
+    ]
+    faq_items = "\n".join(f"            <details{' open' if i < 2 else ''}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+                          for i, (q, a) in enumerate(faq))
     slots = {
         "header": b.HEADER_HTML.format(title=model).rstrip("\n"),
         "model": esc(model), "maker": esc(meta["maker"]), "hero_card": hero_card, "meta_line": meta_line,
-        "subtitle": subtitle, "lead": lead, "agent": agent, "compare": LEADERBOARD, "icon_compare": COMPARE,
+        "subtitle": subtitle, "lead": lead, "agent": agent,
         "tiles": tiles_html, "eco_pick": eco_pick, "turn_text": esc(turn_text), "icon_info": ICONS["info"],
         "region_control": region_control, "eco_tiles": eco_tiles, "formula": formula, "confidence": confidence,
         "places": "\n".join(cards), "legend": legend, "places_note": esc(places_note),
@@ -430,24 +466,22 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
         "provenance": esc(provenance), "ability": ability,
         "cta_text": (f"Start from {esc(model)}{f' (it scores highest in {esc(best_lang)})' if best_lang else ''}, then add your own tools, "
                      "data and a WhatsApp number. Free to start."),
-        "api": API, "other_languages": other, "method": esc(method),
+        "api": API, "other_languages": other, "method": esc(method), "other_models": other_models, "faq_items": faq_items,
     }
     body = mp.fill((SRC / "model-ecocost.tmpl").read_text(), slots)
 
     # ---- SEO
     path = f"models/{mslug}/ecocost"
-    title = seo.fit(f"{model} EcoCost: Carbon, Energy and Water Per Turn{seo.BRAND}",
-                    f"{model} EcoCost: Carbon, Energy and Water{seo.BRAND}",
-                    f"{model} EcoCost and Where It Runs{seo.BRAND}", f"{model} EcoCost{seo.BRAND}",
+    title = seo.fit(f"{model} Carbon Footprint and Energy Use{seo.BRAND}", f"{model} Carbon Footprint{seo.BRAND}",
                     hi=seo.TITLE_MAX, what=f"{model} EcoCost title")
-    c_text = span(min(carbon), max(carbon), "carbon", " to ")
-    where = "depending on where it runs" if many else in_region(places[0]["region_label"])
-    langs_bit = f", and its scores in {len(results)} languages" if results else ""
+    c_text = span(min(carbon), max(carbon), "carbon", "–") if many else amt(carbon[0], "carbon")
+    where = "by region" if many else in_region(places[0]["region_label"])
     description = seo.fit(
-        f"{model} by {meta['maker']}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns {where}{langs_bit}.",
-        f"{model} by {meta['maker']}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns{langs_bit}.",
-        f"{model} by {meta['maker']}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns, with sources.",
-        f"The EcoCost of {model} by {meta['maker']}: {c_text} CO₂e per 1,000 conversation turns, how it is estimated and where it runs.",
+        f"How much energy, water and CO₂e {model} uses: about {e_text} and {c_text} CO₂e per 1,000 conversation turns, {where}, with sources.",
+        f"How much energy, water and CO₂e {model} uses: about {e_text} and {c_text} CO₂e per 1,000 conversation turns, {where}.",
+        f"{model} energy use: about {e_text} and {c_text} CO₂e per 1,000 conversation turns, {where}.",
+        f"How much energy, water and carbon {model} by {meta['maker']} uses: about {e_text} and {c_text} CO₂e per 1,000 "
+        f"conversation turns, {where}, with every source.",
         lo=seo.DESC_MIN, hi=seo.DESC_MAX, what=f"{model} EcoCost description")
     card = {"eyebrow": f"EcoCost · {meta['maker']}", "title": model, "date": f"Method {method}",
             "stats": [["CO₂e", *amount_pair(min(carbon), max(carbon), "carbon"), "per 1,000 turns"],
@@ -457,8 +491,8 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
     image = seo.og_image(path, card, f"{model}: about {c_text} CO₂e and {e_text} per 1,000 conversation turns.")
     graph = [seo.ORG, seo.webpage(path, title, description, image, eco_date(), about={"@type": "SoftwareApplication",
              "name": model, "applicationCategory": "Large language model", "author": {"@type": "Organization", "name": meta["maker"]}}),
-             seo.breadcrumbs(path, [("Home", seo.SITE), (f"{model} EcoCost", None)])]
-    tags = seo.head(path=path, title=title, description=description, og_title=f"{model}: EcoCost and where it runs",
+             seo.breadcrumbs(path, [("Home", seo.SITE), ("EcoCost", seo.url("ecocost")), (model, None)])] + seo.faq(path, body)
+    tags = seo.head(path=path, title=title, description=description, og_title=f"{model} carbon footprint and energy use",
                     image=image, graph=graph)
     head = HEAD.format(seo=tags, header_css=b.HEADER_CSS)
     config = {"turn": turn, "places": [{"label": p["label"], "carbon": p["carbon_g"], "energy": p["energy_wh"],

@@ -151,6 +151,14 @@
   flex-direction: column;
   gap: 32px;
 }
+.mo-hero .crumbs a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.mo-hero .crumbs a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
 .mo-hero .crumbs {
   margin: 0 0 -8px;   /* 24px to the hero row, as in Figma; the container's gap is 32px */
 }
@@ -576,6 +584,12 @@
   width: 16px;
   height: 16px;
 }
+.mo-place-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 .mo-chip {
   padding: 2px 8px;
   border-radius: 6px;
@@ -860,6 +874,33 @@
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
+}
+
+/* links to the other models' EcoCost pages */
+.mo-others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.mo-others a {
+  padding: 6px 12px;
+  border: 1px solid var(--line-default);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+.mo-others a:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-surface);
+}
+
+/* FAQ: the language pages' .faq-list rows, at this page's width */
+.mo-faq {
+  max-width: 760px;
 }
 
 /* ---------- language ability ---------- */
