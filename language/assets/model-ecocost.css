@@ -952,6 +952,7 @@
   .mo-hero-row,
   .mo-gooey {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;   /* the wide layout's 1fr / auto / 1fr rows would leave an empty row as tall as the screenshot */
     gap: 32px;
   }
   .mo-hero-copy {
