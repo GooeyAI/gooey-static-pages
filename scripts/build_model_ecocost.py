@@ -257,9 +257,14 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
             continue
         rank = mp.competition_rank([x["acc"] for x in L["ranked"]], c["acc"], False)
         results.append({"slug": slug, "lang": L["lang"], "score": c["score"], "rank": rank, "n": len(L["ranked"]),
-                        "time": c["time"], "chain": b.chain_label(c), "updated": L["updated"]})
+                        "time": c["time"], "chain": b.chain_label(c), "best": c, "updated": L["updated"]})
     results.sort(key=lambda r: (-r["score"], r["lang"]))
-    agent = f"../language/{results[0]['slug']}/ai-agent/" if results else LEADERBOARD
+    # "Build an agent with this": gooey.ai/new/ asked for a WhatsApp bot on this model's best chain in its best
+    # language, as the language pages' Build buttons do, e.g. "Build Kikuyu WhatsApp bot with Gemini and Kikuyu Whisper v2"
+    if results:
+        agent = b.new_url(results[0]["lang"], results[0]["best"])
+    else:
+        agent = "https://gooey.ai/new/?text=" + b.quote_plus(f"Build WhatsApp bot with {b.SHORT_MODEL.get(model, model)}")
 
     # ---- tiles: Intelligence, Speed, Price (Artificial Analysis, only when models.json has them), Made in
     aa = meta.get("aa") or {}
