@@ -279,9 +279,11 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
         cells = "\n".join(f'            <div class="mo-tile"><span>{TILE_ICONS[i]}{n}</span><b>{v}</b><small>{s}</small></div>'
                           for i, n, v, s in tiles)
         tiles_html = f'          <div class="mo-tiles" style="--n:{len(tiles)}">\n{cells}\n          </div>'
-        if aa:
-            tiles_html += ('\n          <p class="mo-note">Intelligence, speed and price are from Artificial Analysis. '
-                           'EcoCost uses the sources in How we calculate EcoCost.</p>')
+        shown = [n.lower() for _, n, _, _ in tiles if n in ("Intelligence", "Speed", "Price")]
+        if shown:   # name only the figures this page shows
+            what = shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " and " + shown[-1]
+            tiles_html += (f'\n          <p class="mo-note">{what[0].upper() + what[1:]} {"is" if len(shown) == 1 else "are"} from '
+                           'Artificial Analysis. EcoCost uses the sources in How we calculate EcoCost.</p>')
 
     # ---- EcoCost section
     turn_text = f"{turn['input'] // 1000}k input and {turn['output']} output tokens"

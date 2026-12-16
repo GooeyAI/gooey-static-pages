@@ -2,7 +2,8 @@
   "DeepSeek V4": {
     "slug": "deepseek-v4", "maker": "DeepSeek", "kind": "Open-weight model", "open": true,
     "ecocost": "deepseek-v4-pro",
-    "made_in": {"country": "China", "place": "DeepSeek, Hangzhou"}
+    "made_in": {"country": "China", "place": "DeepSeek, Hangzhou"},
+    "aa": {"intelligence": 23, "speed": 95, "price_in": 1.32, "price_out": 3.96, "url": "https://artificialanalysis.ai/models/deepseek-v4-pro"}
   },
   "GPT-5.6 Sol": {
     "slug": "gpt-5-6-sol", "maker": "OpenAI", "kind": "Proprietary model", "open": false,
@@ -14,26 +15,31 @@
       {"label": "EU · Germany", "provider": "openai", "region": "DE", "zdr": true},
       {"label": "EU · France", "provider": "openai", "region": "FR", "zdr": true}
     ],
-    "made_in": {"country": "US", "place": "OpenAI, San Francisco, California"}
+    "made_in": {"country": "US", "place": "OpenAI, San Francisco, California"},
+    "aa": {"speed": 125, "price_in": 5.00, "price_out": 30.00, "url": "https://artificialanalysis.ai/models/gpt-5-6-sol"}
   },
   "Gemini 3.1 Pro": {
     "slug": "gemini-3-1-pro", "maker": "Google", "kind": "Proprietary model", "open": false,
     "ecocost": "gemini-3.1-pro-preview",
-    "made_in": {"country": "US", "place": "Google, Mountain View, California"}
+    "made_in": {"country": "US", "place": "Google, Mountain View, California"},
+    "aa": {"speed": 125, "price_in": 2.00, "price_out": 12.00, "url": "https://artificialanalysis.ai/models/gemini-3-1-pro-preview"}
   },
   "Gemini 3.7 Flash": {
     "slug": "gemini-3-7-flash", "maker": "Google", "kind": "Proprietary model", "open": false,
     "ecocost": "gemini-3.7-flash",
-    "made_in": {"country": "US", "place": "Google, Mountain View, California"}
+    "made_in": {"country": "US", "place": "Google, Mountain View, California"},
+    "aa": {"url": "https://artificialanalysis.ai/models/gemini-3-7-flash"}
   },
   "Claude Sonnet 5": {
     "slug": "claude-sonnet-5", "maker": "Anthropic", "kind": "Proprietary model", "open": false,
     "ecocost": "claude-sonnet-5",
-    "made_in": {"country": "US", "place": "Anthropic, San Francisco, California"}
+    "made_in": {"country": "US", "place": "Anthropic, San Francisco, California"},
+    "aa": {"speed": 105, "price_in": 2.00, "price_out": 10.00, "url": "https://artificialanalysis.ai/models/claude-sonnet-5"}
   },
   "Kimi K3": {
     "slug": "kimi-k3", "maker": "Moonshot AI", "kind": "Open-weight model", "open": true,
     "ecocost": "kimi-k3",
-    "made_in": {"country": "China", "place": "Moonshot AI, Beijing"}
+    "made_in": {"country": "China", "place": "Moonshot AI, Beijing"},
+    "aa": {"intelligence": 17, "speed": 45, "price_in": 3.00, "price_out": 15.00, "url": "https://artificialanalysis.ai/models/kimi-k3"}
   }
 }
