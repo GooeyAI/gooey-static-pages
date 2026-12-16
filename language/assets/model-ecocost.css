@@ -311,6 +311,11 @@
   font-weight: 400;
   line-height: 1.2;
 }
+.mo-tile .mo-na {   /* "Not rated": smaller and muted, on the same line height as a number */
+  color: var(--text-secondary);
+  font-size: 0.64em;
+  font-style: normal;
+}
 .mo-tile small {
   color: var(--text-secondary);
   font-size: 12px;
