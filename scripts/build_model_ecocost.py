@@ -268,7 +268,8 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
 
     # ---- tiles: Intelligence, Speed, Price (Artificial Analysis, only when models.json has them), Made in
     aa = meta.get("aa") or {}
-    aa_link = (f' · <a href="{esc(aa["url"])}" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a>'
+    aa_link = (f' · <a href="{esc(aa["url"])}" target="_blank" rel="noopener noreferrer" '
+               f'title="Artificial Analysis" aria-label="Artificial Analysis (opens in a new tab)">AA ↗</a>'
                if aa.get("url") else "")
     tiles = []
     if aa.get("intelligence") is not None:
@@ -376,9 +377,14 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
         f"Method {method}"] if x)
 
     # ---- language ability
+    lang_flags = json.loads((SRC / "languages.json").read_text()).get("flags", {})
+    def lang_flag(lang: str) -> str:
+        code = lang_flags.get(lang)
+        return (f'<img class="mo-flag" src="{ASSET}flags/{code}.svg" alt="" width="32" height="32" />' if code
+                else '<span class="mo-flag"></span>')
     if results:
         rows = "\n".join(
-            f'              <li><a href="{mslug}/{r["slug"]}/"><span class="mo-lang">{esc(r["lang"])}</span>'
+            f'              <li><a href="{mslug}/{r["slug"]}/">{lang_flag(r["lang"])}<span class="mo-lang">{esc(r["lang"])}</span>'
             f'<b>{r["score"]}<small>/100</small></b><span class="mo-rank">#{r["rank"]} of {r["n"]} models</span>'
             f'<span class="mo-chain">{esc(r["chain"])} · {r["time"]:.1f} s</span>{ICONS["chev"]}</a></li>' for r in results)
         n = len(results)

@@ -78,6 +78,59 @@ if (range) {
   update();
 }
 
+// "EcoCost in Gooey" on narrow screens: the numbered points scroll sideways as cards, and the screenshot
+// highlights the point in view. Each <li data-spot="left,top,width,height"> gives its area in % of the screenshot.
+const steps = document.querySelector(".mo-steps");
+const shot = document.querySelector(".mo-shot");
+if (steps && shot && shot.querySelector(".mo-spot") && document.querySelector(".mo-dots")) {
+  const items = [...steps.children];
+  const img = shot.querySelector("img");
+  const spot = shot.querySelector(".mo-spot");
+  const dots = document.querySelector(".mo-dots");
+  const narrow = window.matchMedia("(max-width: 960px)");
+  dots.innerHTML = items.map(() => "<i></i>").join("");
+  let active = -1;
+  const show = (i) => {
+    if (i === active && spot.style.width) return;
+    active = i;
+    items.forEach((li, k) => li.classList.toggle("is-active", k === i));
+    [...dots.children].forEach((d, k) => d.classList.toggle("is-active", k === i));
+    const [x, y, w, h] = items[i].dataset.spot.split(",").map(Number);
+    const pad = 4;   // a little room around the area
+    spot.dataset.n = i + 1;
+    spot.style.left = img.offsetLeft + (img.offsetWidth * x) / 100 - pad + "px";
+    spot.style.top = img.offsetTop + (img.offsetHeight * y) / 100 - pad + "px";
+    spot.style.width = (img.offsetWidth * w) / 100 + 2 * pad + "px";
+    spot.style.height = (img.offsetHeight * h) / 100 + 2 * pad + "px";
+  };
+  const inView = () => {
+    const left = steps.getBoundingClientRect().left;
+    let best = 0;
+    items.forEach((li, k) => {
+      if (Math.abs(li.getBoundingClientRect().left - left) < Math.abs(items[best].getBoundingClientRect().left - left)) best = k;
+    });
+    // at the end of the row the last cards can't reach the left edge: pick the last one there
+    if (steps.scrollLeft + steps.clientWidth >= steps.scrollWidth - 2) best = items.length - 1;
+    return best;
+  };
+  const sync = () => { if (narrow.matches) show(inView()); };
+  let ticking = false;
+  steps.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; sync(); });
+  }, { passive: true });
+  items.forEach((li, k) => li.addEventListener("click", () => {
+    if (!narrow.matches) return;
+    show(k);
+    steps.scrollTo({ left: li.offsetLeft - items[0].offsetLeft, behavior: "smooth" });
+  }));
+  const reset = () => { spot.removeAttribute("style"); active = -1; sync(); };
+  narrow.addEventListener("change", reset);
+  window.addEventListener("resize", () => { if (narrow.matches) { active = -1; sync(); } });
+  if (img.complete) sync(); else img.addEventListener("load", sync);
+}
+
 const header = document.getElementById("siteHeader");
 const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 220);
 window.addEventListener("scroll", onScroll, { passive: true });

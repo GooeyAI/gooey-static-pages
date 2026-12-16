@@ -141,8 +141,8 @@
             </div>
           </div>
           <div class="mo-tiles" style="--n:3">
-            <div class="mo-tile"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="5.25"/><path d="M8 9V6.5M6.5 1.75h3M12 4.5l1-1"/></svg>Speed</span><b>105</b><small>tokens/sec · <a href="https://artificialanalysis.ai/models/claude-sonnet-5" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a></small></div>
-            <div class="mo-tile"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.5"/><path d="M8 4v8M10.2 5.9C9.8 5.3 9 5 8 5c-1.2 0-2.2.5-2.2 1.5S6.7 8 8 8s2.2.5 2.2 1.5S9.2 11 8 11c-1 0-1.8-.3-2.2-.9"/></svg>Price</span><b>$10.00</b><small>per 1M out, $2.00 in · <a href="https://artificialanalysis.ai/models/claude-sonnet-5" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a></small></div>
+            <div class="mo-tile"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="5.25"/><path d="M8 9V6.5M6.5 1.75h3M12 4.5l1-1"/></svg>Speed</span><b>105</b><small>tokens/sec · <a href="https://artificialanalysis.ai/models/claude-sonnet-5" target="_blank" rel="noopener noreferrer" title="Artificial Analysis" aria-label="Artificial Analysis (opens in a new tab)">AA ↗</a></small></div>
+            <div class="mo-tile"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.5"/><path d="M8 4v8M10.2 5.9C9.8 5.3 9 5 8 5c-1.2 0-2.2.5-2.2 1.5S6.7 8 8 8s2.2.5 2.2 1.5S9.2 11 8 11c-1 0-1.8-.3-2.2-.9"/></svg>Price</span><b>$10.00</b><small>per 1M out, $2.00 in · <a href="https://artificialanalysis.ai/models/claude-sonnet-5" target="_blank" rel="noopener noreferrer" title="Artificial Analysis" aria-label="Artificial Analysis (opens in a new tab)">AA ↗</a></small></div>
             <div class="mo-tile"><span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.7 1.8 2.5 3.8 2.5 6S9.7 12.2 8 14c-1.7-1.8-2.5-3.8-2.5-6S6.3 3.8 8 2z"/></svg>Made in</span><b>US</b><small>Anthropic, San Francisco, California</small></div>
           </div>
           <p class="mo-note">Speed and price are from Artificial Analysis. EcoCost uses the sources in How we calculate EcoCost.</p>
@@ -206,14 +206,16 @@
               <span class="mo-pin" style="left:2%;top:41%">2</span>
               <span class="mo-pin" style="left:2%;top:54%">3</span>
               <span class="mo-pin" style="left:2%;top:82%">4</span>
+              <span class="mo-spot" aria-hidden="true"></span>
             </figure>
             <ol class="mo-steps">
-              <li><b>EcoCost next to the price</b><span>Each run shows CO₂e with its likely range, beside what it cost.</span></li>
-              <li><b>One slider for your volume</b><span>Scale a single turn up to a million to see cost and EcoCost together.</span></li>
-              <li><b>Equivalents people know</b><span>A tree’s CO₂ uptake, water, and hours of an LED bulb.</span></li>
-              <li><b>Where it ran</b><span>The region, its grid mix and its carbon intensity per kWh.</span></li>
-              <li><b>How sure we are</b><span>A confidence label and a link to how it is estimated.</span></li>
+              <li data-spot="3,1.5,94.7,17.2"><b>EcoCost next to the price</b><span>Each run shows CO₂e with its likely range, beside what it cost.</span></li>
+              <li data-spot="3,20.7,94.7,7.8"><b>One slider for your volume</b><span>Scale a single turn up to a million to see cost and EcoCost together.</span></li>
+              <li data-spot="3,38,94.7,20.7"><b>Equivalents people know</b><span>A tree’s CO₂ uptake, water, and hours of an LED bulb.</span></li>
+              <li data-spot="3,68.3,94.7,25"><b>Where it ran</b><span>The region, its grid mix and its carbon intensity per kWh.</span></li>
+              <li data-spot="3,96.2,19.6,3.8"><b>How sure we are</b><span>A confidence label and a link to how it is estimated.</span></li>
             </ol>
+            <div class="mo-dots" aria-hidden="true"></div>
             <a class="mo-link mo-try" href="../ecocost/" data-cta="model-ecocost-try-ecocost">Try EcoCost on your own run ↗</a>
           </div>
         </div>
@@ -266,10 +268,10 @@
               <a class="mo-btn secondary" href="../language-evaluation/" data-cta="model-ecocost-leaderboard">See the language leaderboard →</a>
             </div>
             <ul class="mo-lang-list">
-              <li><a href="claude-sonnet-5/swahili/"><span class="mo-lang">Swahili</span><b>91<small>/100</small></b><span class="mo-rank">#3 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Omnilingual · 6.7 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
-              <li><a href="claude-sonnet-5/kinyarwanda/"><span class="mo-lang">Kinyarwanda</span><b>87<small>/100</small></b><span class="mo-rank">#3 of 5 models</span><span class="mo-chain">Claude Sonnet 5 + Intron · 8.8 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
-              <li><a href="claude-sonnet-5/kikuyu/"><span class="mo-lang">Kikuyu</span><b>63<small>/100</small></b><span class="mo-rank">#4 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Kikuyu Whisper v2 · 6.3 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
-              <li><a href="claude-sonnet-5/hausa/"><span class="mo-lang">Hausa</span><b>50<small>/100</small></b><span class="mo-rank">#5 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Omnilingual · 13.6 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/swahili/"><img class="mo-flag" src="../language/assets/flags/ke.svg" alt="" width="32" height="32" /><span class="mo-lang">Swahili</span><b>91<small>/100</small></b><span class="mo-rank">#3 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Omnilingual · 6.7 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/kinyarwanda/"><img class="mo-flag" src="../language/assets/flags/rw.svg" alt="" width="32" height="32" /><span class="mo-lang">Kinyarwanda</span><b>87<small>/100</small></b><span class="mo-rank">#3 of 5 models</span><span class="mo-chain">Claude Sonnet 5 + Intron · 8.8 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/kikuyu/"><img class="mo-flag" src="../language/assets/flags/ke.svg" alt="" width="32" height="32" /><span class="mo-lang">Kikuyu</span><b>63<small>/100</small></b><span class="mo-rank">#4 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Kikuyu Whisper v2 · 6.3 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
+              <li><a href="claude-sonnet-5/hausa/"><img class="mo-flag" src="../language/assets/flags/ng.svg" alt="" width="32" height="32" /><span class="mo-lang">Hausa</span><b>50<small>/100</small></b><span class="mo-rank">#5 of 6 models</span><span class="mo-chain">Claude Sonnet 5 + Omnilingual · 13.6 s</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></a></li>
             </ul>
           </div>
         </div>
