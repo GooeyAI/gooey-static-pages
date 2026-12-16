@@ -273,6 +273,8 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
     tiles = []
     if aa.get("intelligence") is not None:
         tiles.append(("brain", "Intelligence", f"{aa['intelligence']:g}", f"AA index{aa_link}"))
+    elif aa.get("url"):   # Artificial Analysis lists the model but publishes no Intelligence Index for it: say so
+        tiles.append(("brain", "Intelligence", '<em class="mo-na">Not rated</em>', f"No AA index yet{aa_link}"))
     if aa.get("speed") is not None:
         tiles.append(("stopwatch", "Speed", f"{aa['speed']:g}", f"tokens/sec{aa_link}"))
     if aa.get("price_out") is not None:
@@ -285,11 +287,15 @@ def render_ecocost_page(model: str, data: dict, method: str, turn: dict) -> str:
         cells = "\n".join(f'            <div class="mo-tile"><span>{TILE_ICONS[i]}{n}</span><b>{v}</b><small>{s}</small></div>'
                           for i, n, v, s in tiles)
         tiles_html = f'          <div class="mo-tiles" style="--n:{len(tiles)}">\n{cells}\n          </div>'
-        shown = [n.lower() for _, n, _, _ in tiles if n in ("Intelligence", "Speed", "Price")]
+        shown = [n.lower() for _, n, v, _ in tiles if n in ("Intelligence", "Speed", "Price") and "mo-na" not in v]
+        note = ""
         if shown:   # name only the figures this page shows
             what = shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " and " + shown[-1]
-            tiles_html += (f'\n          <p class="mo-note">{what[0].upper() + what[1:]} {"is" if len(shown) == 1 else "are"} from '
-                           'Artificial Analysis. EcoCost uses the sources in How we calculate EcoCost.</p>')
+            note = f'{what[0].upper() + what[1:]} {"is" if len(shown) == 1 else "are"} from Artificial Analysis. '
+        if aa.get("url") and aa.get("intelligence") is None:
+            note += f"Artificial Analysis has not published an Intelligence Index for {esc(model)}. "
+        if note:
+            tiles_html += f'\n          <p class="mo-note">{note}EcoCost uses the sources in How we calculate EcoCost.</p>'
 
     # ---- EcoCost section
     turn_text = f"{turn['input'] // 1000}k input and {turn['output']} output tokens"
