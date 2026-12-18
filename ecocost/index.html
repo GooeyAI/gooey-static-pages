@@ -337,6 +337,33 @@
         background: var(--gy-surface-100);
         text-decoration: none;
       }
+      .award-video {
+        max-width: 900px;
+        margin: 0 0 24px;
+      }
+      .award-video h2 {
+        margin: 0 0 12px;
+        font-family: var(--gy-font-sans);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .award-video-frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px solid var(--gy-line-soft);
+        border-radius: 16px;
+        background: var(--gy-ink);
+        box-shadow: 0 8px 28px rgba(10, 16, 33, 0.08);
+      }
+      .award-video-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
       .hero-lede {
         margin: 0;
         font-size: clamp(16px, 1.4vw, 17px);
@@ -1094,6 +1121,19 @@
         </div>
         <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster</a>
       </aside>
+      <section class="award-video" aria-labelledby="award-video-title">
+        <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
+        <div class="award-video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM"
+            title="Sean Blagsvedt presents EcoCost at NeurIPS 2026"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
       <p class="hero-lede">
         We believe all AI consumers and organizations should be able to easily 
         understand the environmental impact of their AI use. Hence, EcoCost is a public repository
