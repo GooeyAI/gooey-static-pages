@@ -23,7 +23,7 @@
   letter-spacing: 0;
 }
 .mo h2 {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
@@ -205,7 +205,7 @@
   color: var(--green);
 }
 .mo-big b {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 48px;
   font-weight: 400;
   line-height: 1.2;
@@ -266,7 +266,7 @@
 .mo h1 {
   display: flex;
   flex-direction: column;
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 48px;
   font-weight: 400;
   line-height: 1.1;
@@ -306,7 +306,7 @@
   font-weight: 500;
 }
 .mo-tile b {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 44px;
   font-weight: 400;
   line-height: 1.2;
@@ -509,7 +509,7 @@
   gap: 6px;
 }
 .mo-eco-v b {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
@@ -581,7 +581,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-family: var(--gy-font-sans);
+  font-family: var(--gooey-font-ui);
   font-size: 14px;
   font-weight: 600;
 }
@@ -860,7 +860,7 @@
   line-height: 1.4;
 }
 .mo-box h3 {
-  font-family: var(--gy-font-sans);
+  font-family: var(--gooey-font-ui);
   font-size: 14px;
   font-weight: 600;
 }
@@ -969,14 +969,14 @@
   grid-column: 3;
   align-self: center;
   margin-right: 20px;
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 28px;
   font-weight: 400;
 }
 .mo-lang-list b small {
   margin-left: 2px;
   color: var(--text-secondary);
-  font-family: var(--gy-font-sans);
+  font-family: var(--gooey-font-ui);
   font-size: 12px;
 }
 .mo-rank,
