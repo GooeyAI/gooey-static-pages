@@ -51,6 +51,10 @@
     <loc>https://gooey.ai/lokalibrary/</loc>
   </url>
   <url>
+    <loc>https://gooey.ai/models/claude-sonnet-5/ecocost/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://gooey.ai/models/claude-sonnet-5/hausa/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
@@ -65,6 +69,10 @@
   <url>
     <loc>https://gooey.ai/models/claude-sonnet-5/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/deepseek-v4/ecocost/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://gooey.ai/models/deepseek-v4/hausa/</loc>
@@ -83,6 +91,10 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
+    <loc>https://gooey.ai/models/gemini-3-1-pro/ecocost/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://gooey.ai/models/gemini-3-1-pro/hausa/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
@@ -99,6 +111,10 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
+    <loc>https://gooey.ai/models/gemini-3-7-flash/ecocost/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://gooey.ai/models/gemini-3-7-flash/hausa/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
@@ -109,6 +125,10 @@
   <url>
     <loc>https://gooey.ai/models/gemini-3-7-flash/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/gpt-5-6-sol/ecocost/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://gooey.ai/models/gpt-5-6-sol/hausa/</loc>
@@ -125,6 +145,10 @@
   <url>
     <loc>https://gooey.ai/models/gpt-5-6-sol/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/kimi-k3/ecocost/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://gooey.ai/models/kimi-k3/hausa/</loc>

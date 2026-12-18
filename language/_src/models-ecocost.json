@@ -1,0 +1,1071 @@
+{
+ "package": "ecocost",
+ "version": "0.2.14",
+ "fetched": "2026-12-15",
+ "turn": {
+  "input": 10000,
+  "output": 500
+ },
+ "methodology_url": "https://github.com/GooeyAI/ecocost/blob/main/METHODOLOGY.md",
+ "models": {
+  "DeepSeek V4": {
+   "id": "deepseek-v4-pro",
+   "label": "DeepSeek V4 Pro",
+   "creator": "DeepSeek",
+   "open_weights": true,
+   "total_params_b": 1600,
+   "active_params_b": {
+    "value": 49.0,
+    "min": 44.54545454545454,
+    "max": 53.900000000000006
+   },
+   "places": [
+    {
+     "label": "United States (national average)",
+     "zdr": false,
+     "provider": "unknown-us",
+     "provider_label": "Unknown provider (US default)",
+     "provider_named": false,
+     "region": "US",
+     "region_label": "United States (national average)",
+     "country": "US",
+     "carbon_g": {
+      "value": 0.343,
+      "min": 0.0937,
+      "max": 0.806
+     },
+     "energy_wh": {
+      "value": 0.894,
+      "min": 0.537,
+      "max": 1.81
+     },
+     "water_ml": {
+      "value": 3.41,
+      "min": 0.814,
+      "max": 16.7
+     },
+     "water_dc_ml": 0.373,
+     "water_pp_ml": 3.03,
+     "compute_h100_s": {
+      "value": 2.39,
+      "min": 1.52,
+      "max": 4.36
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 370.0,
+       "min": 110.0,
+       "max": 591.0
+      },
+      "mix": {
+       "gas": 0.4,
+       "nuclear": 0.174,
+       "coal": 0.163,
+       "wind": 0.103,
+       "solar": 0.086,
+       "hydro": 0.053,
+       "biomass": 0.01,
+       "oil": 0.007,
+       "other": 0.004
+      },
+      "largest": "gas",
+      "year": 2025
+     },
+     "pue": 1.2,
+     "serving_overhead": 1.6,
+     "wue": 0.5,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 8.59,
+      "reasons": [
+       "provider_unknown",
+       "region_assumed",
+       "chips_assumed",
+       "pue_assumed",
+       "wue_assumed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "name": "Active parameters",
+     "value": "49B (44.5–53.9B)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+     "source_label": "Hugging Face model card",
+     "note": "MoE."
+    },
+    {
+     "name": "Decode",
+     "value": "12% of H100 peak (5%–35%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+     "source_label": "technologyreview.com",
+     "note": "Effective decode MFU on H100 (memory-bound decode, partial batches). Calibrated against ML.ENERGY's measured 6,706 J all-in for a Llama 3.1 405B response and Epoch's 10% assumption; Microsoft's FP8 simulation (0.39 Wh) implies the upper end. No provider publishes this."
+    },
+    {
+     "name": "Prefill",
+     "value": "50% of H100 peak (30%–70%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev",
+     "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
+    },
+    {
+     "name": "Serving overhead",
+     "value": "× 1.6 (1.3–2.2): host CPU, memory, network, idle",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "All-in energy over active-accelerator energy before PUE: host CPU and DRAM plus idle provisioned capacity. Google's per-prompt breakdown is 0.14 Wh accelerator, 0.06 host, 0.02 idle, 0.02 PUE overhead, so 0.22/0.14."
+    },
+    {
+     "name": "PUE",
+     "value": "× 1.2 (1.09–1.45)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0",
+     "source_label": "datacenter.uptimeinstitute.com",
+     "note": "Infrastructure provider not disclosed and plausibly a mix of hyperscaler and neocloud or colocation floors. Min is Google's fleet (1.09), max is the Uptime 2025 average for >=20 MW sites (1.44). Point is the industry mid, not the hyperscaler end. Checked 2026-09-22."
+    },
+    {
+     "name": "Grid carbon intensity",
+     "value": "370 g CO₂e per kWh (110–591), United States (national average)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+     "source_label": "Our World in Data, electricity carbon intensity and mix",
+     "note": "Ember lifecycle (generation-based, incl. upstream methane and biomass) via OWID, 2025. eGRID 2023 direct-combustion is 350."
+    },
+    {
+     "name": "Water",
+     "value": "Data-centre WUE 0.5 L/kWh + power-plant water",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://datacenters.microsoft.com/sustainability/efficiency/",
+     "source_label": "datacenters.microsoft.com",
+     "note": "AWS 0.12 to Google 1.15 fleet, up to colo evaporative cooling 1.9. Infrastructure undisclosed."
+    }
+   ],
+   "provenance": {
+    "status": "draft",
+    "generated": "2026-09-18",
+    "checked": "2026-09-22",
+    "stale_after": "2027-03-31"
+   }
+  },
+  "GPT-5.6 Sol": {
+   "id": "gpt-5.6-sol",
+   "label": "GPT-5.6 Sol",
+   "creator": "OpenAI",
+   "open_weights": false,
+   "total_params_b": 900,
+   "active_params_b": {
+    "value": 164.0,
+    "min": 90.0,
+    "max": 300.0
+   },
+   "places": [
+    {
+     "label": "US",
+     "zdr": false,
+     "provider": "openai",
+     "provider_label": "OpenAI (direct API)",
+     "provider_named": true,
+     "region": "US",
+     "region_label": "United States (national average)",
+     "country": "US",
+     "carbon_g": {
+      "value": 1.01,
+      "min": 0.342,
+      "max": 3.28
+     },
+     "energy_wh": {
+      "value": 2.6,
+      "min": 1.1,
+      "max": 7.67
+     },
+     "water_ml": {
+      "value": 9.67,
+      "min": 1.91,
+      "max": 55.8
+     },
+     "water_dc_ml": 0.606,
+     "water_pp_ml": 9.07,
+     "compute_h100_s": {
+      "value": 8.01,
+      "min": 3.72,
+      "max": 18.7
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 373.0,
+       "min": 195.0,
+       "max": 591.0
+      },
+      "mix": {
+       "gas": 0.4,
+       "nuclear": 0.174,
+       "coal": 0.163,
+       "wind": 0.103,
+       "solar": 0.086,
+       "hydro": 0.053,
+       "biomass": 0.01,
+       "oil": 0.007,
+       "other": 0.004
+      },
+      "largest": "gas",
+      "year": 2025
+     },
+     "pue": 1.16,
+     "serving_overhead": 1.6,
+     "wue": 0.27,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 9.6,
+      "reasons": [
+       "active_params_undisclosed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    },
+    {
+     "label": "EU · Germany",
+     "zdr": true,
+     "provider": "openai",
+     "provider_label": "OpenAI (direct API)",
+     "provider_named": true,
+     "region": "DE",
+     "region_label": "Germany",
+     "country": "DE",
+     "carbon_g": {
+      "value": 0.896,
+      "min": 0.373,
+      "max": 2.67
+     },
+     "energy_wh": {
+      "value": 2.6,
+      "min": 1.1,
+      "max": 7.67
+     },
+     "water_ml": {
+      "value": 5.63,
+      "min": 1.79,
+      "max": 17.1
+     },
+     "water_dc_ml": 0.606,
+     "water_pp_ml": 5.02,
+     "compute_h100_s": {
+      "value": 8.01,
+      "min": 3.72,
+      "max": 18.7
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 330.0,
+       "min": 300.0,
+       "max": 340.0
+      },
+      "mix": {
+       "wind": 0.272,
+       "coal": 0.206,
+       "solar": 0.179,
+       "gas": 0.165,
+       "biomass": 0.101,
+       "hydro": 0.039,
+       "oil": 0.038
+      },
+      "largest": "wind",
+      "year": 2025
+     },
+     "pue": 1.16,
+     "serving_overhead": 1.6,
+     "wue": 0.27,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 7.17,
+      "reasons": [
+       "active_params_undisclosed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    },
+    {
+     "label": "EU · France",
+     "zdr": true,
+     "provider": "openai",
+     "provider_label": "OpenAI (direct API)",
+     "provider_named": true,
+     "region": "FR",
+     "region_label": "France",
+     "country": "FR",
+     "carbon_g": {
+      "value": 0.144,
+      "min": 0.0463,
+      "max": 0.462
+     },
+     "energy_wh": {
+      "value": 2.6,
+      "min": 1.1,
+      "max": 7.67
+     },
+     "water_ml": {
+      "value": 10.2,
+      "min": 3.32,
+      "max": 30.5
+     },
+     "water_dc_ml": 0.606,
+     "water_pp_ml": 9.55,
+     "compute_h100_s": {
+      "value": 8.01,
+      "min": 3.72,
+      "max": 18.7
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 41.0,
+       "min": 20.0,
+       "max": 52.0
+      },
+      "mix": {
+       "nuclear": 0.688,
+       "hydro": 0.104,
+       "wind": 0.082,
+       "solar": 0.056,
+       "gas": 0.03,
+       "oil": 0.018,
+       "biomass": 0.018,
+       "coal": 0.003,
+       "other": 0.001
+      },
+      "largest": "nuclear",
+      "year": 2025
+     },
+     "pue": 1.16,
+     "serving_overhead": 1.6,
+     "wue": 0.27,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 9.97,
+      "reasons": [
+       "active_params_undisclosed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "name": "Active parameters",
+     "value": "164B (90–300B)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json",
+     "source_label": "EcoLogits (GenAI Impact)",
+     "note": "Undisclosed. EcoLogits (2026-09-22): MoE 900B total, 90-300B active, same row as gpt-5.5. Priced $5/$30. Community total-parameter guesses run 2-5T; active is what matters here. Point = geometric mean."
+    },
+    {
+     "name": "Decode",
+     "value": "12% of H100 peak (5%–35%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+     "source_label": "technologyreview.com",
+     "note": "Effective decode MFU on H100 (memory-bound decode, partial batches). Calibrated against ML.ENERGY's measured 6,706 J all-in for a Llama 3.1 405B response and Epoch's 10% assumption; Microsoft's FP8 simulation (0.39 Wh) implies the upper end. No provider publishes this."
+    },
+    {
+     "name": "Prefill",
+     "value": "50% of H100 peak (30%–70%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev",
+     "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
+    },
+    {
+     "name": "Serving overhead",
+     "value": "× 1.6 (1.3–2.2): host CPU, memory, network, idle",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "All-in energy over active-accelerator energy before PUE: host CPU and DRAM plus idle provisioned capacity. Google's per-prompt breakdown is 0.14 Wh accelerator, 0.06 host, 0.02 idle, 0.02 PUE overhead, so 0.22/0.14."
+    },
+    {
+     "name": "PUE",
+     "value": "× 1.16 (1.1–1.3)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://datacenters.microsoft.com/sustainability/efficiency/",
+     "source_label": "datacenters.microsoft.com",
+     "note": "Microsoft Americas PUE FY25 (global 1.17); candidate sites are Azure US regions plus Stargate Abilene (Crusoe, closed-loop liquid, PUE unpublished). Checked 2026-09-22."
+    },
+    {
+     "name": "Grid carbon intensity",
+     "value": "41 g (EU · France) to 373 g (US) CO₂e per kWh",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+     "source_label": "Our World in Data, electricity carbon intensity and mix",
+     "note": "Ember lifecycle (generation-based, incl. upstream methane and biomass) via OWID, 2025. ADEME Base Carbone 2024 mix moyen 51.9; RTE 2025 production-based 19.6."
+    },
+    {
+     "name": "Water",
+     "value": "Data-centre WUE 0.27 L/kWh + power-plant water",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://datacenters.microsoft.com/sustainability/efficiency/",
+     "source_label": "datacenters.microsoft.com",
+     "note": "Microsoft global WUE FY25 as proxy; Abilene is closed-loop with near-zero evaporation, hence the low end."
+    }
+   ],
+   "provenance": {
+    "status": "draft",
+    "generated": "2026-09-18",
+    "checked": null,
+    "stale_after": "2027-03-31"
+   }
+  },
+  "Gemini 3.1 Pro": {
+   "id": "gemini-3.1-pro-preview",
+   "label": "Gemini 3.1 Pro",
+   "creator": "Google",
+   "open_weights": false,
+   "total_params_b": 1200,
+   "active_params_b": {
+    "value": 200.0,
+    "min": 120.0,
+    "max": 360.0
+   },
+   "places": [
+    {
+     "label": "United States, Upper Midwest (eGRID MROW, MISO)",
+     "zdr": false,
+     "provider": "google-vertex",
+     "provider_label": "Google Vertex AI (us-central1)",
+     "provider_named": true,
+     "region": "US-MIDW",
+     "region_label": "United States, Upper Midwest (eGRID MROW, MISO)",
+     "country": "US",
+     "carbon_g": {
+      "value": 1.31,
+      "min": 0.487,
+      "max": 3.44
+     },
+     "energy_wh": {
+      "value": 3.31,
+      "min": 1.6,
+      "max": 8.13
+     },
+     "water_ml": {
+      "value": 17.2,
+      "min": 4.2,
+      "max": 72.0
+     },
+     "water_dc_ml": 3.5,
+     "water_pp_ml": 13.7,
+     "compute_h100_s": {
+      "value": 9.77,
+      "min": 4.87,
+      "max": 22.6
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 381.0,
+       "min": 195.0,
+       "max": 525.0
+      },
+      "mix": {
+       "wind": 0.376,
+       "coal": 0.352,
+       "gas": 0.131,
+       "nuclear": 0.078,
+       "hydro": 0.041,
+       "solar": 0.012,
+       "biomass": 0.007,
+       "other": 0.003,
+       "oil": 0.001
+      },
+      "largest": "wind",
+      "year": 2023
+     },
+     "pue": 1.09,
+     "serving_overhead": 1.6,
+     "wue": 1.15,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 7.06,
+      "reasons": [
+       "provider_inferred_from_model",
+       "active_params_undisclosed",
+       "chips_assumed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "name": "Active parameters",
+     "value": "200B (120–360B)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json",
+     "source_label": "EcoLogits (GenAI Impact)",
+     "note": "Undisclosed. EcoLogits MoE 1200 total, active 120-360."
+    },
+    {
+     "name": "Decode",
+     "value": "12% of H100 peak (5%–35%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+     "source_label": "technologyreview.com",
+     "note": "Effective decode MFU on H100 (memory-bound decode, partial batches). Calibrated against ML.ENERGY's measured 6,706 J all-in for a Llama 3.1 405B response and Epoch's 10% assumption; Microsoft's FP8 simulation (0.39 Wh) implies the upper end. No provider publishes this."
+    },
+    {
+     "name": "Prefill",
+     "value": "50% of H100 peak (30%–70%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev",
+     "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
+    },
+    {
+     "name": "Serving overhead",
+     "value": "× 1.6 (1.3–2.2): host CPU, memory, network, idle",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "All-in energy over active-accelerator energy before PUE: host CPU and DRAM plus idle provisioned capacity. Google's per-prompt breakdown is 0.14 Wh accelerator, 0.06 host, 0.02 idle, 0.02 PUE overhead, so 0.22/0.14."
+    },
+    {
+     "name": "PUE",
+     "value": "× 1.09 (1.04–1.14)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+     "source_label": "sustainability.google",
+     "note": "Google 2026 Environmental Report: 2025 average annual fleet-wide PUE 1.09 (measured), used because the serving region is only known to the US multi-region. Council Bluffs, Iowa (Google's us-central1 region) is 1.11 / 1.08 for its two facilities. Range = the spread of Google-owned US campus PUEs in 2025, from 1.04 (Central Ohio, Lancaster) to 1.14 (Storey County, Nevada). Checked 2026-11-19."
+    },
+    {
+     "name": "Grid carbon intensity",
+     "value": "381 g CO₂e per kWh (195–525), United States, Upper Midwest (eGRID MROW, MISO)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+     "source_label": "U.S. EPA eGRID",
+     "note": "eGRID2023 MROW 926.6 lb/MWh. Covers Iowa (Google us-central1, Azure Central US) and Minnesota. Direct combustion is 420 g/kWh; raised to Ember's lifecycle basis by the same-year national ratio 392.89/349.7 = 1.124 so US subregions and countries compare like for like. Min is Iowa's own state rate (634.2 lb/MWh = 288 g/kWh direct, 59% wind; eGRID2023 Table 3), max is direct x 1.25."
+    },
+    {
+     "name": "Water",
+     "value": "Data-centre WUE 1.15 L/kWh + power-plant water",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "ISO category 2 consumptive WUE, 2023 and 2024, same paper."
+    }
+   ],
+   "provenance": {
+    "status": "draft",
+    "generated": "2026-09-18",
+    "checked": null,
+    "stale_after": "2027-03-31"
+   }
+  },
+  "Gemini 3.7 Flash": {
+   "id": "gemini-3.7-flash",
+   "label": "Gemini 3.7 Flash",
+   "creator": "Google",
+   "open_weights": false,
+   "total_params_b": 750,
+   "active_params_b": {
+    "value": 122.0,
+    "min": 75.0,
+    "max": 200.0
+   },
+   "places": [
+    {
+     "label": "United States, Upper Midwest (eGRID MROW, MISO)",
+     "zdr": false,
+     "provider": "google-vertex",
+     "provider_label": "Google Vertex AI (us-central1)",
+     "provider_named": true,
+     "region": "US-MIDW",
+     "region_label": "United States, Upper Midwest (eGRID MROW, MISO)",
+     "country": "US",
+     "carbon_g": {
+      "value": 0.799,
+      "min": 0.301,
+      "max": 1.98
+     },
+     "energy_wh": {
+      "value": 2.02,
+      "min": 0.993,
+      "max": 4.68
+     },
+     "water_ml": {
+      "value": 10.5,
+      "min": 2.59,
+      "max": 42.3
+     },
+     "water_dc_ml": 2.13,
+     "water_pp_ml": 8.39,
+     "compute_h100_s": {
+      "value": 5.96,
+      "min": 3.03,
+      "max": 12.9
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 381.0,
+       "min": 195.0,
+       "max": 525.0
+      },
+      "mix": {
+       "wind": 0.376,
+       "coal": 0.352,
+       "gas": 0.131,
+       "nuclear": 0.078,
+       "hydro": 0.041,
+       "solar": 0.012,
+       "biomass": 0.007,
+       "other": 0.003,
+       "oil": 0.001
+      },
+      "largest": "wind",
+      "year": 2023
+     },
+     "pue": 1.09,
+     "serving_overhead": 1.6,
+     "wue": 1.15,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 6.6,
+      "reasons": [
+       "provider_inferred_from_model",
+       "active_params_undisclosed",
+       "chips_assumed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "name": "Active parameters",
+     "value": "122B (75–200B)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json",
+     "source_label": "EcoLogits (GenAI Impact)",
+     "note": "Undisclosed; model card: 'based on Gemini 3.6 Flash', no size or serving hardware. EcoLogits (gemini-3.7-flash): MoE 750B total, 75-200B active, flagged model-arch-not-released, the same estimate as gemini-3.6-flash and gemini-3.8-flash. Point = geometric mean of that range. Tier 2: a published estimate, not a disclosure. Deprecated in the Gemini API; requests to gemini-3.7-flash are now routed to gemini-3.8-flash, which has the same estimate."
+    },
+    {
+     "name": "Decode",
+     "value": "12% of H100 peak (5%–35%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+     "source_label": "technologyreview.com",
+     "note": "Effective decode MFU on H100 (memory-bound decode, partial batches). Calibrated against ML.ENERGY's measured 6,706 J all-in for a Llama 3.1 405B response and Epoch's 10% assumption; Microsoft's FP8 simulation (0.39 Wh) implies the upper end. No provider publishes this."
+    },
+    {
+     "name": "Prefill",
+     "value": "50% of H100 peak (30%–70%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev",
+     "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
+    },
+    {
+     "name": "Serving overhead",
+     "value": "× 1.6 (1.3–2.2): host CPU, memory, network, idle",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "All-in energy over active-accelerator energy before PUE: host CPU and DRAM plus idle provisioned capacity. Google's per-prompt breakdown is 0.14 Wh accelerator, 0.06 host, 0.02 idle, 0.02 PUE overhead, so 0.22/0.14."
+    },
+    {
+     "name": "PUE",
+     "value": "× 1.09 (1.04–1.14)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://sustainability.google/files/1699a2e19277e478b38a659f00cb38398a836e8c/download-1699a2e1.pdf",
+     "source_label": "sustainability.google",
+     "note": "Google 2026 Environmental Report: 2025 average annual fleet-wide PUE 1.09 (measured), used because the serving region is only known to the US multi-region. Council Bluffs, Iowa (Google's us-central1 region) is 1.11 / 1.08 for its two facilities. Range = the spread of Google-owned US campus PUEs in 2025, from 1.04 (Central Ohio, Lancaster) to 1.14 (Storey County, Nevada). Checked 2026-11-19."
+    },
+    {
+     "name": "Grid carbon intensity",
+     "value": "381 g CO₂e per kWh (195–525), United States, Upper Midwest (eGRID MROW, MISO)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://www.epa.gov/system/files/documents/2025-06/summary_tables_rev2.pdf",
+     "source_label": "U.S. EPA eGRID",
+     "note": "eGRID2023 MROW 926.6 lb/MWh. Covers Iowa (Google us-central1, Azure Central US) and Minnesota. Direct combustion is 420 g/kWh; raised to Ember's lifecycle basis by the same-year national ratio 392.89/349.7 = 1.124 so US subregions and countries compare like for like. Min is Iowa's own state rate (634.2 lb/MWh = 288 g/kWh direct, 59% wind; eGRID2023 Table 3), max is direct x 1.25."
+    },
+    {
+     "name": "Water",
+     "value": "Data-centre WUE 1.15 L/kWh + power-plant water",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "ISO category 2 consumptive WUE, 2023 and 2024, same paper."
+    }
+   ],
+   "provenance": {
+    "status": "draft",
+    "generated": "2026-10-27",
+    "checked": null,
+    "stale_after": "2027-04-27"
+   }
+  },
+  "Claude Sonnet 5": {
+   "id": "claude-sonnet-5",
+   "label": "Claude Sonnet 5",
+   "creator": "Anthropic",
+   "open_weights": false,
+   "total_params_b": 293,
+   "active_params_b": {
+    "value": 60.0,
+    "min": 29.0,
+    "max": 100.0
+   },
+   "places": [
+    {
+     "label": "United States (national average)",
+     "zdr": false,
+     "provider": "anthropic",
+     "provider_label": "Anthropic (direct API)",
+     "provider_named": true,
+     "region": "US",
+     "region_label": "United States (national average)",
+     "country": "US",
+     "carbon_g": {
+      "value": 0.375,
+      "min": 0.127,
+      "max": 0.976
+     },
+     "energy_wh": {
+      "value": 1.02,
+      "min": 0.415,
+      "max": 2.41
+     },
+     "water_ml": {
+      "value": 4.98,
+      "min": 0.809,
+      "max": 20.9
+     },
+     "water_dc_ml": 0.456,
+     "water_pp_ml": 4.52,
+     "compute_h100_s": {
+      "value": 2.93,
+      "min": 1.22,
+      "max": 6.43
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 352.0,
+       "min": 195.0,
+       "max": 525.0
+      },
+      "mix": {
+       "gas": 0.4,
+       "nuclear": 0.174,
+       "coal": 0.163,
+       "wind": 0.103,
+       "solar": 0.086,
+       "hydro": 0.053,
+       "biomass": 0.01,
+       "oil": 0.007,
+       "other": 0.004
+      },
+      "largest": "gas",
+      "year": 2025
+     },
+     "pue": 1.12,
+     "serving_overhead": 1.6,
+     "wue": 0.5,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 7.69,
+      "reasons": [
+       "provider_inferred_from_model",
+       "active_params_undisclosed",
+       "chips_assumed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "name": "Active parameters",
+     "value": "60B (29–100B)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://raw.githubusercontent.com/genai-impact/ecologits/main/ecologits/data/models.json",
+     "source_label": "EcoLogits (GenAI Impact)",
+     "note": "Undisclosed. EcoLogits (2026-09-22): MoE 293B total, 29-88B active (10-30% activation rule). Throughput analysis puts Sonnet ~1.5x below Opus (93-154B) so ~65B; point 60, max stretched to 100. IKP effective 584B is a total-parameter-like figure, not active."
+    },
+    {
+     "name": "Decode",
+     "value": "12% of H100 peak (5%–35%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+     "source_label": "technologyreview.com",
+     "note": "Effective decode MFU on H100 (memory-bound decode, partial batches). Calibrated against ML.ENERGY's measured 6,706 J all-in for a Llama 3.1 405B response and Epoch's 10% assumption; Microsoft's FP8 simulation (0.39 Wh) implies the upper end. No provider publishes this."
+    },
+    {
+     "name": "Prefill",
+     "value": "50% of H100 peak (30%–70%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev",
+     "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
+    },
+    {
+     "name": "Serving overhead",
+     "value": "× 1.6 (1.3–2.2): host CPU, memory, network, idle",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "All-in energy over active-accelerator energy before PUE: host CPU and DRAM plus idle provisioned capacity. Google's per-prompt breakdown is 0.14 Wh accelerator, 0.06 host, 0.02 idle, 0.02 PUE overhead, so 0.22/0.14."
+    },
+    {
+     "name": "PUE",
+     "value": "× 1.12 (1.06–1.3)",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+     "source_label": "sustainability.aboutamazon.com",
+     "note": "Candidate sites are AWS and GCP US regions: AWS global PUE 1.14 (2025), Google fleet 1.09 (2025, datacenters.google/efficiency). Point is their midpoint; max allows the New Carlisle campus (Amazon-built, PUE unpublished). Checked 2026-09-22."
+    },
+    {
+     "name": "Grid carbon intensity",
+     "value": "352 g CO₂e per kWh (195–525), United States (national average)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+     "source_label": "Our World in Data, electricity carbon intensity and mix",
+     "note": "Ember lifecycle (generation-based, incl. upstream methane and biomass) via OWID, 2025. eGRID 2023 direct-combustion is 350."
+    },
+    {
+     "name": "Water",
+     "value": "Data-centre WUE 0.5 L/kWh + power-plant water",
+     "tier": 2,
+     "evidence": "Derived · tier 2",
+     "source": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+     "source_label": "sustainability.aboutamazon.com",
+     "note": "AWS 0.12 L/kWh (2025), Google 1.15 fleet (arxiv 2508.15734); midpoint-ish with both ends in range."
+    }
+   ],
+   "provenance": {
+    "status": "draft",
+    "generated": "2026-09-18",
+    "checked": null,
+    "stale_after": "2027-03-31"
+   }
+  },
+  "Kimi K3": {
+   "id": "kimi-k3",
+   "label": "Kimi K3",
+   "creator": "Moonshot AI",
+   "open_weights": true,
+   "total_params_b": 2800,
+   "active_params_b": {
+    "value": 104.0,
+    "min": 94.54545454545453,
+    "max": 114.4
+   },
+   "places": [
+    {
+     "label": "United States (national average)",
+     "zdr": false,
+     "provider": "unknown-us",
+     "provider_label": "Unknown provider (US default)",
+     "provider_named": false,
+     "region": "US",
+     "region_label": "United States (national average)",
+     "country": "US",
+     "carbon_g": {
+      "value": 0.728,
+      "min": 0.199,
+      "max": 1.71
+     },
+     "energy_wh": {
+      "value": 1.9,
+      "min": 1.14,
+      "max": 3.84
+     },
+     "water_ml": {
+      "value": 7.23,
+      "min": 1.73,
+      "max": 35.4
+     },
+     "water_dc_ml": 0.791,
+     "water_pp_ml": 6.44,
+     "compute_h100_s": {
+      "value": 5.08,
+      "min": 3.23,
+      "max": 9.26
+     },
+     "compute_method": "model_size",
+     "grid": {
+      "ci": {
+       "value": 370.0,
+       "min": 110.0,
+       "max": 591.0
+      },
+      "mix": {
+       "gas": 0.4,
+       "nuclear": 0.174,
+       "coal": 0.163,
+       "wind": 0.103,
+       "solar": 0.086,
+       "hydro": 0.053,
+       "biomass": 0.01,
+       "oil": 0.007,
+       "other": 0.004
+      },
+      "largest": "gas",
+      "year": 2025
+     },
+     "pue": 1.2,
+     "serving_overhead": 1.6,
+     "wue": 0.5,
+     "decode_utilization": 0.12,
+     "confidence": {
+      "level": "low",
+      "range_ratio": 8.59,
+      "reasons": [
+       "provider_unknown",
+       "region_assumed",
+       "chips_assumed",
+       "pue_assumed",
+       "wue_assumed",
+       "decode_utilization_assumed",
+       "serving_overhead_assumed",
+       "embodied_carbon_assumed"
+      ]
+     }
+    }
+   ],
+   "inputs": [
+    {
+     "name": "Active parameters",
+     "value": "104B (94.5–114B)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://huggingface.co/moonshotai/Kimi-K3",
+     "source_label": "Hugging Face model card",
+     "note": "MoE, 16 of 896 experts. Fireworks 'kimi-k3-fast' router."
+    },
+    {
+     "name": "Decode",
+     "value": "12% of H100 peak (5%–35%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/",
+     "source_label": "technologyreview.com",
+     "note": "Effective decode MFU on H100 (memory-bound decode, partial batches). Calibrated against ML.ENERGY's measured 6,706 J all-in for a Llama 3.1 405B response and Epoch's 10% assumption; Microsoft's FP8 simulation (0.39 Wh) implies the upper end. No provider publishes this."
+    },
+    {
+     "name": "Prefill",
+     "value": "50% of H100 peak (30%–70%)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev",
+     "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
+    },
+    {
+     "name": "Serving overhead",
+     "value": "× 1.6 (1.3–2.2): host CPU, memory, network, idle",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://arxiv.org/abs/2508.15734",
+     "source_label": "arXiv 2508.15734",
+     "note": "All-in energy over active-accelerator energy before PUE: host CPU and DRAM plus idle provisioned capacity. Google's per-prompt breakdown is 0.14 Wh accelerator, 0.06 host, 0.02 idle, 0.02 PUE overhead, so 0.22/0.14."
+    },
+    {
+     "name": "PUE",
+     "value": "× 1.2 (1.09–1.45)",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0",
+     "source_label": "datacenter.uptimeinstitute.com",
+     "note": "Infrastructure provider not disclosed and plausibly a mix of hyperscaler and neocloud or colocation floors. Min is Google's fleet (1.09), max is the Uptime 2025 average for >=20 MW sites (1.44). Point is the industry mid, not the hyperscaler end. Checked 2026-09-22."
+    },
+    {
+     "name": "Grid carbon intensity",
+     "value": "370 g CO₂e per kWh (110–591), United States (national average)",
+     "tier": 1,
+     "evidence": "Published · tier 1",
+     "source": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+     "source_label": "Our World in Data, electricity carbon intensity and mix",
+     "note": "Ember lifecycle (generation-based, incl. upstream methane and biomass) via OWID, 2025. eGRID 2023 direct-combustion is 350."
+    },
+    {
+     "name": "Water",
+     "value": "Data-centre WUE 0.5 L/kWh + power-plant water",
+     "tier": 3,
+     "evidence": "Assumed · tier 3",
+     "source": "https://datacenters.microsoft.com/sustainability/efficiency/",
+     "source_label": "datacenters.microsoft.com",
+     "note": "AWS 0.12 to Google 1.15 fleet, up to colo evaporative cooling 1.9. Infrastructure undisclosed."
+    }
+   ],
+   "provenance": {
+    "status": "draft",
+    "generated": "2026-09-18",
+    "checked": "2026-09-22",
+    "stale_after": "2027-03-31"
+   }
+  }
+ },
+ "method_version": "0.3.0"
+}
