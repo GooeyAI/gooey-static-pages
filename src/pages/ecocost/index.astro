@@ -138,6 +138,88 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       @media (min-width: 1200px) {
         .hero-dek { font-size: var(--gooey-text-xl); }
       }
+      .award-strip {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: var(--gooey-space-4);
+        align-items: center;
+        max-width: 900px;
+        margin: 0 0 var(--gooey-space-6);
+        padding: var(--gooey-space-4) var(--gooey-space-5);
+        border: 1px solid var(--gooey-line-soft);
+        border-left: 4px solid var(--gooey-teal-700);
+        border-radius: var(--gooey-radius-md);
+        background: var(--gooey-surface-50);
+      }
+      .award-strip .award-icon {
+        color: var(--gooey-teal-700);
+        font-size: var(--gooey-text-lg);
+        line-height: var(--gooey-leading-none);
+      }
+      .award-strip h2 {
+        margin: 0 0 var(--gooey-space-1);
+        font-family: var(--gooey-font-ui);
+        font-size: var(--gooey-text-base);
+        font-weight: var(--gooey-weight-bold);
+        line-height: var(--gooey-leading-normal);
+      }
+      .award-strip h2 a {
+        text-decoration: none;
+      }
+      .award-strip h2 a:hover {
+        text-decoration: underline;
+      }
+      .award-strip p {
+        margin: 0;
+        color: var(--gooey-ink-muted);
+        font-size: var(--gooey-text-sm);
+        line-height: var(--gooey-leading-normal);
+        text-wrap: pretty;
+      }
+      .award-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: var(--gooey-space-2) var(--gooey-space-3);
+        border: 1px solid var(--gooey-line-default);
+        border-radius: var(--gooey-radius-xs);
+        background: var(--gooey-white);
+        font-size: var(--gooey-text-sm);
+        font-weight: var(--gooey-weight-semibold);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .award-link:hover {
+        background: var(--gooey-surface-100);
+        text-decoration: none;
+      }
+      .award-video {
+        max-width: 900px;
+        margin: 0 0 var(--gooey-space-6);
+      }
+      .award-video h2 {
+        margin: 0 0 var(--gooey-space-3);
+        font-family: var(--gooey-font-ui);
+        font-size: var(--gooey-text-base);
+        font-weight: var(--gooey-weight-semibold);
+        line-height: var(--gooey-leading-normal);
+      }
+      .award-video-frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px solid var(--gooey-line-soft);
+        border-radius: var(--gooey-radius-lg);
+        background: var(--gooey-ink);
+        box-shadow: 0 8px 28px color-mix(in srgb, var(--gooey-ink) 8%, transparent);
+      }
+      .award-video-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
       .hero-lede {
         margin: 0;
         font-size: var(--gooey-text-base);
@@ -851,6 +933,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       /* ---------- responsive ---------- */
       @media (max-width: 640px) {
+        .award-strip {
+          grid-template-columns: auto minmax(0, 1fr);
+        }
+        .award-link {
+          grid-column: 2;
+          justify-self: start;
+        }
         ol.steps > li {
           grid-template-columns: 1fr;
           gap: var(--gooey-space-2);
@@ -870,6 +959,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p class="hero-dek">
         How we make the environmental cost of AI visible.
       </p>
+      <aside class="award-strip" aria-label="EcoCost award">
+        <i class="fa-regular fa-trophy award-icon" aria-hidden="true"></i>
+        <div>
+          <h2><a href="https://www.linkedin.com/posts/neurips2026-globalsouthai-ecocost-ugcPost-7537369566046326784-5Tuy/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAD_OP40BeWaBMVKcH16vx2ZAS7kHYrw6nso" target="_blank" rel="noopener">Runner-Up at GlobalSouthAI @ NeurIPS 2026</a></h2>
+          <p>EcoCost was awarded Runner-Up in the 3-Minute Presentation (3MT) Competition at GlobalSouthAI @ NeurIPS 2026, held in Paris on 9 December 2026.</p>
+        </div>
+        <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster</a>
+      </aside>
+      <section class="award-video" aria-labelledby="award-video-title">
+        <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
+        <div class="award-video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM"
+            title="Sean Blagsvedt presents EcoCost at NeurIPS 2026"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
       <p class="hero-lede">
         We believe all AI consumers and organizations should be able to easily 
         understand the environmental impact of their AI use. Hence, EcoCost is a public repository
