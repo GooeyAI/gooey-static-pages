@@ -119,9 +119,10 @@
     "pitch": 46,
     "score": 1.9,
     "time": 15.82,
-    "costBase": 120,
-    "costPerDollar": 0,
-    "carbon": 3,
+    "costBase": 40,
+    "costPerDollar": 4,
+    "carbon": 0.55,
+    "carbonDecimals": 0,
     "lines": {
       "score": [
         117,
@@ -135,10 +136,9 @@
         92
       ],
       "carbon": [
-        167,
-        122,
-        77,
-        32
+        157,
+        102,
+        47
       ]
     }
   },
