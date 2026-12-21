@@ -381,6 +381,14 @@
       .roundtable-gallery figure:last-child img {
         object-position: center 42%;
       }
+      .roundtable-gallery .roundtable-wide {
+        grid-column: 1 / -1;
+      }
+      .roundtable-gallery .roundtable-wide img {
+        height: auto;
+        aspect-ratio: 1410 / 754;
+        object-position: center;
+      }
       /* ---------- aims list ---------- */
       .aims {
         margin: 16px 0 0;
@@ -652,6 +660,9 @@
         .roundtable-gallery img {
           height: 280px;
         }
+        .roundtable-gallery .roundtable-wide img {
+          height: auto;
+        }
         ol.steps > li {
           grid-template-columns: 1fr;
           gap: 8px;
@@ -821,6 +832,9 @@
             </figure>
             <figure>
               <img src="images/roundtable-community-representatives.webp" alt="LokaLibrary roundtable participants at the Karnataka Panchayath Raj Commissionerate in Bengaluru" loading="lazy" />
+            </figure>
+            <figure class="roundtable-wide">
+              <img src="images/roundtable-full-group.webp" alt="LokaLibrary partners and community representatives together at the Bengaluru working roundtable" loading="lazy" />
             </figure>
           </div>
         </div>
