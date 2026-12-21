@@ -342,6 +342,7 @@ function linkTarget(href: string) {
     var openPanel = null;
     var hoverTimer = 0;
     function setPanel(id) {
+      header.toggleAttribute("data-switch", Boolean(openPanel && id));
       openPanel = id;
       triggers.forEach(function (t) {
         var on = t.getAttribute("data-panel") === id;
@@ -371,6 +372,19 @@ function linkTarget(href: string) {
         if (canHover.matches) setPanel(null);
       });
     });
+    // The panels' images are lazy, and hidden panels load none; start them as the pointer reaches the bar, so they
+    // are there when a panel opens.
+    header.addEventListener(
+      "mouseenter",
+      function () {
+        header
+          .querySelectorAll('.mega-panel img[loading="lazy"]')
+          .forEach(function (img) {
+            img.loading = "eager";
+          });
+      },
+      { once: true },
+    );
     header.addEventListener("mouseleave", function () {
       clearTimeout(hoverTimer);
       if (canHover.matches) setPanel(null);
@@ -604,12 +618,17 @@ function linkTarget(href: string) {
     box-shadow: var(--gooey-shadow-sm);
     /* The shadow falls below the panel only: clipped at its top, so it doesn't fade over the bar's line. */
     clip-path: inset(0 0 -100% 0);
-    transition: opacity 150ms ease-out;
+    transition: clip-path 200ms ease-out;
   }
+  /* Opening reveals the panel downward from the bar while the page dims; switching to another panel is instant
+     (data-switch), so nothing replays. */
   @starting-style {
     .mega-panel {
-      opacity: 0;
+      clip-path: inset(0 0 100% 0);
     }
+  }
+  .mega[data-switch] .mega-panel {
+    transition: none;
   }
   .mega-panel[hidden] {
     display: none;
@@ -747,6 +766,12 @@ function linkTarget(href: string) {
     inset: var(--site-header-h) 0 0;
     z-index: 99;
     background: var(--gooey-scrim);
+    transition: opacity 200ms ease-out;
+  }
+  @starting-style {
+    .mega-scrim {
+      opacity: 0;
+    }
   }
   .mega-scrim[hidden] {
     display: none;
@@ -871,6 +896,7 @@ function linkTarget(href: string) {
 
   @media (prefers-reduced-motion: reduce) {
     .mega-panel,
+    .mega-scrim,
     .mega-card-arrow,
     .mega-cta img {
       transition: none;
