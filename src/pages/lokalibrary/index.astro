@@ -215,6 +215,63 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           height: 260px;
         }
       }
+      /* ---------- roundtable ---------- */
+      .roundtable-copy {
+        max-width: 78ch;
+        margin: 0;
+        color: var(--gooey-ink-muted);
+        font-size: var(--gooey-text-base);
+        line-height: var(--gooey-leading-normal);
+        text-wrap: pretty;
+      }
+      .roundtable-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gooey-space-4);
+        margin-top: var(--gooey-space-6);
+      }
+      @media (min-width: 992px) {
+        .roundtable-gallery { gap: var(--gooey-space-5); }
+      }
+      @media (min-width: 1200px) {
+        .roundtable-gallery { gap: var(--gooey-space-6); }
+      }
+      .roundtable-gallery figure {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid var(--gooey-line-soft);
+        border-radius: var(--gooey-radius-lg);
+        background: var(--gooey-surface-100);
+      }
+      .roundtable-gallery img {
+        display: block;
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+      @media (min-width: 992px) {
+        .roundtable-gallery img { height: 308px; }
+      }
+      @media (min-width: 1200px) {
+        .roundtable-gallery img { height: 372px; }
+      }
+      @media (min-width: 1400px) {
+        .roundtable-gallery img { height: 400px; }
+      }
+      .roundtable-gallery figure:first-child img {
+        object-position: center 45%;
+      }
+      .roundtable-gallery figure:last-child img {
+        object-position: center 42%;
+      }
+      .roundtable-gallery .roundtable-wide {
+        grid-column: 1 / -1;
+      }
+      .roundtable-gallery .roundtable-wide img {
+        height: auto;
+        aspect-ratio: 1410 / 754;
+        object-position: center;
+      }
       /* ---------- aims list ---------- */
       .aims {
         margin: var(--gooey-space-4) 0 0;
@@ -472,6 +529,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       /* ---------- responsive ---------- */
       @media (max-width: 640px) {
+        .roundtable-gallery {
+          grid-template-columns: 1fr;
+        }
+        .roundtable-gallery img {
+          height: 280px;
+        }
+        .roundtable-gallery .roundtable-wide img {
+          height: auto;
+        }
         ol.steps > li {
           grid-template-columns: 1fr;
           gap: var(--gooey-space-2);
@@ -618,6 +684,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               />
               <h3>Gooey.AI</h3>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- roundtable to fellowship -->
+      <section class="reveal">
+        <div class="wrap">
+          <h2 class="sec-title">From Roundtable to Fellowship</h2>
+          <p class="roundtable-copy">On 15–16 December 2026 in Bengaluru, partners and community representatives came together for a working roundtable to begin co-creating the LokaLibrary fellowship around real needs and aspirations.</p>
+          <div class="roundtable-gallery" aria-label="LokaLibrary working roundtable in Bengaluru">
+            <figure>
+              <img src="images/roundtable-working-group.webp" alt="Partners and community representatives working together with clustered notes at the LokaLibrary roundtable" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="images/roundtable-community-representatives.webp" alt="LokaLibrary roundtable participants at the Karnataka Panchayath Raj Commissionerate in Bengaluru" loading="lazy" />
+            </figure>
+            <figure class="roundtable-wide">
+              <img src="images/roundtable-full-group.webp" alt="LokaLibrary partners and community representatives together at the Bengaluru working roundtable" loading="lazy" />
+            </figure>
           </div>
         </div>
       </section>

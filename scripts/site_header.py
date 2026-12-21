@@ -28,6 +28,12 @@ from __future__ import annotations
 PAGES = {
     "sovereignty/index.html": "How Middle Powers Cooperate for AI Sovereignty",
     "rural-journalism/index.html": "AI Journalism Fellowship",
+    "models/deepseek-v4/ecocost/index.html": "DeepSeek V4",
+    "models/gpt-5-6-sol/ecocost/index.html": "GPT-5.6 Sol",
+    "models/gemini-3-1-pro/ecocost/index.html": "Gemini 3.1 Pro",
+    "models/gemini-3-7-flash/ecocost/index.html": "Gemini 3.7 Flash",
+    "models/claude-sonnet-5/ecocost/index.html": "Claude Sonnet 5",
+    "models/kimi-k3/ecocost/index.html": "Kimi K3",
     "models/gemini-3-1-pro/hausa/index.html": "Gemini 3.1 Pro in Hausa",
     "models/kimi-k3/hausa/index.html": "Kimi K3 in Hausa",
     "models/gpt-5-6-sol/hausa/index.html": "GPT-5.6 Sol in Hausa",
