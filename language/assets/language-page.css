@@ -3100,7 +3100,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .hub .crumbs { padding-top: 0; margin: 0; }
 .hub .lead { font-size: 16px; line-height: 24px; }
 .hub .lead strong { font-weight: 500; }
-/* The recommendation card hugs its contents rather than stretching across the hero copy. */
+/* The recommendation card hugs its contents rather than stretching across the hero copy; on a phone it is full width. */
 .rec-card { display: flex; max-width: 100%; align-self: flex-start; flex-direction: column; gap: 20px; padding: 20px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: var(--bg-page); box-shadow: 0 0 0 6px rgba(47, 45, 181, 0.1); }
 .rec-chain { display: flex; align-items: center; gap: 12px; }
 .rec-logos { display: flex; flex: none; gap: 4px; }
@@ -3257,6 +3257,11 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .lead { font-size: 16px; line-height: 24px; }
   .hub .lab-points { grid-template-columns: 1fr; }
   .hub .lab-head-row { flex-direction: column; }
+  /* The recommendation's two buttons share a row: "Build agent" and "View evaluation"; the language's name is
+     kept for screen readers (.cta-long). On a screen too narrow for both, the second wraps under the first. */
+  .hub .top-actions { flex-flow: row wrap; }
+  .hub .top-actions .hero-btn { width: auto; flex: 1 1 auto; }
+  .hub .cta-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Scatter footer: hint on the left, source on the right */
@@ -3424,7 +3429,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .top { gap: 24px; }
   /* The map and its voice note are decoration; a phone shows the copy and the recommendation only */
   .hub .top-visual { display: none; }
-  .hub .rec-card { padding: 20px; }
+  .hub .rec-card { align-self: stretch; padding: 20px; }
   /* Recommendation numbers: two equal columns (number over its label), then the two smaller facts as a ruled strip */
   .hub .rec-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0; padding: 16px 0 14px; border-block: 1px solid var(--line-soft); }
   .hub .rec-metric { grid-template-columns: auto auto minmax(0, 1fr); align-items: baseline; gap: 6px 5px; }
