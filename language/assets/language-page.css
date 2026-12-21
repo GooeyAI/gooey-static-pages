@@ -3097,7 +3097,8 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .hub .crumbs { padding-top: 0; margin: 0; }
 .hub .lead { font-size: 16px; line-height: 24px; }
 .hub .lead strong { font-weight: 500; }
-.rec-card { display: flex; flex-direction: column; gap: 20px; padding: 20px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: var(--bg-page); box-shadow: 0 0 0 6px rgba(47, 45, 181, 0.1); }
+/* The recommendation card hugs its contents rather than stretching across the hero copy. */
+.rec-card { display: flex; max-width: 100%; align-self: flex-start; flex-direction: column; gap: 20px; padding: 20px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: var(--bg-page); box-shadow: 0 0 0 6px rgba(47, 45, 181, 0.1); }
 .rec-chain { display: flex; align-items: center; gap: 12px; }
 .rec-logos { display: flex; flex: none; gap: 4px; }
 .rec-name { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
