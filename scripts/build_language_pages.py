@@ -503,7 +503,9 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     ]
     pitch = g["pitch"]
     limit_y = js_round(PLOT_BASE - 10 * g["time"])
-    at = (lambda x: f"{js_num(x)}px") if wide else (lambda x: js_fixed(x / 470 * 100, 3) + "%")
+    # Positions are drawn on a plot of this many px and written as percentages, so the chart stretches with its card.
+    plot_w = 990 if wide else 470
+    at = lambda x: js_fixed(x / plot_w * 100, 3) + "%"
     # Figma leaves gaps in the dashed line under the value labels; wide layouts just skip colliding dashes.
     dashes = [i * 7 for i in range(138)] if wide else [i * 7 for i in range(41)] + [364, 406, 413, 420, 427, 434, 441]
     run = lambda c: {"href": c["workflow"], "label": f"Open the {full(c)} {lang} run on Gooey.AI"}
@@ -522,7 +524,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
                 h, center, n = js_round(height(c)), 60 + i * pitch, len(ch["value"](c))
                 label_boxes.append((center - n * 3.4, center + n * 3.4, PLOT_BASE - h - 18, PLOT_BASE - h - 4))
             limit = {"top": PLOT_BASE - height(cols[0]) < limit_y + 24, "dashes": [
-                26 + x for x in dashes
+                at(26 + x) for x in dashes
                 if not any(26 + x + 4 > x1 and 26 + x < x2 and y1 <= limit_y + 1 and y2 >= limit_y
                            for x1, x2, y1, y2 in label_boxes)]}
         columns = []

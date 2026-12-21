@@ -1109,6 +1109,17 @@ img.md-eco-art {
 .model .faq-list details:not([open]) summary::after {
   transform: rotate(135deg);
 }
+/* The FAQ keeps its 760px measure on the model pages. */
+.model .faq {
+  width: 760px;
+  margin-inline: max(var(--pad-x), calc((100% - 1032px) / 2));
+  padding-inline: 0;
+}
+@media (max-width: 1100px) {
+  .model .faq {
+    width: auto;
+  }
+}
 .model .faq h2 {
   margin-bottom: 20px;
 }
