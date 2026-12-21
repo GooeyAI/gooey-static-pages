@@ -335,7 +335,7 @@ function linkTarget(href: string) {
     // (for the page, or out of the window) close it. Hovering opens a panel only after HOVER_DELAY, so the pointer
     // crossing the bar on its way to the browser's tabs opens nothing; with a panel open, another trigger switches
     // at once.
-    var HOVER_DELAY = 200;
+    var HOVER_DELAY = 120;
     var scrim = document.getElementById("megaScrim");
     var triggers = header.querySelectorAll("[data-panel]");
     var canHover = window.matchMedia("(hover: hover)");
