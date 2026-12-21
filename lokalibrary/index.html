@@ -347,6 +347,48 @@
           height: 260px;
         }
       }
+      /* ---------- roundtable ---------- */
+      .roundtable-copy {
+        max-width: 78ch;
+        margin: 0;
+        color: var(--gy-ink-muted);
+        font-size: 17px;
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+      .roundtable-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 24px);
+        margin-top: 28px;
+      }
+      .roundtable-gallery figure {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid var(--gy-line-soft);
+        border-radius: 16px;
+        background: var(--gy-surface-100);
+      }
+      .roundtable-gallery img {
+        display: block;
+        width: 100%;
+        height: clamp(260px, 31vw, 400px);
+        object-fit: cover;
+      }
+      .roundtable-gallery figure:first-child img {
+        object-position: center 45%;
+      }
+      .roundtable-gallery figure:last-child img {
+        object-position: center 42%;
+      }
+      .roundtable-gallery .roundtable-wide {
+        grid-column: 1 / -1;
+      }
+      .roundtable-gallery .roundtable-wide img {
+        height: auto;
+        aspect-ratio: 1410 / 754;
+        object-position: center;
+      }
       /* ---------- aims list ---------- */
       .aims {
         margin: 16px 0 0;
@@ -612,6 +654,15 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 640px) {
+        .roundtable-gallery {
+          grid-template-columns: 1fr;
+        }
+        .roundtable-gallery img {
+          height: 280px;
+        }
+        .roundtable-gallery .roundtable-wide img {
+          height: auto;
+        }
         ol.steps > li {
           grid-template-columns: 1fr;
           gap: 8px;
@@ -766,6 +817,25 @@
               />
               <h3>Gooey.AI</h3>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- roundtable to fellowship -->
+      <section class="reveal">
+        <div class="wrap">
+          <h2 class="sec-title">From Roundtable to Fellowship</h2>
+          <p class="roundtable-copy">On 15–16 December 2026 in Bengaluru, partners and community representatives came together for a working roundtable to begin co-creating the LokaLibrary fellowship around real needs and aspirations.</p>
+          <div class="roundtable-gallery" aria-label="LokaLibrary working roundtable in Bengaluru">
+            <figure>
+              <img src="images/roundtable-working-group.webp" alt="Partners and community representatives working together with clustered notes at the LokaLibrary roundtable" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="images/roundtable-community-representatives.webp" alt="LokaLibrary roundtable participants at the Karnataka Panchayath Raj Commissionerate in Bengaluru" loading="lazy" />
+            </figure>
+            <figure class="roundtable-wide">
+              <img src="images/roundtable-full-group.webp" alt="LokaLibrary partners and community representatives together at the Bengaluru working roundtable" loading="lazy" />
+            </figure>
           </div>
         </div>
       </section>
