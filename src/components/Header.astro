@@ -331,11 +331,16 @@ function linkTarget(href: string) {
     var header = document.getElementById("megaHeader");
     var html = document.documentElement;
 
-    // Desktop: hover or click a trigger to open its panel; the dimmed page, the logo, Pricing and the actions close it.
+    // Desktop: rest on or click a trigger to open its panel; the logo, Pricing, the actions and leaving the header
+    // (for the page, or out of the window) close it. Hovering opens a panel only after HOVER_DELAY, so the pointer
+    // crossing the bar on its way to the browser's tabs opens nothing; with a panel open, another trigger switches
+    // at once.
+    var HOVER_DELAY = 200;
     var scrim = document.getElementById("megaScrim");
     var triggers = header.querySelectorAll("[data-panel]");
     var canHover = window.matchMedia("(hover: hover)");
     var openPanel = null;
+    var hoverTimer = 0;
     function setPanel(id) {
       openPanel = id;
       triggers.forEach(function (t) {
@@ -348,21 +353,27 @@ function linkTarget(href: string) {
     triggers.forEach(function (t) {
       var id = t.getAttribute("data-panel");
       t.addEventListener("mouseenter", function () {
-        if (canHover.matches) setPanel(id);
+        if (!canHover.matches) return;
+        clearTimeout(hoverTimer);
+        if (openPanel) setPanel(id);
+        else hoverTimer = setTimeout(setPanel, HOVER_DELAY, id);
+      });
+      t.addEventListener("mouseleave", function () {
+        clearTimeout(hoverTimer);
       });
       t.addEventListener("click", function () {
+        clearTimeout(hoverTimer);
         setPanel(openPanel === id ? null : id);
       });
     });
-    var closers = [scrim].concat(
-      Array.prototype.slice.call(
-        header.querySelectorAll("[data-close-panels]"),
-      ),
-    );
-    closers.forEach(function (el) {
+    header.querySelectorAll("[data-close-panels]").forEach(function (el) {
       el.addEventListener("mouseenter", function () {
         if (canHover.matches) setPanel(null);
       });
+    });
+    header.addEventListener("mouseleave", function () {
+      clearTimeout(hoverTimer);
+      if (canHover.matches) setPanel(null);
     });
     scrim.addEventListener("click", function () {
       setPanel(null);
