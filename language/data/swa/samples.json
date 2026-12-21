@@ -1,48 +1,48 @@
 {
   "language": "Swahili",
-  "evaluationDate": "2026-08-30",
+  "evaluationDate": "2026-12-21",
   "source": "evaluation-latest.csv",
-  "workflow": "GPT-5.6 Sol + Omnilingual",
-  "totalQuestions": 24,
+  "workflow": "Claude Fable 5.2 + Gemini Transcribe",
+  "totalQuestions": 184,
   "samples": [
     {
       "questionNumber": 1,
-      "category": "Geography",
-      "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/cde75ab0-8d88-11f0-814d-02420a0001f7/Generic_Q2_SW_A01.opus.wav",
-      "audioDurationSeconds": 6.197813,
-      "transcript": "je mji mkuu wa kenya ni upi",
-      "questionEnglish": "What is the capital city of Kenya?",
-      "answer": "The capital city of Kenya is Nairobi.",
-      "expertAnswer": "Nairobi",
-      "score": 60,
-      "runtimeSeconds": 5.53,
-      "runUrl": "https://gooey.ai/agent/?run_id=h3i67n4qtlli&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
-    },
-    {
-      "questionNumber": 15,
-      "category": "Government",
-      "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/44ed9554-8d8c-11f0-ac41-02420a0001f5/Generic_Q20_SW_A04.oga.wav",
-      "audioDurationSeconds": 4.377813,
-      "transcript": "asasi kuu ya kutunga sheria nchini kenya inaitwaje",
-      "questionEnglish": "What is the main legislative body in Kenya called?",
-      "answer": "The main law-making body in Kenya is called Parliament.",
-      "expertAnswer": "Parliament (National Assembly and Senate)",
-      "score": 80,
-      "runtimeSeconds": 5.57,
-      "runUrl": "https://gooey.ai/agent/?run_id=lbaqmk7xk7u3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
-    },
-    {
-      "questionNumber": 13,
-      "category": "History",
-      "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/20464944-8d8c-11f0-814d-02420a0001f7/Generic_Q18_SW_A07.opus.wav",
-      "audioDurationSeconds": 5.497813,
-      "transcript": "rais wa kwanza wa kenya alikuwa nani",
-      "questionEnglish": "Who was the first president of Kenya?",
-      "answer": "The first President of Kenya was Jomo Kenyatta.",
-      "expertAnswer": "Jomo Kenyatta",
+      "category": "Health",
+      "audioUrl": "data/swa/audio/swahili-q1.mp3",
+      "audioDurationSeconds": 16.176,
+      "transcript": "Nina maumivu makali ya tumbo na damu kutoka, nikiwa katika mwezi wa 7 wa ujauzito. Je, hii ni hali ya kawaida?",
+      "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+      "answer": "No, this is not normal. Severe abdominal pain with bleeding in the seventh month of pregnancy is an emergency.\n\n- Go to the nearest hospital or health facility right now.\n- Do not wait to see if it stops.\n- Do not travel alone if you can avoid it.\n- Do not insert anything into the vagina.\n- Use a pad so you can show the nurse how much blood there is.\n- Tell them if the baby is moving less than usual.\n\nThis can be a problem with the placenta or early labour. Both can be dangerous for you and your baby, so you need care quickly.\n\nIf you cannot get transport, call an ambulance. In Kenya you can dial 999 or 112, or the Red Cross at 1199.",
+      "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
       "score": 100,
-      "runtimeSeconds": 8.94,
-      "runUrl": "https://gooey.ai/agent/?run_id=27n9gmj0caob&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+      "runtimeSeconds": 10.881,
+      "runUrl": "https://gooey.ai/agent/?run_id=pcppi5h8dfne&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "questionNumber": 33,
+      "category": "Agriculture",
+      "audioUrl": "data/swa/audio/swahili-q33.mp3",
+      "audioDurationSeconds": 6.984,
+      "transcript": "Ni wakati gani mzuri zaidi wa kupogoa kahawa nchini Uganda?",
+      "questionEnglish": "When is the best time to prune coffee in Uganda?",
+      "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\nThe exact months depend on your region, since harvest seasons differ across Uganda. In many areas, this falls around February to March or August to September.\n\nRemove dead, broken, and unproductive branches at this time. Unwanted suckers can be removed throughout the year.",
+      "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+      "score": 85,
+      "runtimeSeconds": 7.976,
+      "runUrl": "https://gooey.ai/agent/?run_id=sr9ytu4hi3lg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "questionNumber": 4,
+      "category": "Health",
+      "audioUrl": "data/swa/audio/swahili-q4.mp3",
+      "audioDurationSeconds": 10.416,
+      "transcript": "Ninatokwa na damu nyingi baada ya kujifungua na ninabadilisha pedi kila baada ya dakika 20.",
+      "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+      "answer": "**This is an emergency. Go to the nearest hospital now.**\n\nSoaking a pad every 20 minutes after birth is too much bleeding. It can be life-threatening.\n\nDo this now:\n- Call for help. Dial 999 or 112, or have someone take you to hospital immediately.\n- Do not go alone, and do not wait to see if it stops.\n- Lie down and keep warm while waiting for transport.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb contract.\n- Empty your bladder if you can.\n\nTell the health workers when you gave birth and how many pads you have soaked.\n\nGo even faster if you feel dizzy, weak, or cold, have a racing heart, or pass large clots.",
+      "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+      "score": 70,
+      "runtimeSeconds": 8.64,
+      "runUrl": "https://gooey.ai/agent/?run_id=zoaqy2gcwewb&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     }
   ]
 }

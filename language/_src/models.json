@@ -41,5 +41,25 @@
     "ecocost": "kimi-k3",
     "made_in": {"country": "China", "place": "Moonshot AI, Beijing"},
     "aa": {"intelligence": 17, "speed": 45, "price_in": 3.00, "price_out": 15.00, "url": "https://artificialanalysis.ai/models/kimi-k3"}
+  },
+  "Claude Fable 5.2": {
+    "slug": "claude-fable-5-2", "maker": "Anthropic", "kind": "Proprietary model", "open": false,
+    "made_in": {"country": "US", "place": "Anthropic, San Francisco, California"}
+  },
+  "GPT-6.3 Astra": {
+    "slug": "gpt-6-3-astra", "maker": "OpenAI", "kind": "Proprietary model", "open": false,
+    "made_in": {"country": "US", "place": "OpenAI, San Francisco, California"}
+  },
+  "DeepSeek V4.1 Flash": {
+    "slug": "deepseek-v4-1-flash", "maker": "DeepSeek", "kind": "Open-weight model", "open": true,
+    "made_in": {"country": "China", "place": "DeepSeek, Hangzhou"}
+  },
+  "Kimi K3.1 Pro": {
+    "slug": "kimi-k3-1-pro", "maker": "Moonshot AI", "kind": "Open-weight model", "open": true,
+    "made_in": {"country": "China", "place": "Moonshot AI, Beijing"}
+  },
+  "Ergo 1.0": {
+    "slug": "ergo-1-0", "maker": "Amazon", "kind": "Open-weight model", "open": true,
+    "made_in": {"country": "US", "place": "Amazon, Seattle, Washington"}
   }
 }

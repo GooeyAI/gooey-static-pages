@@ -150,11 +150,13 @@ def chains_for(page: dict) -> tuple[list, list, list]:
 # A language's evaluation link must be its own bulk run, never the generic gooey.ai/bulk/ page:
 # ask the team for the specific run when adding or updating a language.
 BULK_RE = re.compile(r"^https://gooey\.ai/bulk/[a-z0-9-]+/$")
+# A language evaluated with the Gooey eval workflow (not the Bulk Runner) may link that eval's own run instead.
+EVAL_RUN_RE = re.compile(r"^https://gooey\.ai/eval/\?run_id=[a-z0-9]+&uid=[A-Za-z0-9]+$")
 
 
 def eval_url(page: dict) -> str:
     url = page["hero"]["bulk_url"]
-    if not BULK_RE.match(url):
+    if not (BULK_RE.match(url) or EVAL_RUN_RE.match(url)):
         raise SystemExit(f"{page['slug']}: hero.bulk_url must be this language's own evaluation run "
                          f"(https://gooey.ai/bulk/<run>/), not {url!r}. Ask the team for the specific run.")
     return url
@@ -809,7 +811,9 @@ def chain_label(c: dict) -> str:
 # "Build" CTAs open gooey.ai/new/ with a prompt naming the language and chain, e.g.
 # "Build Kinyarwanda WhatsApp bot with Claude and Intron". Keep SHORT_MODEL in step with SHORT in language-page.js.
 SHORT_MODEL = {"DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.7 Flash": "Gemini Flash",
-               "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi"}
+               "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi",
+               "Claude Fable 5.2": "Claude", "GPT-6.3 Astra": "GPT", "DeepSeek V4.1 Flash": "DeepSeek",
+               "Kimi K3.1 Pro": "Kimi", "Ergo 1.0": "Ergo"}
 
 
 def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot") -> str:

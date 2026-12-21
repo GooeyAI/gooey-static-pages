@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "benchmark_date": "2026-12-21",
+  "snapshot_date": "2026-12-21",
+  "source_csv": "evaluation-latest.csv",
+  "status": "coming_soon",
+  "scope": "Text-model inference only.",
+  "workflows": [
+    {
+      "workflow": "Claude Fable 5.2 + Gemini Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + MAI Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + Omnilingual",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + MAI Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + ElevenLabs",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + Intron",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Gemini Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Omnilingual",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + ElevenLabs",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + GPT Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + Mansa",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Intron",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "DeepSeek V4.1 Flash + MAI Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "DeepSeek V4.1 Flash + Gemini Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Kimi K3.1 Pro + MAI Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Mansa",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Ergo 1.0 + MAI Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Kimi K3.1 Pro + Omnilingual",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "DeepSeek V4.1 Flash + ElevenLabs",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    },
+    {
+      "workflow": "Ergo 1.0 + Gemini Transcribe",
+      "source_run_count": 184,
+      "sample_size": 0,
+      "coverage": "not_covered",
+      "reason": "EcoCost for this snapshot is coming soon; the runs' recorded token counts have not been published yet."
+    }
+  ]
+}

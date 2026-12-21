@@ -5,26 +5,26 @@
   "country": "Kenya",
   "flag": "ke",
   "code": "swa",
-  "snapshot": "2026-08-30",
-  "updated": "Aug 30, 2026",
-  "questions": 24,
+  "snapshot": "2026-12-21",
+  "updated": "Dec 21, 2026",
+  "questions": 184,
   "layout": "wide",
   "hero": {
-    "bulk_url": "https://gooey.ai/bulk/24qs-swahili-audio-to-text-benchmark-deepseek-v4-gemini-37-flash-gpt-56-sol-claude-sonnet-5-kimi-k3-gemini-31-pro-w-omnilingual-intron-gpt-transcribe-rm8ch4x5217y/",
+    "bulk_url": "https://gooey.ai/eval/?run_id=5fj4hfnnto0i&uid=fm165fOmucZlpa5YHupPBdcvDR02",
     "map": {
       "file": "map-kenya-led.svg",
       "alt": "Dotted LED map of Kenya",
       "pin": false
     },
     "voice": {
-      "time": "0:12",
-      "text": "Habari! Mtoto wangu<br />ana homa. Nifanye nini?",
-      "sub": "Hello! My child has a fever.<br />What should I do?"
+      "time": "0:16",
+      "text": "Nina maumivu makali ya tumbo<br />na damu kutoka…",
+      "sub": "I have severe stomach pain<br />and bleeding…"
     }
   },
   "board": {
     "hint": "Blue columns can run in your own country. The dashed line is the 10 s limit for phone calls.",
-    "note": "Cost is the observed whole-workflow Gooey.AI charge across 24 benchmark runs per chain; every Swahili chain was charged the same rounded $0.04 per run. EcoCost estimates cover text-model inference only and exclude speech recognition and direct-audio inference. Sovereign-deployable: every step can run in your country or on your own servers, using open-weight models or, for Intron, speech recognition on local hardware. Private API: at least one step is only available from its maker’s cloud.",
+    "note": "Top 20 of 44 chains, ranked by the Swahili Index: 75% semantic similarity to a reference answer and 25% transcript accuracy (100 minus LLM-WER). Pricing and EcoCost for this snapshot are coming soon. Sovereign-deployable: every step can run in your country or on your own servers, using open-weight models and, for Omnilingual or Intron, speech recognition on local hardware. Private API: at least one step is only available from its maker’s cloud.",
     "speech_key": [
       [
         "Omnilingual",
@@ -39,41 +39,51 @@
         "logo-openai"
       ],
       [
-        "Built-in audio",
+        "Gemini Transcribe",
+        "logo-gemini"
+      ],
+      [
+        "MAI Transcribe",
+        "icon-mic-legend"
+      ],
+      [
+        "ElevenLabs",
+        "icon-mic-legend"
+      ],
+      [
+        "Mansa",
         "icon-mic-legend"
       ]
     ]
   },
   "scatter": {
-    "aria": "Gemini 3.1 Pro with direct audio has the highest score and the fastest response.",
+    "aria": "Claude Fable 5.2 with Gemini Transcribe has the highest Swahili Index; Ergo 1.0 chains are the fastest.",
     "x": [
       58,
-      5,
-      99.83
+      7.5,
+      70
     ],
     "xTicks": [
-      5,
-      6,
-      7,
       8,
-      9,
       10,
-      11
+      12,
+      14,
+      16
     ],
     "labelBestSovereign": true,
     "metrics": {
       "score": {
-        "min": 60,
-        "max": 100,
+        "min": 70,
+        "max": 90,
         "ticks": [
-          60,
           70,
+          75,
           80,
-          90,
-          100
+          85,
+          90
         ],
         "front": "Labelled: the best chain and the best sovereign-deployable one",
-        "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI, Aug 30, 2026."
+        "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI, Dec 21, 2026."
       },
       "cost": {
         "min": 38,
@@ -85,8 +95,8 @@
           41,
           42
         ],
-        "front": "All 19 chains had the same observed rounded charge",
-        "note": "Arithmetic mean of 24 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions. Historical benchmark pricing, not a future-price guarantee. Source: public Gooey.AI run records, Aug 30, 2026."
+        "front": "Pricing for this snapshot is coming soon",
+        "note": "Observed Gooey.AI charges for the Dec 21, 2026 benchmark are not published yet."
       },
       "carbon": {
         "min": 0,
@@ -100,8 +110,8 @@
           50,
           60
         ],
-        "front": "Labelled best trade-offs among covered chains",
-        "note": "EcoCost estimate from 24 runs per covered chain; low confidence. Speech recognition and direct-audio inference are excluded. Source: public Gooey.AI run records, Aug 30, 2026."
+        "front": "EcoCost for this snapshot is coming soon",
+        "note": "EcoCost estimates for the Dec 21, 2026 benchmark are not published yet. When published they cover text-model inference only."
       }
     }
   },
@@ -132,6 +142,47 @@
       ]
     }
   },
-  "samples_intro": "Three of the 24 questions, spoken in Swahili. Answers are from GPT-5.6 Sol with Omnilingual, each graded against a reference answer.",
-  "labSpeech": "Intron"
+  "samples_intro": "Three of the 184 recordings (46 questions, each spoken by 4 people), in Swahili. Answers are from Claude Fable 5.2 with Gemini Transcribe, each scored out of 100 against a reference answer.",
+  "labSpeech": "Intron",
+  "index_method": "is an overall score from 0 to 100 for each answer: 75% semantic similarity between the workflow’s answer and the reference answer, judged by GPT-6 Luna, and 25% transcript accuracy, 100 minus the speech recognizer’s LLM-WER against the expert Swahili transcript",
+  "scoring": "semantic similarity (75%) and transcript accuracy (25%)",
+  "sovereign_models": [
+    "DeepSeek V4",
+    "Kimi K3",
+    "DeepSeek V4.1 Flash",
+    "Kimi K3.1 Pro",
+    "Ergo 1.0"
+  ],
+  "archive": [
+    {
+      "snapshot": "2026-08-30",
+      "label": "Aug 30, 2026",
+      "x": [
+        58,
+        5,
+        99.83
+      ],
+      "xTicks": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "score": {
+        "min": 60,
+        "max": 100,
+        "ticks": [
+          60,
+          70,
+          80,
+          90,
+          100
+        ]
+      },
+      "note": "Archived Aug 30, 2026 results: 24 questions, 19 chains, ranked by semantic similarity alone, so not directly comparable."
+    }
+  ]
 }

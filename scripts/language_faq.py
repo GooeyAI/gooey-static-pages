@@ -105,9 +105,12 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
                       "including the speech-recognition or direct-audio step used by that workflow. "
                       "These historical charges are not current provider list prices or a guarantee of future costs."))
 
+    # page.json "index_method" overrides how the Index is described, for a language whose Index is not plain
+    # semantic similarity (Swahili: 75% semantic similarity + 25% transcript accuracy).
+    index_method = page.get("index_method") or (
+        "is the mean semantic-similarity score between a workflow’s answers and the reference answers, scaled from 0 to 100")
     items.append((f"What does the {lang} Index measure?",
-                  f"The {lang} Index is the mean semantic-similarity score between a workflow’s answers and the reference "
-                  f"answers, scaled from 0 to 100. The {source} records scores for the {page['questions']} benchmark questions, "
+                  f"The {lang} Index {escape(index_method)}. The {source} records scores for the {page['questions']} benchmark questions, "
                   "with a higher Index indicating closer agreement in meaning. "
                   "It is not the percentage of questions answered correctly, a standalone transcription score or a safety certification."))
 
@@ -118,12 +121,18 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
         items.append((f"How were the {lang} AI models evaluated?",
                       f"On {snapshot}, we evaluated {len(rows)} chains using {page['questions']} spoken {lang} questions: {dataset}. "
                       f"The workflows used direct audio or speech recognition with a language model, and their answers were "
-                      f"scored by semantic similarity against {references}; the {source} contains the questions, references, scores and run links. "
+                      f"scored by {escape(page.get('scoring', 'semantic similarity'))} against {references}; the {source} contains the questions, references, scores and run links. "
                       f"Scores are averaged and response times are medians; {limitation} "
                       f"{CLINICAL_SAFETY_CAVEAT}"))
 
     covered = [w for w in eco.get("workflows", []) if w.get("coverage") == "text_model_only"]
-    if eco.get("workflows"):
+    if eco.get("status") == "coming_soon":
+        items.append((f"What is the environmental impact of {lang} AI models?",
+                      f"EcoCost estimates for the {snapshot} benchmark are coming soon; the "
+                      f"{link(f'data/{code}/ecocost-{snapshot}.json', 'EcoCost snapshot')} lists the chains they will cover. "
+                      "When published they will cover text-model inference only; speech recognition and direct-audio "
+                      "inference are excluded."))
+    elif eco.get("workflows"):
         eco_source = link(f"data/{code}/ecocost-{snapshot}.json", "EcoCost snapshot")
         if covered:
             confidence = sorted({c for w in covered for c in w.get("confidence", [])})

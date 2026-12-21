@@ -278,7 +278,9 @@ def samples_for(L: dict, chain: dict) -> dict:
     key = b.norm(chain["model"] + ("" if chain["speech"] == b.DIRECT_AUDIO else f" + {chain['speech']}"))
     i = index[key]
     col = lambda suffix: next(c for c in rows[0] if re.fullmatch(r"\(%d .+? - %s\) %s" % (i, re.escape(L["lang"]), suffix), c))
-    sem = next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
+    # a language whose Index is an overall score (Swahili) has "Overall Score" columns; the cards show that score
+    sem = next((c for c in rows[0] if c.startswith(f"Overall Score - Output Text - {i} ")), None) or \
+        next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
     out = []
     for s in base["samples"]:
         row = rows[s["questionNumber"] - 1]

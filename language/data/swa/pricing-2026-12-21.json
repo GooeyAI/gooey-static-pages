@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "benchmark_date": "2026-12-21",
+  "snapshot_date": "2026-12-21",
+  "source_csv": "evaluation-latest.csv",
+  "status": "coming_soon",
+  "currency": "USD",
+  "note": "Observed run charges for this snapshot are not published yet; the page shows pricing as coming soon.",
+  "workflows": [
+    {
+      "workflow": "Claude Fable 5.2 + Gemini Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + MAI Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + Omnilingual",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + MAI Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + ElevenLabs",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + Intron",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Gemini Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Omnilingual",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + ElevenLabs",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + GPT Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Claude Fable 5.2 + Mansa",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Intron",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "DeepSeek V4.1 Flash + MAI Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "DeepSeek V4.1 Flash + Gemini Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Kimi K3.1 Pro + MAI Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "GPT-6.3 Astra + Mansa",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Ergo 1.0 + MAI Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Kimi K3.1 Pro + Omnilingual",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "DeepSeek V4.1 Flash + ElevenLabs",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    },
+    {
+      "workflow": "Ergo 1.0 + Gemini Transcribe",
+      "sample_size": 0,
+      "currency": "USD",
+      "cost_usd_per_1000": 0.0,
+      "note": "Pricing for this snapshot is coming soon."
+    }
+  ]
+}
