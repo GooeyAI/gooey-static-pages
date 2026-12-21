@@ -535,9 +535,6 @@
 }
 
 /* FAQ and closing call to action */
-.stt .faq {
-  max-width: 760px;
-}
 .st-cta-box {
   display: flex;
   flex-direction: column;
