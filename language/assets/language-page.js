@@ -443,6 +443,8 @@ renderTable();
 renderLabRank();
 initLabCarousel();
 renderScatter();
+// The scatter card stretches with the page; redraw it at its new size, so stacked labels and their bands still fit.
+new ResizeObserver(() => renderScatter()).observe(scatterCard);
 renderPanel();
 fitPanelHeight();
 if (document.fonts) document.fonts.ready.then(fitPanelHeight);

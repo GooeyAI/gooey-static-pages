@@ -1114,11 +1114,14 @@ main {
   display: flex;
   gap: 12px;
 }
+/* The scatter fills the row beside the panel and keeps the 690:509 frame its points are placed in (percentages of
+   it), so it grows taller as it grows wider; never shorter than the tallest panel (--sc-h, set by the page script). */
 .scatter-card {
   position: relative;
-  width: 690px;
-  height: var(--sc-h, 509px);
-  flex: none;
+  min-width: 0;
+  min-height: var(--sc-h, 509px);
+  flex: 1 1 0;
+  aspect-ratio: 690 / 509;
   border: 1px solid var(--line-soft);
   border-radius: 16px;
   background: var(--bg-page);
@@ -1455,7 +1458,7 @@ main {
 .panel {
   display: flex;
   width: 330px;
-  height: var(--sc-h, 509px);
+  min-height: var(--sc-h, 509px);
   flex: none;
   flex-direction: column;
   padding: 20px;
@@ -2587,7 +2590,9 @@ a.lang-pill.lang-pill-new {
   }
   .scatter-card {
     display: flex;
-    height: auto;
+    min-height: 0;
+    flex: none;
+    aspect-ratio: auto;
     flex-direction: column;
     gap: 12px;
     padding: 16px;
@@ -2617,7 +2622,7 @@ a.lang-pill.lang-pill-new {
     gap: 4px;
   }
   .panel {
-    height: auto;
+    min-height: 0;
   }
   .panel .p-btn {
     margin-top: 24px;
