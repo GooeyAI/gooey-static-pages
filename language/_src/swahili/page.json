@@ -23,8 +23,8 @@
     }
   },
   "board": {
-    "hint": "Blue columns can run in your own country. The dashed line is the 10 s limit for phone calls.",
-    "note": "Top 20 of 44 chains, ranked by the Swahili Index: 75% semantic similarity to a reference answer and 25% transcript accuracy (100 minus LLM-WER). Pricing and EcoCost for this snapshot are coming soon. Sovereign-deployable: every step can run in your country or on your own servers, using open-weight models and, for Omnilingual or Intron, speech recognition on local hardware. Private API: at least one step is only available from its maker’s cloud.",
+    "hint": "Blue columns use an open-weight language model you can run in your own country. The dashed line is the 10 s limit for phone calls.",
+    "note": "Top 20 of 44 chains, ranked by the Swahili Index: 75% semantic similarity to a reference answer and 25% transcript accuracy (100 minus LLM-WER). Pricing and EcoCost for this snapshot are coming soon. Sovereign-deployable (blue): the language model is open-weight (DeepSeek V4.1 Flash, Kimi K3.1 Pro, Ergo 1.0), so it can run in your country or on your own servers; the speech step may still use its maker’s cloud unless it is Omnilingual or Intron, which run on local hardware. Private API: the language model is only available from its maker’s cloud.",
     "speech_key": [
       [
         "Omnilingual",
@@ -44,11 +44,11 @@
       ],
       [
         "MAI Transcribe",
-        "icon-mic-legend"
+        "logo-microsoft"
       ],
       [
         "ElevenLabs",
-        "icon-mic-legend"
+        "logo-elevenlabs"
       ],
       [
         "Mansa",
@@ -184,5 +184,14 @@
       },
       "note": "Archived Aug 30, 2026 results: 24 questions, 19 chains, ranked by semantic similarity alone, so not directly comparable."
     }
+  ],
+  "sovereign_speech": [
+    "Omnilingual",
+    "Intron",
+    "GPT Transcribe",
+    "Gemini Transcribe",
+    "MAI Transcribe",
+    "ElevenLabs",
+    "Mansa"
   ]
 }
