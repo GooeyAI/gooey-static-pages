@@ -17,112 +17,23 @@
     "layout": "standard",
     "questions": 30,
     "csv": [
-      [
-        "Gemini 3.1 Pro",
-        "Built-in audio",
-        0.70666667,
-        16.33,
-        false
-      ],
-      [
-        "Gemini 3.1 Pro",
-        "Omnilingual",
-        0.38,
-        26.795,
-        false
-      ],
-      [
-        "Gemini 3.1 Pro",
-        "Intron",
-        0.42666667,
-        29.84,
-        false
-      ],
-      [
-        "GPT-5.6 Sol",
-        "Omnilingual",
-        0.59333333,
-        14.355,
-        false
-      ],
-      [
-        "GPT-5.6 Sol",
-        "Intron",
-        0.58666667,
-        18.135,
-        false
-      ],
-      [
-        "Claude Sonnet 5",
-        "Omnilingual",
-        0.5,
-        13.635,
-        false
-      ],
-      [
-        "Claude Sonnet 5",
-        "Intron",
-        0.38666667,
-        15.055,
-        false
-      ],
-      [
-        "Kimi K3",
-        "Omnilingual",
-        0.62666667,
-        20.82,
-        true
-      ],
-      [
-        "Kimi K3",
-        "Intron",
-        0.56,
-        24.13,
-        true
-      ],
-      [
-        "DeepSeek V4",
-        "Omnilingual",
-        0.46666667,
-        29.615,
-        true
-      ],
-      [
-        "DeepSeek V4",
-        "Intron",
-        0.39333333,
-        32.93,
-        true
-      ],
-      [
-        "Gemini 3.7 Flash",
-        "Omnilingual",
-        0.50666667,
-        17.21,
-        false
-      ],
-      [
-        "Gemini 3.7 Flash",
-        "Intron",
-        0.54,
-        20.405,
-        false
-      ]
+      ["Gemini 3.1 Pro", "Built-in audio", 0.70666667, 16.33, false],
+      ["Gemini 3.1 Pro", "Omnilingual", 0.38, 26.795, false],
+      ["Gemini 3.1 Pro", "Intron", 0.42666667, 29.84, false],
+      ["GPT-5.6 Sol", "Omnilingual", 0.59333333, 14.355, false],
+      ["GPT-5.6 Sol", "Intron", 0.58666667, 18.135, false],
+      ["Claude Sonnet 5", "Omnilingual", 0.5, 13.635, false],
+      ["Claude Sonnet 5", "Intron", 0.38666667, 15.055, false],
+      ["Kimi K3", "Omnilingual", 0.62666667, 20.82, true],
+      ["Kimi K3", "Intron", 0.56, 24.13, true],
+      ["DeepSeek V4", "Omnilingual", 0.46666667, 29.615, true],
+      ["DeepSeek V4", "Intron", 0.39333333, 32.93, true],
+      ["Gemini 3.7 Flash", "Omnilingual", 0.50666667, 17.21, false],
+      ["Gemini 3.7 Flash", "Intron", 0.54, 20.405, false]
     ],
     "pricing": [
-      40.0,
-      47.0,
-      46.3333,
-      62.6667,
-      62.0,
-      50.0,
-      50.0,
-      40.0,
-      40.0,
-      48.3333,
-      48.0,
-      46.3333,
-      46.0
+      40.0, 47.0, 46.3333, 62.6667, 62.0, 50.0, 50.0, 40.0, 40.0, 48.3333, 48.0,
+      46.3333, 46.0
     ],
     "eco": [
       {
@@ -187,60 +98,28 @@
     ],
     "pricingComingSoon": true,
     "scatter": {
-      "x": [
-        58,
-        12,
-        27
-      ],
-      "xTicks": [
-        12,
-        16,
-        20,
-        24,
-        28,
-        32
-      ],
+      "x": [58, 12, 27],
+      "xTicks": [12, 16, 20, 24, 28, 32],
       "labelBestSovereign": true,
       "metrics": {
         "score": {
           "min": 30,
           "max": 80,
-          "ticks": [
-            30,
-            40,
-            50,
-            60,
-            70,
-            80
-          ],
+          "ticks": [30, 40, 50, 60, 70, 80],
           "front": "Labelled: the best chain and the best sovereign-deployable one",
           "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI, Aug 30, 2026."
         },
         "cost": {
           "min": 35,
           "max": 65,
-          "ticks": [
-            35,
-            40,
-            45,
-            50,
-            55,
-            60,
-            65
-          ],
+          "ticks": [35, 40, 45, 50, 55, 60, 65],
           "front": "Labelled best trade-offs: no other chain is both cheaper and faster",
           "note": "Arithmetic mean of 30 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions. Historical benchmark pricing, not a future-price guarantee. Source: public Gooey.AI run records, Aug 30, 2026."
         },
         "carbon": {
           "min": 200,
           "max": 600,
-          "ticks": [
-            200,
-            300,
-            400,
-            500,
-            600
-          ],
+          "ticks": [200, 300, 400, 500, 600],
           "front": "Labelled best trade-offs among covered chains",
           "note": "EcoCost estimate from 29 to 30 runs per covered chain; low confidence. Speech recognition and direct-audio inference are excluded, and Kimi K3 has no EcoCost result. Source: public Gooey.AI run records, Aug 30, 2026."
         }
@@ -356,30 +235,8 @@
       "sub": "I'm 6 months pregnant and my water broke. What should I do?",
       "time": "0:08",
       "wave": [
-        4,
-        8,
-        14,
-        10,
-        18,
-        12,
-        8,
-        16,
-        20,
-        14,
-        9,
-        6,
-        12,
-        18,
-        14,
-        8,
-        5,
-        10,
-        15,
-        9,
-        6,
-        4,
-        8,
-        12
+        4, 8, 14, 10, 18, 12, 8, 16, 20, 14, 9, 6, 12, 18, 14, 8, 5, 10, 15, 9,
+        6, 4, 8, 12
       ],
       "played": 9
     },
@@ -388,9 +245,7 @@
       "model": "Gemini 3.1 Pro",
       "speech": null,
       "name": "Gemini 3.1 Pro (direct audio)",
-      "logos": [
-        "logo-gemini-24"
-      ],
+      "logos": ["logo-gemini-24"],
       "sovereign": false,
       "score": 71,
       "co2e": null,
@@ -413,20 +268,11 @@
         "tight": false,
         "limitY": 162,
         "limit": null,
-        "lines": [
-          117,
-          22
-        ],
+        "lines": [117, 22],
         "base": 212,
         "axisTags": [
-          [
-            "ASR",
-            5.5
-          ],
-          [
-            "LLM",
-            29.5
-          ]
+          ["ASR", 5.5],
+          ["LLM", 29.5]
         ],
         "scale": "--k:1.9px",
         "columns": [
@@ -840,21 +686,11 @@
             "99.362%"
           ]
         },
-        "lines": [
-          162,
-          112,
-          62
-        ],
+        "lines": [162, 112, 62],
         "base": 212,
         "axisTags": [
-          [
-            "ASR",
-            5.5
-          ],
-          [
-            "LLM",
-            29.5
-          ]
+          ["ASR", 5.5],
+          ["LLM", 29.5]
         ],
         "scale": "--k:5px",
         "columns": [
@@ -1216,21 +1052,11 @@
         "tight": false,
         "limitY": 162,
         "limit": null,
-        "lines": [
-          152,
-          92,
-          32
-        ],
+        "lines": [152, 92, 32],
         "base": 212,
         "axisTags": [
-          [
-            "ASR",
-            5.5
-          ],
-          [
-            "LLM",
-            29.5
-          ]
+          ["ASR", 5.5],
+          ["LLM", 29.5]
         ],
         "scale": "--k:3px",
         "columns": [
@@ -1592,23 +1418,11 @@
         "tight": false,
         "limitY": 162,
         "limit": null,
-        "lines": [
-          179,
-          146,
-          113,
-          80,
-          47
-        ],
+        "lines": [179, 146, 113, 80, 47],
         "base": 212,
         "axisTags": [
-          [
-            "ASR",
-            5.5
-          ],
-          [
-            "LLM",
-            29.5
-          ]
+          ["ASR", 5.5],
+          ["LLM", 29.5]
         ],
         "scale": "--k:0.33px",
         "columns": [
@@ -1963,18 +1777,9 @@
       }
     ],
     "speechKey": [
-      [
-        "Omnilingual",
-        "logo-meta"
-      ],
-      [
-        "Intron",
-        "logo-intron"
-      ],
-      [
-        "Built-in audio",
-        "icon-mic-legend"
-      ]
+      ["Omnilingual", "logo-meta"],
+      ["Intron", "logo-intron"],
+      ["Built-in audio", "icon-mic-legend"]
     ]
   },
   "picks": [
