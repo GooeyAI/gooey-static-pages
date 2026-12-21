@@ -95,10 +95,11 @@
 .ag-steps h2 {
   margin-bottom: 49px;
 }
+/* Text and picture share the row in the design's proportions (their widths in the Figma frame), so the row fills the
+   column at any width. Below 1100px they stack. */
 .ag-step {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 73px;
 }
 .ag-step + .ag-step {
@@ -108,8 +109,8 @@
   flex-direction: row-reverse;
 }
 .ag-step-text {
-  width: 400px;
-  flex: none;
+  min-width: 0;
+  flex: 400 1 0;
 }
 .ag-step-n {
   display: block;
@@ -136,8 +137,8 @@
   line-height: 21px;
 }
 .ag-visual {
-  width: 559px;
-  flex: none;
+  min-width: 0;
+  flex: 559 1 0;
 }
 .ag-card {
   border: 1px solid var(--line-soft);
@@ -408,12 +409,11 @@
 .ag-cost-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 73px;
 }
 .ag-cost-text {
-  width: 478px;
-  flex: none;
+  min-width: 0;
+  flex: 478 1 0;
 }
 .ag-cost-text > p {
   margin-top: 8px;
@@ -462,8 +462,8 @@
   line-height: 22px;
 }
 .ag-calc-panel {
-  width: 480px;
-  flex: none;
+  min-width: 0;
+  flex: 480 1 0;
   box-sizing: border-box;
 }
 .ag-calc {
@@ -582,6 +582,7 @@
   .ag-cost-text,
   .ag-calc-panel {
     width: 100%;
+    flex: none;
   }
   .ag-step.flip .ag-visual {
     order: 2;

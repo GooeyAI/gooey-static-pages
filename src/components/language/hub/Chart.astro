@@ -37,7 +37,7 @@ interface Props {
   pending: boolean;
   tight: boolean;
   limitY: number;
-  limit: { top: boolean; dashes: number[] } | null;
+  limit: { top: boolean; dashes: string[] } | null;
   lines: number[];
   base: number;
   axisTags: [string, number][];
@@ -68,9 +68,9 @@ const hidden = c.pending ? { inert: true, "aria-hidden": "true" } : {};
           <div class="zone" />
           <span class="zone-label">Async only</span>
           {c.limit.dashes.map((left) => (
-            <i class="dash" style={`left:${left}px`} />
+            <i class="dash" style={`left:${left}`} />
           ))}
-          <span class={c.limit.top ? "limit top" : "limit"}>
+          <span class={c.limit.top ? "limit at-top" : "limit"}>
             <img src={icon("icon-phone")} alt="" width="12" height="12" />
             10 s limit for calls
           </span>
