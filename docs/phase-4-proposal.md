@@ -437,3 +437,78 @@ committed, checked Python step (section 6).
   was tested.
 - Master's model EcoCost pages were surveyed from `origin/master`'s source, not built or loaded.
 - The screenshots override two custom properties on today's pages; they show the colour change, not a ported page.
+
+## 12. Step B, model pages: the plan (proposed 2026-12-21)
+
+The 23 pages at `models/<model>/<language>/` move to Astro the way the language pages did in #7, so they read the same
+way: Python computes, one JSON file per page, one component per section, and the page's CSS and JS load unchanged.
+
+**Today.** `render_model()` (`scripts/build_model_pages.py:295-690`) computes everything and writes it as HTML strings
+into `language/_src/model.tmpl` and `model-changed.tmpl`. It also holds 13 inline SVG icons (`ICONS`), 4 region flags
+(`FLAGS`) and the page's `<head>` (`HEAD`, `TAIL`). The page loads `language-page.css` and `language-model.css`, then
+`language-samples.js`, `language-model.js` and `language-links.js`, configured by `window.MODEL_PAGE`.
+
+**After.**
+
+- `model_parts(model, language)` replaces `render_model()`. It returns plain data grouped by section, in page order.
+  `prepare_pages.py` writes it to `src/data/prepared/model/<model>/<language>.json` (its `--check` glob becomes
+  `**/*.json`).
+- `src/pages/models/[model]/[language]/index.astro` renders it on `BaseLayout` with `<base href="/models/">`, the
+  MegaMenu and the shared Footer.
+- Sections go in `src/components/language/model/`:
+
+| Section | Component | From Python |
+|---|---|---|
+| Hero: crumbs, art, voice note, meta line, title, lead, buttons, three stats | `Hero` (reuses `VoiceNote`, `Art`) | rank, N, month, the verdict's points, each stat's value and rank |
+| How it compares, and its chips | `Compare` | score, level, speed word, time and rank, phone band, the self-hosting comparison, the deltas against the previous version |
+| Against the top N | `Table` | one column per model: logo, rank, kind, score, time, cost and their deltas, which cell is best |
+| Sample answers | `Samples` | the intro's model and speech; the cards stay drawn by `language-samples.js` |
+| What changed since the previous version | `Changed` | rows, notes, bar heights, caption; left out when there's no `replaces` data |
+| Where you can run it | `Run` | country, `hosted_in`, `zdr_in`, `in_region_note`, open weights, the best self-hostable chain |
+| What it costs the planet | `Planet` | covered or not (and why), CO2e, range position, confidence, water, energy, tree and LED minutes, the slider's tiles |
+| FAQ | shared `Faq` | question and answer text, escaped by Python as today |
+| Build an agent | `Cta` | language, model, speech |
+| Footer: the model in other languages | shared `LanguageFooter` | its pills; the model's EcoCost link goes in a new slot, and the "Your language" pill shows only when the page passes `newLanguageUrl`, as model pages don't today |
+
+- **Where the wording lives.** Words picked by a number threshold ("above average", "among the fastest", "well inside
+  the 10-second limit", the verdict's points) stay in Python, as strings, so the logic isn't written twice. The
+  sentences around them, and every `<strong>`, go in the components.
+- **Icons.** `ICONS` becomes `Icon.astro` (`<Icon name="leaf" />`), used by `Run`, `Planet` and `Changed`. `FLAGS`
+  goes into `Run`, its only user.
+- **SEO.** Tags are written as today, with one change: the FAQ's JSON-LD comes from the FAQ items through
+  `seo.faq_page`, the way the language pages do it, instead of being scraped from the HTML by `seo.faq`. The share
+  cards and their `og-*.jpg` files don't change.
+- **`language-model.js`** loses its `#siteHeader` scroll listener, since the MegaMenu has its own.
+
+**Deleted:** `model.tmpl`, `model-changed.tmpl`, `render_model()`, `HEAD`, `TAIL`, `ICONS`, `FLAGS`, `hero_art()`,
+`eco_art()`, the 23 `index.html` files and their entries in `PAGES` (`scripts/site_header.py`). Also deleted: the
+model pages' part of `build_language_pages.py --check`. `check_language_pages.py` checks the model pages in `dist/`
+instead, as it does for the language pages, keeping every invariant: links resolve, no orphans, and each page links to
+its language page and ai-agent page. `astro.config.mjs` stops copying `models/<model>/<language>/index.html`. It still
+copies their share images and `models/assets/`.
+
+**Kept for the EcoCost step:** `fill()`, `language_pill()` and `seo.faq`. `build_model_ecocost.py` still uses them.
+
+**Not in this step:** `language-model.css` on tokens, root-absolute links, the model EcoCost pages and the paper pages.
+The language pages left their CSS and links the same way in #7.
+
+**Intended differences:** the MegaMenu and the shared Footer. The footer's legal line goes in `footer-note`. Nothing
+else may move. As in #7, any change to a number, unit, rank or chart position is a failure.
+
+**Verification:**
+
+- Snapshot all 23 Python-built pages first. Afterwards, compare each page's `<main>` DOM, `window.MODEL_PAGE` and every
+  SEO tag against the snapshot.
+- Through `proxy_preview.py`, compare every element's box and the `innerText` of `<main>` and the footer, at 1440px and
+  375px.
+- Exercise the sample cards, the "At your volume" slider and the FAQ, and check for console errors.
+- Run every CI check.
+
+**Found while surveying, for the maintainer:**
+
+1. **"What changed since" never renders.** None of the 23 pages shows it, because no model in `models.json` has
+   `replaces`. Kinyarwanda's archived run (2026-01-12) would supply the data. I'd port it as `Changed`. With no live
+   page to compare against, I'd check it with a temporary `replaces` entry, comparing the Python and Astro output,
+   and then remove the entry. The alternative is to delete the section and its code.
+2. **The footer's "Email me when <model>'s <language> results change" is plain text with no link,** on all 23 pages. It
+   is ported as it is; the team should give it a link or drop it.
