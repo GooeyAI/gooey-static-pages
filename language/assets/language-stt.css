@@ -389,10 +389,10 @@
   margin-top: 48px;
 }
 .stt .ag-step-text {
-  width: 460px;
+  flex-grow: 460;
 }
 .stt .ag-visual {
-  width: 500px;
+  flex-grow: 500;
 }
 .stt .ag-step .ag-art {
   height: 339px;
@@ -553,7 +553,7 @@
   margin-top: 72px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .sp {
     grid-template-columns: 1fr;
     padding: 14px;
@@ -590,6 +590,7 @@
   .stt .ag-step-text,
   .stt .ag-visual {
     width: 100%;
+    flex: none;
   }
   .stt .ag-step .ag-art {
     height: clamp(180px, 50vw, 339px);
