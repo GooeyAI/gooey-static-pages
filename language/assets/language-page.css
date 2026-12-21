@@ -3087,10 +3087,13 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 
 /* Hero: map on the left, copy and the recommended chain on the right */
 .hub .top { align-items: stretch; }
-.hub .top-visual { position: relative; display: flex; width: 400px; flex: none; }
+/* The map takes 2 parts of the row to the copy's 3 (the design's 400:600), never under 400px; the map and the voice
+   note stay centred in it. */
+.hub .top-visual { position: relative; display: flex; min-width: 400px; flex: 2 1 0; }
+.hub .top-copy { flex-grow: 3; }
 .hub .top-art { width: 100%; height: auto; min-height: 450px; }
-.hub .top-art img { top: 40px; left: 64px; }
-.hub .voice-note { top: auto; bottom: 24px; left: 24px; }
+.hub .top-art img { top: 40px; left: calc(50% - 136.5px); }
+.hub .voice-note { top: auto; bottom: 24px; left: 0; right: 0; margin-inline: auto; }
 .hub .crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 0; }
 .hub .top-section { padding-top: 24px; }
 .hub .select-eval .select-btn { display: inline-flex; align-items: center; gap: 8px; padding-left: 12px; }
@@ -3236,7 +3239,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .hub .more-card.disabled { background: #fbfaf8; }
 
 @media (max-width: 1100px) {
-  .hub .top-visual { width: 100%; }
+  .hub .top-visual { width: 100%; min-width: 0; flex: none; }
   .hub .top-art { height: 300px; }
   .hub .top-art img { top: 24px; left: 50%; transform: translateX(-50%); }
   .hub .voice-note { position: relative; top: auto; left: auto; width: auto; margin: -72px 16px 0; }
@@ -3362,9 +3365,10 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 :is(.hub, .stt) .voice-note .wave i.dim { background: #9ea0d9; opacity: 1; }
 
 /* Continue the map's grey dot grid across the whole box. Each background tile holds one dot, on the same pitch
-   and offset as the dots in the map image (placed at 64px, 40px), so the two grids line up. */
-.hub .top-art { background-image: radial-gradient(circle, rgba(209, 211, 217, 0.5) 0.8px, transparent 1.2px); background-position: 64px 40px; background-size: 10.5px 10.5px; }
-.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: 64.5px 40.5px; background-size: 11px 11px; }
+   and offset as the dots in the map image, so the two grids line up. The map is centred, at (box - 273px) / 2;
+   background-position 50% puts a tile at (box - tile) / 2, and the px offsets below move that onto the map's grid. */
+.hub .top-art { background-image: radial-gradient(circle, rgba(209, 211, 217, 0.5) 0.8px, transparent 1.2px); background-position: calc(50% - 5.25px) 40px; background-size: 10.5px 10.5px; }
+.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: calc(50% - 9.5px) 40.5px; background-size: 11px 11px; }
 @media (max-width: 1100px) { .hub .top-art { background-image: none; } }
 
 /* Leaderboard column of the lab card: no panel fill, just the Africa map's fine dot grid, faded in the middle so
