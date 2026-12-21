@@ -8,6 +8,12 @@ from html import escape
 
 PRICING_COMING_SOON = True
 
+
+def pricing_pending(page: dict) -> bool:
+    """Whether this language shows cost as "Coming soon": yes while PRICING_COMING_SOON is on, unless its
+    page.json sets "show_pricing": true (a language whose pricing snapshot holds real run charges)."""
+    return PRICING_COMING_SOON and not page.get("show_pricing")
+
 CLINICAL_SAFETY_CAVEAT = (
     "These benchmark results are not a clinical safety assessment. "
     "Any clinical or patient-facing use requires qualified clinical review."
@@ -30,13 +36,15 @@ def dollars(value: float, *, per_run: bool = False) -> str:
 
 
 def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict, models: dict,
-              *, pricing_coming_soon: bool = PRICING_COMING_SOON) -> list[tuple[str, str]]:
+              *, pricing_coming_soon: bool | None = None) -> list[tuple[str, str]]:
     """Ordered question/HTML-answer pairs; omit topics whose supporting facts are absent.
 
     Scores/timings come from the same summary rows as the charts. Editorial metadata contains
     verified dataset context only, never copied scores, winners, prices or hosting flags.
     In particular, chart sovereignty flags are not evidence of a fully local voice deployment.
     """
+    if pricing_coming_soon is None:
+        pricing_coming_soon = pricing_pending(page)
     if not rows:
         return []
     lang = escape(page["lang"])

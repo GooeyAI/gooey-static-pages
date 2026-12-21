@@ -48,7 +48,7 @@ from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_header import HEADER_CSS, HEADER_HTML  # noqa: E402
-from language_faq import PRICING_COMING_SOON, faq_items, render_faq  # noqa: E402
+from language_faq import faq_items, pricing_pending, render_faq  # noqa: E402
 import seo  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -352,7 +352,7 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[
                   <i class="rec-divider" aria-hidden="true"></i>
                   <div class="rec-more">
                     <span>{icon("icon-stopwatch", 14)}<b>{time:.1f} s</b> median reply</span>
-{"" if PRICING_COMING_SOON else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
+{"" if pricing_pending(page) else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
                 </div>
                 <div class="top-actions">
                   <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)})}" data-cta="language-top-card" target="_blank" rel="noopener noreferrer">Build {lang} agent</a>
@@ -424,7 +424,7 @@ def render(slug: str) -> str:
     config = {
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
-        "pricingComingSoon": PRICING_COMING_SOON,
+        "pricingComingSoon": pricing_pending(page),
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -578,7 +578,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     for ch in charts:
         cols = sorted(chains, key=ch["order"])
         height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
-        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        pending = pricing_pending(page) and ch["key"] == "cost"
         # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
         tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
         plot = []
