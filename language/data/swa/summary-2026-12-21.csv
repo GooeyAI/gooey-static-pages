@@ -18,11 +18,11 @@ GPT-6.3 Astra + ElevenLabs,0.79277174,8.971
 Claude Fable 5.2 + GPT Transcribe,0.79095109,9.825
 Claude Fable 5.2 + Mansa,0.78819022,15.344
 GPT-6.3 Astra + Intron,0.78625000,10.930
-DeepSeek V4.1 Flash + MAI Transcribe,0.78597283,11.192
-DeepSeek V4.1 Flash + Gemini Transcribe,0.78169565,10.674
 Kimi K3.1 Pro + MAI Transcribe,0.77965761,13.445
 GPT-6.3 Astra + Mansa,0.77698913,14.895
 Ergo 1.0 + MAI Transcribe,0.77680435,8.404
 Kimi K3.1 Pro + Omnilingual,0.77519022,14.529
-DeepSeek V4.1 Flash + ElevenLabs,0.77442935,10.922
 Ergo 1.0 + Gemini Transcribe,0.77354348,8.495
+Kimi K3.1 Pro + Gemini Transcribe,0.77272826,13.017
+Ergo 1.0 + Omnilingual,0.77029891,9.925
+GPT-6.3 Astra + GPT Transcribe,0.76790761,9.084

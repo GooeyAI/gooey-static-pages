@@ -88,60 +88,60 @@
       "eval_run": "https://gooey.ai/agent/?run_id=i23q6dd8juen&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     },
     {
-      "tested_as": "12 DeepSeek V4.1 Flash + MAI Transcribe - Swahili",
-      "title_now": "Swahili Eval",
-      "retitled": true,
-      "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
-      "eval_run": "https://gooey.ai/agent/?run_id=8ahcixvnf4i4&uid=fm165fOmucZlpa5YHupPBdcvDR02"
-    },
-    {
-      "tested_as": "13 DeepSeek V4.1 Flash + Gemini Transcribe - Swahili",
-      "title_now": "Swahili Eval",
-      "retitled": true,
-      "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
-      "eval_run": "https://gooey.ai/agent/?run_id=yqapntkxaqhd&uid=fm165fOmucZlpa5YHupPBdcvDR02"
-    },
-    {
-      "tested_as": "14 Kimi K3.1 Pro + MAI Transcribe - Swahili",
+      "tested_as": "12 Kimi K3.1 Pro + MAI Transcribe - Swahili",
       "title_now": "Swahili Eval",
       "retitled": true,
       "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
       "eval_run": "https://gooey.ai/agent/?run_id=fjb4u6yygq1h&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     },
     {
-      "tested_as": "15 GPT-6.3 Astra + Mansa - Swahili",
+      "tested_as": "13 GPT-6.3 Astra + Mansa - Swahili",
       "title_now": "Swahili Eval",
       "retitled": true,
       "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
       "eval_run": "https://gooey.ai/agent/?run_id=3knkz46nyjrp&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     },
     {
-      "tested_as": "16 Ergo 1.0 + MAI Transcribe - Swahili",
+      "tested_as": "14 Ergo 1.0 + MAI Transcribe - Swahili",
       "title_now": "Swahili Eval",
       "retitled": true,
       "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
       "eval_run": "https://gooey.ai/agent/?run_id=fwmust4ksz6n&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     },
     {
-      "tested_as": "17 Kimi K3.1 Pro + Omnilingual - Swahili",
+      "tested_as": "15 Kimi K3.1 Pro + Omnilingual - Swahili",
       "title_now": "Swahili Eval",
       "retitled": true,
       "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
       "eval_run": "https://gooey.ai/agent/?run_id=t3bucehb6af8&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     },
     {
-      "tested_as": "18 DeepSeek V4.1 Flash + ElevenLabs - Swahili",
-      "title_now": "Swahili Eval",
-      "retitled": true,
-      "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
-      "eval_run": "https://gooey.ai/agent/?run_id=8ahcixvnf4i4&uid=fm165fOmucZlpa5YHupPBdcvDR02"
-    },
-    {
-      "tested_as": "19 Ergo 1.0 + Gemini Transcribe - Swahili",
+      "tested_as": "16 Ergo 1.0 + Gemini Transcribe - Swahili",
       "title_now": "Swahili Eval",
       "retitled": true,
       "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
       "eval_run": "https://gooey.ai/agent/?run_id=9x14aggavqh0&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "17 Kimi K3.1 Pro + Gemini Transcribe - Swahili",
+      "title_now": "Swahili Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
+      "eval_run": "https://gooey.ai/agent/?run_id=44frvmqwjhqk&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "18 Ergo 1.0 + Omnilingual - Swahili",
+      "title_now": "Swahili Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
+      "eval_run": "https://gooey.ai/agent/?run_id=isclvh5cz9ig&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "19 GPT-6.3 Astra + GPT Transcribe - Swahili",
+      "title_now": "Swahili Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/swahili-eval-15etb0o5amki/",
+      "eval_run": "https://gooey.ai/agent/?run_id=eeyjq6ur4z6o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
     }
   ]
 }

@@ -98,8 +98,12 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
         items.append((f"How much does a {lang} AI workflow cost?",
                       '<span class="pricing-pending">Coming soon. '
                       f'Pricing comparisons for {lang} AI workflows will be available here.</span>'))
-    elif observed and len(observed) == len(rows) and all(w.get("observed_run_cost_usd") and w.get("sample_size") for w in observed):
-        means = [w["observed_run_cost_usd"]["mean"] for w in observed]
+    elif observed and len(observed) == len(rows) and any(w.get("observed_run_cost_usd") for w in observed) and all(
+            (w.get("observed_run_cost_usd") and w.get("sample_size")) or w.get("cost_source") == "estimate"
+            for w in observed):
+        # a chain marked cost_source "estimate" has no recorded charges yet: the range covers the recorded ones
+        estimated = [w["workflow"] for w in observed if not w.get("observed_run_cost_usd")]
+        means = [w["observed_run_cost_usd"]["mean"] for w in observed if w.get("observed_run_cost_usd")]
         minimum, maximum = min(means), max(means)
         per_run = (dollars(minimum, per_run=True) if minimum == maximum else
                    f"{dollars(minimum, per_run=True)}–{dollars(maximum, per_run=True)}")
@@ -111,7 +115,9 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
                       f"{per_run} per question, or {per_thousand} per 1,000 questions, depending on the chain. "
                       f"The {price_source} calculates each chain’s average independently from its own recorded runs, "
                       "including the speech-recognition or direct-audio step used by that workflow. "
-                      "These historical charges are not current provider list prices or a guarantee of future costs."))
+                      "These historical charges are not current provider list prices or a guarantee of future costs."
+                      + (f" {escape(join_names(estimated))} {'is' if len(estimated) == 1 else 'are'} estimated until "
+                         f"{'its' if len(estimated) == 1 else 'their'} recorded charges are added." if estimated else "")))
 
     # page.json "index_method" overrides how the Index is described, for a language whose Index is not plain
     # semantic similarity (Swahili: 75% semantic similarity + 25% transcript accuracy).
