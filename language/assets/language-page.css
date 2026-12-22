@@ -3464,6 +3464,9 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .bars .name { transform: scale(0.82); transform-origin: 100% 0; }
   .hub .col[data-i] { cursor: auto; }
   .hub .best { flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* a long chain name wraps instead of widening the page */
+  .hub .best > div { max-width: 100%; }
+  .hub .best > div > span { min-width: 0; white-space: normal; }
   .hub .speech-label { flex-basis: 100%; }
 
   /* Pick matrix on a phone: compact cards, number first */

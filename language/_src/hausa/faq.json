@@ -1,6 +1,6 @@
 {
   "output_language": "English",
-  "dataset_description": "questions about pregnancy, childbirth and newborn care",
-  "reference_description": "reference answers drawn from Essential obstetric and newborn care",
-  "limitations": "this small, health-focused dataset does not establish performance across all clinical scenarios, accents or real-world conditions."
+  "dataset_description": "45 health and agriculture questions (maternal and newborn health, crops and farming), each recorded by 4 speakers (2 men, 2 women), 180 recordings in all; a 46th question is left out while its Hausa wording is reviewed",
+  "reference_description": "the reference answers supplied in the dataset",
+  "limitations": "45 questions from 4 speakers do not establish performance across all topics, accents or real-world conditions."
 }

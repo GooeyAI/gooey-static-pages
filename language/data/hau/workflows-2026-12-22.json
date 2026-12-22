@@ -1,0 +1,147 @@
+{
+  "source": "https://gooey.ai/eval/?run_id=zrcb0ed4179d&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+  "fetched": "2026-12-22",
+  "note": "Every chain ran the saved Hausa Eval agent with its model and speech recognizer set per run, so the saved workflow does not show the chain's model; pages link eval_run (the chain's run of question 1).",
+  "workflows": [
+    {
+      "tested_as": "0 Claude Fable 5.2 + Omnilingual - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=xmmp0ggvxbsd&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "1 Claude Fable 5.2 + ElevenLabs - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=r3izhj89lrjq&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "2 GPT-6.3 Astra + ElevenLabs - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=8uz6kfqp9ifq&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "3 Claude Fable 5.2 + Gemini Transcribe - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=ao8x13xxv31j&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "4 Claude Fable 5.2 + Intron - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=r3izhj89lrjq&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "5 GPT-6.3 Astra + Omnilingual - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=blkt1o4885h9&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "6 GPT-6.3 Astra + Gemini Transcribe - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=kqea4wypb2ow&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "7 GPT-6.3 Astra + Intron - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=8uz6kfqp9ifq&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "8 GPT-6.3 Astra + Mansa - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=zynqzrvwfhm8&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "9 Kimi K3.1 Pro + ElevenLabs - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=d6gkn5sf13bi&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "10 Claude Fable 5.2 + Mansa - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=wslzqrk2fu1k&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "11 Ergo 1.0 + ElevenLabs - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=1se9mtozuz3j&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "12 Ergo 1.0 + Intron - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=1se9mtozuz3j&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "13 Kimi K3.1 Pro + Intron - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=d6gkn5sf13bi&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "14 Kimi K3.1 Pro + Omnilingual - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=55vhy5uf4gvt&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "15 Ergo 1.0 + Omnilingual - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=gur7kous4zm3&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "16 DeepSeek V4.1 Flash 1214 + ElevenLabs - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=z4udn8jk3yvu&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "17 Ergo 1.0 + Gemini Transcribe - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=mn2hrymiqiz3&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "18 Kimi K3.1 Pro + Gemini Transcribe - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=zy1ul8y591aa&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+      "tested_as": "19 DeepSeek V4.1 Flash 1214 + Omnilingual - Hausa",
+      "title_now": "Hausa Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/agent/hausa-eval-iquyvkms76p4/",
+      "eval_run": "https://gooey.ai/agent/?run_id=dslqcoscrbw4&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    }
+  ]
+}

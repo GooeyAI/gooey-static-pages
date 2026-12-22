@@ -425,7 +425,7 @@ def render(slug: str) -> str:
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
         "pricingComingSoon": pricing_pending(page),
-        "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
+        "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "collapseLabels", "metrics") if k in page["scatter"]},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
         "modelSlugs": {m: v["slug"] for m, v in json.loads((SRC / "models.json").read_text()).items()},
@@ -512,6 +512,10 @@ def js_label_boxes() -> dict:
     text = (LANG / "assets" / "language-page.js").read_text(encoding="utf-8")
     m = re.search(r"const LABEL_BOX = \{(.*?)\};", text, re.S)
     return {k: (float(a), float(b)) for k, a, b in re.findall(r'"([^"]+)"\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*\]', m.group(1))}
+
+
+# A model name too long for the rotated label under a chart column; everything else shows the full name.
+CHART_LABEL = {"DeepSeek V4.1 Flash 1214": "DeepSeek 1214"}
 
 
 def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, workflows: list) -> str:
@@ -608,7 +612,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
             items.append(
                 f'<li class="{grp}" style="left:{at(48 + i * pitch)};width:{at(24)};--v:{js_num(round(ch["v"](c), 4))}">'
                 f'<div class="name" style="left:calc(50% + {js_fixed(offset - size, 2)}px);width:{js_num(size)}px;height:{js_num(size)}px">'
-                f'{run_link(c, "<span>" + escape(c["model"]) + "</span>" + speech)}</div>'
+                f'{run_link(c, "<span>" + escape(CHART_LABEL.get(c["model"], c["model"])) + "</span>" + speech)}</div>'
                 f'<img src="assets/kinyarwanda/{speech_files[c["speech"]]}.svg" alt="{escape(c["speech"], quote=True)}" width="16" height="16" class="asr" />'
                 f'<img src="assets/kinyarwanda/{logos[c["model"]]}.svg" alt="{escape(makers[c["model"]], quote=True)}" width="20" height="20" class="llm" />'
                 f'<i class="col" data-g="{grp}" data-i="{c["i"]}" aria-hidden="true"></i>'
@@ -813,6 +817,7 @@ def chain_label(c: dict) -> str:
 SHORT_MODEL = {"DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.7 Flash": "Gemini Flash",
                "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi",
                "Claude Fable 5.2": "Claude", "GPT-6.3 Astra": "GPT", "DeepSeek V4.1 Flash": "DeepSeek",
+               "DeepSeek V4.1 Flash 1214": "DeepSeek",
                "Kimi K3.1 Pro": "Kimi", "Ergo 1.0": "Ergo"}
 
 
