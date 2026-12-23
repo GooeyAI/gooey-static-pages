@@ -54,6 +54,10 @@
     "slug": "deepseek-v4-1-flash", "maker": "DeepSeek", "kind": "Open-weight model", "open": true,
     "made_in": {"country": "China", "place": "DeepSeek, Hangzhou"}
   },
+  "DeepSeek V4.1 Flash 1214": {
+    "slug": "deepseek-v4-1-flash-1214", "maker": "DeepSeek", "kind": "Open-weight model", "open": true,
+    "made_in": {"country": "China", "place": "DeepSeek, Hangzhou"}
+  },
   "Kimi K3.1 Pro": {
     "slug": "kimi-k3-1-pro", "maker": "Moonshot AI", "kind": "Open-weight model", "open": true,
     "made_in": {"country": "China", "place": "Moonshot AI, Beijing"}

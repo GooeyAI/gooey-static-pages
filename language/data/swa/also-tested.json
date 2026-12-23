@@ -1,0 +1,45 @@
+{
+  "about": "Models tested on this language's questions whose chains are outside the top 20, so the language page and its charts leave them out. Each gets its own model page (agent.json \"also_tested\").",
+  "chains": [
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "speech": "Gemini Transcribe",
+      "snapshot": "2026-12-22",
+      "updated": "Dec 22, 2026",
+      "eval_url": "https://gooey.ai/eval/?run_id=6q1qmp7swpfz&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+      "questions": 184,
+      "accuracy_mean": 0.74807962,
+      "latency_median": 9.095,
+      "cost_usd_per_1000": 50.0,
+      "cost_source": "estimate",
+      "cost_note": "Estimated: this chain's recorded speech-recognition charge (1 credit on all 184 questions) plus the 4 credits every DeepSeek V4.1 Flash 1214 agent run was charged in the Dec 22, 2026 Hausa evaluation (873 runs). Its own agent-run charges have not been fetched yet.",
+      "ecocost": {
+        "coverage": "not_covered",
+        "reason": "ecocost 0.2.16 has no estimate for DeepSeek V4.1 Flash 1214."
+      },
+      "samples": [
+        {
+          "questionNumber": 1,
+          "answer": "No, this is not normal. Severe abdominal pain and bleeding in the seventh month of pregnancy are danger signs. Go to a hospital or maternity clinic immediately. Do not wait. Seek emergency medical care now.",
+          "score": 85,
+          "runtimeSeconds": 9.658,
+          "runUrl": "https://gooey.ai/agent/?run_id=o2wb1coit6tv&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "answer": "The best time is usually after harvesting and during the dry season, before the next flowering.\n\nFor Arabica, prune soon after harvest, often November–February, depending on the region.\n\nFor Robusta, prune after the main harvest during a dry spell.\n\nAvoid pruning in heavy rain to reduce disease risk. Confirm exact timing with your local extension officer.",
+          "score": 70,
+          "runtimeSeconds": 9.442,
+          "runUrl": "https://gooey.ai/agent/?run_id=fodo45c7gd15&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "answer": "This is an emergency. Go to the nearest hospital now or call an ambulance. Do not wait. Heavy bleeding after delivery can be dangerous. Keep breastfeeding if possible and press on the womb if trained, but get emergency care immediately.",
+          "score": 85,
+          "runtimeSeconds": 8.708,
+          "runUrl": "https://gooey.ai/agent/?run_id=s4iiuyujh4m0&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    }
+  ]
+}

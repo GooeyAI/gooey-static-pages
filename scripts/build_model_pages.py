@@ -173,8 +173,23 @@ def languages() -> dict[str, dict]:
         out[slug] = {"archive": archived_runs(a["code"], page), "slug": slug, "lang": a["lang"], "country": a["country"], "code": a["code"], "snapshot": a["snapshot"],
                      "updated": page["updated"], "questions": page["questions"], "bulk_url": page["hero"]["bulk_url"],
                      "voice": page["hero"]["voice"], "flag": page["flag"], "facts": facts, "best": best, "ranked": ranked,
-                     "pricing_pending": b.pricing_pending(page)}
+                     "pricing_pending": b.pricing_pending(page), "also": also_tested(a)}
     return out
+
+
+def also_tested(a: dict) -> dict[str, dict]:
+    """Models agent.json lists in "also_tested": tested on this language but outside its top chains, so the language page
+    leaves them out. Model -> its best chain, from data/<code>/also-tested.json, shaped like b.agent_facts()'s chains."""
+    names = a.get("also_tested", [])
+    if not names:
+        return {}
+    chains = json.loads((b.DATA / a["code"] / "also-tested.json").read_text())["chains"]
+    sovereign = set(a.get("sovereign_models", b.SOVEREIGN_MODELS))
+    speech_ok = set(a.get("sovereign_speech", b.SOVEREIGN_SPEECH))
+    return {c["model"]: {**c, "acc": c["accuracy_mean"], "score": round(c["accuracy_mean"] * 100 + 1e-9),
+                         "time": c["latency_median"], "cost": c["cost_usd_per_1000"], "eco_full": c["ecocost"],
+                         "sov": c["model"] in sovereign and c["speech"] in speech_ok}
+            for c in chains if c["model"] in names}
 
 
 def questions(path: pathlib.Path) -> set[str] | None:
@@ -234,7 +249,8 @@ def previous_runs(model: str, c: dict, L: dict) -> list[dict]:
 
 def model_slugs() -> list[tuple[str, str]]:
     """(model, language slug) for every page: a model with at least one chain in that language."""
-    return [(m, slug) for slug, L in languages().items() for m in sorted(L["best"], key=lambda m: L["ranked"].index(L["best"][m]))]
+    return [(m, slug) for slug, L in languages().items()
+            for m in [*sorted(L["best"], key=lambda m: L["ranked"].index(L["best"][m])), *L["also"]]]
 
 
 def rank_phrase(rank: int, values: list[float], value: float, lower_better: bool = False) -> str:
@@ -273,8 +289,14 @@ def chain_outputs(code: str, lang: str) -> tuple[list[dict], dict[str, int]]:
 
 
 def samples_for(L: dict, chain: dict) -> dict:
-    """The language's three sample questions, answered by `chain`, from the evaluator CSV."""
+    """The language's three sample questions, answered by `chain`, from the evaluator CSV. The cards show
+    plain text, so markdown bold (**) is dropped from the answers."""
     base = json.loads((b.DATA / L["code"] / "samples.json").read_text())
+    if "samples" in chain:   # an also_tested chain carries its own answers
+        own = {s["questionNumber"]: s for s in chain["samples"]}
+        return {"totalQuestions": base["totalQuestions"],
+                "samples": [{**s, **own[s["questionNumber"]], "answer": own[s["questionNumber"]]["answer"].replace("**", "")}
+                            for s in base["samples"]]}
     rows, index = chain_outputs(L["code"], L["lang"])
     key = b.norm(chain["model"] + ("" if chain["speech"] == b.DIRECT_AUDIO else f" + {chain['speech']}"))
     i = index[key]
@@ -282,13 +304,15 @@ def samples_for(L: dict, chain: dict) -> dict:
     # a language whose Index is an overall score (Swahili) has "Overall Score" columns; the cards show that score
     sem = next((c for c in rows[0] if c.startswith(f"Overall Score - Output Text - {i} ")), None) or \
         next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
+    # a question left out of the evaluation leaves a gap in the IDs, so look rows up by ID where the CSV has one
+    by_id = {int(r.get("ID") or n): r for n, r in enumerate(rows, 1)}
     out = []
     for s in base["samples"]:
-        row = rows[s["questionNumber"] - 1]
+        row = by_id[s["questionNumber"]]
         answer = row[col("Output Text")].strip()
         answer = re.sub(r"<think>.*?</think>", "", answer, flags=re.S).strip() or answer   # some models return their reasoning
         answer = re.sub(r'^🎧:\s*"[^"]*"\s*', "", answer).strip() or answer  # drop the transcript line some chains prepend
-        out.append({**s, "answer": answer, "score": round(float(row[sem]) * 100),
+        out.append({**s, "answer": answer.replace("**", ""), "score": round(float(row[sem]) * 100),
                     "runtimeSeconds": float(row[col("Run Time")]), "runUrl": row[col("Run URL")]})
     return {"totalQuestions": base["totalQuestions"], "samples": out}
 
@@ -301,8 +325,14 @@ def render_model(model: str, lslug: str) -> str:
     L = langs[lslug]
     meta = MODELS[model]
     mslug = meta["slug"]
+    if model in L["also"]:   # rank it among the language's models, on its own page only
+        c = L["also"][model]
+        L = {**L, "best": {**L["best"], model: c}, "facts": {**L["facts"], "chains": [*L["facts"]["chains"], c]},
+             "ranked": sorted([*L["ranked"], c], key=lambda x: (-x["acc"], x["time"])),
+             "updated": c["updated"], "snapshot": c["snapshot"], "bulk_url": c["eval_url"], "questions": c["questions"]}
     best, ranked, facts = L["best"], L["ranked"], L["facts"]
     c = best[model]
+    estimated = c.get("cost_source") == "estimate"   # say so, and claim no cost rank from it
     pricing_pending = L["pricing_pending"]
     N = len(ranked)
     lang = L["lang"]
@@ -329,7 +359,7 @@ def render_model(model: str, lslug: str) -> str:
     # Each point is a verb phrase ("is …" / "can …"), so any mix reads as one sentence after "It".
     good, bad = [], []
     (good if c["time"] < 10 else bad).append("is fast enough for phone calls" if c["time"] < 10 else "is too slow for live phone calls")
-    if not same_cost and not pricing_pending:
+    if not same_cost and not pricing_pending and not estimated:
         if c_rank == 1:
             good.append("is the cheapest of the " + str(N))
         elif c["cost"] >= max(costs) - 1e-9:
@@ -350,6 +380,8 @@ def render_model(model: str, lslug: str) -> str:
              " and inside the 10-second limit for phone calls" if c["time"] < 10 else " and over the 10-second limit for phone calls")
     if pricing_pending:
         cost_sentence = ""
+    elif estimated:
+        cost_sentence = f"It costs an estimated <strong>{b.money(c['cost'])}</strong> per 1,000 questions."
     elif same_cost:
         cost_sentence = f"Every model was charged the same, about <strong>{b.money(c['cost'])}</strong> per 1,000 questions."
     else:
@@ -379,7 +411,7 @@ def render_model(model: str, lslug: str) -> str:
     if c["time"] < 10:
         chips.append("Phone-ready, under 10 s")
     chips.append("The most accurate of the " + str(N) if rank == 1 else f"{leader['score'] - c['score']} points below the leader")
-    if pricing_pending:
+    if pricing_pending or estimated:
         pass
     elif not same_cost and c["cost"] >= max(costs) - 1e-9:
         chips.append(f"Highest cost of the {N}")
@@ -395,6 +427,7 @@ def render_model(model: str, lslug: str) -> str:
         (f"{lang} answer score" if False else "Answer score", str(c["score"]), f"#{rank} of {N} · out of 100"),
         ("Response time", f"{c['time']:.1f} s", f"{rank_phrase(t_rank, [round(t, 1) for t in times], round(c['time'], 1))} · median per answer"),
         ("Cost", PENDING, "per 1,000 questions") if pricing_pending else
+        ("Cost", b.money(c["cost"]), "estimate · per 1,000 questions") if estimated else
         ("Cost", b.money(c["cost"]), f"{rank_phrase(c_rank, [round(x, 2) for x in costs], round(c['cost'], 2))} · per 1,000 questions"),
     ]
     stat_html = "\n".join(f'          <div class="md-stat{" pricing-pending" if v == PENDING else ""}"><span>{k}</span><b>{v}</b><small>{s}</small></div>'
@@ -406,7 +439,7 @@ def render_model(model: str, lslug: str) -> str:
     differs = lambda vals: max(vals) - min(vals) > 1e-9
     best_score = max(x["acc"] for x in cols) if differs([x["acc"] for x in cols]) else 9
     best_time = min(round(x["time"], 1) for x in cols) if differs([round(x["time"], 1) for x in cols]) else -1
-    best_cost = min(round(x["cost"], 2) for x in cols) if differs([round(x["cost"], 2) for x in cols]) else -1
+    best_cost = min(round(x["cost"], 2) for x in cols) if differs([round(x["cost"], 2) for x in cols]) and not estimated else -1
 
     def delta(value, ref, fmt, unit=""):
         if abs(value - ref) < 1e-9:
@@ -438,7 +471,7 @@ def render_model(model: str, lslug: str) -> str:
             f'<div class="md-td pricing-pending{" me" if i == 0 else ""}"><b>{PENDING}</b><small></small></div>' for i in range(len(cols))))
     else:
         rows_html.append(f'<div class="md-th-label"><b>Cost</b><small>per 1,000 questions</small></div>' + "".join(
-            cell(i == 0, b.money(x["cost"]), f"{rank_phrase(c_rank, [round(v, 2) for v in costs], round(c['cost'], 2))}" if i == 0
+            cell(i == 0, b.money(x["cost"]), "estimate" if i == 0 and estimated else f"{rank_phrase(c_rank, [round(v, 2) for v in costs], round(c['cost'], 2))}" if i == 0
                  else delta(round(x["cost"], 2), round(c["cost"], 2), b.money), round(x["cost"], 2) <= best_cost) for i, x in enumerate(cols)))
     ncol = len(cols)
     table = (f'<div class="md-table-scroll"><div class="md-table" style="--cols:{ncol}" role="table" aria-label="{esc(model)} compared with the top models">\n'
@@ -557,6 +590,7 @@ def render_model(model: str, lslug: str) -> str:
           </div>"""
     else:
         reason = ("Direct-audio inference is outside the current EcoCost scope." if c["speech"] == b.DIRECT_AUDIO
+                  else "EcoCost has no estimate for this model yet." if model in L["also"]
                   else "The public run records for this chain contain no EcoCost result.")
         planet_left = f"""
           <div class="md-eco">
@@ -617,7 +651,7 @@ def render_model(model: str, lslug: str) -> str:
                 else "Its carbon footprint is not covered by our EcoCost estimate yet.")
     faq.append((f"What does {model} cost, and what is its carbon footprint?",
                 (f"Pricing is coming soon. {eco_text}" if pricing_pending else
-                 f"On Gooey.AI the observed charge for {label} was {b.money(c['cost'])} per 1,000 questions. {eco_text}")))
+                 f"On Gooey.AI the {'estimated' if estimated else 'observed'} charge for {label} {'is' if estimated else 'was'} {b.money(c['cost'])} per 1,000 questions. {eco_text}")))
     faq.append(("How often are these results updated?",
                 f"The numbers on this page come from the {L['updated']} run of {L['questions']} questions. We update the page when we re-run the benchmark."))
     faq_items = "\n".join(f"            <details{' open' if i == 0 else ''}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for i, (q, a) in enumerate(faq))
@@ -630,7 +664,7 @@ def render_model(model: str, lslug: str) -> str:
         if name == lang:
             continue
         s = slug_by_name.get(name)
-        link = f"{mslug}/{s}/" if s and model in langs[s]["best"] else None
+        link = f"{mslug}/{s}/" if s and (model in langs[s]["best"] or model in langs[s]["also"]) else None
         items.append(b.language_pill(name, link, cfg_langs, ASSET))
     if meta.get("ecocost"):   # the model's EcoCost page (scripts/build_model_ecocost.py)
         items.append(f'<li class="lang-all"><a href="{mslug}/ecocost/">{esc(model)} EcoCost</a></li>')

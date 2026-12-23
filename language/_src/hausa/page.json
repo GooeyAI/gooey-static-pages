@@ -5,26 +5,27 @@
   "country": "Nigeria",
   "flag": "ng",
   "code": "hau",
-  "snapshot": "2026-08-30",
-  "updated": "Aug 30, 2026",
-  "questions": 30,
-  "layout": "standard",
+  "snapshot": "2026-12-22",
+  "show_pricing": true,
+  "updated": "Dec 22, 2026",
+  "questions": 180,
+  "layout": "wide",
   "hero": {
-    "bulk_url": "https://gooey.ai/bulk/30qs-hausa-audio-to-text-benchmark-deepseek-v4-gpt-56-sol-claude-sonnet-5-gemini-37-flash-kimi-k3-gemini-31-pro-w-omnilingual-intron-2k5hpkl1mo2r/",
+    "bulk_url": "https://gooey.ai/eval/?run_id=zrcb0ed4179d&uid=fm165fOmucZlpa5YHupPBdcvDR02",
     "map": {
       "file": "map-nigeria-led.svg",
       "alt": "Dotted LED map of Nigeria",
       "pin": false
     },
     "voice": {
-      "time": "0:06",
-      "text": "Ina dauke da jarirai biyu. Shin<br />ina bukatar kulawa ta musamman?",
-      "sub": "I'm having twins. Do<br />I need special care?"
+      "time": "0:08",
+      "text": "Ina fama da matsanancin ciwon<br />ciki kuma ina zubar da jini…",
+      "sub": "I'm having severe stomach pain<br />and bleeding…"
     }
   },
   "board": {
-    "hint": "Blue columns can run in your own country. The dashed line is the 10 s limit for phone calls.",
-    "note": "Cost is the observed whole-workflow Gooey.AI charge across 30 benchmark runs per chain, from $40 to $63 per 1,000 questions. EcoCost estimates cover text-model inference only and exclude speech recognition and direct-audio inference; Kimi K3 has no EcoCost result in its run records. Sovereign-deployable: every step can run in your country or on your own servers, using open-weight models or, for Intron, speech recognition on local hardware. Private API: at least one step is only available from its maker’s cloud.",
+    "hint": "Blue columns use an open-weight language model you can run in your own country. The dashed line is the 10 s limit for phone calls.",
+    "note": "Top 20 of 30 chains, ranked by the Hausa Index: 75% semantic similarity to a reference answer and 25% transcript accuracy (100 minus LLM-WER). One of the 46 questions is left out while its Hausa wording is reviewed. Cost is the mean of each run’s recorded Gooey.AI charge, from $50 to $76 per 1,000 questions. EcoCost estimates cover text-model inference only and exclude speech recognition; DeepSeek V4.1 Flash 1214 has no EcoCost estimate yet. Sovereign-deployable (blue): the language model is open-weight (Kimi K3.1 Pro, Ergo 1.0, DeepSeek V4.1 Flash 1214), so it can run in your country or on your own servers; the speech step may still use its maker’s cloud unless it is Omnilingual or Intron, which run on local hardware. Private API: the language model is only available from its maker’s cloud.",
     "speech_key": [
       [
         "Omnilingual",
@@ -35,28 +36,147 @@
         "logo-intron"
       ],
       [
-        "Built-in audio",
+        "Gemini Transcribe",
+        "logo-gemini"
+      ],
+      [
+        "ElevenLabs",
+        "logo-elevenlabs"
+      ],
+      [
+        "Mansa",
         "icon-mic-legend"
       ]
     ]
   },
   "scatter": {
-    "aria": "Gemini 3.1 Pro with direct audio has the highest score; no chain answers within 10 seconds.",
+    "aria": "Claude Fable 5.2 with Omnilingual has the highest Hausa Index, just ahead of Claude Fable 5.2 with ElevenLabs; DeepSeek V4.1 Flash 1214 with ElevenLabs is the fastest.",
     "x": [
       58,
-      12,
-      27
+      7.5,
+      50
     ],
     "xTicks": [
+      8,
+      10,
       12,
+      14,
       16,
-      20,
-      24,
-      28,
-      32
+      18
     ],
     "labelBestSovereign": true,
+    "collapseLabels": true,
     "metrics": {
+      "score": {
+        "min": 65,
+        "max": 85,
+        "ticks": [
+          65,
+          70,
+          75,
+          80,
+          85
+        ],
+        "front": "Labelled: the best chain and the best sovereign-deployable one",
+        "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI. One of 46 questions is left out while its Hausa wording is reviewed."
+      },
+      "cost": {
+        "min": 45,
+        "max": 80,
+        "ticks": [
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "front": "Labelled: best trade-offs, the top chain and the top sovereign one",
+        "note": "Arithmetic mean of 180 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions. Historical benchmark pricing, not a future-price guarantee. Source: Gooey.AI run records, Dec 22, 2026."
+      },
+      "carbon": {
+        "min": 0,
+        "max": 350,
+        "ticks": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350
+        ],
+        "front": "Labelled: best trade-offs, the top chain and the top sovereign one",
+        "note": "EcoCost estimate from 180 runs per covered chain; low confidence. Speech recognition is excluded, and DeepSeek V4.1 Flash 1214 has no EcoCost estimate yet. Source: Gooey.AI run records, Dec 22, 2026."
+      }
+    }
+  },
+  "geometry": {
+    "pitch": 46,
+    "score": 1.9,
+    "time": 9.5,
+    "costBase": 40,
+    "costPerDollar": 4,
+    "carbon": 0.55,
+    "carbonDecimals": 0,
+    "lines": {
+      "score": [
+        117,
+        22
+      ],
+      "time": [
+        165,
+        70,
+        22
+      ],
+      "cost": [
+        92
+      ],
+      "carbon": [
+        157,
+        102,
+        47
+      ]
+    }
+  },
+  "samples_intro": "Three of the 180 recordings (45 questions, each spoken by 4 people), in Hausa. Answers are from Claude Fable 5.2 with Omnilingual, each scored out of 100 against a reference answer.",
+  "labSpeech": "Intron",
+  "index_method": "is an overall score from 0 to 100 for each answer: 75% semantic similarity between the workflow’s answer and the reference answer, judged by GPT-6 Luna, and 25% transcript accuracy, 100 minus the speech recognizer’s LLM-WER against the expert Hausa transcript",
+  "scoring": "semantic similarity (75%) and transcript accuracy (25%)",
+  "sovereign_models": [
+    "DeepSeek V4",
+    "Kimi K3",
+    "DeepSeek V4.1 Flash 1214",
+    "Kimi K3.1 Pro",
+    "Ergo 1.0"
+  ],
+  "sovereign_speech": [
+    "Omnilingual",
+    "Intron",
+    "Gemini Transcribe",
+    "ElevenLabs",
+    "Mansa"
+  ],
+  "archive": [
+    {
+      "snapshot": "2026-08-30",
+      "label": "Aug 30, 2026",
+      "x": [
+        58,
+        12,
+        27
+      ],
+      "xTicks": [
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
       "score": {
         "min": 30,
         "max": 80,
@@ -67,73 +187,9 @@
           60,
           70,
           80
-        ],
-        "front": "Labelled: the best chain and the best sovereign-deployable one",
-        "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI, Aug 30, 2026."
+        ]
       },
-      "cost": {
-        "min": 35,
-        "max": 65,
-        "ticks": [
-          35,
-          40,
-          45,
-          50,
-          55,
-          60,
-          65
-        ],
-        "front": "Labelled best trade-offs: no other chain is both cheaper and faster",
-        "note": "Arithmetic mean of 30 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions. Historical benchmark pricing, not a future-price guarantee. Source: public Gooey.AI run records, Aug 30, 2026."
-      },
-      "carbon": {
-        "min": 200,
-        "max": 600,
-        "ticks": [
-          200,
-          300,
-          400,
-          500,
-          600
-        ],
-        "front": "Labelled best trade-offs among covered chains",
-        "note": "EcoCost estimate from 29 to 30 runs per covered chain; low confidence. Speech recognition and direct-audio inference are excluded, and Kimi K3 has no EcoCost result. Source: public Gooey.AI run records, Aug 30, 2026."
-      }
+      "note": "Aug 30, 2026: 30 questions, 13 chains, semantic similarity only. Not directly comparable."
     }
-  },
-  "geometry": {
-    "pitch": 33,
-    "score": 1.9,
-    "time": 5.0,
-    "costBase": 120,
-    "costPerDollar": 3,
-    "carbon": 0.33,
-    "costDecimals": 0,
-    "carbonDecimals": 0,
-    "lines": {
-      "score": [
-        117,
-        22
-      ],
-      "time": [
-        162,
-        112,
-        62
-      ],
-      "cost": [
-        152,
-        92,
-        32
-      ],
-      "carbon": [
-        179,
-        146,
-        113,
-        80,
-        47
-      ]
-    }
-  },
-  "samples_intro": "Three of the 30 questions, spoken in Hausa and chosen to show a range of scores. Answers are from Gemini 3.1 Pro listening to the audio directly, each graded against a reference answer.",
-  "labSpeech": "Intron"
+  ]
 }

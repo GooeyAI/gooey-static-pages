@@ -11,14 +11,17 @@
             <img src="assets/kinyarwanda/chevron-right.svg" alt="" width="12" height="12" />
             <strong>AI agent</strong>
           </nav>
-          <div class="ag-hero-copy">
-            <h1 id="ag-title">Build a {{lang}} AI agent</h1>
-            <p class="ag-lead">Launch a WhatsApp bot, phone line or web agent that listens and answers in {{lang}}, using the chain that scored best in our tests. Free to start.</p>
-            <div class="ag-cta">
-              <a class="hero-btn primary" href="{{build_url}}" data-cta="ai-agent-hero" target="_blank" rel="noopener noreferrer">Start building</a>
+          <div class="ag-hero-row">
+            <div class="ag-hero-copy">
+              <h1 id="ag-title">Build a {{lang}} AI agent</h1>
+              <p class="ag-lead">Launch a WhatsApp bot, phone line or web agent that listens and answers in {{lang}}, using the chain that scored best in our tests. Free to start.</p>
+              <div class="ag-cta">
+                <a class="hero-btn primary" href="{{build_url}}" data-cta="ai-agent-hero" target="_blank" rel="noopener noreferrer">Start building</a>
+                <small>No card needed.</small>
+              </div>
             </div>
+            <div class="ag-panel">{{art_hero}}</div>
           </div>
-          <div class="ag-panel">{{art_hero}}</div>
         </div>
       </section>
 
@@ -30,7 +33,7 @@
             <div class="ag-step-text">
               <span class="ag-step-n">Step 1</span>
               <h3>Choose the AI chain</h3>
-              <p>The model picker shows score, hosting region, eco cost and price for every model, so the trade-offs are side by side. For {{lang}}, start with one of these:</p>
+              <p>The model picker shows the {{lang}} Index, hosting region, eco cost and price for every model, so the trade-offs are side by side. For {{lang}}, start with one of these:</p>
               <ul class="ag-chains">
 {{chain_rows}}
               </ul>
@@ -39,7 +42,7 @@
               <div class="ag-card ag-picker">
                 <h4>Choose a model</h4>
                 <label class="ag-search">
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  <img src="assets/kinyarwanda/icon-search-16.svg" alt="" width="16" height="16" />
                   <input id="agSearch" type="search" placeholder="Search models" aria-label="Search models" autocomplete="off" />
                 </label>
                 <ul class="ag-models">

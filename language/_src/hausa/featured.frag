@@ -32,7 +32,7 @@
                   <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-landmark.svg" alt="" width="14" height="14" /></span><div><strong>Proven in Rwanda</strong><span>Irembo piloted it on 10,000+ requests</span></div></div>
               </div>
               <div class="lab-rank">
-                <div class="lab-rank-head"><span>In our leaderboard</span><span>6 of 13 chains</span></div>
+                <div class="lab-rank-head"><span>In our leaderboard</span><span>4 of 20 chains</span></div>
                 <ul id="labRank"></ul>
                 <div class="lab-rank-key"><span><i class="sw sov"></i>Sovereign-deployable</span><span><i class="sw"></i>Private API</span></div>
               </div>

@@ -3,12 +3,12 @@
   "lang": "Hausa",
   "country": "Nigeria",
   "code": "hau",
-  "snapshot": "2026-08-30",
+  "snapshot": "2026-12-22",
   "models": [
-    "DeepSeek V4",
-    "GPT-5.6 Sol",
-    "Gemini 3.1 Pro",
-    "Claude Sonnet 5"
+    "Claude Fable 5.2",
+    "GPT-6.3 Astra",
+    "Ergo 1.0",
+    "Kimi K3.1 Pro"
   ],
   "knowledge": [
     [
@@ -19,5 +19,19 @@
       "crop-calendar.pdf",
       "PDF · 1.1 MB · English"
     ]
+  ],
+  "sovereign_models": [
+    "DeepSeek V4",
+    "Kimi K3",
+    "DeepSeek V4.1 Flash 1214",
+    "Kimi K3.1 Pro",
+    "Ergo 1.0"
+  ],
+  "sovereign_speech": [
+    "Omnilingual",
+    "Intron",
+    "Gemini Transcribe",
+    "ElevenLabs",
+    "Mansa"
   ]
 }
