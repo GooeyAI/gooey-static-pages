@@ -1,11 +1,14 @@
 /* /language/<name>/ai-agent pages. Loaded after language-page.css, which supplies the tokens, header,
    breadcrumb, buttons, FAQ and footer; this file only adds what is specific to the agent page.
-   Sizes come from the Figma frame "4 · /language/kinyarwanda/ai-agent" (1440 wide, content column 1032). */
+   Sizes come from the Figma frame "4 · /language/kinyarwanda/ai-agent" (1440 wide, content column 1032,
+   sections 72 px apart). The speech-to-text pages (.stt) load this file too, for the step rows, panels and cards;
+   rules under .agent:not(.stt) are for the agent page alone. */
 
 .agent {
   --ag-card: #fff;
-  --ag-selected: #ece9e5;
-  /* language-page.css lays <main> out as a flex column with a 72 px gap; the Figma frame spaces sections by hand */
+  --ag-surface: #fbfaf8;
+  --ag-selected: #eae7e3;
+  /* language-page.css lays <main> out as a flex column; here each section sets its own top margin */
   display: block;
   padding-bottom: 0;
 }
@@ -21,6 +24,16 @@
   font-weight: 500;
   letter-spacing: 0;
 }
+.agent:not(.stt) {
+  --ag-card: var(--bg-page);
+}
+.agent:not(.stt) h1,
+.agent:not(.stt) h2,
+.agent:not(.stt) h3 {
+  font-family: var(--gy-font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
 .agent .crumbs a {
   color: inherit;
   text-decoration: none;
@@ -29,26 +42,43 @@
   flex: none;
 }
 
-/* Hero */
+/* Hero: artwork on the left, copy on the right. The copy comes first in the page, so it leads on narrow screens. */
+.ag-hero-row {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 48px;
+  margin-top: 24px;
+}
 .ag-hero-copy {
   display: flex;
+  min-width: 0;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  margin-top: 73px;
+  padding-top: 48px;
 }
 .agent h1 {
   font-size: 40px;
   line-height: 1.2;
 }
 .ag-lead {
-  max-width: 590px;
   color: var(--text-secondary);
   font-size: 16px;
   line-height: 24px;
 }
 .ag-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 8px;
+}
+.ag-cta small {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* Panels that hold artwork or a mock-up of the product */
@@ -64,11 +94,15 @@
   background: linear-gradient(135deg, #e9e5df, #dedad3);
   object-fit: cover;
 }
+.agent:not(.stt) .ag-panel {
+  border-radius: 16px;
+}
 .ag-hero .ag-panel {
-  margin-top: 24px;
+  width: 488px;
+  flex: none;
 }
 .ag-hero .ag-art {
-  height: 485px;
+  height: 340px;
 }
 .ag-art-placeholder {
   display: flex;
@@ -90,19 +124,19 @@
   margin-bottom: 20px;
 }
 .ag-steps {
-  margin-top: 67px;
+  margin-top: 72px;
 }
 .ag-steps h2 {
-  margin-bottom: 49px;
+  margin-bottom: 48px;
 }
 .ag-step {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 73px;
+  gap: 72px;
 }
 .ag-step + .ag-step {
-  margin-top: 51px;
+  margin-top: 48px;
 }
 .ag-step.flip {
   flex-direction: row-reverse;
@@ -124,19 +158,27 @@
   font-weight: 600;
   line-height: 22px;
 }
+.agent:not(.stt) .ag-step-n {
+  color: var(--text-secondary);
+}
+.agent:not(.stt) .ag-step-text h3 {
+  font-weight: 400;
+}
 .ag-step-text > p {
   margin-top: 7px;
   color: var(--text-secondary);
   font-size: 16px;
   line-height: 24px;
 }
+.agent:not(.stt) .ag-step-text > p {
+  margin-top: 8px;
+}
 .ag-step-text > .ag-note {
-  margin-top: 12px;
   font-size: 14px;
   line-height: 21px;
 }
 .ag-visual {
-  width: 559px;
+  width: 560px;
   flex: none;
 }
 .ag-card {
@@ -149,7 +191,7 @@
 .ag-chains {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
@@ -159,8 +201,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 47px;
-  padding: 0 14px 0 11px;
+  height: 48px;
+  padding: 0 12px;
   border: 1px solid var(--line-soft);
   border-radius: 8px;
   background: var(--ag-card);
@@ -171,19 +213,18 @@
   width: 100%;
 }
 .ag-chain.selected {
-  border-color: var(--line-default);
+  border-color: var(--line-strong);
   background: var(--ag-selected);
 }
-.ag-chain img {
+.ag-chain img,
+.ag-model img {
   flex: none;
-  width: 24px;
-  height: 24px;
 }
 .ag-chain-text {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
 }
 .ag-chain-text b {
@@ -198,13 +239,11 @@
 .ag-model small {
   color: var(--text-secondary);
   font-size: 12px;
+  font-weight: 500;
   line-height: 14px;
 }
 .ag-check {
   flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--text-primary);
   opacity: 0;
 }
 .selected > .ag-check {
@@ -213,41 +252,38 @@
 
 /* Step 1: model picker mock-up */
 .ag-picker {
-  padding: 22px 25px 22px;
+  padding: 16px;
 }
 .ag-picker h4,
 .ag-knowledge h4,
 .ag-calc h4 {
   margin: 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 17px;
+  line-height: 19px;
 }
 .ag-search {
   position: relative;
   display: block;
   margin-top: 12px;
 }
-.ag-search svg {
+.ag-search img {
   position: absolute;
   top: 12px;
-  left: 12px;
-  width: 14px;
-  height: 14px;
-  color: var(--text-secondary);
+  left: 13px;
   pointer-events: none;
 }
 .ag-search input {
   box-sizing: border-box;
   width: 100%;
-  height: 38px;
-  padding: 0 12px 0 36px;
+  height: 39px;
+  padding: 0 12px 0 37px;
   border: 1px solid var(--line-default);
   border-radius: 8px;
   background: var(--ag-card);
   color: var(--text-primary);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
 }
 .ag-search input::placeholder {
   color: var(--text-tertiary);
@@ -255,9 +291,9 @@
 .ag-models {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 12px;
   /* four rows are visible, as in the Figma frame; further models scroll */
-  max-height: 231px;
+  max-height: 232px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -265,14 +301,12 @@
   scrollbar-width: thin;
 }
 .ag-model {
-  flex: none;
-}
-.ag-model {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 12px;
-  height: 48px;
-  padding: 0 14px 0 11px;
+  height: 49px;
+  padding: 0 12px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -288,10 +322,13 @@
 .ag-model[hidden] {
   display: none;
 }
-.ag-model img {
-  flex: none;
-  width: 24px;
-  height: 24px;
+.ag-model span {
+  flex: 1;
+}
+.ag-model small,
+.ag-file small {
+  display: block;
+  margin-top: 2px;
 }
 .ag-model b {
   display: block;
@@ -310,21 +347,21 @@
   justify-content: space-between;
 }
 .ag-add {
-  height: 26px;
-  padding: 0 9px;
+  padding: 4px 8px;
   border: 1px solid var(--line-default);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--ag-card);
   color: var(--text-primary);
   font: inherit;
   font-size: 12px;
   font-weight: 500;
+  line-height: 14px;
 }
 .ag-files {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 14px 0 0;
+  gap: 16px;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -332,20 +369,15 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 57px;
-  padding: 0 14px 0 12px;
+  padding: 12px;
   border-radius: 8px;
-  background: var(--bg-panel);
+  background: var(--ag-surface);
 }
-.ag-file > svg {
+.ag-file img {
   flex: none;
-  width: 16px;
-  height: 16px;
-  color: var(--text-secondary);
 }
 .ag-file .ag-check {
   margin-left: auto;
-  color: var(--text-secondary);
   opacity: 1;
 }
 .ag-file b {
@@ -357,14 +389,15 @@
 .ag-file small {
   color: var(--text-secondary);
   font-size: 12px;
+  font-weight: 500;
   line-height: 14px;
 }
 .ag-drop {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 64px;
-  margin-top: 14px;
+  height: 63px;
+  margin-top: 16px;
   border: 1px dashed var(--line-default);
   border-radius: 8px;
   color: var(--text-tertiary);
@@ -374,15 +407,13 @@
 /* Step 3: channels */
 .ag-channels {
   display: inline-flex;
-  gap: 2px;
-  margin-top: 24px;
-  padding: 3px;
-  border-radius: 10px;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 12px;
   background: var(--bg-panel);
 }
 .ag-channels button {
-  height: 30px;
-  padding: 0 13px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -391,32 +422,33 @@
   font: inherit;
   font-size: 14px;
   font-weight: 500;
+  line-height: 17px;
 }
 .ag-channels button[aria-pressed="true"] {
   background: var(--ag-card);
-  box-shadow: 0 0 0 1px var(--line-soft);
+  box-shadow: 0 1px 2px #0000000f;
   color: var(--text-primary);
 }
 .ag-step .ag-art {
-  height: 380px;
+  height: 384px;
 }
 
 /* Cost and environmental impact */
 .ag-cost {
-  margin-top: 75px;
+  margin-top: 72px;
 }
 .ag-cost-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 73px;
+  gap: 72px;
 }
 .ag-cost-text {
-  width: 478px;
+  width: 480px;
   flex: none;
 }
 .ag-cost-text > p {
-  margin-top: 8px;
+  margin-top: 12px;
   color: var(--text-secondary);
   font-size: 16px;
   line-height: 24px;
@@ -425,10 +457,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-sizing: border-box;
-  height: 62px;
-  margin-top: 24px;
-  padding: 0 16px;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 16px;
   border: 1px solid var(--line-soft);
   border-radius: 12px;
   background: var(--ag-card);
@@ -437,13 +468,14 @@
   display: block;
   color: var(--text-secondary);
   font-size: 12px;
+  font-weight: 500;
   line-height: 14px;
 }
 .ag-chain-box .who {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: 14px;
   font-weight: 500;
   line-height: 17px;
@@ -453,7 +485,11 @@
   height: 16px;
 }
 .ag-chain-box .price {
+  flex: none;
   text-align: right;
+}
+.ag-chain-box .price small {
+  margin-top: 2px;
 }
 .ag-chain-box .price b {
   display: block;
@@ -467,62 +503,70 @@
   box-sizing: border-box;
 }
 .ag-calc {
-  padding: 22px 20px 25px;
+  padding: 20px;
 }
 .ag-calc-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 18px;
+  margin-top: 16px;
   color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
 }
 .ag-calc-row b {
+  font-size: 14px;
   color: var(--text-primary);
   font-weight: 600;
 }
 .ag-range {
   --fill: 26%;
+  --ag-slider: var(--text-secondary);
+  display: block;
   width: 100%;
-  height: 16px;
-  margin: 12px 0 0;
+  height: 20px;
+  margin: 16px 0 0;
   background: transparent;
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
 }
 .ag-range::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(to right, #4b4f5a var(--fill), var(--line-default) var(--fill));
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--ag-slider) var(--fill), var(--line-default) var(--fill));
 }
 .ag-range::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
+  height: 6px;
+  border-radius: 99px;
   background: var(--line-default);
 }
 .ag-range::-moz-range-progress {
-  height: 4px;
-  border-radius: 2px;
-  background: #4b4f5a;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--ag-slider);
 }
 .ag-range::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
   margin-top: -6px;
-  border: 1.5px solid #4b4f5a;
+  border: 2px solid var(--ag-slider);
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-page);
+  box-shadow: 0 1px 3px #0003;
   -webkit-appearance: none;
   appearance: none;
 }
 .ag-range::-moz-range-thumb {
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid #4b4f5a;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ag-slider);
   border-radius: 50%;
-  background: #fff;
+  background: var(--bg-page);
+  box-shadow: 0 1px 3px #0003;
 }
 .ag-range:focus-visible {
   outline: 2px solid var(--brand-blue);
@@ -532,27 +576,26 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 24px;
 }
 .ag-tile {
-  box-sizing: border-box;
-  height: 64px;
-  padding: 11px 12px;
+  padding: 12px;
   border-radius: 8px;
-  background: var(--bg-panel);
+  background: var(--ag-surface);
 }
 .ag-tile span {
   display: block;
   color: var(--text-secondary);
   font-size: 12px;
+  font-weight: 500;
   line-height: 14px;
 }
 .ag-tile b {
   display: block;
-  margin-top: 5px;
-  font-size: 20px;
+  margin-top: 4px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 22px;
 }
 
 /* FAQ and footer reuse language-page.css. In this frame an open question has a down chevron and a closed one a right chevron. */
@@ -562,14 +605,30 @@
 .agent .faq-list details:not([open]) summary::after {
   transform: rotate(135deg);
 }
+.agent:not(.stt) .faq-list summary {
+  gap: 12px;
+}
+.agent:not(.stt) .faq-list details summary::after {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  border: 0;
+  background: url("kinyarwanda/icon-chevron-right-16.svg") center / 16px no-repeat;
+  transform: none;
+}
+.agent:not(.stt) .faq-list details[open] summary::after {
+  background-image: url("kinyarwanda/icon-chevron-down-16.svg");
+}
 .ag-faq {
-  margin-top: 74px;
+  margin-top: 72px;
 }
 .agent + .page-footer {
-  margin-top: 73px;
+  margin-top: 72px;
 }
 
 @media (max-width: 1100px) {
+  .ag-hero-row,
   .ag-step,
   .ag-step.flip,
   .ag-cost-row {
@@ -580,20 +639,22 @@
   .ag-step-text,
   .ag-visual,
   .ag-cost-text,
-  .ag-calc-panel {
+  .ag-calc-panel,
+  .ag-hero .ag-panel {
     width: 100%;
   }
   .ag-step.flip .ag-visual {
     order: 2;
   }
   .ag-hero-copy {
-    margin-top: 40px;
+    flex: none;
+    padding-top: 16px;
   }
   .ag-hero .ag-art {
-    height: clamp(180px, 42vw, 485px);
+    height: clamp(220px, 42vw, 440px);
   }
   .ag-step .ag-art {
-    height: clamp(180px, 50vw, 380px);
+    height: clamp(220px, 60vw, 480px);
   }
 }
 @media (max-width: 640px) {
@@ -608,10 +669,6 @@
   .ag-panel {
     padding: 12px;
     border-radius: 16px;
-  }
-  .ag-picker,
-  .ag-calc {
-    padding-inline: 14px;
   }
   .language-list {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));

@@ -289,11 +289,14 @@ def chain_outputs(code: str, lang: str) -> tuple[list[dict], dict[str, int]]:
 
 
 def samples_for(L: dict, chain: dict) -> dict:
-    """The language's three sample questions, answered by `chain`, from the evaluator CSV."""
+    """The language's three sample questions, answered by `chain`, from the evaluator CSV. The cards show
+    plain text, so markdown bold (**) is dropped from the answers."""
     base = json.loads((b.DATA / L["code"] / "samples.json").read_text())
     if "samples" in chain:   # an also_tested chain carries its own answers
         own = {s["questionNumber"]: s for s in chain["samples"]}
-        return {"totalQuestions": base["totalQuestions"], "samples": [{**s, **own[s["questionNumber"]]} for s in base["samples"]]}
+        return {"totalQuestions": base["totalQuestions"],
+                "samples": [{**s, **own[s["questionNumber"]], "answer": own[s["questionNumber"]]["answer"].replace("**", "")}
+                            for s in base["samples"]]}
     rows, index = chain_outputs(L["code"], L["lang"])
     key = b.norm(chain["model"] + ("" if chain["speech"] == b.DIRECT_AUDIO else f" + {chain['speech']}"))
     i = index[key]
@@ -301,13 +304,15 @@ def samples_for(L: dict, chain: dict) -> dict:
     # a language whose Index is an overall score (Swahili) has "Overall Score" columns; the cards show that score
     sem = next((c for c in rows[0] if c.startswith(f"Overall Score - Output Text - {i} ")), None) or \
         next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
+    # a question left out of the evaluation leaves a gap in the IDs, so look rows up by ID where the CSV has one
+    by_id = {int(r.get("ID") or n): r for n, r in enumerate(rows, 1)}
     out = []
     for s in base["samples"]:
-        row = rows[s["questionNumber"] - 1]
+        row = by_id[s["questionNumber"]]
         answer = row[col("Output Text")].strip()
         answer = re.sub(r"<think>.*?</think>", "", answer, flags=re.S).strip() or answer   # some models return their reasoning
         answer = re.sub(r'^🎧:\s*"[^"]*"\s*', "", answer).strip() or answer  # drop the transcript line some chains prepend
-        out.append({**s, "answer": answer, "score": round(float(row[sem]) * 100),
+        out.append({**s, "answer": answer.replace("**", ""), "score": round(float(row[sem]) * 100),
                     "runtimeSeconds": float(row[col("Run Time")]), "runUrl": row[col("Run URL")]})
     return {"totalQuestions": base["totalQuestions"], "samples": out}
 

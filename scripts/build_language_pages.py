@@ -764,14 +764,12 @@ AGENT_TAIL = """
 </html>
 """
 
-CHECK_SVG = ('<svg class="ag-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" '
-             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>')
-FILE_SVG = ('<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" '
-            'stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8" height="8.5" rx="1.5"/>'
-            '<path d="M3.5 10.5V3.8c0-.7.6-1.3 1.3-1.3H10"/></svg>')
-ART = {  # slot -> (file stem, alt text); an image is used when language/assets/ai-agent/<stem>.<ext> exists
-    "hero": ("hero", "Hands holding a phone that shows a confirmation tick, in front of a shop counter", 485),
-    "channel": ("channel", "Hands holding a phone with a voice note and a text message", 380),
+CHECK_ICON = '<img class="ag-check" src="assets/kinyarwanda/icon-check-16.svg" alt="" width="16" height="16" />'
+FILE_CHECK_ICON = '<img class="ag-check" src="assets/kinyarwanda/icon-check-16-tertiary.svg" alt="" width="16" height="16" />'
+FILE_ICON = '<img src="assets/kinyarwanda/icon-copy-16.svg" alt="" width="16" height="16" />'
+ART = {  # slot -> (file stem, alt text, width, height); an image is used when language/assets/ai-agent/<stem>.<ext> exists
+    "hero": ("hero", "Hands holding a phone that shows a confirmation tick, in front of a shop counter", 1640, 800),
+    "channel": ("channel", "Hands holding a phone with a voice note and a text message", 1280, 960),
 }
 NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
 
@@ -802,10 +800,10 @@ def logo24(model: str) -> str:
 
 
 def art(slot: str) -> str:
-    stem, alt, height = ART[slot]
+    stem, alt, width, height = ART[slot]
     for ext in ("webp", "jpg", "png"):
         if (LANG / "assets" / "ai-agent" / f"{stem}.{ext}").exists():
-            return f'<img class="ag-art" src="assets/ai-agent/{stem}.{ext}" alt="{alt}" width="984" height="{height}" />'
+            return f'<img class="ag-art" src="assets/ai-agent/{stem}.{ext}" alt="{alt}" width="{width}" height="{height}" />'
     return f'<div class="ag-art ag-art-placeholder" role="img" aria-label="{alt}">Illustration to come</div>'
 
 
@@ -869,7 +867,7 @@ def agent_facts(a: dict) -> dict:
     # Best trade-off: the most accurate of the faster half of the chains (the top chain aside).
     median_time = sorted(c["time"] for c in chains)[len(chains) // 2]
     trade = max((c for c in chains if c["time"] <= median_time and c is not top), key=lambda c: (c["acc"], -c["time"]))
-    picks = [(top, "Most accurate"), (trade, "Best trade-off")]
+    picks = [(top, "Highest Index"), (trade, "Best trade-off")]
     taken = lambda c: any(c is p for p, _ in picks)
     # Third pick: the best self-hostable chain when the top one isn't (and it isn't already picked); otherwise the best
     # direct-audio chain, otherwise the best chain from a model not yet picked.
@@ -914,7 +912,7 @@ def agent_faq(a: dict, f: dict) -> str:
             "Other chains use a private API, which sends audio to its maker’s cloud. Hosting types are still being confirmed."
             if sov else f"Not with the chains we tested: all of them use a private API that sends audio to its maker’s cloud.")
     qa = [(f"Which AI should my {lang} agent use?",
-           f"Start with {chain_label(top)}: it scored highest on real {lang} questions ({top['score']} out of 100) and answers in a "
+           f"Start with {chain_label(top)}: it has the highest {lang} Index ({top['score']} out of 100) and answers in a "
            f"median {top['time']:.1f} s. You can switch chains later without rebuilding."),
           ("Can it work on a phone line?", phone), ("What does it cost to run?", price),
           (f"Can I keep data in {a['country']}?", data)]
@@ -937,8 +935,8 @@ def render_agent(slug: str) -> str:
         chain_rows.append(
             f'                <li><button class="ag-chain{sel}" type="button" data-model="{c["model"]}" aria-pressed="{str(i == 0).lower()}">'
             f'<img src="assets/kinyarwanda/{logo24(c["model"])}.svg" alt="" width="24" height="24" />'
-            f'<span class="ag-chain-text"><b>{chain_label(c)}</b><small>{tag} · score {c["score"]} · {c["time"]:.1f} s</small></span>'
-            f"{CHECK_SVG}</button></li>")
+            f'<span class="ag-chain-text"><b>{chain_label(c)}</b><small>{tag} · {"" if i == 0 else "Index "}{c["score"]} · {c["time"]:.1f} s</small></span>'
+            f"{CHECK_ICON}</button></li>")
 
     model_rows = []
     in_data = sorted({c["model"] for c in f["chains"]}, key=lambda m: -max(c["acc"] for c in f["chains"] if c["model"] == m))
@@ -949,10 +947,10 @@ def render_agent(slug: str) -> str:
         model_rows.append(
             f'                  <li><button class="ag-model{sel}" type="button" data-model="{m}" aria-pressed="{str(bool(sel)).lower()}">'
             f'<img src="assets/kinyarwanda/{logo24(m)}.svg" alt="" width="24" height="24" />'
-            f'<span><b>{m}</b><small>Score {c["score"]} · {c["time"]:.1f} s · Global</small></span>{CHECK_SVG}</button></li>')
+            f'<span><b>{m}</b><small>Index {c["score"]} · {c["time"]:.1f} s · Global</small></span>{CHECK_ICON}</button></li>')
 
     file_rows = "\n".join(
-        f'                  <li class="ag-file">{FILE_SVG}<span><b>{n}</b><small>{sub}</small></span>{CHECK_SVG}</li>'
+        f'                  <li class="ag-file">{FILE_ICON}<span><b>{n}</b><small>{sub}</small></span>{FILE_CHECK_ICON}</li>'
         for n, sub in a["knowledge"])
 
     n_fast, n = len(f["fast"]), len(f["chains"])
