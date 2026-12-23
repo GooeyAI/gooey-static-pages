@@ -62,7 +62,7 @@
     "x": [
       58,
       7.5,
-      70
+      58
     ],
     "xTicks": [
       8,
@@ -87,32 +87,35 @@
         "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI, Dec 21, 2026."
       },
       "cost": {
-        "min": 38,
-        "max": 42,
+        "min": 45,
+        "max": 75,
         "ticks": [
-          38,
-          39,
-          40,
-          41,
-          42
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75
         ],
-        "front": "Pricing for this snapshot is coming soon",
-        "note": "Observed Gooey.AI charges for the Dec 21, 2026 benchmark are not published yet."
+        "front": "Labelled: best trade-offs, the top chain and the top sovereign one",
+        "note": "Arithmetic mean of 184 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions; Kimi K3.1 Pro + Gemini Transcribe, Ergo 1.0 + Omnilingual and GPT-6.3 Astra + GPT Transcribe are estimates until their recorded charges are fetched. Historical benchmark pricing, not a future-price guarantee. Source: Gooey.AI run records, Dec 21, 2026."
       },
       "carbon": {
         "min": 0,
-        "max": 60,
+        "max": 350,
         "ticks": [
           0,
-          10,
-          20,
-          30,
-          40,
           50,
-          60
+          100,
+          150,
+          200,
+          250,
+          300,
+          350
         ],
-        "front": "EcoCost for this snapshot is coming soon",
-        "note": "EcoCost estimates for the Dec 21, 2026 benchmark are not published yet. When published they cover text-model inference only."
+        "front": "Labelled: best trade-offs, the top chain and the top sovereign one",
+        "note": "EcoCost estimate from 184 runs per covered chain; low confidence. Speech recognition is excluded, and Kimi K3.1 Pro + Gemini Transcribe, Ergo 1.0 + Omnilingual and GPT-6.3 Astra + GPT Transcribe have no EcoCost estimate yet. Source: Gooey.AI run records, Dec 21, 2026."
       }
     }
   },
