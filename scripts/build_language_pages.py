@@ -439,13 +439,14 @@ def render(slug: str) -> str:
         for name, icon in page["board"]["speech_key"]
     )
     models_meta = json.loads((SRC / "models.json").read_text())
+    also = json.loads((SRC / slug / "agent.json").read_text()).get("also_tested", [])   # pages for models outside the top chains
     ranked_models = []
     for row in sorted(csv_rows, key=lambda r: (-r[2], r[3])):
         name = row[0].replace("GPT 5.6 Sol", "GPT-5.6 Sol")
         if name not in ranked_models:
             ranked_models.append(name)
     model_nav = ('<nav class="sr-only" aria-label="Results by model">' + " ".join(
-        f'<a href="../models/{models_meta[m]["slug"]}/{slug}/">{m} in {page["lang"]}</a>' for m in ranked_models) + "</nav>")
+        f'<a href="../models/{models_meta[m]["slug"]}/{slug}/">{m} in {page["lang"]}</a>' for m in [*ranked_models, *also]) + "</nav>")
     lead_html, rec_card = hero_top(page, csv_rows, pricing, ecocost)
     faq_context = json.loads((d / "faq.json").read_text()) if (d / "faq.json").exists() else {}
     data_dir = DATA / page["code"]
