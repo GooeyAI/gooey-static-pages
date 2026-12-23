@@ -2,9 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import research from '../../data/research.json';
 import paperPages from '../../data/paper-pages.json';
-
-// '<' escaped so the JSON can never break out of its <script> block.
-const json = (value: unknown, indent?: number) => JSON.stringify(value, null, indent).replace(/</g, '\\u003c');
+import { scriptJson as json } from '../../lib/script-json';
 ---
 <BaseLayout route="research">
   <script slot="head" is:inline src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>

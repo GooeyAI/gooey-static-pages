@@ -4,6 +4,7 @@
 // scripts/build_language_pages.py. Each section is a component in src/components/language/ai-agent/.
 import type { ComponentProps } from "astro/types";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { scriptJson } from "../../../../lib/script-json";
 import Cost from "../../../../components/language/ai-agent/Cost.astro";
 import Hero from "../../../../components/language/ai-agent/Hero.astro";
 import Steps from "../../../../components/language/ai-agent/Steps.astro";
@@ -34,7 +35,7 @@ export function getStaticPaths() {
 }
 
 const { p } = Astro.props as { p: Prepared };
-const config = `window.AGENT_PAGE = ${JSON.stringify(p.config)};`;
+const config = `window.AGENT_PAGE = ${scriptJson(p.config)};`;
 ---
 
 <BaseLayout route={`language/${p.slug}/ai-agent`} base="/language/" seo={p.seo}>
