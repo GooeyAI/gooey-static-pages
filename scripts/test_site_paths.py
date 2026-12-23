@@ -16,6 +16,9 @@ class ServedTests(unittest.TestCase):
     def test_prepared_data_gives_its_own_page(self):
         self.assertEqual(served(REPO / "src/data/prepared/language/kinyarwanda.json"),
                          ["language/kinyarwanda/index.html"])
+        # a route with two [params] takes them from the file's path, in order
+        self.assertEqual(served(REPO / "src/data/prepared/model/kimi-k3/hausa.json"),
+                         ["models/kimi-k3/hausa/index.html"])
 
     def test_shared_component_gives_built_pages(self):
         pages = served(REPO / "src/components/Footer.astro")

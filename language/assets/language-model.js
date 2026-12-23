@@ -1,5 +1,5 @@
-// Interactions for the /models/<model>/<language> pages. The HTML is written by scripts/build_language_pages.py;
-// this renders the sample cards (language-samples.js) and drives the "At your volume" slider.
+// Interactions for the /models/<model>/<language> pages (src/pages/models/[model]/[language]/): renders the sample
+// cards (language-samples.js) and drives the "At your volume" slider.
 const M = window.MODEL_PAGE;
 
 renderSampleCards(document.getElementById("sampleCards"), M.samples, M.who,
@@ -39,8 +39,3 @@ if (range) {
   range.addEventListener("input", update);
   update();
 }
-
-const header = document.getElementById("siteHeader");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 220);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();

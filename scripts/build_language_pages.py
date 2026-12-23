@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Compute the /language/<name> pages and their ai-agent and speech-to-text pages, and build the model pages.
+"""Compute the /language/<name> pages and their ai-agent and speech-to-text pages, and write the model EcoCost pages.
 
-    python3 scripts/build_language_pages.py              # rewrite every generated page
-    python3 scripts/build_language_pages.py swahili      # just one
-    python3 scripts/build_language_pages.py --check      # fail if a page is stale
+    python3 scripts/build_language_pages.py              # rewrite the model EcoCost pages
+    python3 scripts/build_language_pages.py --check      # fail if one is stale
 
 /language/<name>/ itself is an Astro page (src/pages/language/[slug]/index.astro). Its values come from hub_parts()
 here, which scripts/prepare_pages.py writes to src/data/prepared/language/<slug>.json; its layout and behaviour live
@@ -20,8 +19,9 @@ engines (logos, makers, short names) are in language/_src/registry.json.
 
 The ai-agent and speech-to-text pages are Astro pages too (src/pages/language/[slug]/ai-agent/ and speech-to-text/),
 filled from agent_parts() and stt_parts() the same way. Everything on them that is not wording (recommended chains,
-scores, costs, CO2e, FAQ numbers, transcripts) is computed from the same data. This script still writes the
-/models/<model>/<language>/ pages (scripts/build_model_pages.py).
+scores, costs, CO2e, FAQ numbers, transcripts) is computed from the same data. So are the /models/<model>/<language>/
+pages, from model_parts() in scripts/build_model_pages.py. This script still writes each model's EcoCost page
+(/models/<model>/ecocost/, scripts/build_model_ecocost.py) as HTML.
 """
 
 from __future__ import annotations
@@ -1069,20 +1069,15 @@ def stt_parts(slug: str) -> dict:
             "footer": language_list(lang, lambda s: f"{s}/speech-to-text/" if "stt" in content(s) else None)}
 
 
-def all_pages(only: list[str] | None = None) -> dict[pathlib.Path, str]:
-    """Every generated page: output path -> HTML. `only` filters by language slug."""
-    pages = {}
+def all_pages() -> dict[pathlib.Path, str]:
+    """Every page still written as HTML (the model EcoCost pages): output path -> HTML."""
     import build_model_pages  # imported here: it imports this module
-    for path, page in build_model_pages.pages().items():
-        if not only or path.parent.name in only:
-            pages[path] = page
-    return pages
+    return build_model_pages.pages()
 
 
 def main(argv: list[str]) -> int:
     check = "--check" in argv
-    wanted = [a for a in argv if not a.startswith("--")]
-    pages = all_pages(wanted)
+    pages = all_pages()
     stale = []
     for out, html in pages.items():
         rel = out.relative_to(ROOT)

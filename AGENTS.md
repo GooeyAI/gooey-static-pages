@@ -7,7 +7,7 @@ Each hand-written page is a folder in `public/` (`public/sovereignty/`,
 `index.html`, edited directly and served at the folder's name (`/sovereignty`).
 `npm run build` (Astro; Node version in `.nvmrc`) copies `public/` into `dist/`,
 builds the Astro routes, and copies the runtime assets and data from `language/`
-and the generated model pages and assets from `models/`.
+and the model EcoCost pages, share images and assets from `models/`.
 The move to Astro is planned in `docs/astro-migration.md`. Pages already moved
 (`digital-public-good`, `lokalibrary`, `language-evaluation`, `ecocost` and the
 `research` index) are `src/pages/<name>/index.astro`; their images and other
@@ -100,8 +100,8 @@ This runs in CI on every PR (`.github/workflows/checks.yml`).
 ## 4. Every page carries one of two headers, each kept in one place
 
 Pages built with Astro carry the **MegaMenu** (the Figma file "MegaMenu"): `src/components/Header.astro`, through
-`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages and generated model pages
-carry the older header: logo, page title and Login button. The research paper pages have no shared header yet. The
+`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages and the generated model
+EcoCost pages carry the older header: logo, page title and Login button. The research paper pages have no shared header yet. The
 older header's canonical HTML and CSS are in `scripts/site_header.py`, and each page that uses it embeds a
 byte-identical copy (aside from its own `<span class="h-title">` text). There's no shared include, because each page
 is served standalone through the gooey.ai proxy; the copies drifted apart before this rule existed. A page switches
@@ -123,7 +123,8 @@ behaviour). Its icons are Figma's exports in `public/mega-menu/`, unedited; its 
 `src/assets/mega-menu/` and resized at build time. Every link must resolve (section 2).
 
 **Changing the older header on purpose:** edit `HEADER_CSS`/`HEADER_HTML` in `scripts/site_header.py`, then paste the
-result into the hand-written pages listed in `PAGES` and rebuild the model pages, whose builder uses those constants.
+result into the hand-written pages listed in `PAGES` and rebuild the model EcoCost pages, whose builder uses those
+constants.
 
 Either way, verify with:
 
@@ -146,7 +147,7 @@ section components. Each language is **one content file** plus its data; no page
   chart positions, FAQ answers, SEO tags) is computed by `scripts/build_language_pages.py` (`hub_parts`) and written
   to `src/data/prepared/language/<slug>.json` by `python3 scripts/prepare_pages.py`. Commit that JSON;
   `prepare_pages.py --check` fails in CI when it is stale.
-- The prepared JSON in `src/data/prepared/{language,ai-agent,speech-to-text}/` is data, not HTML: values used across
+- The prepared JSON in `src/data/prepared/{language,ai-agent,speech-to-text,model}/` is data, not HTML: values used across
   the page (`lang`, `updated`, `links`, ...), then one entry per section in page order, typed by its component's props.
   Python computes and formats values (scores like `"7.1"`, chart positions, which card is selected); wording and markup
   live in the components. To change what a section says or how it looks, edit its component or stylesheet; to change
@@ -204,14 +205,16 @@ edited after the evaluation (`retitled`) links to the evaluation's own run of it
 model that was scored.
 
 Each model has a page per language (`models/<model-slug>/<language-slug>/`, e.g.
-`models/gpt-5-6-sol/kinyarwanda/`), generated from `language/_src/model.tmpl` and
-`language/_src/models.json` (maker, open weights, hosting regions, optional previous version) plus the
-language's data, with `language/assets/language-model.{css,js}`. `models/` is its own top-level route, so it needs
-`models/assets/gooey-logo-horizontal.png` for the shared header, and gooey.ai must proxy it like `language`.
-A model page's "What changed since <previous model>" section (`language/_src/model-changed.tmpl`) appears only when
-`models.json` lists the model it replaced (`replaces`) and an archived snapshot of the language (the content file's
-`archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
-`scripts/build_model_pages.py`.
+`models/gpt-5-6-sol/kinyarwanda/`), an Astro page (`src/pages/models/[model]/[language]/index.astro`, sections in
+`src/components/language/model/`) filled from `language/_src/models.json` (maker, open weights, hosting regions,
+optional previous version) and the language's data, through `model_parts` in `scripts/build_model_pages.py` and
+`prepare_pages.py` (`src/data/prepared/model/<model>/<language>.json`), with `language/assets/language-model.{css,js}`.
+`models/` is its own top-level route, so it needs `models/assets/gooey-logo-horizontal.png` for the footer, and
+gooey.ai must proxy it like `language`. A model page's "What changed since <previous model>" section (`Changed.astro`)
+appears only when `models.json` lists the model it replaced (`replaces`) and an archived snapshot of the language (the
+content file's `archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
+`scripts/build_model_pages.py`. Each model's EcoCost page (`models/<model-slug>/ecocost/`) is still HTML written by
+`scripts/build_model_ecocost.py`.
 
 Links between the page kinds are relative paths, so `check_links.py` can verify them.
 `language/assets/language-links.js` rewrites them to `gooey.ai` URLs when a page is served through the proxy.
@@ -222,8 +225,8 @@ page and every model page; speech-to-text page to its language page and agent pa
 After any of those change:
 
 ```bash
-python3 scripts/build_language_pages.py     # rewrite the model pages
-python3 scripts/prepare_pages.py            # rewrite the language, ai-agent and speech-to-text pages' prepared JSON
+python3 scripts/build_language_pages.py     # rewrite the model EcoCost pages
+python3 scripts/prepare_pages.py            # rewrite the language, ai-agent, speech-to-text and model pages' prepared JSON
 python3 scripts/build_og_images.py          # render any share image whose card changed
 python3 scripts/check_language_pages.py     # fail if a page is stale or off-template
 npm run build

@@ -1,0 +1,341 @@
+{
+  "model": "Gemini 3.1 Pro",
+  "modelSlug": "gemini-3-1-pro",
+  "slug": "kikuyu",
+  "lang": "Kikuyu",
+  "updated": "Aug 30, 2026",
+  "questions": 24,
+  "n": 6,
+  "rank": 1,
+  "speech": "Kikuyu Whisper v2",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/25qs-kikuyu-audio-to-text-benchmark-claude-sonnet-5-gpt-56-sol-deepseek-v4-gemini-31-pro-kimi-k3-gemini-37-flash-w-omnilingual-kikuyu-whisper-v2-g10xcrobgrvl/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Gemini 3.1 Pro in Kikuyu: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Gemini 3.1 Pro does on spoken Kikuyu questions: score 86 out of 100 (#1 of 6 models), 9.5 s response, and it cannot be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/gemini-3-1-pro/kikuyu/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/gemini-3-1-pro/kikuyu/\" />\n    <meta property=\"og:title\" content=\"Gemini 3.1 Pro in Kikuyu: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Gemini 3.1 Pro does on spoken Kikuyu questions: score 86 out of 100 (#1 of 6 models), 9.5 s response, and it cannot be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/gemini-3-1-pro/kikuyu/og-8c073bc2fe.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Gemini 3.1 Pro in Kikuyu: Kikuyu Index 86 out of 100, #1 of 6 models, with a 9.5 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Gemini 3.1 Pro in Kikuyu: Kikuyu Index 86 out of 100, #1 of 6 models, with a 9.5 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/gemini-3-1-pro/kikuyu/\", \"url\": \"https://gooey.ai/models/gemini-3-1-pro/kikuyu/\", \"name\": \"Gemini 3.1 Pro in Kikuyu: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Gemini 3.1 Pro does on spoken Kikuyu questions: score 86 out of 100 (#1 of 6 models), 9.5 s response, and it cannot be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/gemini-3-1-pro/kikuyu/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/gemini-3-1-pro/kikuyu/og-8c073bc2fe.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Kikuyu\", \"alternateName\": \"Gĩkũyũ\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/gemini-3-1-pro/kikuyu/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Kikuyu\", \"item\": \"https://gooey.ai/language/kikuyu/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gemini 3.1 Pro\", \"item\": \"https://gooey.ai/models/gemini-3-1-pro/kikuyu/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/gemini-3-1-pro/kikuyu/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Gemini 3.1 Pro at Kikuyu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, Gemini 3.1 Pro with Kikuyu Whisper v2 speech recognition scores 86 out of 100 on the Kikuyu questions, #1 of 6 models. It answers in 9.5 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Gemini 3.1 Pro understand Kikuyu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gemini 3.1 Pro scored highest of the 6 models we tested: 86 out of 100 on spoken Kikuyu questions with Kikuyu Whisper v2.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Gemini 3.1 Pro on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Gemini 3.1 Pro is only available from Google’s cloud. The best chain you can host yourself is DeepSeek V4 + Kikuyu Whisper v2 (score 60).\"}}, {\"@type\": \"Question\", \"name\": \"What does Gemini 3.1 Pro cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its estimated footprint is 20.6 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Kikuyu",
+    "model": "Gemini 3.1 Pro",
+    "samples": {
+      "totalQuestions": 24,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Geography",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/f8c09150-8f24-11f0-9a2d-02420a0001fc/Generic_Q2_KI_C01.opus.wav",
+          "audioDurationSeconds": 2.257813,
+          "transcript": "Mũciĩ mũnene wa Kenya nĩ ũrĩkũ?",
+          "questionEnglish": "What is the capital city of Kenya?",
+          "answer": "The capital city of Kenya is Nairobi.",
+          "expertAnswer": "Nairobi",
+          "score": 100,
+          "runtimeSeconds": 8.98,
+          "runUrl": "https://gooey.ai/agent/?run_id=7v33dzwghikw&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 16,
+          "category": "History",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/7e78c744-8f26-11f0-9b44-02420a0001f9/Generic_Q19_C03.opus.wav",
+          "audioDurationSeconds": 8.577813,
+          "transcript": "Gweta Mũkenya ũrĩa wahotanire ngerenwa ya Nobel Peace Prize ũrĩa wambĩrĩirie Green Belt Movement.",
+          "questionEnglish": "Name the Kenyan Nobel Peace Prize laureate who founded the Green Belt Movement.",
+          "answer": "Wangari Maathai is the Kenyan who won the Nobel Peace Prize and started the Green Belt Movement.",
+          "expertAnswer": "Wangari Maathai",
+          "score": 80,
+          "runtimeSeconds": 9.53,
+          "runUrl": "https://gooey.ai/agent/?run_id=r5npjitii7dg&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 19,
+          "category": "Infrastructure",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/da0b71ce-8f26-11f0-9b44-02420a0001f9/Generic_Q27_KI_C05.opus.wav",
+          "audioDurationSeconds": 9.417813,
+          "transcript": "Gweta ndemu ĩrĩa nene ĩheyanaga hinya wa thitima ya maaĩ kuuma Rũũĩ rwa Tana.",
+          "questionEnglish": "Name the major dam that supplies hydroelectric power from the Tana River.",
+          "answer": "The large dam on the Tana River that provides hydroelectric power is called the Masinga Dam.",
+          "expertAnswer": "Kiambere Dam",
+          "score": 0,
+          "runtimeSeconds": 12.77,
+          "runUrl": "https://gooey.ai/agent/?run_id=g3frv2aogu5d&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "Gemini 3.1 Pro",
+      "logo": "logo-gemini",
+      "speech": "Kikuyu Whisper v2",
+      "speechLogo": "icon-mic-legend"
+    },
+    "volume": {
+      "subject": {
+        "co2e": 20.595833333333335,
+        "waterL": 0.271,
+        "energyKwh": 0.052083333333333336
+      },
+      "ref": {
+        "label": "DeepSeek V4 + Kikuyu Whisper v2",
+        "co2e": 20.190833333333334,
+        "waterL": 0.268875,
+        "energyKwh": 0.052954166666666656
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Nĩ kĩrĩma kĩrĩkũ",
+        "kĩraihu mũno Kenya?"
+      ],
+      "sub": [
+        "Which mountain is the",
+        "highest in Kenya?"
+      ],
+      "time": "0:09",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+    "maker": "Google",
+    "kind": "Proprietary model",
+    "month": "August 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "86",
+      "time": "9.5 s",
+      "timeRank": "#6 of 6",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "but",
+    "speedWord": "among the slowest",
+    "time": "9.5",
+    "timeRank": 6,
+    "phone": "inside",
+    "cost": null,
+    "selfHost": {
+      "label": "DeepSeek V4 + Kikuyu Whisper v2",
+      "score": 60,
+      "points": 26,
+      "dir": "lower"
+    },
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "The most accurate of the 6"
+    ]
+  },
+  "table": [
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": null,
+      "rank": 1,
+      "sov": false,
+      "score": "86",
+      "scoreSub": "#1 of 6",
+      "scoreBest": true,
+      "time": "9.5 s",
+      "timeSub": "#6 of 6",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-5-6-sol/kikuyu/",
+      "rank": 2,
+      "sov": false,
+      "score": "83",
+      "scoreSub": "↓ 3",
+      "scoreBest": false,
+      "time": "7.7 s",
+      "timeSub": "↓ 1.8 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.7 Flash",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-7-flash/kikuyu/",
+      "rank": 3,
+      "sov": false,
+      "score": "82",
+      "scoreSub": "↓ 4",
+      "scoreBest": false,
+      "time": "7.1 s",
+      "timeSub": "↓ 2.4 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-sonnet-5/kikuyu/",
+      "rank": 4,
+      "sov": false,
+      "score": "63",
+      "scoreSub": "↓ 23",
+      "scoreBest": false,
+      "time": "6.3 s",
+      "timeSub": "↓ 3.2 s",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Kenya",
+    "maker": "Google",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "Gemini 3.1 Pro + Kikuyu Whisper v2",
+    "score": 86,
+    "host": {
+      "href": "deepseek-v4/kikuyu/",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "label": "DeepSeek V4 + Kikuyu Whisper v2",
+      "score": 60
+    }
+  },
+  "planet": {
+    "chain": "Gemini 3.1 Pro + Kikuyu Whisper v2",
+    "ref": "DeepSeek V4 + Kikuyu Whisper v2",
+    "covered": {
+      "co2e": "20.6",
+      "low": "7.3",
+      "high": "56.1",
+      "position": "27",
+      "confidence": "low",
+      "water": "271",
+      "energy": "52",
+      "treeMinutes": "515",
+      "ledMinutes": "313",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Gemini 3.1 Pro at Kikuyu?",
+      "a": "As of August 2026, Gemini 3.1 Pro with Kikuyu Whisper v2 speech recognition scores 86 out of 100 on the Kikuyu questions, #1 of 6 models. It answers in 9.5 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Gemini 3.1 Pro understand Kikuyu?",
+      "a": "Gemini 3.1 Pro scored highest of the 6 models we tested: 86 out of 100 on spoken Kikuyu questions with Kikuyu Whisper v2.",
+      "open": false
+    },
+    {
+      "q": "Can I run Gemini 3.1 Pro on my own servers?",
+      "a": "No. Gemini 3.1 Pro is only available from Google’s cloud. The best chain you can host yourself is DeepSeek V4 + Kikuyu Whisper v2 (score 60).",
+      "open": false
+    },
+    {
+      "q": "What does Gemini 3.1 Pro cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its estimated footprint is 20.6 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "gemini-3-1-pro/kinyarwanda/"
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "gemini-3-1-pro/swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "gemini-3-1-pro/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "gemini-3-1-pro/ecocost/"
+  }
+}

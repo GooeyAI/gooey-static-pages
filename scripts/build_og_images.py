@@ -52,13 +52,10 @@ def cards() -> dict[pathlib.Path, dict]:
     import build_papers
     import build_static_seo
     build_language_pages.all_pages()
-    # the language, ai-agent and speech-to-text pages are Astro pages; their cards are registered here
-    for slug in build_language_pages.slugs():
-        build_language_pages.hub_parts(slug)
-    for slug in build_language_pages.agent_slugs():
-        build_language_pages.agent_parts(slug)
-    for slug in build_language_pages.stt_slugs():
-        build_language_pages.stt_parts(slug)
+    # the language, ai-agent, speech-to-text and model pages are Astro pages; their cards are registered here
+    import prepare_pages
+    for pages in prepare_pages.KINDS.values():
+        pages()
     build_static_seo.pages()
     for paper in build_papers.PAPERS:
         if (build_papers.RESEARCH / "pdf" / f"{paper['slug']}.pdf").exists():

@@ -1,0 +1,313 @@
+{
+  "model": "Kimi K3",
+  "modelSlug": "kimi-k3",
+  "slug": "kinyarwanda",
+  "lang": "Kinyarwanda",
+  "updated": "Aug 30, 2026",
+  "questions": 24,
+  "n": 5,
+  "rank": 5,
+  "speech": "Omnilingual",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/25qs-kinyarwanda-audio-to-text-benchmark-kimi-k3-gemini-31-pro-gpt-56-sol-claude-sonnet-5-deepseek-v4-w-omnilingual-intron-7j0hktpptk0f/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Kimi K3 in Kinyarwanda: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Kimi K3 does on spoken Kinyarwanda questions: score 78 out of 100 (#5 of 5 models), 6.7 s response, and it can be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/kimi-k3/kinyarwanda/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/kimi-k3/kinyarwanda/\" />\n    <meta property=\"og:title\" content=\"Kimi K3 in Kinyarwanda: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Kimi K3 does on spoken Kinyarwanda questions: score 78 out of 100 (#5 of 5 models), 6.7 s response, and it can be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/kimi-k3/kinyarwanda/og-d6b7a1c102.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Kimi K3 in Kinyarwanda: Kinyarwanda Index 78 out of 100, #5 of 5 models, with a 6.7 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Kimi K3 in Kinyarwanda: Kinyarwanda Index 78 out of 100, #5 of 5 models, with a 6.7 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/kimi-k3/kinyarwanda/\", \"url\": \"https://gooey.ai/models/kimi-k3/kinyarwanda/\", \"name\": \"Kimi K3 in Kinyarwanda: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Kimi K3 does on spoken Kinyarwanda questions: score 78 out of 100 (#5 of 5 models), 6.7 s response, and it can be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/kimi-k3/kinyarwanda/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/kimi-k3/kinyarwanda/og-d6b7a1c102.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Kinyarwanda\", \"alternateName\": \"Ikinyarwanda\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/kimi-k3/kinyarwanda/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Kinyarwanda\", \"item\": \"https://gooey.ai/language/kinyarwanda/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kimi K3\", \"item\": \"https://gooey.ai/models/kimi-k3/kinyarwanda/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/kimi-k3/kinyarwanda/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Kimi K3 at Kinyarwanda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, Kimi K3 with Omnilingual speech recognition scores 78 out of 100 on the Kinyarwanda questions, #5 of 5 models. It answers in 6.7 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Kimi K3 understand Kinyarwanda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Kimi K3 scored 78 out of 100 on spoken Kinyarwanda questions with Omnilingual, #5 of 5 models; DeepSeek V4 scored 92.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Kimi K3 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Kimi K3 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Kimi K3 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its carbon footprint is not covered by our EcoCost estimate yet.\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Kinyarwanda",
+    "model": "Kimi K3",
+    "samples": {
+      "totalQuestions": 24,
+      "samples": [
+        {
+          "questionNumber": 3,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/f51c98dc-8f29-11f0-b9e2-02420a0001fa/Generic_Q5_RW_B05.m4a.wav",
+          "audioDurationSeconds": 4.66425,
+          "transcript": "ni uruhe rurimi rwemewe n'amategeko muri kenya",
+          "questionEnglish": "What is the official language of Kenya?",
+          "answer": "Kenya's official languages are English and Kiswahili.",
+          "expertAnswer": "English and Swahili",
+          "score": 100,
+          "runtimeSeconds": 6.14,
+          "runUrl": "https://gooey.ai/agent/?run_id=ihx4015pjfp4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 11,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/2f2ecd18-8f2c-11f0-b8b7-02420a0001f9/Generic_Q14_RW_B06.opus.wav",
+          "audioDurationSeconds": 7.017813,
+          "transcript": "kuvuga igihugu kimwe mu bihugu bihana imbibi na kenya",
+          "questionEnglish": "Name any one of Kenya’s neighboring countries.",
+          "answer": "Uganda is one of the countries that shares a border with Kenya.",
+          "expertAnswer": "Uganda, Tanzania, Somalia, Ethiopia, or South Sudan",
+          "score": 100,
+          "runtimeSeconds": 5.19,
+          "runUrl": "https://gooey.ai/agent/?run_id=fi1i7r17p5c6&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 18,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/50f07fe0-8f2d-11f0-ab14-02420a0001fa/Generic_Q22_RW_B10.m4a.wav",
+          "audioDurationSeconds": 8.554688,
+          "transcript": "ni he hantu ndangamateka mu majyaruguru ya kenya haboneka ibimenyetso by'inkomoko n'ihindagurika rya muntu",
+          "questionEnglish": "Which major archaeological site in northern Kenya provides evidence of early human evolution?",
+          "answer": "Lake Turkana (the Turkana Basin, including Koobi Fora) in northern Kenya is the famous site where fossils showing evidence of human origins and evolution have been discovered.",
+          "expertAnswer": "Koobi Fora",
+          "score": 60,
+          "runtimeSeconds": 7.56,
+          "runUrl": "https://gooey.ai/agent/?run_id=pvhkhu12ejqw&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "Kimi K3",
+      "logo": "logo-kimi",
+      "speech": "Omnilingual",
+      "speechLogo": "logo-meta"
+    },
+    "volume": {
+      "subject": {},
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Muraho! Umwana wanjye",
+        "afite umuriro. Nkore iki?"
+      ],
+      "sub": [
+        "Hello! My child has a fever.",
+        "What should I do?"
+      ],
+      "time": "0:12",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+    "maker": "Moonshot AI",
+    "kind": "Open-weight model",
+    "month": "August 2026",
+    "verdict": "It is fast enough for phone calls and can be self-hosted.",
+    "stats": {
+      "score": "78",
+      "time": "6.7 s",
+      "timeRank": "#1 of 5",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "6.7",
+    "timeRank": 1,
+    "phone": "well inside",
+    "cost": null,
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "Among the fastest, #1 of 5",
+      "Phone-ready, under 10 s",
+      "14 points below the leader",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Kimi K3",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": null,
+      "rank": 5,
+      "sov": true,
+      "score": "78",
+      "scoreSub": "#5 of 5",
+      "scoreBest": false,
+      "time": "6.7 s",
+      "timeSub": "#1 of 5",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "DeepSeek V4",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "href": "deepseek-v4/kinyarwanda/",
+      "rank": 1,
+      "sov": true,
+      "score": "92",
+      "scoreSub": "↑ 14",
+      "scoreBest": true,
+      "time": "7.1 s",
+      "timeSub": "↑ 0.4 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/kinyarwanda/",
+      "rank": 2,
+      "sov": false,
+      "score": "90",
+      "scoreSub": "↑ 12",
+      "scoreBest": false,
+      "time": "8.9 s",
+      "timeSub": "↑ 2.2 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-sonnet-5/kinyarwanda/",
+      "rank": 3,
+      "sov": false,
+      "score": "87",
+      "scoreSub": "↑ 9",
+      "scoreBest": false,
+      "time": "8.8 s",
+      "timeSub": "↑ 2.1 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Rwanda",
+    "maker": "Moonshot AI",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "Kimi K3 + Omnilingual",
+    "score": 78,
+    "host": null
+  },
+  "planet": {
+    "chain": "Kimi K3 + Omnilingual",
+    "ref": null,
+    "covered": null,
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Kimi K3 at Kinyarwanda?",
+      "a": "As of August 2026, Kimi K3 with Omnilingual speech recognition scores 78 out of 100 on the Kinyarwanda questions, #5 of 5 models. It answers in 6.7 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Kimi K3 understand Kinyarwanda?",
+      "a": "Partly. Kimi K3 scored 78 out of 100 on spoken Kinyarwanda questions with Omnilingual, #5 of 5 models; DeepSeek V4 scored 92.",
+      "open": false
+    },
+    {
+      "q": "Can I run Kimi K3 on my own servers?",
+      "a": "Yes. Kimi K3 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Kimi K3 cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its carbon footprint is not covered by our EcoCost estimate yet.",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "kimi-k3/swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "kimi-k3/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "kimi-k3/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "kimi-k3/ecocost/"
+  }
+}

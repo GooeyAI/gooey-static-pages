@@ -1,0 +1,144 @@
+---
+// "What it costs the planet": the EcoCost estimate of this model's best chain (or why there is none), and the "At your
+// volume" slider, whose tiles language/assets/language-model.js fills from window.MODEL_PAGE.volume. model_parts() in
+// scripts/build_model_pages.py formats the figures.
+import Icon from "./Icon.astro";
+
+interface Props {
+  pricingPending: boolean;
+  chain: string;
+  ref: string | null;
+  reason: string;
+  covered: {
+    co2e: string;
+    low: string;
+    high: string;
+    position: string;
+    confidence: string;
+    water: string;
+    energy: string;
+    treeMinutes: string;
+    ledMinutes: string;
+    art: string | null;
+  } | null;
+}
+const { pricingPending, chain, ref, reason, covered } = Astro.props;
+const tiles = [
+  { key: "cost", icon: "coin", name: "Cost" },
+  { key: "co2e", icon: "leaf", name: "CO₂e" },
+  { key: "waterL", icon: "drop", name: "Water" },
+  { key: "energyKwh", icon: "bolt", name: "Energy" },
+] as const;
+---
+
+<section class="md-section" aria-labelledby="planet-title">
+  <div class="container">
+    <h2 id="planet-title">What it costs the planet</h2>
+    <div class="md-planet">
+      {covered ? (
+        <div class="md-eco">
+          <div class="md-eco-head">
+            <div>
+              <!-- prettier-ignore -->
+              <p class="md-eco-cap"><Icon name="leaf" />Per 1,000 questions · {chain}</p>
+              <!-- prettier-ignore -->
+              <p class="md-eco-big"><b>{covered.co2e} g</b><small>CO₂e</small></p>
+              <div class="md-range">
+                <i style={`left:${covered.position}%`}></i>
+              </div>
+              <p class="md-eco-cap2">
+                Likely {covered.low} to {covered.high} g · confidence:{" "}
+                {covered.confidence}
+              </p>
+            </div>
+            {covered.art ? (
+              <img
+                class="md-eco-art"
+                src={covered.art}
+                alt="Cupped hands holding a seedling in soil"
+                width="220"
+                height="165"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div
+                class="md-eco-art"
+                role="img"
+                aria-label="Illustration to come"
+              ></div>
+            )}
+          </div>
+          <!-- prettier-ignore -->
+          <div class="md-eco-tiles"><div><span><Icon name="drop" />Water</span><b>{covered.water} mL</b></div><div><span><Icon name="bolt" />Energy</span><b>{covered.energy} Wh</b></div></div>
+          <!-- prettier-ignore -->
+          <div class="md-eco-chips"><span><Icon name="leaf" />≈ {covered.treeMinutes} minutes of one tree’s CO₂ uptake</span><span><Icon name="bulb" />≈ {covered.ledMinutes} minutes of a 10 W LED bulb</span></div>
+          <p class="md-eco-note">
+            Estimate for the language-model step only: speech recognition and
+            voices are not in it yet.
+          </p>
+          <a class="md-link plain" href="../ecocost/">
+            How this is estimated (ecocost)
+          </a>
+        </div>
+      ) : (
+        <div class="md-eco">
+          <!-- prettier-ignore -->
+          <p class="md-eco-cap"><Icon name="leaf" />Per 1,000 questions · {chain}</p>
+          <p class="md-eco-big">
+            <b>Not covered</b>
+          </p>
+          <p class="md-eco-note">
+            {reason}
+            {pricingPending ? "There is" : "We show cost, but"} no CO₂e, water
+            or energy figure for this chain.
+          </p>
+          <a class="md-link plain" href="../ecocost/">
+            How this is estimated (ecocost)
+          </a>
+        </div>
+      )}
+      <div class="md-volume">
+        <h3>At your volume</h3>
+        <!-- prettier-ignore -->
+        <div class="md-vol-row"><span>Questions per month</span><b id="mdVol">50,000</b></div>
+        <input
+          class="md-range-input"
+          id="mdRange"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="74"
+          aria-label="Questions per month"
+        />
+        <div class="md-vol-tiles">
+          {tiles
+            .filter((t) => t.key === "cost" || covered)
+            .map((t) => {
+              const pending = t.key === "cost" && pricingPending;
+              return (
+                <div
+                  class:list={["md-vol-tile", { "pricing-pending": pending }]}
+                  data-k={t.key}
+                >
+                  <span>
+                    <Icon name={t.icon} />
+                    {t.name}
+                  </span>
+                  <b>{pending ? "Coming soon" : "—"}</b>
+                  <div class="md-track">
+                    <i></i>
+                  </div>
+                  <small></small>
+                </div>
+              );
+            })}
+        </div>
+        <!-- prettier-ignore -->
+        {ref ? <p class="md-vol-note"><i class="dot sov"></i>{ref}, the best chain you can host yourself. Grey: {chain}.</p>
+          : <p class="md-vol-note">Figures scale linearly with the number of questions.</p>}
+      </div>
+    </div>
+  </div>
+</section>

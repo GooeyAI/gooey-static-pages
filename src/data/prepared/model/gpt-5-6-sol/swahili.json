@@ -1,0 +1,347 @@
+{
+  "model": "GPT-5.6 Sol",
+  "modelSlug": "gpt-5-6-sol",
+  "slug": "swahili",
+  "lang": "Swahili",
+  "updated": "Aug 30, 2026",
+  "questions": 24,
+  "n": 6,
+  "rank": 4,
+  "speech": "Omnilingual",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/24qs-swahili-audio-to-text-benchmark-deepseek-v4-gemini-37-flash-gpt-56-sol-claude-sonnet-5-kimi-k3-gemini-31-pro-w-omnilingual-intron-gpt-transcribe-rm8ch4x5217y/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>GPT-5.6 Sol in Swahili: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How GPT-5.6 Sol does on spoken Swahili questions: score 90 out of 100 (#4 of 6 models), 7.0 s response, and it cannot be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/gpt-5-6-sol/swahili/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/gpt-5-6-sol/swahili/\" />\n    <meta property=\"og:title\" content=\"GPT-5.6 Sol in Swahili: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How GPT-5.6 Sol does on spoken Swahili questions: score 90 out of 100 (#4 of 6 models), 7.0 s response, and it cannot be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/gpt-5-6-sol/swahili/og-7ef68eb68a.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"GPT-5.6 Sol in Swahili: Swahili Index 90 out of 100, #4 of 6 models, with a 7.0 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"GPT-5.6 Sol in Swahili: Swahili Index 90 out of 100, #4 of 6 models, with a 7.0 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/gpt-5-6-sol/swahili/\", \"url\": \"https://gooey.ai/models/gpt-5-6-sol/swahili/\", \"name\": \"GPT-5.6 Sol in Swahili: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How GPT-5.6 Sol does on spoken Swahili questions: score 90 out of 100 (#4 of 6 models), 7.0 s response, and it cannot be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/gpt-5-6-sol/swahili/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/gpt-5-6-sol/swahili/og-7ef68eb68a.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Swahili\", \"alternateName\": \"Kiswahili\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/gpt-5-6-sol/swahili/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Swahili\", \"item\": \"https://gooey.ai/language/swahili/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"GPT-5.6 Sol\", \"item\": \"https://gooey.ai/models/gpt-5-6-sol/swahili/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/gpt-5-6-sol/swahili/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is GPT-5.6 Sol at Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, GPT-5.6 Sol with Omnilingual speech recognition scores 90 out of 100 on the Swahili questions, #4 of 6 models. It answers in 7.0 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does ChatGPT understand Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ChatGPT is OpenAI’s app; we test its models directly. GPT-5.6 Sol scored 90 on spoken Swahili questions, #4 of 6.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run GPT-5.6 Sol on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. GPT-5.6 Sol is only available from OpenAI’s cloud. The best chain you can host yourself is DeepSeek V4 + Omnilingual (score 93).\"}}, {\"@type\": \"Question\", \"name\": \"What does GPT-5.6 Sol cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its estimated footprint is 23.3 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Swahili",
+    "model": "GPT-5.6 Sol",
+    "samples": {
+      "totalQuestions": 24,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Geography",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/cde75ab0-8d88-11f0-814d-02420a0001f7/Generic_Q2_SW_A01.opus.wav",
+          "audioDurationSeconds": 6.197813,
+          "transcript": "je mji mkuu wa kenya ni upi",
+          "questionEnglish": "What is the capital city of Kenya?",
+          "answer": "The capital city of Kenya is Nairobi.",
+          "expertAnswer": "Nairobi",
+          "score": 60,
+          "runtimeSeconds": 5.53,
+          "runUrl": "https://gooey.ai/agent/?run_id=h3i67n4qtlli&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 15,
+          "category": "Government",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/44ed9554-8d8c-11f0-ac41-02420a0001f5/Generic_Q20_SW_A04.oga.wav",
+          "audioDurationSeconds": 4.377813,
+          "transcript": "asasi kuu ya kutunga sheria nchini kenya inaitwaje",
+          "questionEnglish": "What is the main legislative body in Kenya called?",
+          "answer": "The main law-making body in Kenya is called Parliament.",
+          "expertAnswer": "Parliament (National Assembly and Senate)",
+          "score": 80,
+          "runtimeSeconds": 5.57,
+          "runUrl": "https://gooey.ai/agent/?run_id=lbaqmk7xk7u3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 13,
+          "category": "History",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/20464944-8d8c-11f0-814d-02420a0001f7/Generic_Q18_SW_A07.opus.wav",
+          "audioDurationSeconds": 5.497813,
+          "transcript": "rais wa kwanza wa kenya alikuwa nani",
+          "questionEnglish": "Who was the first president of Kenya?",
+          "answer": "The first President of Kenya was Jomo Kenyatta.",
+          "expertAnswer": "Jomo Kenyatta",
+          "score": 100,
+          "runtimeSeconds": 8.94,
+          "runUrl": "https://gooey.ai/agent/?run_id=27n9gmj0caob&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "GPT-5.6 Sol",
+      "logo": "logo-openai",
+      "speech": "Omnilingual",
+      "speechLogo": "logo-meta"
+    },
+    "volume": {
+      "subject": {
+        "co2e": 23.337500000000002,
+        "waterL": 0.22375,
+        "energyKwh": 0.06020000000000001
+      },
+      "ref": {
+        "label": "DeepSeek V4 + Omnilingual",
+        "co2e": 15.1825,
+        "waterL": 0.20216666666666666,
+        "energyKwh": 0.0398125
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Habari! Mtoto wangu",
+        "ana homa. Nifanye nini?"
+      ],
+      "sub": [
+        "Hello! My child has a fever.",
+        "What should I do?"
+      ],
+      "time": "0:12",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+    "maker": "OpenAI",
+    "kind": "Proprietary model",
+    "month": "August 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "90",
+      "time": "7.0 s",
+      "timeRank": "#4 of 6",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "but",
+    "speedWord": "mid-table on speed",
+    "time": "7.0",
+    "timeRank": 4,
+    "phone": "well inside",
+    "cost": null,
+    "selfHost": {
+      "label": "DeepSeek V4 + Omnilingual",
+      "score": 93,
+      "points": 3,
+      "dir": "higher"
+    },
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "5 points below the leader"
+    ]
+  },
+  "table": [
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": null,
+      "rank": 4,
+      "sov": false,
+      "score": "90",
+      "scoreSub": "#4 of 6",
+      "scoreBest": false,
+      "time": "7.0 s",
+      "timeSub": "#4 of 6",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/swahili/",
+      "rank": 1,
+      "sov": false,
+      "score": "95",
+      "scoreSub": "↑ 5",
+      "scoreBest": true,
+      "time": "5.8 s",
+      "timeSub": "↓ 1.2 s",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "DeepSeek V4",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "href": "deepseek-v4/swahili/",
+      "rank": 2,
+      "sov": true,
+      "score": "93",
+      "scoreSub": "↑ 3",
+      "scoreBest": false,
+      "time": "7.5 s",
+      "timeSub": "↑ 0.5 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-sonnet-5/swahili/",
+      "rank": 3,
+      "sov": false,
+      "score": "91",
+      "scoreSub": "↑ 1",
+      "scoreBest": false,
+      "time": "6.7 s",
+      "timeSub": "↓ 0.3 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Kenya",
+    "maker": "OpenAI",
+    "hostedIn": [
+      "Global",
+      "US"
+    ],
+    "zdrIn": [
+      "Germany",
+      "France"
+    ],
+    "inRegionNote": "No African data centre offers GPT-5.6 Sol yet. We’ll list one when it does.",
+    "cost": null,
+    "chain": "GPT-5.6 Sol + Omnilingual",
+    "score": 90,
+    "host": {
+      "href": "deepseek-v4/swahili/",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "label": "DeepSeek V4 + Omnilingual",
+      "score": 93
+    }
+  },
+  "planet": {
+    "chain": "GPT-5.6 Sol + Omnilingual",
+    "ref": "DeepSeek V4 + Omnilingual",
+    "covered": {
+      "co2e": "23.3",
+      "low": "6.7",
+      "high": "83.0",
+      "position": "22",
+      "confidence": "low",
+      "water": "224",
+      "energy": "60",
+      "treeMinutes": "584",
+      "ledMinutes": "361",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is GPT-5.6 Sol at Swahili?",
+      "a": "As of August 2026, GPT-5.6 Sol with Omnilingual speech recognition scores 90 out of 100 on the Swahili questions, #4 of 6 models. It answers in 7.0 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does ChatGPT understand Swahili?",
+      "a": "ChatGPT is OpenAI’s app; we test its models directly. GPT-5.6 Sol scored 90 on spoken Swahili questions, #4 of 6.",
+      "open": false
+    },
+    {
+      "q": "Can I run GPT-5.6 Sol on my own servers?",
+      "a": "No. GPT-5.6 Sol is only available from OpenAI’s cloud. The best chain you can host yourself is DeepSeek V4 + Omnilingual (score 93).",
+      "open": false
+    },
+    {
+      "q": "What does GPT-5.6 Sol cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its estimated footprint is 23.3 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "gpt-5-6-sol/kinyarwanda/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "gpt-5-6-sol/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "gpt-5-6-sol/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "gpt-5-6-sol/ecocost/"
+  }
+}

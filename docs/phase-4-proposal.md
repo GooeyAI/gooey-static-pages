@@ -512,3 +512,33 @@ else may move. As in #7, any change to a number, unit, rank or chart position is
    and then remove the entry. The alternative is to delete the section and its code.
 2. **The footer's "Email me when <model>'s <language> results change" is plain text with no link,** on all 23 pages. It
    is ported as it is; the team should give it a link or drop it.
+
+### Done (2026-12-23), and where it differs from the plan
+
+The maintainer chose to port "What changed since" (item 1 above). The 23 pages are Astro pages as planned. Differences
+from the plan:
+
+- **The hero's voice note is not `VoiceNote.astro`.** The model page shows the language's `hero.voice` lines with no
+  player button or audio; `VoiceNote` would change that markup. `Hero.astro` keeps the model page's own. The content
+  file breaks those lines with `<br />`; `model_parts()` splits them, so no HTML goes into the prepared JSON, and
+  fails if anything else in them looks like HTML.
+- **`ICONS`, `FLAGS` and the page `HEAD` stay in Python for now.** `build_model_ecocost.py` uses `ICONS` and `FLAGS`;
+  `HEAD` moved into it, its only user. They go with the EcoCost step.
+- **`LanguageFooter`** gained `label`, `assets` and a slot before "All N languages" (the model's EcoCost link), and its
+  "Your language" pill shows only when `newLanguageUrl` is given, as the model pages never had one.
+
+Checked:
+
+- `<main>` DOM (tags, attributes, text), `window.MODEL_PAGE` and every SEO tag: identical on all 23 pages.
+- In a browser through `proxy_preview.py`, at 1440px and 375px: same elements, same boxes (within 1 px) and same text
+  in `<main>` and the footer's language list, once the old content column is copied onto the new page. The real
+  differences are the chrome's: the MegaMenu (64 px, the old header was 60 px) and the site's content column from
+  `global.css` (1320 px at 1440, the old one was 1147 px), which the language pages already use.
+- "What changed since", with a temporary `replaces` for GPT-5.6 Sol (after GPT-5.1 and GPT Realtime, with notes) and
+  Gemini 3.1 Pro (after Gemini 3 Pro): the section matches Python's output. Python had a bug the port doesn't keep:
+  `render_model()` reused its `speech` variable inside the section, so once a `replaces` exists the sample intro and
+  the first FAQ answer would say "Omnilingual speech recognition speech recognition" and the call to action "with
+  Omnilingual speech recognition". No live page showed it.
+- The slider, the sample cards, the FAQ and `cta_click` reaching `gtag`, with no console errors.
+
+Still open for the team: item 2 (the footer's "Email me when …" text has no link). It is in `footer-note`.

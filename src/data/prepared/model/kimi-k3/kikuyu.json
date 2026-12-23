@@ -1,0 +1,312 @@
+{
+  "model": "Kimi K3",
+  "modelSlug": "kimi-k3",
+  "slug": "kikuyu",
+  "lang": "Kikuyu",
+  "updated": "Aug 30, 2026",
+  "questions": 24,
+  "n": 6,
+  "rank": 6,
+  "speech": "Kikuyu Whisper v2",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/25qs-kikuyu-audio-to-text-benchmark-claude-sonnet-5-gpt-56-sol-deepseek-v4-gemini-31-pro-kimi-k3-gemini-37-flash-w-omnilingual-kikuyu-whisper-v2-g10xcrobgrvl/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Kimi K3 in Kikuyu: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Kimi K3 does on spoken Kikuyu questions: score 53 out of 100 (#6 of 6 models), 7.9 s response, and it can be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/kimi-k3/kikuyu/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/kimi-k3/kikuyu/\" />\n    <meta property=\"og:title\" content=\"Kimi K3 in Kikuyu: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Kimi K3 does on spoken Kikuyu questions: score 53 out of 100 (#6 of 6 models), 7.9 s response, and it can be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/kimi-k3/kikuyu/og-1989b86856.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Kimi K3 in Kikuyu: Kikuyu Index 53 out of 100, #6 of 6 models, with a 7.9 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Kimi K3 in Kikuyu: Kikuyu Index 53 out of 100, #6 of 6 models, with a 7.9 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/kimi-k3/kikuyu/\", \"url\": \"https://gooey.ai/models/kimi-k3/kikuyu/\", \"name\": \"Kimi K3 in Kikuyu: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Kimi K3 does on spoken Kikuyu questions: score 53 out of 100 (#6 of 6 models), 7.9 s response, and it can be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/kimi-k3/kikuyu/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/kimi-k3/kikuyu/og-1989b86856.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Kikuyu\", \"alternateName\": \"Gĩkũyũ\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/kimi-k3/kikuyu/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Kikuyu\", \"item\": \"https://gooey.ai/language/kikuyu/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kimi K3\", \"item\": \"https://gooey.ai/models/kimi-k3/kikuyu/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/kimi-k3/kikuyu/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Kimi K3 at Kikuyu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, Kimi K3 with Kikuyu Whisper v2 speech recognition scores 53 out of 100 on the Kikuyu questions, #6 of 6 models. It answers in 7.9 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Kimi K3 understand Kikuyu?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Kimi K3 scored 53 out of 100 on spoken Kikuyu questions with Kikuyu Whisper v2, #6 of 6 models; Gemini 3.1 Pro scored 86.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Kimi K3 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Kimi K3 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Kimi K3 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its carbon footprint is not covered by our EcoCost estimate yet.\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Kikuyu",
+    "model": "Kimi K3",
+    "samples": {
+      "totalQuestions": 24,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Geography",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/f8c09150-8f24-11f0-9a2d-02420a0001fc/Generic_Q2_KI_C01.opus.wav",
+          "audioDurationSeconds": 2.257813,
+          "transcript": "Mũciĩ mũnene wa Kenya nĩ ũrĩkũ?",
+          "questionEnglish": "What is the capital city of Kenya?",
+          "answer": "The largest city in Kenya is Nairobi.",
+          "expertAnswer": "Nairobi",
+          "score": 40,
+          "runtimeSeconds": 5.7,
+          "runUrl": "https://gooey.ai/agent/?run_id=6rjpebwhln1h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 16,
+          "category": "History",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/7e78c744-8f26-11f0-9b44-02420a0001f9/Generic_Q19_C03.opus.wav",
+          "audioDurationSeconds": 8.577813,
+          "transcript": "Gweta Mũkenya ũrĩa wahotanire ngerenwa ya Nobel Peace Prize ũrĩa wambĩrĩirie Green Belt Movement.",
+          "questionEnglish": "Name the Kenyan Nobel Peace Prize laureate who founded the Green Belt Movement.",
+          "answer": "Wangari Maathai, who won the Nobel Peace Prize in 2004, founded the Green Belt Movement.",
+          "expertAnswer": "Wangari Maathai",
+          "score": 60,
+          "runtimeSeconds": 10.28,
+          "runUrl": "https://gooey.ai/agent/?run_id=x6zva72kds3b&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 19,
+          "category": "Infrastructure",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/da0b71ce-8f26-11f0-9b44-02420a0001f9/Generic_Q27_KI_C05.opus.wav",
+          "audioDurationSeconds": 9.417813,
+          "transcript": "Gweta ndemu ĩrĩa nene ĩheyanaga hinya wa thitima ya maaĩ kuuma Rũũĩ rwa Tana.",
+          "questionEnglish": "Name the major dam that supplies hydroelectric power from the Tana River.",
+          "answer": "The large machine that generates electricity from flowing river water is called a hydroelectric turbine (found in a hydroelectric power plant).",
+          "expertAnswer": "Kiambere Dam",
+          "score": 0,
+          "runtimeSeconds": 8.53,
+          "runUrl": "https://gooey.ai/agent/?run_id=8m81pwuctw06&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "Kimi K3",
+      "logo": "logo-kimi",
+      "speech": "Kikuyu Whisper v2",
+      "speechLogo": "icon-mic-legend"
+    },
+    "volume": {
+      "subject": {},
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Nĩ kĩrĩma kĩrĩkũ",
+        "kĩraihu mũno Kenya?"
+      ],
+      "sub": [
+        "Which mountain is the",
+        "highest in Kenya?"
+      ],
+      "time": "0:09",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+    "maker": "Moonshot AI",
+    "kind": "Open-weight model",
+    "month": "August 2026",
+    "verdict": "It is fast enough for phone calls and can be self-hosted.",
+    "stats": {
+      "score": "53",
+      "time": "7.9 s",
+      "timeRank": "#5 of 6",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "and",
+    "speedWord": "among the slowest",
+    "time": "7.9",
+    "timeRank": 5,
+    "phone": "well inside",
+    "cost": null,
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "33 points below the leader",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Kimi K3",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": null,
+      "rank": 6,
+      "sov": true,
+      "score": "53",
+      "scoreSub": "#6 of 6",
+      "scoreBest": false,
+      "time": "7.9 s",
+      "timeSub": "#5 of 6",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/kikuyu/",
+      "rank": 1,
+      "sov": false,
+      "score": "86",
+      "scoreSub": "↑ 33",
+      "scoreBest": true,
+      "time": "9.5 s",
+      "timeSub": "↑ 1.6 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-5-6-sol/kikuyu/",
+      "rank": 2,
+      "sov": false,
+      "score": "83",
+      "scoreSub": "↑ 30",
+      "scoreBest": false,
+      "time": "7.7 s",
+      "timeSub": "↓ 0.2 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.7 Flash",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-7-flash/kikuyu/",
+      "rank": 3,
+      "sov": false,
+      "score": "82",
+      "scoreSub": "↑ 29",
+      "scoreBest": false,
+      "time": "7.1 s",
+      "timeSub": "↓ 0.8 s",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Kenya",
+    "maker": "Moonshot AI",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "Kimi K3 + Kikuyu Whisper v2",
+    "score": 53,
+    "host": null
+  },
+  "planet": {
+    "chain": "Kimi K3 + Kikuyu Whisper v2",
+    "ref": null,
+    "covered": null,
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Kimi K3 at Kikuyu?",
+      "a": "As of August 2026, Kimi K3 with Kikuyu Whisper v2 speech recognition scores 53 out of 100 on the Kikuyu questions, #6 of 6 models. It answers in 7.9 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Kimi K3 understand Kikuyu?",
+      "a": "Partly. Kimi K3 scored 53 out of 100 on spoken Kikuyu questions with Kikuyu Whisper v2, #6 of 6 models; Gemini 3.1 Pro scored 86.",
+      "open": false
+    },
+    {
+      "q": "Can I run Kimi K3 on my own servers?",
+      "a": "Yes. Kimi K3 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Kimi K3 cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its carbon footprint is not covered by our EcoCost estimate yet.",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "kimi-k3/kinyarwanda/"
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "kimi-k3/swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "kimi-k3/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "kimi-k3/ecocost/"
+  }
+}

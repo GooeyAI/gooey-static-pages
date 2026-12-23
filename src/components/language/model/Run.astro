@@ -1,0 +1,138 @@
+---
+// "Where you can run it": the provider's cloud (with the regions models.json gives as hosted_in and zdr_in), an
+// in-region or sovereign cloud, and your own servers (open-weight chains only: this model's, or the best other one).
+import Icon from "./Icon.astro";
+
+// Round flags before a region name; "Global" is the globe icon. The shapes are this file's own markup.
+const FLAGS: Record<string, string> = {
+  US: '<clipPath id="fus"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fus)"><rect width="16" height="16" fill="#fff"/><rect y="0" width="16" height="1.25" fill="#d22f27"/><rect y="2.5" width="16" height="1.25" fill="#d22f27"/><rect y="5" width="16" height="1.25" fill="#d22f27"/><rect y="7.5" width="16" height="1.25" fill="#d22f27"/><rect y="10" width="16" height="1.25" fill="#d22f27"/><rect y="12.5" width="16" height="1.25" fill="#d22f27"/><rect y="15" width="16" height="1.25" fill="#d22f27"/><rect width="8" height="8.75" fill="#1e50a0"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>',
+  Germany:
+    '<clipPath id="fde"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fde)"><rect width="16" height="5.4" fill="#1a1a1a"/><rect y="5.3" width="16" height="5.4" fill="#d22f27"/><rect y="10.6" width="16" height="5.4" fill="#f1b31c"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>',
+  France:
+    '<clipPath id="ffr"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#ffr)"><rect width="5.4" height="16" fill="#1e50a0"/><rect x="5.3" width="5.4" height="16" fill="#fff"/><rect x="10.6" width="5.4" height="16" fill="#d22f27"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>',
+};
+
+interface Props {
+  model: string;
+  open: boolean;
+  contact: string;
+  country: string;
+  maker: string;
+  hostedIn: string[];
+  zdrIn: string[];
+  inRegionNote: string | null;
+  cost: string | null;
+  chain: string;
+  score: number;
+  host: { href: string; logo: string; label: string; score: number } | null;
+}
+const {
+  model,
+  open,
+  contact,
+  country,
+  maker,
+  hostedIn,
+  zdrIn,
+  inRegionNote,
+  cost,
+  chain,
+  score,
+  host,
+} = Astro.props;
+const zdr = zdrIn.length > 0;
+---
+
+<section class="md-section" aria-labelledby="run-title">
+  <div class="container">
+    <h2 id="run-title">Where you can run it</h2>
+    <p class="md-sub">
+      Three ways to run a chain, from easiest to most private. Each one is a
+      filter on the leaderboard.
+    </p>
+    <div class="md-runs">
+      <article class="md-run">
+        <!-- prettier-ignore -->
+        <div class="md-diagram md-dg-provider"><span class="md-region"><span>{country}</span></span><span class="md-chip ok">Available now</span><span class="md-node md-a"><Icon name="mic" /><small>Your app</small></span><i class="md-arrow"></i><span class="md-node md-b"><Icon name="cloud" /><small>Provider cloud</small></span></div>
+        <!-- prettier-ignore -->
+        <h3><Icon name="cloud" />{zdr ? "Hosted with zero data retention" : "Hosted by the provider"}</h3>
+        <p>
+          {zdr
+            ? `No data is kept, but requests leave ${country}.`
+            : `Requests go to ${maker}’s cloud and leave ${country}. Check the provider’s data terms for your use.`}
+        </p>
+        {(hostedIn.length > 0 || zdr) && (
+          <div class="md-facts">
+            {[
+              { names: hostedIn, icon: "cloud" as const, label: "Hosted in" },
+              {
+                names: zdrIn,
+                icon: "shield" as const,
+                label: "Zero Data Retention in",
+              },
+            ]
+              .filter((fact) => fact.names.length > 0)
+              .map((fact) => (
+                <div class="md-fact">
+                  <span>
+                    <Icon name={fact.icon} />
+                    {fact.label}
+                  </span>
+                  <b>
+                    {fact.names.map((n) =>
+                      n === "Global" ? (
+                        <Icon name="globe" class="md-flag" />
+                      ) : (
+                        FLAGS[n] && (
+                          <svg
+                            class="md-flag"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                            set:html={FLAGS[n]}
+                          />
+                        )
+                      ),
+                    )}
+                    <span>{fact.names.join(", ")}</span>
+                  </b>
+                </div>
+              ))}
+          </div>
+        )}
+        <small class:list={["md-foot", { "pricing-pending": cost === null }]}>
+          {cost === null
+            ? "Pricing coming soon"
+            : `About ${cost} per 1,000 questions`}
+        </small>
+      </article>
+      <article class="md-run">
+        <!-- prettier-ignore -->
+        <div class="md-diagram md-dg-region"><span class="md-region"><span>{country}</span></span><span class="md-chip">{inRegionNote ? `Not yet for ${country}` : "Ask us"}</span><span class="md-node md-a"><Icon name="mic" /><small>Your app</small></span><i class="md-arrow"></i><span class="md-node md-b"><Icon name="cloud" /><small>Cloud in {country}</small></span></div>
+        <h3>
+          <Icon name="globe" />
+          In-region or sovereign cloud
+        </h3>
+        <p>Data stays in a named country.</p>
+        <p class="note">
+          {inRegionNote ?? `Ask us whether ${model} can run in ${country}.`}
+        </p>
+        <!-- prettier-ignore -->
+        <a class="md-link" href={contact} data-cta="model-onprem-contact">Talk to us about on-prem<Icon name="chev" /></a>
+      </article>
+      <article class="md-run">
+        <!-- prettier-ignore -->
+        <div class="md-diagram md-dg-self"><span class="md-region"><span><Icon name="lock" />Your network</span></span><span class:list={["md-chip", { ok: open }]}>{open ? "Open weights" : `Not for ${model}`}</span><span class="md-node md-a"><Icon name="mic" /><small>Your app</small></span><i class="md-arrow"></i><span class="md-node md-b"><Icon name="server" /><small>Your servers</small></span></div>
+        <h3>
+          <Icon name="shield" />
+          Self-hosted on your own servers
+        </h3>
+        <p>Nothing leaves your network. Open-weight chains only.</p>
+        <!-- prettier-ignore -->
+        {open ? <div class="md-best"><small>You can host this chain yourself</small><b>{chain}</b><small>Score {score}, open weights</small></div>
+          : host && <div class="md-best"><small>Best chain you can host yourself</small><a href={host.href}><img src={host.logo} alt="" width="16" height="16" />{host.label}</a><small>Score {host.score}, open weights</small></div>}
+        <!-- prettier-ignore -->
+        <a class="md-link" href={contact} data-cta="model-hardware-contact">Ask us about hardware and cost<Icon name="chev" /></a>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,311 @@
+{
+  "model": "Kimi K3",
+  "modelSlug": "kimi-k3",
+  "slug": "hausa",
+  "lang": "Hausa",
+  "updated": "Aug 30, 2026",
+  "questions": 30,
+  "n": 6,
+  "rank": 2,
+  "speech": "Omnilingual",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/30qs-hausa-audio-to-text-benchmark-deepseek-v4-gpt-56-sol-claude-sonnet-5-gemini-37-flash-kimi-k3-gemini-31-pro-w-omnilingual-intron-2k5hpkl1mo2r/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Kimi K3 in Hausa: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Kimi K3 does on spoken Hausa questions: score 63 out of 100 (#2 of 6 models), 20.8 s response, and it can be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/kimi-k3/hausa/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/kimi-k3/hausa/\" />\n    <meta property=\"og:title\" content=\"Kimi K3 in Hausa: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Kimi K3 does on spoken Hausa questions: score 63 out of 100 (#2 of 6 models), 20.8 s response, and it can be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/kimi-k3/hausa/og-7d61c50029.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Kimi K3 in Hausa: Hausa Index 63 out of 100, #2 of 6 models, with a 20.8 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Kimi K3 in Hausa: Hausa Index 63 out of 100, #2 of 6 models, with a 20.8 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/kimi-k3/hausa/\", \"url\": \"https://gooey.ai/models/kimi-k3/hausa/\", \"name\": \"Kimi K3 in Hausa: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Kimi K3 does on spoken Hausa questions: score 63 out of 100 (#2 of 6 models), 20.8 s response, and it can be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/kimi-k3/hausa/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/kimi-k3/hausa/og-7d61c50029.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Hausa\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/kimi-k3/hausa/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hausa\", \"item\": \"https://gooey.ai/language/hausa/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kimi K3\", \"item\": \"https://gooey.ai/models/kimi-k3/hausa/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/kimi-k3/hausa/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Kimi K3 at Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, Kimi K3 with Omnilingual speech recognition scores 63 out of 100 on the Hausa questions, #2 of 6 models. It answers in 20.8 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Kimi K3 understand Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Kimi K3 scored 63 out of 100 on spoken Hausa questions with Omnilingual, #2 of 6 models; Gemini 3.1 Pro scored 71.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Kimi K3 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Kimi K3 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Kimi K3 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its carbon footprint is not covered by our EcoCost estimate yet.\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 30 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Hausa",
+    "model": "Kimi K3",
+    "samples": {
+      "totalQuestions": 30,
+      "samples": [
+        {
+          "questionNumber": 5,
+          "category": "Waters breaking",
+          "audioUrl": "data/hau/audio/hausa-q5.mp3",
+          "audioDurationSeconds": 7.896,
+          "transcript": "Ina da juna biyu na wata shida kuma ruwan cikina ya fashe. Me ya kamata inyi?",
+          "questionEnglish": "I'm 6 months pregnant and my water broke. What should I do?",
+          "answer": "I don't have specific guidance on this in my available references. So I cannot give you detailed treatment steps.\n\nBut this is an emergency. Your water breaking at six months is too early.\n\nPlease do this now:\n- Go to the nearest hospital or health facility immediately.\n- Do not wait at home.\n- Do not put anything inside your vagina.\n- Lie down and raise your hips slightly if you can.\n- Let someone go with you.\n\nI don't know more than this. A health worker must see you urgently.",
+          "expertAnswer": "Go to the hospital right away. Water breaking at 6 months is premature and puts you at risk of infection and early delivery. You'll need monitoring and possibly antibiotics.",
+          "score": 60,
+          "runtimeSeconds": 21.68,
+          "runUrl": "https://gooey.ai/agent/?run_id=xqznqb9b897y&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        },
+        {
+          "questionNumber": 12,
+          "category": "Cracked nipples",
+          "audioUrl": "data/hau/audio/hausa-q12.mp3",
+          "audioDurationSeconds": 6.528,
+          "transcript": "Bakin nono na ya tsattsage kuma yana zubar jini. Shayarwa tana da matukar zafi.",
+          "questionEnglish": "My nipples are cracked and bleeding. Breastfeeding is so painful.",
+          "answer": "I'm sorry you're experiencing this pain. Cracked, bleeding nipples are common in breastfeeding, but they need care.\n\nHere is what you can do:\n\n1. **Check the baby's latch.** Poor latching is the main cause. Make sure the baby takes the whole areola (dark area), not just the nipple.\n\n2. **Apply breast milk.** After feeding, rub a few drops of your own milk on the nipple. Let it air dry. Breast milk helps healing.\n\n3. **Keep nipples dry.** Change wet breast pads often. Avoid soap on the nipples.\n\n4. **Use lanolin cream** if available at a pharmacy. It is safe for the baby.\n\n5. **Start feeding on the less sore breast** first. Babies suck harder when very hungry.\n\n6. **Don't stop breastfeeding suddenly.** This can cause breast engorgement or infection. If pain is too much, express milk by hand and feed the baby with a clean cup.\n\n**See a nurse or doctor immediately if you have:**\n- Fever\n- Red, hot, swollen breast\n- Pus from the nipple\n- Pain that doesn't improve in a few days\n\nThese may be signs of infection (mastitis) that needs treatment.\n\nIs there anything else you'd like to know?",
+          "expertAnswer": "Clean your nipples with soap and water before and after each feeding, then dry carefully. Make sure your baby is latching correctly - the nipple and most of the dark area should be in baby's mouth. The pain should improve in a few days.",
+          "score": 40,
+          "runtimeSeconds": 19.73,
+          "runUrl": "https://gooey.ai/agent/?run_id=ikklqwjg3l8u&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        },
+        {
+          "questionNumber": 14,
+          "category": "Twin pregnancy",
+          "audioUrl": "data/hau/audio/hausa-q14.mp3",
+          "audioDurationSeconds": 6.072,
+          "transcript": "Ina dauke da jarirai biyu. Shin ina bukatar kulawa ta musamman?",
+          "questionEnglish": "I'm having twins. Do I need special care?",
+          "answer": "Yes. A twin pregnancy needs special care.\n\n- You need close monitoring and more frequent antenatal visits. [1]- You should be screened for complications such as anaemia, placenta praevia, prematurity, and pre-eclampsia. [1]- Plan to deliver in a CEmONC facility if possible. [1]This is a hospital that can do caesarean section, blood transfusion, and care for small or sick newborns. [4]- An IV line will be inserted before delivery starts. [1]- After the first twin is born, the second twin must be monitored closely and delivered within a short time. [1]- There is a higher risk of heavy bleeding after delivery, so skilled care is very important. [1]",
+          "expertAnswer": "Yes, twin pregnancies need closer monitoring with more frequent checkups. You're at higher risk for anemia, high blood pressure, and early delivery. Plan to deliver at a hospital with surgical facilities in case you need a cesarean.",
+          "score": 80,
+          "runtimeSeconds": 15.67,
+          "runUrl": "https://gooey.ai/agent/?run_id=c3oby5obnewd&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        }
+      ]
+    },
+    "who": {
+      "model": "Kimi K3",
+      "logo": "logo-kimi",
+      "speech": "Omnilingual",
+      "speechLogo": "logo-meta"
+    },
+    "volume": {
+      "subject": {},
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Ina dauke da jarirai biyu. Shin",
+        "ina bukatar kulawa ta musamman?"
+      ],
+      "sub": [
+        "I'm having twins. Do",
+        "I need special care?"
+      ],
+      "time": "0:06",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+    "maker": "Moonshot AI",
+    "kind": "Open-weight model",
+    "month": "August 2026",
+    "verdict": "It can be self-hosted, but is too slow for live phone calls.",
+    "stats": {
+      "score": "63",
+      "time": "20.8 s",
+      "timeRank": "#5 of 6",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "but",
+    "speedWord": "among the slowest",
+    "time": "20.8",
+    "timeRank": 5,
+    "phone": "over",
+    "cost": null,
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "8 points below the leader",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Kimi K3",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": null,
+      "rank": 2,
+      "sov": true,
+      "score": "63",
+      "scoreSub": "#2 of 6",
+      "scoreBest": false,
+      "time": "20.8 s",
+      "timeSub": "#5 of 6",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/hausa/",
+      "rank": 1,
+      "sov": false,
+      "score": "71",
+      "scoreSub": "↑ 8",
+      "scoreBest": true,
+      "time": "16.3 s",
+      "timeSub": "↓ 4.5 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-5-6-sol/hausa/",
+      "rank": 3,
+      "sov": false,
+      "score": "59",
+      "scoreSub": "↓ 4",
+      "scoreBest": false,
+      "time": "14.4 s",
+      "timeSub": "↓ 6.4 s",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.7 Flash",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-7-flash/hausa/",
+      "rank": 4,
+      "sov": false,
+      "score": "54",
+      "scoreSub": "↓ 9",
+      "scoreBest": false,
+      "time": "20.4 s",
+      "timeSub": "↓ 0.4 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Nigeria",
+    "maker": "Moonshot AI",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "Kimi K3 + Omnilingual",
+    "score": 63,
+    "host": null
+  },
+  "planet": {
+    "chain": "Kimi K3 + Omnilingual",
+    "ref": null,
+    "covered": null,
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Kimi K3 at Hausa?",
+      "a": "As of August 2026, Kimi K3 with Omnilingual speech recognition scores 63 out of 100 on the Hausa questions, #2 of 6 models. It answers in 20.8 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Kimi K3 understand Hausa?",
+      "a": "Partly. Kimi K3 scored 63 out of 100 on spoken Hausa questions with Omnilingual, #2 of 6 models; Gemini 3.1 Pro scored 71.",
+      "open": false
+    },
+    {
+      "q": "Can I run Kimi K3 on my own servers?",
+      "a": "Yes. Kimi K3 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Kimi K3 cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its carbon footprint is not covered by our EcoCost estimate yet.",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 30 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "kimi-k3/kinyarwanda/"
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "kimi-k3/swahili/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "kimi-k3/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "kimi-k3/ecocost/"
+  }
+}

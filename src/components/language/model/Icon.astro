@@ -1,0 +1,72 @@
+---
+// The model page's line icons (16 x 16, drawn in the text colour): <Icon name="leaf" />. Each is [stroke width, the
+// SVG's shapes]; the shapes are this file's own markup, so they're inserted as HTML.
+const ICONS = {
+  cloud: [
+    "1.3",
+    '<path d="M4.5 12.5a3 3 0 0 1-.4-5.97A4 4 0 0 1 11.8 5.6 3.5 3.5 0 0 1 11.5 12.5z"/>',
+  ],
+  globe: [
+    "1.3",
+    '<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.7 1.8 2.5 3.8 2.5 6S9.7 12.2 8 14c-1.7-1.8-2.5-3.8-2.5-6S6.3 3.8 8 2z"/>',
+  ],
+  shield: [
+    "1.3",
+    '<path d="M8 1.8 13 3.6v4c0 3-2.2 5.2-5 6.6-2.8-1.4-5-3.6-5-6.6v-4z"/><path d="m5.8 8 1.5 1.5 3-3"/>',
+  ],
+  server: [
+    "1.3",
+    '<rect x="2.5" y="2.5" width="11" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="11" height="4.5" rx="1.2"/><path d="M5 4.8h.01M5 11.3h.01"/>',
+  ],
+  mic: [
+    "1.4",
+    '<rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2"/>',
+  ],
+  leaf: [
+    "1.4",
+    '<path d="M2.5 13.5C2.5 7 6 3 13.5 2.5c0 7-4 11-11 11zM2.5 13.5c1.8-3.2 4-5.3 6.5-6.8"/>',
+  ],
+  drop: [
+    "1.4",
+    '<path d="M8 2s4.5 4.4 4.5 7.5a4.5 4.5 0 0 1-9 0C3.5 6.4 8 2 8 2z"/>',
+  ],
+  bolt: ["1.4", '<path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/>'],
+  bulb: [
+    "1.4",
+    '<path d="M6 12.5h4M6.5 14.5h3M8 1.8a4.2 4.2 0 0 0-2.3 7.7c.4.3.6.7.6 1.2v.3h3.4v-.3c0-.5.2-.9.6-1.2A4.2 4.2 0 0 0 8 1.8z"/>',
+  ],
+  coin: [
+    "1.4",
+    '<rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.5"/><path d="M8 4v8M10.2 5.9C9.8 5.3 9 5 8 5c-1.2 0-2.2.5-2.2 1.5S6.7 8 8 8s2.2.5 2.2 1.5S9.2 11 8 11c-1 0-1.8-.3-2.2-.9"/>',
+  ],
+  check: ["1.5", '<path d="m3 8.5 3.2 3L13 4.5"/>'],
+  info: [
+    "1.3",
+    '<circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.8M8 5h.01"/>',
+  ],
+  lock: [
+    "1.3",
+    '<rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>',
+  ],
+  chev: ["1.5", '<path d="m6 3.5 4.5 4.5L6 12.5"/>'],
+} as const;
+
+interface Props {
+  name: keyof typeof ICONS;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const [strokeWidth, shapes] = ICONS[name];
+---
+
+<svg
+  class={className}
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={shapes}
+/>

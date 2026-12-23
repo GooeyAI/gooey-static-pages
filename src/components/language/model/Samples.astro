@@ -1,0 +1,22 @@
+---
+// "Sample answers": three of the language's questions answered by this model's best chain. The cards are drawn by
+// renderSampleCards in language/assets/language-samples.js, from the page's config (window.MODEL_PAGE.samples).
+interface Props {
+  model: string;
+  questions: number;
+  speech: string;
+  directAudio: boolean;
+}
+const { model, questions, speech, directAudio } = Astro.props;
+---
+
+<section class="md-section" id="samples" aria-labelledby="samples-title">
+  <div class="container samples">
+    <div class="sec-head samples-head">
+      <h2 id="samples-title">Sample answers</h2>
+      <!-- prettier-ignore -->
+      <p>Three of the {questions} questions. Answers are from {model} with {speech}{directAudio ? "" : " speech recognition"}, each graded against an expert’s.</p>
+    </div>
+    <div class="sample-cards" id="sampleCards"></div>
+  </div>
+</section>

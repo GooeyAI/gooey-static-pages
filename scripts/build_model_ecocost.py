@@ -526,8 +526,31 @@ def eco_date() -> str | None:
     return eco().get("fetched")
 
 
-HEAD = mp.HEAD.replace('    <link rel="stylesheet" href="../language/assets/language-model.css" />\n',
-                       '    <link rel="stylesheet" href="../language/assets/model-ecocost.css" />\n').replace("<body>", '<body class="mo-page">')
+# The page's own <base> comes before the GOOEY-BASE-HREF placeholder. Only the first <base> in a document counts, and
+# gooey.ai's proxy replaces the placeholder with <base href="<Pages host>/<this page's folder>/">, which would send the
+# relative paths below one or two folders too deep. With ours first, gooey.ai requests <path> on gooey.ai, which
+# redirects to the Pages host. It is root-absolute, not "../": gooey.ai serves a page both with and without its
+# trailing slash, and "../" from /models/x (no slash) is the site root.
+HEAD = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/models/" />
+    <!-- GOOEY-BASE-HREF -->
+{seo}    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <style>
+{header_css}    </style>
+    <link rel="stylesheet" href="../language/assets/language-page.css" />
+    <link rel="stylesheet" href="../language/assets/model-ecocost.css" />
+  </head>
+  <body class="mo-page">
+"""
 
 TAIL = """
     <script>

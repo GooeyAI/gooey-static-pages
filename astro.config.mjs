@@ -5,9 +5,9 @@ import { defineConfig } from 'astro/config';
 
 const repo = new URL('./', import.meta.url);
 
-// language/ and models/ are still written by Python (scripts/build_language_pages.py) and stay at the repo root until
-// Phase 4 of docs/astro-migration.md. They are copied into the build as they are; language/_src/ holds the builder's
-// sources and is not served. language/data/ is served: the pages fetch it at run time.
+// language/ and models/ stay at the repo root: their assets, data and share images, and the model EcoCost pages Python
+// still writes (scripts/build_language_pages.py), are copied into the build as they are; language/_src/ holds the
+// builders' sources and is not served. language/data/ is served: the pages fetch it at run time.
 const generatedPages = {
   name: 'generated-pages',
   hooks: {
@@ -17,7 +17,9 @@ const generatedPages = {
       // /language/<slug>/ and its ai-agent and speech-to-text pages are built by Astro (src/pages/language/[slug]/); an
       // older Python copy merged in from master must not overwrite them.
       const languageHub = /\/language\/[^/]+\/(ai-agent\/|speech-to-text\/)?index\.html$/;
-      const skip = (src) => src === sources || languageHub.test(src);
+      // Likewise /models/<model>/<language>/ (src/pages/models/[model]/[language]/); its EcoCost page is still Python's.
+      const modelPage = /\/models\/[^/]+\/(?!ecocost\/)[^/]+\/index\.html$/;
+      const skip = (src) => src === sources || languageHub.test(src) || modelPage.test(src);
       for (const folder of ['language', 'models']) {
         cpSync(new URL(folder, repo), new URL(folder, dir), { recursive: true, filter: (src) => !skip(src) });
       }

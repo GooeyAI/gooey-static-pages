@@ -1,0 +1,136 @@
+---
+// "Against the top N": this model's best chain beside the three best other models'. model_parts() in
+// scripts/build_model_pages.py gives each column's values, its line under them (this model's rank, or the arrow and
+// difference from it) and which cell of a row is best. A null cost means pricing is still to come.
+interface Column {
+  model: string;
+  logo: string;
+  href: string | null;
+  rank: number;
+  sov: boolean;
+  score: string;
+  scoreSub: string;
+  scoreBest: boolean;
+  time: string;
+  timeSub: string;
+  timeBest: boolean;
+  cost: string | null;
+  costSub: string | null;
+  costBest: boolean;
+}
+interface Props {
+  model: string;
+  lang: string;
+  questions: number;
+  links: { bulk: string; docsEval: string; contact: string };
+  columns: Column[];
+}
+const { model, lang, questions, links, columns } = Astro.props;
+const td = (me: boolean, best: boolean) =>
+  ["md-td", me && "me", best && "best"].filter(Boolean).join(" ");
+const pending = columns[0].cost === null;
+---
+
+<section class="md-section" aria-labelledby="table-title">
+  <div class="container">
+    <h2 id="table-title">Against the top {columns.length - 1}</h2>
+    <div class="md-table-scroll">
+      <div
+        class="md-table"
+        style={`--cols:${columns.length}`}
+        role="table"
+        aria-label={`${model} compared with the top models`}
+      >
+        <div class="md-corner"></div>
+        {columns.map((c, i) => {
+          const name = (
+            <>
+              <img src={c.logo} alt="" width="16" height="16" />
+              {c.model}
+            </>
+          );
+          const title = i === 0 ? <b>{name}</b> : <a href={c.href}>{name}</a>;
+          const sub =
+            i === 0 ? `This model, ranked #${c.rank}` : `Ranked #${c.rank}`;
+          const kind = (
+            <small class="kind">
+              <span class={c.sov ? "dot sov" : "dot"}></span>
+              {c.sov ? "Sovereign-deployable" : "Private API"}
+            </small>
+          );
+          return (
+            <div class={i === 0 ? "md-th me" : "md-th"}>
+              {title}
+              <small>{sub}</small>
+              {kind}
+            </div>
+          );
+        })}
+        <div class="md-th-label">
+          <b>Answer score</b>
+          <small>matches the expert answer</small>
+        </div>
+        {columns.map((c, i) => (
+          <div class={td(i === 0, c.scoreBest)}>
+            <b>{c.score}</b>
+            <small>{c.scoreSub}</small>
+          </div>
+        ))}
+        <div class="md-group">Speed and cost, not in the score</div>
+        <div class="md-th-label">
+          <b>Response time</b>
+          <small>median per answer</small>
+        </div>
+        {columns.map((c, i) => (
+          <div class={td(i === 0, c.timeBest)}>
+            <b>{c.time}</b>
+            <small>{c.timeSub}</small>
+          </div>
+        ))}
+        <div class={pending ? "md-th-label pricing-pending" : "md-th-label"}>
+          <b>Cost</b>
+          <small>per 1,000 questions</small>
+        </div>
+        {columns.map((c, i) =>
+          pending ? (
+            <div
+              class={
+                i === 0 ? "md-td pricing-pending me" : "md-td pricing-pending"
+              }
+            >
+              <b>Coming soon</b>
+              <small></small>
+            </div>
+          ) : (
+            <div class={td(i === 0, c.costBest)}>
+              <b>{c.cost}</b>
+              <small>{c.costSub}</small>
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+    <div class="md-table-foot">
+      <p>
+        Best chain for each model. The answer score is the match with the expert
+        answer, from 0 to 100, averaged over {questions} questions; speed and
+        cost are shown separately. Arrows compare each column with {model}.
+        Green marks the best value among these columns. Blue marks a chain every
+        step of which can run in your own country; grey is a private API.
+      </p>
+      <span class="md-table-links">
+        <a href={links.bulk} data-cta="model-table-answers">
+          Every answer
+        </a>
+      </span>
+    </div>
+    <div class="md-table-actions">
+      <a class="md-btn" href={links.docsEval} data-cta="model-docs-eval">
+        Test these models on your own questions
+      </a>
+      <a class="md-btn" href={links.contact} data-cta="model-get-evaluated">
+        Built a {lang} model? Get it evaluated
+      </a>
+    </div>
+  </div>
+</section>
