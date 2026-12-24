@@ -356,38 +356,90 @@
         line-height: 1.6;
         text-wrap: pretty;
       }
-      .roundtable-gallery {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(16px, 2vw, 24px);
+      .roundtable-carousel {
         margin-top: 28px;
       }
-      .roundtable-gallery figure {
-        margin: 0;
-        overflow: hidden;
+      .carousel-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
         border: 1px solid var(--gy-line-soft);
         border-radius: 16px;
         background: var(--gy-surface-100);
       }
-      .roundtable-gallery img {
+      .carousel-track::-webkit-scrollbar { display: none; }
+      .carousel-track figure {
+        flex: 0 0 100%;
+        min-width: 0;
+        margin: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .carousel-track img {
         display: block;
         width: 100%;
-        height: clamp(260px, 31vw, 400px);
-        object-fit: cover;
+        height: clamp(200px, 52vw, 560px);
+        object-fit: contain;
+        background: #171b1b;
       }
-      .roundtable-gallery figure:first-child img {
-        object-position: center 45%;
+      .carousel-track figcaption {
+        padding: 18px 24px;
+        color: var(--gy-ink-muted);
+        font-size: 15px;
+        line-height: 1.5;
       }
-      .roundtable-gallery figure:last-child img {
-        object-position: center 42%;
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 18px;
       }
-      .roundtable-gallery .roundtable-wide {
-        grid-column: 1 / -1;
+      .carousel-controls[hidden] { display: none; }
+      .carousel-controls button { cursor: pointer; font: inherit; }
+      .carousel-controls .carousel-arrow {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--gy-line);
+        border-radius: 50%;
+        background: var(--gy-white);
+        color: var(--gy-ink);
+        font-size: 22px;
       }
-      .roundtable-gallery .roundtable-wide img {
-        height: auto;
-        aspect-ratio: 1410 / 754;
-        object-position: center;
+      .carousel-arrow:hover { background: var(--gy-surface-200); }
+      .carousel-dots { display: flex; }
+      .carousel-dot {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+      .carousel-dot::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 99px;
+        background: var(--gy-line-strong);
+      }
+      .carousel-dot[aria-current="true"]::after {
+        width: 20px;
+        background: var(--gy-teal-700);
+      }
+      .carousel-count {
+        min-width: 36px;
+        color: var(--gy-ink-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 600px) {
+        .carousel-track { border-radius: 10px; }
+        .carousel-track figcaption { padding: 14px 16px; font-size: 14px; }
+        .carousel-controls { gap: 8px; }
+        .carousel-dot { width: 24px; }
       }
       /* ---------- aims list ---------- */
       .aims {
@@ -654,15 +706,6 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 640px) {
-        .roundtable-gallery {
-          grid-template-columns: 1fr;
-        }
-        .roundtable-gallery img {
-          height: 280px;
-        }
-        .roundtable-gallery .roundtable-wide img {
-          height: auto;
-        }
         ol.steps > li {
           grid-template-columns: 1fr;
           gap: 8px;
@@ -826,16 +869,39 @@
         <div class="wrap">
           <h2 class="sec-title">From Roundtable to Fellowship</h2>
           <p class="roundtable-copy">On 15–16 December 2026 in Bengaluru, partners and community representatives came together for a working roundtable to begin co-creating the LokaLibrary fellowship around real needs and aspirations.</p>
-          <div class="roundtable-gallery" aria-label="LokaLibrary working roundtable in Bengaluru">
-            <figure>
-              <img src="images/roundtable-working-group.webp" alt="Partners and community representatives working together with clustered notes at the LokaLibrary roundtable" loading="lazy" />
-            </figure>
-            <figure>
-              <img src="images/roundtable-community-representatives.webp" alt="LokaLibrary roundtable participants at the Karnataka Panchayath Raj Commissionerate in Bengaluru" loading="lazy" />
-            </figure>
-            <figure class="roundtable-wide">
-              <img src="images/roundtable-full-group.webp" alt="LokaLibrary partners and community representatives together at the Bengaluru working roundtable" loading="lazy" />
-            </figure>
+          <div class="roundtable-carousel" role="region" aria-roledescription="carousel" aria-label="LokaLibrary working roundtable in Bengaluru">
+            <div class="carousel-track" id="roundtable-slides" tabindex="0" aria-label="Roundtable photographs. Use left and right arrow keys to browse.">
+              <figure role="group" aria-roledescription="slide" aria-label="1 of 6">
+                <img src="images/DSC01057.webp" alt="Participants holding up their work during the bird postcard classification exercise" loading="lazy" />
+                <figcaption>Participants during the bird postcard classification exercise</figcaption>
+              </figure>
+              <figure role="group" aria-roledescription="slide" aria-label="2 of 6">
+                <img src="images/DSC00765.webp" alt="Archana Prasad speaking into a microphone while facilitating the roundtable" loading="lazy" />
+                <figcaption>Gooey.AI Founder-CCO Archana Prasad facilitating the roundtable</figcaption>
+              </figure>
+              <figure role="group" aria-roledescription="slide" aria-label="3 of 6">
+                <img src="images/DSC01240.webp" alt="Roundtable partners and participants posing together in front of the LokaLibrary presentation screen" loading="lazy" />
+                <figcaption>LokaLibrary partners and participants together at the Bengaluru roundtable</figcaption>
+              </figure>
+              <figure role="group" aria-roledescription="slide" aria-label="4 of 6">
+                <img src="images/DSC01237.webp" alt="The full workshop group displaying their library tree drawings around the conference tables" loading="lazy" />
+                <figcaption>Participants with the library tree drawings</figcaption>
+              </figure>
+              <figure role="group" aria-roledescription="slide" aria-label="5 of 6">
+                <img src="images/DSC00750.webp" alt="Participants listening to the roundtable discussion around conference tables" loading="lazy" />
+                <figcaption>Listening and learning together</figcaption>
+              </figure>
+              <figure role="group" aria-roledescription="slide" aria-label="6 of 6">
+                <img src="images/DSC00798.webp" alt="Participants grouping colourful notes during the affinity clustering exercise" loading="lazy" />
+                <figcaption>Participants during the affinity clustering exercise</figcaption>
+              </figure>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button type="button" class="carousel-arrow" data-direction="-1" aria-label="Previous photo" aria-controls="roundtable-slides">&#8592;</button>
+              <div class="carousel-dots" role="group" aria-label="Choose a photo"></div>
+              <span class="carousel-count" aria-live="polite" aria-atomic="true">1 / 6</span>
+              <button type="button" class="carousel-arrow" data-direction="1" aria-label="Next photo" aria-controls="roundtable-slides">&#8594;</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1134,6 +1200,69 @@
           io.observe(el);
         });
       })();
+    </script>
+    <script>
+      document.querySelectorAll('.roundtable-carousel').forEach((carousel) => {
+        const track = carousel.querySelector('.carousel-track');
+        const slides = [...track.children];
+        const controls = carousel.querySelector('.carousel-controls');
+        const dotsContainer = carousel.querySelector('.carousel-dots');
+        const count = carousel.querySelector('.carousel-count');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let current = 0;
+        let target = 0;
+        let scrollTimer;
+
+        const goTo = (index) => {
+          target = (index + slides.length) % slides.length;
+          track.scrollTo({
+            left: target * track.clientWidth,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth',
+          });
+        };
+        const dots = slides.map((slide, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'carousel-dot';
+          button.setAttribute('aria-label', `Show photo ${index + 1}: ${slide.querySelector('figcaption').textContent}`);
+          button.setAttribute('aria-controls', track.id);
+          button.addEventListener('click', () => goTo(index));
+          dotsContainer.append(button);
+          return button;
+        });
+        const update = () => {
+          current = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+          target = current;
+          dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === current)));
+          count.textContent = `${current + 1} / ${slides.length}`;
+        };
+        carousel.querySelectorAll('[data-direction]').forEach((button) => {
+          button.addEventListener('click', () => goTo(target + Number(button.dataset.direction)));
+        });
+        carousel.addEventListener('keydown', (event) => {
+          const actions = { ArrowLeft: target - 1, ArrowRight: target + 1, Home: 0, End: slides.length - 1 };
+          if (!(event.key in actions)) return;
+          event.preventDefault();
+          goTo(actions[event.key]);
+        });
+        if ('onscrollend' in track) {
+          track.addEventListener('scrollend', update);
+        } else {
+          track.addEventListener('scroll', () => {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(update, 200);
+          }, { passive: true });
+        }
+        // Height changes (e.g. a caption wrapping) must not interrupt navigation.
+        let width = track.clientWidth;
+        new ResizeObserver(() => {
+          if (track.clientWidth === width) return;
+          width = track.clientWidth;
+          track.scrollTo({ left: current * width, behavior: 'instant' });
+        }).observe(track);
+        controls.hidden = false;
+        update();
+      });
     </script>
   </body>
 </html>
