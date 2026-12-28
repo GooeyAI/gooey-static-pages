@@ -572,10 +572,12 @@ Checked:
 - The slider, the region picker, the tooltip, the FAQ, the "EcoCost in Gooey" carousel and `cta_click`: same results on
   both, with no page errors.
 
-**Found while checking, for the maintainer:** in-page links (`#method`, and the skip link's `#main`) leave the page. They
-resolve against the page's `<base href="/models/">` or `/language/`, and `/models/` is a 404. The Python-built pages do
-the same, so the port keeps it.
+**Fixed after the port:** in-page links (`#method`, and the skip link's `#main`) left the page, on the old pages too. They
+resolve against `<base>`, which is `/language/` or `/models/` on these pages and the pages.dev address on every other
+page the proxy serves. `BaseLayout` now gives each one the page's own URL, `sovereignty` has the same script until
+Phase 5, and `compare_pages.mjs` fails when one leaves the page. The papers have a click handler for it: when they move to
+`BaseLayout`, delete that handler and `compare_pages.mjs`'s `PAPERS` exception.
 
-Also for the maintainer: `zeroentropy.dev`, cited as the source of the "Prefill" figure on all 6 pages, no longer exists
+**For the maintainer:** `zeroentropy.dev`, cited as the source of the "Prefill" figure on all 6 pages, no longer exists
 (DNS says NXDOMAIN), so `check_links.py` fails on them. The URL is in `language/_src/models-ecocost.json`, which
 `scripts/fetch_model_ecocost.py` copies from the `ecocost` package, so the lasting fix is a new source there.

@@ -164,7 +164,8 @@ Phase 0 settles them.
    - load the page through the proxy imitation from both the `master` build and the branch build, with and without the
      trailing slash, at 1440×900 and 375×812;
    - save side-by-side screenshots and a pixel-diff percentage to `review/<phase>/` (gitignored);
-   - fail on console errors, uncaught exceptions, or failed requests (4xx/5xx) for the page's own assets.
+   - fail on console errors, uncaught exceptions, or failed requests (4xx/5xx) for the page's own assets;
+   - fail when an in-page link (`#main`) leaves the page, because it resolves against `<base>`.
 
    Animated sections (the sovereignty globe, scroll reveals, charts) may need animations disabled or a wait before the
    screenshot; document what was done.

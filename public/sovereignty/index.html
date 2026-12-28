@@ -5329,5 +5329,11 @@
         initChrome();
       });
     </script>
+    <script>
+      // "#main" resolves against <base>, not this page, so an in-page link would leave it (as in BaseLayout.astro)
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.href = location.href.split("#")[0] + a.getAttribute("href");
+      });
+    </script>
   </body>
 </html>

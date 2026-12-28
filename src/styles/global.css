@@ -15,6 +15,8 @@
 }
 html {
   scroll-behavior: smooth;
+  /* an in-page link stops below the sticky header, not under it */
+  scroll-padding-top: calc(var(--site-header-h) + var(--gooey-space-6));
 }
 body {
   color: var(--gooey-ink);

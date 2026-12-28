@@ -72,6 +72,10 @@ checked strictly (as CI does on pushes to master).
 This runs in CI on every PR (`.github/workflows/checks.yml`) — but run it
 yourself first, it's faster than waiting on CI.
 
+Write an in-page link as `href="#id"`. It would resolve against the page's `<base>` and leave the page, so `BaseLayout`
+gives it the page's own URL; a hand-written page needs the same script (see the end of `public/sovereignty/index.html`).
+`scripts/compare_pages.mjs --check-only` fails if one still leaves the page.
+
 ## 3. A new page's Gooey URL must not clash with an existing route
 
 Creating a page folder in `public/` does not guarantee that its matching Gooey URL is
