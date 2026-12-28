@@ -300,17 +300,24 @@
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 4px 12px;
-        align-items: baseline;
+        align-items: center;
         margin-top: 20px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #e6f4f1;
+      }
+      /* let the description run under the link */
+      .award-strip > div {
+        display: contents;
       }
       .award-strip .award-icon {
         color: var(--gy-teal-700);
         font-size: 15px;
       }
       .award-strip h2 {
-        margin: 0 0 3px;
+        margin: 0;
         font-family: var(--gy-font-sans);
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 700;
         line-height: 1.35;
       }
@@ -321,6 +328,8 @@
         text-decoration: underline;
       }
       .award-strip p {
+        grid-column: 2 / -1;
+        grid-row: 2;
         margin: 0;
         color: var(--gy-ink-muted);
         font-size: 13px;
@@ -328,14 +337,20 @@
         text-wrap: pretty;
       }
       .award-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--gy-white);
         font-size: 13px;
         font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 3px;
+        text-decoration: none;
         white-space: nowrap;
       }
       .award-link:hover {
-        color: var(--gy-teal-700);
+        background: var(--gy-ink);
+        color: var(--gy-white);
       }
       .award-video h2 {
         margin: 0 0 12px;
@@ -590,18 +605,100 @@
         line-height: 150%;
         color: var(--gy-ink-meta);
       }
-      /* desktop and mobile mockups side by side at equal height */
-      .figure-grid.mockups {
-        grid-template-columns: minmax(0, 3.07fr) minmax(0, 1fr);
-        align-items: start;
+      /* product section: text beside a carousel of the video and mockups */
+      .product-row {
+        display: grid;
+        gap: 24px;
       }
-      @media (max-width: 760px) {
-        .figure-grid.mockups {
-          grid-template-columns: 1fr;
+      .product-row > * {
+        min-width: 0;
+      }
+      @media (min-width: 960px) {
+        .product-row {
+          grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+          grid-template-rows: auto 1fr;
+          gap: 16px clamp(32px, 4vw, 56px);
         }
-        .figure-grid.mockups figure:last-child img {
-          max-width: 300px;
+        .product-row .carousel {
+          grid-column: 2;
+          grid-row: 1 / 3;
         }
+      }
+      .carousel-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        border-radius: 16px;
+      }
+      .carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+      .carousel-track figure.figure {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .carousel-track figure.figure img,
+      .carousel-track figure.figure video {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        box-shadow: none;
+      }
+      .carousel-track figure.figure img.device {
+        object-fit: contain;
+      }
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .carousel-controls[hidden] {
+        display: none;
+      }
+      .carousel-controls button {
+        cursor: pointer;
+      }
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--gy-line);
+        border-radius: 50%;
+        background: var(--gy-white);
+        color: var(--gy-ink);
+        font-size: 14px;
+      }
+      .carousel-arrow:hover {
+        background: var(--gy-surface-100);
+      }
+      .carousel-dots {
+        display: flex;
+      }
+      .carousel-dot {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+      .carousel-dot::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 99px;
+        background: var(--gy-ink-meta);
+        opacity: 0.5;
+      }
+      .carousel-dot[aria-current="true"]::after {
+        width: 20px;
+        background: var(--gy-teal-700);
+        opacity: 1;
       }
       /* the phone mockup brings its own device frame */
       figure.figure img.device {
@@ -1145,7 +1242,9 @@
         }
         .award-link {
           grid-column: 2;
+          grid-row: 3;
           justify-self: start;
+          margin-top: 6px;
         }
         /* stack each row so the second column isn't cut off */
         table.tbl {
@@ -1247,7 +1346,7 @@
             <h2><a href="https://www.linkedin.com/posts/neurips2026-globalsouthai-ecocost-ugcPost-7537369566046326784-5Tuy/" target="_blank" rel="noopener">Runner-Up at GlobalSouthAI @ NeurIPS 2026</a></h2>
             <p>EcoCost was awarded Runner-Up in the 3-Minute Presentation (3MT) Competition at GlobalSouthAI @ NeurIPS 2026, held in Paris on 9 December 2026.</p>
           </div>
-          <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster</a>
+          <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
         </aside>
       </div>
     </header>
@@ -1343,91 +1442,93 @@
     <section class="reveal">
       <div class="wrap">
         <h2 class="sec-title">EcoCost in an AI product</h2>
-        <div class="prose muted">
-          <p>
-            Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
-            Here, a compact label beside the AI run's price surfaces
-            emissions, and an expanded view explains resource use, compute
-            time, and the location and energy mix behind the estimate.
-          </p>
-        </div>
-        <div class="figure-grid">
-          <figure class="figure">
-            <div class="video-box">
-              <video
-                id="ecocostVideo"
-                controls
-                muted
-                loop
-                playsinline
-                preload="none"
-                width="1920"
-                height="1080"
-                poster="images/ecocost-video-poster.jpg"
-                aria-label="See EcoCost in action"
-              >
-                <source src="assets/ecocost-16-9.mp4" type="video/mp4" />
-                Your browser does not support embedded video.
-                <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
-              </video>
-              <button class="video-sound" id="ecocostSound" type="button" aria-label="Turn sound on" hidden>
-                <i class="fa-regular fa-volume-xmark" aria-hidden="true"></i>
-              </button>
+        <div class="product-row">
+          <div class="prose muted">
+            <p>
+              Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
+              Here, a compact label beside the AI run's price surfaces
+              emissions, and an expanded view explains resource use, compute
+              time, and the location and energy mix behind the estimate.
+            </p>
+          </div>
+          <div class="carousel" role="region" aria-roledescription="carousel" aria-label="EcoCost in an AI product">
+            <div class="carousel-track" id="product-slides" tabindex="0" aria-label="Video and product mockups. Use left and right arrow keys to browse.">
+              <figure class="figure">
+                <div class="video-box">
+                  <video
+                    id="ecocostVideo"
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    width="1920"
+                    height="1080"
+                    poster="images/ecocost-video-poster.jpg"
+                    aria-label="See EcoCost in action"
+                  >
+                    <source src="assets/ecocost-16-9.mp4" type="video/mp4" />
+                    Your browser does not support embedded video.
+                    <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
+                  </video>
+                  <button class="video-sound" id="ecocostSound" type="button" aria-label="Turn sound on" hidden>
+                    <i class="fa-regular fa-volume-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <figcaption>
+                  What one AI query costs in electricity, water and carbon, and why
+                  it matters where it runs.
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <img
+                  src="images/mockup-run-label.png"
+                  alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
+                />
+                <figcaption>
+                  Mobile and desktop Farmer.AI interfaces with an eco-cost label
+                  beside the desktop run price. The 5 g CO₂ here is a placeholder
+                  from an early design.
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <img
+                  src="images/mockup-desktop.png"
+                  alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
+                />
+                <figcaption>
+                  An expanded cost and environmental impact view.
+                </figcaption>
+              </figure>
+              <figure class="figure">
+                <img
+                  class="device"
+                  src="images/mockup-mobile.png"
+                  alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
+                />
+                <figcaption>The same view as a bottom sheet on mobile.</figcaption>
+              </figure>
             </div>
-            <figcaption>
-              What one AI query costs in electricity, water and carbon, and why
-              it matters where it runs.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid">
-          <figure class="figure">
-            <img
-              src="images/mockup-run-label.png"
-              alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
-            />
-            <figcaption>
-              Mobile and desktop Farmer.AI interfaces with an eco-cost label
-              beside the desktop run price. The 5 g CO₂ here is a placeholder
-              from an early design.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid mockups">
-          <figure class="figure">
-            <img
-              src="images/mockup-desktop.png"
-              alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
-            />
-            <figcaption>
-              An expanded cost and environmental impact view.
-            </figcaption>
-          </figure>
-          <figure class="figure">
-            <img
-              class="device"
-              src="images/mockup-mobile.png"
-              alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
-            />
-            <figcaption>The same view as a bottom sheet on mobile.</figcaption>
-          </figure>
-        </div>
-
-        <div class="prose muted">
-          <p>
-            The figures in the mockups come from the calculations of the ecocost repository. The run
-            used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
-            tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
-            about 0.15 ml of water (almost all of it at the power plant),
-            and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
-          </p>
-          <p>
-            The request ran in Norway, where ecocost's grid data shows about
-            90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
-            explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
-          </p>
+            <div class="carousel-controls" hidden>
+              <button type="button" class="carousel-arrow" data-direction="-1" aria-label="Previous slide" aria-controls="product-slides"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
+              <div class="carousel-dots" role="group" aria-label="Choose a slide"></div>
+              <button type="button" class="carousel-arrow" data-direction="1" aria-label="Next slide" aria-controls="product-slides"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="prose muted product-notes">
+            <p>
+              The figures in the mockups come from the calculations of the ecocost repository. The run
+              used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
+              tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
+              about 0.15 ml of water (almost all of it at the power plant),
+              and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
+            </p>
+            <p>
+              The request ran in Norway, where ecocost's grid data shows about
+              90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
+              explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -2116,6 +2217,79 @@
           },
           { threshold: 0.25 },
         ).observe(video);
+      })();
+
+      // Product carousel (same behaviour as the one on /lokalibrary).
+      (function () {
+        var carousel = document.querySelector(".carousel");
+        if (!carousel) return;
+        var track = carousel.querySelector(".carousel-track");
+        var slides = Array.from(track.children);
+        var dotsBox = carousel.querySelector(".carousel-dots");
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        var current = 0;
+        var target = 0;
+        var timer;
+        var goTo = function (i) {
+          target = (i + slides.length) % slides.length;
+          track.scrollTo({
+            left: target * track.clientWidth,
+            behavior: reduced.matches ? "instant" : "smooth",
+          });
+        };
+        var dots = slides.map(function (slide, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "carousel-dot";
+          b.setAttribute(
+            "aria-label",
+            "Show slide " + (i + 1) + ": " +
+              slide.querySelector("figcaption").textContent.trim().replace(/\s+/g, " "),
+          );
+          b.setAttribute("aria-controls", track.id);
+          b.addEventListener("click", function () {
+            goTo(i);
+          });
+          dotsBox.append(b);
+          return b;
+        });
+        var update = function () {
+          current = target = Math.max(
+            0,
+            Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)),
+          );
+          dots.forEach(function (d, i) {
+            d.setAttribute("aria-current", String(i === current));
+          });
+        };
+        carousel.querySelectorAll("[data-direction]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            goTo(target + Number(b.dataset.direction));
+          });
+        });
+        carousel.addEventListener("keydown", function (e) {
+          var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          goTo(target + d);
+        });
+        track.addEventListener(
+          "scroll",
+          function () {
+            clearTimeout(timer);
+            timer = setTimeout(update, 120);
+          },
+          { passive: true },
+        );
+        var width = track.clientWidth;
+        if ("ResizeObserver" in window)
+          new ResizeObserver(function () {
+            if (track.clientWidth === width) return;
+            width = track.clientWidth;
+            track.scrollTo({ left: current * width, behavior: "instant" });
+          }).observe(track);
+        carousel.querySelector(".carousel-controls").hidden = false;
+        update();
       })();
 
       // Fade sections in as they scroll into view.
