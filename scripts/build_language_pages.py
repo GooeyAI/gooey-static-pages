@@ -289,8 +289,7 @@ def language_list(current: str, href=None) -> str:
         return language_pill(n, href(slug_of[n]) if href and n in slug_of else None, cfg)
     items = "".join(item(n) for n in cfg["languages"] if n != current)
     propose = (f'<li><a class="lang-pill lang-pill-new" href="{escape(NEW_LANGUAGE_URL, quote=True)}" data-cta="footer-new-language">'
-               '<span class="lang-plus" aria-hidden="true">+</span><span>Your language</span>'
-               '<img class="lang-arrow" src="assets/kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" /></a></li>')
+               '<span class="lang-plus" aria-hidden="true">+</span><span>Your language</span></a></li>')
     return (f'<ul class="language-list" aria-label="Other Gooey.AI languages">{items}{propose}'
             f'<li class="lang-all">{cfg["all"]}</li></ul>')
 

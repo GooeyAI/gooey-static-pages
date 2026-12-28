@@ -144,7 +144,8 @@ computes the "Which chain should you pick?" cards, so it needs no `picks.frag`. 
 `--rerun "<old model>=<evaluator.csv>"` when a model was evaluated again later on another version. These pages show each
 speech model by its own name ("ElevenLabs Scribe v3"), from `SPEECH_NAMES` in `language-page.js`; the data files keep the
 short engine name. The chain wording follows the data: every pair of the top models, or the best-scoring pairs of all
-those tested. Chains whose cost is an estimate are named under the charts and never shown as the cheapest. Boards the
+those tested. Chains whose cost is an estimate are named under the charts and never shown as the cheapest. Set `"review_pending": true` while
+speakers are still checking a language's transcripts: the boards then don't say its questions are linguist-reviewed. Boards the
 evaluation did not run, such as live voice calls, are left out rather than filled with sample values.
 
 Each language also has an `ai-agent` page (`language/<slug>/ai-agent/`), generated from

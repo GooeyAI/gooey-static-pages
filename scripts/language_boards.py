@@ -161,6 +161,12 @@ def with_cut(entries: list[dict], used: set, draw) -> tuple[list[str], int]:
     return rows, n
 
 
+def reviewed(page: dict) -> bool:
+    """Whether people have finished reviewing the transcripts. A page.json with "review_pending": true (Amharic) must not
+    say its questions are linguist-reviewed or its transcripts human-reviewed."""
+    return not page.get("review_pending")
+
+
 def wer_card(page: dict) -> str:
     """The worked example: a real recording and what one recognizer heard. The words that differ, the count and the
     percentages come from comparing the two texts the way the evaluation does (case and punctuation ignored). A difference
@@ -183,9 +189,10 @@ def wer_card(page: dict) -> str:
                    f'<td>Error</td><td>{"Forgiven" if d.get("forgiven") else "Error"}</td></tr>' for d in ex["differences"])
     kept = sum(1 for d in ex["differences"] if not d.get("forgiven"))
     share = lambda n: f"{round(100 * n / len(says))}%"
+    golden = "human-reviewed golden transcripts of each voice note" if reviewed(page) else "golden transcripts of each voice note"
     return f"""<article class="bd-card" id="board-wer">
               <div class="bd-top"><h3>{img("icon-bullseye", 16)}How WER and LLM-WER work</h3>
-              <p>We compare each transcript with what the speaker said and score it twice. <strong>Word error rate (WER)</strong> counts every word that differs. <strong>LLM-WER</strong> asks an AI model to judge each difference, and forgives those that mean the same, such as spelling variants or a number written as a word.</p></div>
+              <p>We test speech recognition (ASR) models against {golden}. <strong>Word error rate (WER)</strong> checks them word for word, so every difference is an error. <strong>LLM-WER</strong> uses an AI judge to forgive differences that don’t change the meaning, such as spelling variants or a number written as a word.</p></div>
               <div class="wer-ex">
                 <div><span>The speaker says</span><b lang="{ex["lang"]}">{marked(says)}</b><em>“{escape(ex["english"], quote=False)}”</em></div>
                 <div><span>The model hears</span><b lang="{ex["lang"]}">{marked(hears)}</b></div>
@@ -237,17 +244,19 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
             </article>"""
     cards = "\n            ".join([
         card("speech", "icon-microphone", "Best speech recognition",
-             "WER is the share of words that differ from what was said. LLM-WER leaves out differences that mean the same. Lower is better.",
+             f"Word error rate (WER) is the share of words a model gets wrong. LLM-WER ignores differences that don’t change the "
+             f"meaning, so the {lang} Index uses it to score transcripts. Lower is better.",
              table("Best speech recognition", ["WER", "LLM-WER"], s_rows),
              "Bars show WER. Blue can run on your own servers. Case and punctuation don’t count as errors." + llm_wer_leader(speech)),
         wer_card(page),
         card("text", "icon-language", "Best text models",
-             f"Each model answers the {page['questions']} voice notes after speech recognition, averaged over all "
-             f"{len(speech)} speech models. Answers out of 100.",
+             f"How well each model answers our {'expert-vetted, linguist-reviewed' if reviewed(page) else 'expert-vetted'} {lang} "
+             "golden questions, out of 100. Higher is better.",
              table("Best text models", ["Answers"], t_rows),
-             "Blue models are open-weight and can run on your own servers."),
+             f"Averaged over {page['questions']} voice notes and all {len(speech)} speech models. Blue models are open-weight and can run "
+             "on your own servers."),
         card("native", "icon-bolt", "Best native audio",
-             "One model listens and answers, with no transcript in between.",
+             "One model listens and answers directly, with no separate speech recognition. Answer quality out of 100. Higher is better.",
              table("Best native audio", ["Answers", "Reply"], n_rows),
              f"Scored on answers alone, because there is no transcript to check. Don’t compare these with the {lang} Index."),
     ])
@@ -258,7 +267,7 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
         jump("board-speech", "icon-microphone", "Speech recognition", f"{len(speech)} models, ranked by word error rate", "speech"),
         jump("board-text", "icon-language", "Text models", f"{len(text)} language models, spoken questions", "text"),
         jump("board-native", "icon-bolt", "Native audio", f"{len(native)} models that listen without a transcript", "native"),
-        jump("whatsapp", "icon-message", f"Best {len(csv_rows)} chains", "Speech and text models paired, best answers first", "whatsapp"),
+        jump("whatsapp", "icon-message", f"Best {len(csv_rows)} AI chains", "Speech and text models paired, best answers first", "whatsapp"),
     ])
     makers = build.js_dict("MAKERS")
     vendors = " and ".join(dict.fromkeys(makers[a["name"]] for a in sorted(native, key=lambda a: makers[a["name"]], reverse=True)))
@@ -268,8 +277,8 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
     key = "".join(f"<span>{speech_icon(s, 16)}{full(s)}</span>" for s in used) + f'<span>{img("icon-mic-legend", 16)}Built-in audio</span>'
     # The chains are either every pair of the top models (Hausa) or simply the best-scoring pairs of all those tested.
     paired = len(csv_rows) == n_speech * n_text
-    pairing = (f"The top {n_speech} speech models paired with the top {n_text} text models" if paired else
-               f"The {len(csv_rows)} best of the {data['pairs_tested']} speech and text pairs we tested")
+    pairing = (f"These {len(csv_rows)} pair the top {n_speech} speech models with the top {n_text} text models" if paired else
+               f"These are the best {len(csv_rows)} of the {data['pairs_tested']} we tested")
     left, clouds = data.get("strongest_left_out"), [full(s) for s in used if not self_hosted(s)]
     notes = [f"{lang} Index: 75% answer quality, 25% transcript accuracy. Cost is the average Gooey.AI charge recorded over the "
              f"{page['questions']} runs.{estimated_costs(page)} CO₂e covers the text model only."]
@@ -283,8 +292,8 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
         notes.append(f"Sovereign-deployable: the language model is open-weight. {names} speech recognition still "
                      f"run{'s' if len(clouds) == 1 else ''} in {'its maker’s cloud' if len(clouds) == 1 else 'their makers’ clouds'}.")
     return {"boards": cards, "jumps": jumps, "legend": legend(), "speech_key": key,
-            "chains_intro": f"{pairing}, ranked by {lang} Index because "
-                            f"people will wait for a good voice-note reply. Native audio from {vendors} sits beside them, scored on answers alone.",
+            "chains_intro": f"A chain pairs a speech model with a text model. {pairing}, ranked by {lang} Index. "
+                            f"Native audio models from {vendors} are shown alongside, scored on answers alone.",
             "chains_note": "<br />".join(notes), "boards_intro": page["boards_intro"]}
 
 

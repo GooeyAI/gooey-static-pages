@@ -2427,7 +2427,7 @@ main {
 .page-footer {
   padding: 48px 72px;
   border-top: 1px solid var(--line-soft);
-  background: #fbfaf8;
+  background: var(--bg-panel);
 }
 .page-footer h2 {
   margin: 0 0 20px;
@@ -2437,7 +2437,7 @@ main {
   letter-spacing: 0;
   line-height: 19px;
 }
-/* Footer languages: GAIDS chips (32px radius, hairline border, Inter 14 medium) with a round flag. */
+/* Footer languages: chips from the Figma "Site footer (languages)" component (8px radius, Inter 14 medium, round flag). */
 .language-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -2453,10 +2453,10 @@ main {
   align-items: center;
   gap: 12px;
   height: 44px;
-  padding: 0 16px 0 10px;
-  border: 1px solid var(--gy-line);
-  border-radius: 32px;
-  background: var(--gy-white);
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--line-default);
+  border-radius: 8px;
+  background: var(--bg-page);
   color: var(--gy-ink);
   font-weight: 500;
   text-decoration: none;
@@ -2466,19 +2466,20 @@ main {
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  line-height: 1.5; /* keeps g, p and y inside the clipped box */
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 a.lang-pill:hover {
-  border-color: var(--gy-line-strong);
+  border-color: var(--line-strong);
 }
 a.lang-pill:focus-visible {
   outline: 2px solid var(--gy-ink);
   outline-offset: 2px;
 }
 span.lang-pill {
-  border-color: var(--gy-line-soft);
-  background: var(--gy-surface-50);
+  border-color: var(--line-soft);
+  background: transparent;
   color: var(--gy-ink-muted);
 }
 .lang-flag {
@@ -2490,10 +2491,11 @@ span.lang-pill {
 }
 .lang-arrow {
   flex: none;
-  opacity: 0.7;
+  width: 10px;
+  height: 10px;
 }
 a.lang-pill.lang-pill-new {
-  border-style: dashed;
+  border: 1px dashed var(--line-strong);
 }
 .lang-pill > .lang-plus {
   flex: none;
@@ -2502,7 +2504,7 @@ a.lang-pill.lang-pill-new {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--gy-surface-50);
+  background: var(--bg-panel);
   font-weight: 600;
 }
 .lang-all {
@@ -2510,7 +2512,7 @@ a.lang-pill.lang-pill-new {
   align-items: center;
   height: 44px;
   padding-left: 4px;
-  color: var(--gy-ink-muted);
+  color: var(--text-primary);
   font-weight: 600;
 }
 .legal {
@@ -2557,9 +2559,6 @@ a.lang-pill.lang-pill-new {
   }
   .faq {
     width: auto;
-  }
-  .language-list {
-    grid-template-columns: repeat(2, 1fr);
   }
   .page-footer {
     padding-inline: var(--pad-x);
