@@ -59,6 +59,7 @@
 .bd-row { height: 36px; }
 .bd-name { display: flex; width: 150px; flex: none; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
 #board-text .bd-name { width: 210px; }
+#board-speech .bd-name { width: 176px; }
 .bd-bar { height: 8px; min-width: 0; flex: 1; border-radius: 2px; background: var(--bg-surface); }
 .bd-bar i { display: block; height: 100%; border-radius: 2px; background: var(--icon-muted); }
 .bd-bar i.sov { background: var(--brand-blue); }
@@ -90,6 +91,7 @@
 .wa-head h2 { display: flex; align-items: center; gap: 12px; }
 .wa-head p { max-width: 720px; margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
 .boards .board-key { justify-content: flex-start; gap: 12px 24px; }
+.boards .speech { min-width: 0; max-width: 100%; flex-wrap: wrap; row-gap: 8px; }
 .boards .legend.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .boards .legend.chips > span { display: flex; height: 24px; box-sizing: border-box; align-items: center; gap: 6px; padding: 0 12px 0 8px; border: 1px solid var(--line-soft); border-radius: 8px; color: var(--text-primary); font-size: 12px; font-weight: 500; line-height: 14px; white-space: nowrap; }
 .boards .legend.chips .sw { width: 10px; height: 10px; border-radius: 2px; }
@@ -187,8 +189,8 @@
 .boards .sort { gap: 16px; color: var(--text-secondary); font-weight: 500; }
 .boards .ct-head { padding: 0 12px 8px; font-weight: 500; }
 .boards .c-chain { gap: 16px; }
-.boards .c-model { width: 218px; }
-.boards .c-speech { width: 150px; }
+.boards .c-model { width: 208px; }
+.boards .c-speech { width: 182px; }
 .boards .c-name { white-space: nowrap; }
 .boards .c-score { justify-content: flex-start; gap: 16px; }
 .boards .ct-head .c-score { padding: 0; }

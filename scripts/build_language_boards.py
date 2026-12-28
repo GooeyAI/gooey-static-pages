@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Write a language's leaderboard data (language/data/<code>/boards-<snapshot>.json) from its evaluation results.
 
-    python3 scripts/build_language_boards.py <evaluation run folder> <slug>
+    python3 scripts/build_language_boards.py <evaluation run folder> <slug> [--rerun "<old model>=<evaluator.csv>"]
 
 The run folder is one language's output of the speech x LLM evaluation and needs three files:
-weighted_scores.csv (one score per answer), llm_wer.csv (word error rate per recording) and results.csv (run links,
-times and prices). A language whose boards file exists gets the leaderboard layout (language/_src/body-boards.tmpl):
+weighted_scores.csv (one score per answer), results.csv (run links, times and prices) and llm_wer.csv (word error rate
+per recording; read from results.csv when the run has none). Prices missing from results.csv come from exact_costs.csv.
+--rerun replaces a model that was evaluated again later, on another version, with the scores in that evaluation's CSV. A language whose boards file exists gets the leaderboard layout (language/_src/body-boards.tmpl):
 best speech recognition, best text models, best native audio, then the chains on the page.
 
 Only measured results are written. A board with no run behind it (typed questions, live calls) is left out of the file
@@ -17,6 +18,7 @@ from __future__ import annotations
 import csv
 import json
 import pathlib
+import re
 import statistics
 import sys
 from collections import defaultdict
@@ -40,7 +42,8 @@ def rows(path: pathlib.Path) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    rerun = argv[3].partition("=") if len(argv) == 4 and argv[2] == "--rerun" else None
+    if len(argv) != 2 and not rerun:
         raise SystemExit(__doc__)
     run, slug = pathlib.Path(argv[0]), argv[1]
     page = json.loads((LANG / "_src" / slug / "page.json").read_text())
@@ -49,9 +52,11 @@ def main(argv: list[str]) -> int:
     if len(used) != page["questions"]:
         raise SystemExit(f"{slug}: page.json says {page['questions']} questions, evaluation-{snap}.csv has {len(used)}")
 
-    wer = defaultdict(list)
-    for r in rows(run / "llm_wer.csv"):
-        if r["row"] in used:
+    results = rows(run / "results.csv")
+    wer, heard = defaultdict(list), set()
+    for r in rows(run / "llm_wer.csv") if (run / "llm_wer.csv").exists() else results:
+        if r["row"] in used and r["ASR Model"] in SPEECH and (r["row"], r["ASR Model"]) not in heard:
+            heard.add((r["row"], r["ASR Model"]))   # results.csv repeats a recording once per text model
             wer[SPEECH[r["ASR Model"]]].append((float(r["ASR WER"]), float(r["ASR LLM-WER"])))
     speech = [{"name": n, "wer": round(100 * statistics.mean(w for w, _ in v), 2),
                "llm_wer": round(100 * statistics.mean(l for _, l in v), 2), "recordings": len(v)} for n, v in wer.items()]
@@ -61,6 +66,8 @@ def main(argv: list[str]) -> int:
     for r in rows(run / "weighted_scores.csv"):
         if r["row"] not in used:
             continue
+        if rerun and r["LLM"] == rerun[0]:
+            continue
         semantic = 100 * float(r["Semantic Score (0-1)"])
         if r["ASR Model"] == RAW_AUDIO:
             native[r["LLM"]].append(semantic)
@@ -68,13 +75,28 @@ def main(argv: list[str]) -> int:
             answers[r["LLM"]].append(semantic)
             asr = SPEECH_IN_SCORES.get(r["ASR Model"], r["ASR Model"])
             index[(r["LLM"], asr)].append(float(r["Overall Score (/100)"]))
+    if rerun:
+        again = [r for r in rows(pathlib.Path(rerun[2])) if r["ID"] in used]
+        prefix = re.compile(r"Compare Semantics Similarity - Output Text - \d+ (.+) \+ (.+)")
+        for column in again[0]:
+            m = prefix.fullmatch(column)
+            if m:
+                asr = SPEECH_IN_SCORES.get(m[2], m[2])
+                for r in again:
+                    semantic = 100 * float(r[column])
+                    answers[m[1]].append(semantic)
+                    index[(m[1], asr)].append(0.75 * semantic + 25 * (1 - float(r[f"{m[2]} ASR LLM-WER"])))
     text = [{"name": n, "answers": round(statistics.mean(v), 2), "recordings": len(v)} for n, v in answers.items()]
     text.sort(key=lambda t: -t["answers"])
 
     direct = defaultdict(list)
-    for r in rows(run / "results.csv"):
+    for r in results:
         if r["row"] in used and MODELS.get(r["LLM"]) in native and r["ASR Model"] not in SPEECH:
             direct[MODELS[r["LLM"]]].append(r)
+    costs = {}
+    if (run / "exact_costs.csv").exists():
+        costs = {r["web_url"]: r["price_credits"] for r in rows(run / "exact_costs.csv") if r["price_credits"]}
+    price = lambda r: float(r.get("LLM Price (credits)") or costs[r["LLM Run URL"]])
     audio = []
     for name, scores in native.items():
         runs = direct[name]
@@ -82,7 +104,7 @@ def main(argv: list[str]) -> int:
             raise SystemExit(f"{slug}: {name} has {len(scores)} native-audio scores but {len(runs)} runs in results.csv")
         audio.append({"name": name, "answers": round(statistics.mean(scores), 2), "recordings": len(scores),
                       "time": round(statistics.median(float(r["LLM Run Time (s)"]) for r in runs), 3),
-                      "cost_usd_per_1000": round(1000 * USD_PER_CREDIT * statistics.mean(float(r["LLM Price (credits)"]) for r in runs), 2),
+                      "cost_usd_per_1000": round(1000 * USD_PER_CREDIT * statistics.mean(price(r) for r in runs), 2),
                       "run": min(runs, key=lambda r: int(r["row"]))["LLM Run URL"]})
     audio.sort(key=lambda a: -a["answers"])
 

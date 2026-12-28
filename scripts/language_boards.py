@@ -47,6 +47,21 @@ def speech_icon(speech: str, size: int) -> str:
     return img(big if size >= 20 and (build.LANG / "assets" / "kinyarwanda" / f"{big}.svg").exists() else stem, size)
 
 
+def full(speech: str) -> str:
+    """The speech model's own name ("ElevenLabs Scribe v3"); the data files use the short engine name."""
+    return build.js_dict("SPEECH_NAMES").get(speech, speech)
+
+
+def faq_rows(csv_rows: list) -> list:
+    """The chains with the speech models' own names, for the FAQ answers."""
+    return [[m, full(s), *rest] for m, s, *rest in csv_rows]
+
+
+def named(who: dict) -> dict:
+    """The sample cards' chain, with the speech model's own name."""
+    return who | {"speech": who["speech"] and full(who["speech"])}
+
+
 def one(x: float) -> str:
     return build.js_fixed(x, 1)
 
@@ -63,9 +78,9 @@ def hosting(model: str, speech: str, sov: bool) -> tuple[str, str]:
     if sov and self_hosted(speech):
         return "Both steps can run on your own servers.", "Your own servers"
     if sov:
-        return f"{model} can run on your own servers; {speech} runs in {"its maker" if lab == speech else lab}’s cloud.", f"Own servers + {lab}"
+        return f"{model} can run on your own servers; {full(speech)} runs in {"its maker" if lab == speech else lab}’s cloud.", f"Own servers + {lab}"
     if self_hosted(speech):
-        return f"{model} runs in {vendor}’s cloud; {speech} can run on your own servers.", f"{vendor} + own servers"
+        return f"{model} runs in {vendor}’s cloud; {full(speech)} can run on your own servers.", f"{vendor} + own servers"
     return "Both steps run in their makers’ clouds.", f"{vendor} cloud" if vendor == lab else f"{vendor}, {lab} clouds"
 
 
@@ -83,9 +98,9 @@ def hero(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[str,
     month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(m) - 1]
     b = lambda s: f"<strong>{s}</strong>"
     lead = (f"Our latest {lang} Index eval, conducted on {b(f'{int(d)} {month} {y}')}, found that {b(csv_rows[top][0])} paired "
-            f"with {b(csv_rows[top][1])} scored the {b('highest Index')} on answers to questions asked by native speakers.")
+            f"with {b(full(csv_rows[top][1]))} scored the {b('highest Index')} on answers to questions asked by native speakers.")
     if sov != top:
-        lead += f" {b(csv_rows[sov][0])} with {b(csv_rows[sov][1])} is the best chain on an open-weight model."
+        lead += f" {b(csv_rows[sov][0])} with {b(full(csv_rows[sov][1]))} is the best chain on an open-weight model."
 
     def card(i: int, key: str, line: str, hidden: bool) -> str:
         model, speech, acc, time, is_sov = csv_rows[i]
@@ -98,7 +113,7 @@ def hero(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[str,
         return f"""<div class="rec-card" id="rec-{key}" role="tabpanel" aria-labelledby="tab-{key}"{" hidden" if hidden else ""}>
                 <div class="rec-chain">
                   <span class="rec-logos">{model_icon(model, 24)}{speech_icon(speech, 24)}</span>
-                  <div class="rec-name"><strong>{model} + {speech}</strong><span>{line}</span></div>
+                  <div class="rec-name"><strong>{model} + {full(speech)}</strong><span>{line}</span></div>
                 </div>
                 <div class="rec-metrics">
                   <div class="rec-metric">{img("icon-bullseye", 16)}<b>{round(acc * 100 + 1e-9)}</b><span>/ 100</span><small>{lang} Index</small></div>
@@ -182,13 +197,33 @@ def wer_card(page: dict) -> str:
             </article>"""
 
 
+def llm_wer_leader(speech: list[dict]) -> str:
+    """A sentence naming the best model on LLM-WER, when it is not the one that leads on WER."""
+    best = min(speech, key=lambda s: s["llm_wer"])
+    return "" if best["llm_wer"] == speech[0]["llm_wer"] else f" {full(best['name'])} has the lowest LLM-WER."
+
+
+def estimated(page: dict) -> list[str]:
+    """The chains whose cost is an estimate, because their recorded charges are not in the data."""
+    rows = json.loads((build.DATA / page["code"] / f"pricing-{page['snapshot']}.json").read_text()).get("workflows", [])
+    return [w["workflow"] for w in rows if w.get("cost_source") == "estimate"]
+
+
+def estimated_costs(page: dict) -> str:
+    names = [" + ".join(full(x) for x in w.split(" + ")) for w in estimated(page)]
+    if not names:
+        return ""
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return f" The cost{'' if len(names) == 1 else 's'} of {joined} {'is an estimate' if len(names) == 1 else 'are estimates'} for now."
+
+
 def boards(page: dict, data: dict, csv_rows: list) -> dict:
     lang, slug = page["lang"], page["slug"]
     open_models = set(page["sovereign_models"])
     speech, text, native = data["speech"], data["text"], data["native_audio"]
     top_wer = max(s["wer"] for s in speech) * 1.12
     s_rows, n_speech = with_cut(speech, {r[1] for r in csv_rows}, lambda s: row(
-        speech_icon(s["name"], 20), s["name"], 100 * s["wer"] / top_wer, self_hosted(s["name"]), [one(s["wer"]) + "%", one(s["llm_wer"]) + "%"]))
+        speech_icon(s["name"], 20), full(s["name"]), 100 * s["wer"] / top_wer, self_hosted(s["name"]), [one(s["wer"]) + "%", one(s["llm_wer"]) + "%"]))
     t_rows, n_text = with_cut(text, {r[0] for r in csv_rows}, lambda t: row(
         model_icon(t["name"], 20), t["name"], t["answers"], t["name"] in open_models, [str(build.js_round(t["answers"]))]))
     n_rows = ['<div class="bd-group">Audio input · WhatsApp voice notes</div>'] + [
@@ -204,7 +239,7 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
         card("speech", "icon-microphone", "Best speech recognition",
              "WER is the share of words that differ from what was said. LLM-WER leaves out differences that mean the same. Lower is better.",
              table("Best speech recognition", ["WER", "LLM-WER"], s_rows),
-             "Bars show WER. Blue can run on your own servers. Case and punctuation don’t count as errors."),
+             "Bars show WER. Blue can run on your own servers. Case and punctuation don’t count as errors." + llm_wer_leader(speech)),
         wer_card(page),
         card("text", "icon-language", "Best text models",
              f"Each model answers the {page['questions']} voice notes after speech recognition, averaged over all "
@@ -230,19 +265,25 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
     legend = lambda: (f'<div class="legend chips"><span data-g="sov" tabindex="0"><i class="sw sov"></i>Sovereign-deployable <em>{sum(1 for r in csv_rows if r[4])}</em></span>'
                       f'<span data-g="priv" tabindex="0"><i class="sw"></i>Private API <em>{sum(1 for r in csv_rows if not r[4])}</em></span></div>')
     used = [s["name"] for s in speech if s["name"] in {r[1] for r in csv_rows}]
-    key = "".join(f"<span>{speech_icon(s, 16)}{s}</span>" for s in used) + f'<span>{img("icon-mic-legend", 16)}Built-in audio</span>'
-    left, clouds = data.get("strongest_left_out"), [s for s in used if not self_hosted(s)]
+    key = "".join(f"<span>{speech_icon(s, 16)}{full(s)}</span>" for s in used) + f'<span>{img("icon-mic-legend", 16)}Built-in audio</span>'
+    # The chains are either every pair of the top models (Hausa) or simply the best-scoring pairs of all those tested.
+    paired = len(csv_rows) == n_speech * n_text
+    pairing = (f"The top {n_speech} speech models paired with the top {n_text} text models" if paired else
+               f"The {len(csv_rows)} best of the {data['pairs_tested']} speech and text pairs we tested")
+    left, clouds = data.get("strongest_left_out"), [full(s) for s in used if not self_hosted(s)]
     notes = [f"{lang} Index: 75% answer quality, 25% transcript accuracy. Cost is the average Gooey.AI charge recorded over the "
-             f"{page['questions']} runs. CO₂e covers the text model only."]
-    if left:
-        notes.append(f"The {len(csv_rows)} come from pairing the top models, so some strong pairs are missing: {left['name']} scores "
+             f"{page['questions']} runs.{estimated_costs(page)} CO₂e covers the text model only."]
+    if page.get("boards_note"):
+        notes.append(page["boards_note"])
+    if left and paired:
+        notes.append(f"The {len(csv_rows)} come from pairing the top models, so some strong pairs are missing: {' + '.join(full(x) for x in left['name'].split(' + '))} scores "
                      f"{one(left['index'])}, which would be {ordinal(left['rank'])}.")
     if clouds:
         names = clouds[0] if len(clouds) == 1 else ", ".join(clouds[:-1]) + " and " + clouds[-1]
         notes.append(f"Sovereign-deployable: the language model is open-weight. {names} speech recognition still "
                      f"run{'s' if len(clouds) == 1 else ''} in {'its maker’s cloud' if len(clouds) == 1 else 'their makers’ clouds'}.")
     return {"boards": cards, "jumps": jumps, "legend": legend(), "speech_key": key,
-            "chains_intro": f"The top {n_speech} speech models paired with the top {n_text} text models, ranked by {lang} Index because "
+            "chains_intro": f"{pairing}, ranked by {lang} Index because "
                             f"people will wait for a good voice-note reply. Native audio from {vendors} sits beside them, scored on answers alone.",
             "chains_note": "<br />".join(notes), "boards_intro": page["boards_intro"]}
 
@@ -278,6 +319,7 @@ def charts(page: dict, data: dict, csv_rows: list, pricing: list, ecocost: list,
          "max": nice("carbon", [50, 100, 200, 350, 500, 1000]), "lines": [100, 200, 300, 400],
          "col": lambda v: str(build.js_round(v)), "foot": lambda v: one(v) + " g"},
     ]
+    guesses = estimated(page)
     pct = lambda x: build.js_fixed(100 * x / PLOT_W, 3) + "%"
     out = []
     for ch in specs:
@@ -298,7 +340,7 @@ def charts(page: dict, data: dict, csv_rows: list, pricing: list, ecocost: list,
         plot.append('<span class="wc-tag" style="top:212px">ASR</span><span class="wc-tag" style="top:238px">LLM</span>')
 
         def link(c: dict, text: str) -> str:
-            name = c["model"] + ("" if c["i"] is None else f" + {c['speech']}")
+            name = c["model"] + ("" if c["i"] is None else f" + {full(c['speech'])}")
             return (f'<a href="{escape(c["url"], quote=True)}" target="_blank" rel="noopener noreferrer" '
                     f'aria-label="Open the {escape(name)} {escape(lang)} run on Gooey.AI">{text}</a>')
 
@@ -308,7 +350,7 @@ def charts(page: dict, data: dict, csv_rows: list, pricing: list, ecocost: list,
             h = 0 if v is None else BASE_Y - y(v)
             i = "" if c["i"] is None else f' data-i="{c["i"]}"'
             col = "" if v is None else f'<i class="col" data-g="{grp}"{i} style="height:{h}px" aria-hidden="true"></i>'
-            speech = " (native audio)" if c["i"] is None else f" + {escape(c['speech'])}"
+            speech = " (native audio)" if c["i"] is None else f" + {escape(full(c['speech']))}"
             # A time label that would sit on the call-limit line gets a plain background so the line does not strike it out.
             struck = key == "time" and v is not None and BASE_Y - h - 18 <= y(CALL_LIMIT) <= BASE_Y - h - 4
             items.append(
@@ -319,11 +361,12 @@ def charts(page: dict, data: dict, csv_rows: list, pricing: list, ecocost: list,
                 f'<span class="name">{link(c, escape(build.CHART_LABEL.get(c["model"], c["model"])) + f'<span class="sr-only">{speech}</span>')}</span></li>')
 
         def best(sov: bool) -> str:
-            c = next((c for c in cols if c["sov"] == sov and c[key] is not None), None)
+            c = next((c for c in cols if c["sov"] == sov and c[key] is not None
+                      and not (key == "cost" and f"{c['model']} + {c['speech']}" in guesses)), None)   # an estimate is never the "best" cost
             if not c:
                 return ""
             return (f'<div><i{SOV if sov else ""}></i><span>Best {"sovereign" if sov else "private"} · '
-                    f'{link(c, f"{escape(c["model"])} + {escape(c["speech"])}")}</span><b>{ch["foot"](c[key])}</b></div>')
+                    f'{link(c, f"{escape(c["model"])} + {escape(full(c["speech"]))}")}</span><b>{ch["foot"](c[key])}</b></div>')
 
         out.append(
             f'<article class="chart-card" data-metric="{key}"><div class="chart-head"><h3 class="chart-title">{img(ch["icon"], 16)}{ch["title"]}{head_key}</h3>'
@@ -353,7 +396,7 @@ def picks(page: dict, csv_rows: list) -> str:
         col = "sovereign-deployable" if sov else "private-api"
         href = build.new_url(lang, {"model": model, "speech": speech}, "voice agent" if call else "WhatsApp bot")
         return f"""<article class="pick-card">
-              <div class="chain">{model_icon(model, 24)}<span>{model}</span><span class="plus">+</span>{speech_icon(speech, 16)}<span>{speech}</span></div>
+              <div class="chain">{model_icon(model, 24)}<span>{model}</span><span class="plus">+</span>{speech_icon(speech, 16)}<span>{full(speech)}</span></div>
               <div class="stats">
                 <div class="stat big"><b>{round(acc * 100 + 1e-9)}</b><span>{lang} Index</span></div>
                 <div class="stat"><b>{time:.1f} s</b><span>response time</span></div>
@@ -416,12 +459,15 @@ def lab(page: dict, data: dict, csv_rows: list, frag: str) -> str:
 
 def wer_faq(page: dict, data: dict) -> tuple[str, str]:
     lang, best = escape(page["lang"]), data["speech"][0]
+    low = min(data["speech"], key=lambda s: s["llm_wer"])
     return ("What is word error rate?",
             f"Word error rate (WER) is the share of words a speech model gets wrong when its transcript is compared with what the "
-            f"speaker said. Lower is better. {escape(best['name'])} had the lowest in our {page['snapshot']} {lang} benchmark, "
+            f"speaker said. Lower is better. {escape(full(best['name']))} had the lowest in our {page['snapshot']} {lang} benchmark, "
             f"{one(best['wer'])}% on average across {page['questions']} voice notes. We also report LLM-WER, where an AI model judges each "
             f"difference and forgives those that mean the same, such as spelling variants or numbers written as words. On that measure "
-            f"{escape(best['name'])} scored {one(best['llm_wer'])}%. The {lang} Index uses LLM-WER.")
+            f"{escape(full(best['name']))} scored {one(best['llm_wer'])}%"
+            + ("" if low["llm_wer"] == best["llm_wer"] else f", and {escape(full(low['name']))} had the lowest, {one(low['llm_wer'])}%")
+            + f". The {lang} Index uses LLM-WER.")
 
 
 def config(page: dict, data: dict, csv_rows: list) -> dict:

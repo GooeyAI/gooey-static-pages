@@ -147,7 +147,7 @@ class LanguageFAQTests(unittest.TestCase):
                     self.assertIn("22 general-knowledge questions about Kenya and two medical questions", section)
                     self.assertNotIn("health and farming", section)
                 if slug == "hausa":
-                    self.assertIn("Claude Fable 5.2 + ElevenLabs is the highest-scoring chain below our 10-second", section)
+                    self.assertIn("Claude Fable 5.2 + ElevenLabs Scribe v3 is the highest-scoring chain below our 10-second", section)
                     self.assertIn("qualified clinical review", section)
 
 

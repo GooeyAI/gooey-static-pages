@@ -436,6 +436,7 @@ def render(slug: str) -> str:
     boards = language_boards.load(page)
     if boards:
         config["boards"] = language_boards.config(page, boards, csv_rows)
+        config["sample"] = language_boards.named(config["sample"])
 
     hero = page["hero"]
     pin = '\n            <i class="map-pin" aria-hidden="true"></i>' if hero["map"].get("pin") else ""
@@ -457,7 +458,7 @@ def render(slug: str) -> str:
     faq_context = json.loads((d / "faq.json").read_text()) if (d / "faq.json").exists() else {}
     data_dir = DATA / page["code"]
     questions = faq_items(
-        page, csv_rows,
+        page, language_boards.faq_rows(csv_rows) if boards else csv_rows,
         json.loads((data_dir / f"pricing-{page['snapshot']}.json").read_text()),
         json.loads((data_dir / f"ecocost-{page['snapshot']}.json").read_text()),
         faq_context, models_meta,

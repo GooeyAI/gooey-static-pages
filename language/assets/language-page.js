@@ -17,11 +17,16 @@ const byTime = [...chains].sort((a, b) => a.time - b.time);
 byTime.forEach((c, i) => { c.timeRank = i + 1; });
 const N = chains.length;
 const group = c => (c.sovereign ? "sov" : "priv");
-const fullName = c => c.model + (c.speech === "Built-in audio" ? "" : " + " + c.speech);
+// An archived evaluation may have run an older version, so it keeps the short engine name.
+const asrName = s => (P.boards && !activeSnap.archived && SPEECH_NAMES[s]) || s;
+const fullName = c => c.model + (c.speech === "Built-in audio" ? "" : " + " + asrName(c.speech));
 const bestOf = (list, key, desc) => [...list].sort((a, b) => (desc ? b[key] - a[key] : a[key] - b[key]))[0];
 const bestSovereign = bestOf(chains.filter(c => c.sovereign), "acc", true);
 const LOGO_FILES = { "DeepSeek V4": "logo-deepseek", "Gemini 3.1 Pro": "logo-gemini", "Gemini 3.7 Flash": "logo-gemini", "GPT-5.6 Sol": "logo-openai", "Claude Sonnet 5": "logo-claude", "Kimi K3": "logo-kimi", "GPT-5.1": "logo-openai", "GPT Realtime": "logo-openai", "Gemini 3 Pro": "logo-gemini", "Gemini 3 Flash": "logo-gemini" , "Claude Fable 5.2": "logo-claude", "GPT-6.3 Astra": "logo-openai", "DeepSeek V4.1 Flash": "logo-deepseek", "DeepSeek V4.1 Flash 1214": "logo-deepseek", "Kimi K3.1 Pro": "logo-kimi", "Ergo 1.0": "logo-ergo", "Gemini 4 Neon": "logo-gemini", "MiniMax M4": "logo-minimax" };
 const SPEECH_FILES = { Omnilingual: "logo-meta", Intron: "logo-intron", "GPT Transcribe": "logo-openai", "Kikuyu Whisper v2": "icon-mic-legend", Mbaza: "icon-mic-legend", Sunbird: "icon-mic-legend", "Mbaza + Translate": "icon-mic-legend", "Built-in audio": "icon-mic" , "Gemini Transcribe": "logo-gemini", "MAI Transcribe": "logo-microsoft", ElevenLabs: "logo-elevenlabs", Mansa: "icon-mic-legend"};
+// The model each speech engine ran in the December 2026 evaluations, as the leaderboard pages show it (the data files keep
+// the short names above). Intron's API doesn't say which Sahara version answers, so none is given.
+const SPEECH_NAMES = { Omnilingual: "Omnilingual ASR 7B", Intron: "Intron Sahara", "GPT Transcribe": "GPT Transcribe", "Gemini Transcribe": "Gemini Transcribe 1", "MAI Transcribe": "MAI-Transcribe 2.5", ElevenLabs: "ElevenLabs Scribe v3", Mansa: "Mansa Transcribe" };
 const MAKERS = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Google", "Gemini 3.7 Flash": "Google", "GPT-5.6 Sol": "OpenAI", "Claude Sonnet 5": "Anthropic", "Kimi K3": "Moonshot AI", "GPT-5.1": "OpenAI", "GPT Realtime": "OpenAI", "Gemini 3 Pro": "Google", "Gemini 3 Flash": "Google" , "Claude Fable 5.2": "Anthropic", "GPT-6.3 Astra": "OpenAI", "DeepSeek V4.1 Flash": "DeepSeek", "DeepSeek V4.1 Flash 1214": "DeepSeek", "Kimi K3.1 Pro": "Moonshot AI", "Ergo 1.0": "Amazon", "Gemini 4 Neon": "Google", "MiniMax M4": "MiniMax" };
 const SHORT = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.7 Flash": "Gemini Flash", "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi", "GPT-5.1": "GPT", "GPT Realtime": "GPT Realtime", "Gemini 3 Pro": "Gemini Pro", "Gemini 3 Flash": "Gemini Flash" , "Claude Fable 5.2": "Claude", "GPT-6.3 Astra": "GPT", "DeepSeek V4.1 Flash": "DeepSeek", "DeepSeek V4.1 Flash 1214": "DeepSeek", "Kimi K3.1 Pro": "Kimi", "Ergo 1.0": "Ergo"};
 // Rotated-label box [size, offset past the column centre] for a 12px label at -45 degrees (used by the build).
@@ -51,7 +56,7 @@ function enhanceMetrics() {
 
 // The leaderboard layout's table: one-decimal scores, then the native-audio models, which are not ranked.
 function renderBoardTable(rows) {
-  const line = (rank, name, link, speech, value, time, url, blue, label, g) => `<div class="ct-row"${g ? ` data-g="${g}"` : ""} role="row"><span class="c-rank" role="cell">${rank}</span><span class="c-chain" role="cell"><span class="c-model">${model(name, 24)}<span class="c-name">${link ? `<a href="${link}">${name}</a>` : name}</span></span><span class="c-speech">${speechIcon(speech)}${speech}</span></span><span class="c-score" role="cell"><span class="bar"><i class="${blue ? "sovereign" : "private"}" style="width:${value.toFixed(2)}%"></i></span><b class="c-num">${value.toFixed(1)}</b></span><span class="c-time" role="cell">${time.toFixed(1)} s</span><span class="c-run" role="cell"><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${label} ${P.lang} agent on Gooey.AI">Open</a>${icon("icon-arrow-ur", 10)}</span></div>`;
+  const line = (rank, name, link, speech, value, time, url, blue, label, g) => `<div class="ct-row"${g ? ` data-g="${g}"` : ""} role="row"><span class="c-rank" role="cell">${rank}</span><span class="c-chain" role="cell"><span class="c-model">${model(name, 24)}<span class="c-name">${link ? `<a href="${link}">${name}</a>` : name}</span></span><span class="c-speech">${speechIcon(speech)}<span>${asrName(speech)}</span></span></span><span class="c-score" role="cell"><span class="bar"><i class="${blue ? "sovereign" : "private"}" style="width:${value.toFixed(2)}%"></i></span><b class="c-num">${value.toFixed(1)}</b></span><span class="c-time" role="cell">${time.toFixed(1)} s</span><span class="c-run" role="cell"><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${label} ${P.lang} agent on Gooey.AI">Open</a>${icon("icon-arrow-ur", 10)}</span></div>`;
   document.getElementById("chainRows").innerHTML = rows.map((c, i) => line(i + 1, c.model, `../models/${P.modelSlugs[c.model]}/${P.slug}/`, c.speech, c.exact, c.time, c.workflow, c.sovereign, fullName(c), group(c))).join("")
     + (B.native.length ? '<p class="ct-group">Native audio · no transcript, so scored on answers alone and not ranked with the chains</p>' : "")
     + B.native.map(([name, answers, time, url]) => line("–", name, "", "Built-in audio", answers, time, url, false, name + " native audio", "")).join("");
@@ -93,7 +98,7 @@ const ecoPanel = c => `<div class="p-eco"><div class="p-lab">${icon("icon-leaf")
   ? `<div class="p-eco-val"><b>${c.carbon.toFixed(1)} g</b><span>CO₂e</span></div><div class="p-range" role="img" aria-label="Likely ${c.carbonMin.toFixed(1)} to ${c.carbonMax.toFixed(1)} grams"><i class="likely" style="left:${ecoPct(c.carbonMin)};width:calc(${ecoPct(c.carbonMax)} - ${ecoPct(c.carbonMin)})"></i><i class="dot" style="left:${ecoPct(c.carbon)}"></i></div><span class="p-cap">Likely ${c.carbonMin.toFixed(1)} to ${c.carbonMax.toFixed(1)} g</span>`
   : `<div class="p-eco-val na"><b>N/A</b></div>`) + "</div>";
 const PANEL_DETAILS = c => (Number.isFinite(c.cost) ? `<div class="p-cost${PRICING_COMING_SOON ? " pricing-pending" : ""}"><span>Cost per 1,000 questions</span><b>${PRICING_COMING_SOON ? "Coming soon" : "$" + c.cost.toFixed(2)}</b></div>` : "") + `
-    <div class="p-where"><div class="p-host"><div><div class="p-lab">${icon(c.sovereign ? "icon-landmark" : "icon-cloud")}Hosting</div><div class="p-val">${c.sovereign ? "Sovereign-deployable" : "Private API"}</div></div><hr /><div><div class="p-lab">${icon("icon-microphone")}Speech recognition</div><div class="p-val">${speechIcon(c.speech)}${c.speech}</div></div></div>${Number.isFinite(c.cost) ? ecoPanel(c) : ""}</div>`;
+    <div class="p-where"><div class="p-host"><div><div class="p-lab">${icon(c.sovereign ? "icon-landmark" : "icon-cloud")}Hosting</div><div class="p-val">${c.sovereign ? "Sovereign-deployable" : "Private API"}</div></div><hr /><div><div class="p-lab">${icon("icon-microphone")}Speech recognition</div><div class="p-val">${speechIcon(c.speech)}${asrName(c.speech)}</div></div></div>${Number.isFinite(c.cost) ? ecoPanel(c) : ""}</div>`;
 
 // Scatter + hover tooltip + Y-axis menu. Per-page numbers live in SCATTER (see above).
 const scoreOf = c => (c.exact !== undefined ? c.exact : c.score);
@@ -163,7 +168,7 @@ function renderBoardPanel(c) {
   const facts = [Number.isFinite(c.cost) ? ["Per 1,000 questions", PRICING_COMING_SOON ? "Coming soon" : "$" + c.cost.toFixed(2)] : null, i >= 0 ? ["Where it runs", B.where[i]] : null].filter(Boolean);
   const eco = Number.isFinite(c.carbon) ? `<div class="p-eco"><div class="p-lab">${icon("icon-leaf")}Eco cost</div><p class="p-eco-val"><b>${c.carbon.toFixed(1)} g</b> CO₂e per 1,000 questions</p><div class="p-range" role="img" aria-label="Likely ${c.carbonMin.toFixed(1)} to ${c.carbonMax.toFixed(1)} grams"><i class="likely" style="left:${ecoPct(c.carbonMin)};width:calc(${ecoPct(c.carbonMax)} - ${ecoPct(c.carbonMin)})"></i><i class="dot" style="left:${ecoPct(c.carbon)}"></i></div><span class="p-cap">Likely ${c.carbonMin.toFixed(1)} to ${c.carbonMax.toFixed(1)} g</span></div>` : "";
   const direct = c.speech === "Built-in audio";
-  document.getElementById("chainPanel").innerHTML = `<div class="p-head"><div class="p-name">${model(c.model, 20)}<span>${c.model}</span></div>${direct ? "" : `<div class="p-name"><i>+</i>${speechIcon(c.speech, 20)}<span>${c.speech}</span></div>`}</div>
+  document.getElementById("chainPanel").innerHTML = `<div class="p-head"><div class="p-name">${model(c.model, 20)}<span>${c.model}</span></div>${direct ? "" : `<div class="p-name"><i>+</i>${speechIcon(c.speech, 20)}<span>${asrName(c.speech)}</span></div>`}</div>
     <div class="p-stats"><div class="p-stat"><span>${INDEX}</span><b>${c.score}</b><small>#${scoreRankOf(c)} of ${chains.length}</small></div><div class="p-stat"><span>Response</span><b>${c.time.toFixed(1)} s</b><small>#${timeRankOf(c)} of ${chains.length}</small></div></div>
     <p class="p-desc">${calls}${verdict}</p>
     ${facts.length ? `<dl class="p-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
@@ -177,8 +182,8 @@ function renderPanel() {
   const dominated = chains.some(o => o !== c && scoreOf(o) >= scoreOf(c) && o.time <= c.time && (scoreOf(o) > scoreOf(c) || o.time < c.time));
   const fast = c.time < 10 ? "Fast enough for phone calls (under 10 s)." : "Too slow for phone calls (over 10 s), fine for WhatsApp messages.";
   document.getElementById("chainPanel").innerHTML = `<div class="p-head">
-      <div class="p-name">${model(c.model, 20)}<span>${c.model}${c.speech === "Built-in audio" ? " (direct audio)" : " +"}</span>${c.speech === "Built-in audio" ? "" : speechIcon(c.speech, 20) + "<span>" + c.speech + "</span>"}</div>
-      <p class="p-sub">${c.speech === "Built-in audio" ? "Listens to the audio directly" : "With " + c.speech + " speech recognition"}, by ${MAKERS[c.model]}</p>
+      <div class="p-name">${model(c.model, 20)}<span>${c.model}${c.speech === "Built-in audio" ? " (direct audio)" : " +"}</span>${c.speech === "Built-in audio" ? "" : speechIcon(c.speech, 20) + "<span>" + asrName(c.speech) + "</span>"}</div>
+      <p class="p-sub">${c.speech === "Built-in audio" ? "Listens to the audio directly" : "With " + asrName(c.speech) + " speech recognition"}, by ${MAKERS[c.model]}</p>
     </div>
     <div class="p-stats"><div class="p-stat"><span>${INDEX}</span><b>${c.score}</b><small>#${scoreRankOf(c)} of ${chains.length}</small></div><div class="p-stat"><span>Response</span><b>${c.time.toFixed(1)} s</b><small>#${timeRankOf(c)} of ${chains.length}</small></div></div>
     <p class="p-desc">${fast}${dominated ? "" : " No other chain is both faster and higher on the Index."}</p>
@@ -209,8 +214,8 @@ function tooltipHtml(c, mKey = yMetric) {
   const best = !metricChains(m).some(o => beats(m, o, c));
   const by = beatenBy(m, c);
   const rows = SCATTER.rows.filter(([key]) => !activeSnap.archived || key === "score" || key === "time").map(([key, label]) => `<div class="${key === "time" || key === mKey ? "strong" : ""}${PRICING_COMING_SOON && key === "cost" ? " pricing-pending" : ""}"><span>${label}</span><b>${FORMAT[key](c)}</b><em>${key === "carbon" || key === "cost" ? "/ 1,000 Q's" : "#" + (key === "time" ? timeRankOf(c) : scoreRankOf(c)) + " of " + chains.length}</em></div>`).join("");
-  return `<div class="sc-tip-head">${model(c.model, 16)}<b>${c.model}${c.speech === "Built-in audio" ? "" : " +"}</b>${c.speech === "Built-in audio" ? "" : speechIcon(c.speech, 14) + "<b>" + c.speech + "</b>"}</div>
-    <p class="sc-tip-sub">${MAKERS[c.model]} · ${c.speech === "Built-in audio" ? "Direct audio" : c.speech + " speech recognition"}</p>
+  return `<div class="sc-tip-head">${model(c.model, 16)}<b>${c.model}${c.speech === "Built-in audio" ? "" : " +"}</b>${c.speech === "Built-in audio" ? "" : speechIcon(c.speech, 14) + "<b>" + asrName(c.speech) + "</b>"}</div>
+    <p class="sc-tip-sub">${MAKERS[c.model]} · ${c.speech === "Built-in audio" ? "Direct audio" : asrName(c.speech) + " speech recognition"}</p>
     <div class="sc-tip-rows">${rows}</div>
     <p class="sc-tip-note">${best ? CHECK + "<span>Best trade-off: nothing is faster and better</span>" : INFO + "<span>Beaten by " + fullName(by) + "</span>"}</p>`;
 }
@@ -307,7 +312,7 @@ function labelPoints(root) {
     label.className = "sc-label" + (c === selectedChain ? " selected" : "");
     label.dataset.g = group(c);
     label.setAttribute("aria-hidden", "true");
-    label.innerHTML = model(c.model, 20) + `<span><b>${c.model}</b><span>${c.speech === "Built-in audio" ? "Built-in audio" : "+ " + speechIcon(c.speech, 12) + c.speech}</span></span>`;
+    label.innerHTML = model(c.model, 20) + `<span><b>${c.model}</b><span>${c.speech === "Built-in audio" ? "Built-in audio" : "+ " + speechIcon(c.speech, 12) + asrName(c.speech)}</span></span>`;
     root.appendChild(label);
     const w = label.offsetWidth, h = label.offsetHeight;
     const top = Math.max(0, at.top - box.top + at.height / 2 - h / 2);
