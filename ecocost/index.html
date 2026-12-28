@@ -251,6 +251,20 @@
         padding: calc(var(--site-header-h) + clamp(48px, 7vw, 80px)) var(--pad-x)
           clamp(40px, 5vw, 60px);
       }
+      /* text beside the talk video and award; stacked on small screens */
+      @media (min-width: 960px) {
+        .hero {
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+          gap: clamp(32px, 4vw, 56px);
+          align-items: center;
+        }
+      }
+      @media (max-width: 959px) {
+        .hero-media {
+          margin-top: 36px;
+        }
+      }
       .hero .tag {
         display: inline-flex;
         align-items: center;
@@ -284,11 +298,10 @@
       }
       .award-strip {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: auto minmax(0, 1fr);
         gap: 14px;
-        align-items: center;
-        max-width: 900px;
-        margin: 0 0 24px;
+        align-items: start;
+        margin-top: 20px;
         padding: 16px 18px;
         border: 1px solid var(--gy-line-soft);
         border-left: 4px solid var(--gy-teal-700);
@@ -321,6 +334,8 @@
         text-wrap: pretty;
       }
       .award-link {
+        grid-column: 2;
+        justify-self: start;
         display: inline-flex;
         align-items: center;
         min-height: 32px;
@@ -336,10 +351,6 @@
       .award-link:hover {
         background: var(--gy-surface-100);
         text-decoration: none;
-      }
-      .award-video {
-        max-width: 900px;
-        margin: 0 0 24px;
       }
       .award-video h2 {
         margin: 0 0 12px;
@@ -530,6 +541,31 @@
         border-radius: 16px;
         border: 1px solid var(--gy-line-soft);
         box-shadow: 0 0 20px 0 rgba(10, 16, 33, 0.06);
+      }
+      .video-box {
+        position: relative;
+      }
+      .video-sound {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(10, 16, 33, 0.6);
+        color: var(--gy-white);
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .video-sound:hover {
+        background: rgba(10, 16, 33, 0.85);
+      }
+      .video-sound[hidden] {
+        display: none;
       }
       figure.figure figcaption {
         font-size: 13px;
@@ -1080,12 +1116,30 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 640px) {
-        .award-strip {
-          grid-template-columns: auto minmax(0, 1fr);
+        /* stack each row so the second column isn't cut off */
+        table.tbl {
+          min-width: 0;
         }
-        .award-link {
-          grid-column: 2;
-          justify-self: start;
+        table.tbl thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        table.tbl tbody,
+        table.tbl tr,
+        table.tbl td {
+          display: block;
+        }
+        table.tbl td:first-child {
+          width: auto;
+          padding-bottom: 0;
+          border-bottom: 0;
+          white-space: normal;
+        }
+        table.tbl td:last-child {
+          padding-top: 4px;
         }
         ol.steps > li {
           grid-template-columns: 1fr;
@@ -1109,32 +1163,12 @@
 
     <!-- hero -->
     <header class="hero" id="top">
+      <div class="hero-text">
       <span class="tag">A Gooey.AI Proposal · Updated 16 Nov 2026</span>
       <h1>EcoCost labeling for AI&nbsp;inference</h1>
       <p class="hero-dek">
         How we make the environmental cost of AI visible.
       </p>
-      <aside class="award-strip" aria-label="EcoCost award">
-        <i class="fa-regular fa-trophy award-icon" aria-hidden="true"></i>
-        <div>
-          <h2><a href="https://www.linkedin.com/posts/neurips2026-globalsouthai-ecocost-ugcPost-7537369566046326784-5Tuy/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAD_OP40BeWaBMVKcH16vx2ZAS7kHYrw6nso" target="_blank" rel="noopener">Runner-Up at GlobalSouthAI @ NeurIPS 2026</a></h2>
-          <p>EcoCost was awarded Runner-Up in the 3-Minute Presentation (3MT) Competition at GlobalSouthAI @ NeurIPS 2026, held in Paris on 9 December 2026.</p>
-        </div>
-        <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster</a>
-      </aside>
-      <section class="award-video" aria-labelledby="award-video-title">
-        <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
-        <div class="award-video-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM"
-            title="Sean Blagsvedt presents EcoCost at NeurIPS 2026"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </section>
       <p class="hero-lede">
         We believe all AI consumers and organizations should be able to easily 
         understand the environmental impact of their AI use. Hence, EcoCost is a public repository
@@ -1158,183 +1192,31 @@
           ><i class="fa-brands fa-discord" aria-hidden="true"></i> Join Discord</a
         >
       </div>
+      </div>
+      <div class="hero-media">
+        <div class="award-video">
+          <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
+          <div class="award-video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM"
+              title="Sean Blagsvedt presents EcoCost at NeurIPS 2026"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <aside class="award-strip" aria-label="EcoCost award">
+          <i class="fa-regular fa-trophy award-icon" aria-hidden="true"></i>
+          <div>
+            <h2><a href="https://www.linkedin.com/posts/neurips2026-globalsouthai-ecocost-ugcPost-7537369566046326784-5Tuy/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAD_OP40BeWaBMVKcH16vx2ZAS7kHYrw6nso" target="_blank" rel="noopener">Runner-Up at GlobalSouthAI @ NeurIPS 2026</a></h2>
+            <p>EcoCost was awarded Runner-Up in the 3-Minute Presentation (3MT) Competition at GlobalSouthAI @ NeurIPS 2026, held in Paris on 9 December 2026.</p>
+          </div>
+          <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster</a>
+        </aside>
+      </div>
     </header>
-
-    <!-- the problem / theory of change / how it works -->
-    <section class="reveal">
-      <div class="wrap">
-        <div class="two-col">
-          <div>
-            <h2>The problem</h2>
-            <p>
-              Every AI query consumes electricity and water, but AI users and
-              builders lack a common resource for comparing environmental
-              performance across models and server regions. Without this
-              information, we cannot readily factor environmental impact
-              into our AI model and provider choices. Gathering this information
-              isn't easy either: models are released constantly, datacenters
-              often don't publish their ecological emissions, and data quality
-              estimates from across the ecosystem can vary widely.
-            </p>
-          </div>
-          <div>
-            <h2>Theory of change</h2>
-            <p>
-              If AI services displayed their environmental impact, users, organizations and governments
-              could consider ecological costs when choosing models and providers,
-              alongside accuracy, latency, <a href="https://gooey.ai/sovereignty">sovereign-deployability</a> and price. 
-              We hope that, like other forms of product labeling of externalities (think "organic" or nutrition information), displaying eco-costs will
-              shape market demand, push consumers to demand cleaner AI, and create greater economic incentives for frontier labs and datacenters to lower their water, carbon, and power consumption. Additionally, by combining our efforts into a shared collaborative knowledge source - a code repository that can be updated by AI agents and vetted by human maintainers - we hope to aggregate relevant, up-to-date, high-quality research around AI eco-costs that the entire industry can rely on.
-            </p>
-          </div>
-          <div>
-            <h2>How it works</h2>
-            <p>
-              The hard part is aggregating worldwide research and estimates of emissions.
-              This public repository is an ecosystem effort to collate emissions data into standardized, easy-to-integrate per-token
-              estimates of energy, emissions, and water use. We hope that data scientists, researchers,
-              hyperscalers, and AI research agents contribute high-quality, vetted data.
-              Repo maintainers and AI agents will continually curate the information to
-              improve confidence in the estimates. Data centers, telcos, energy grids, and hyperscalers can also upload their best estimates.
-              Connected AI platforms that leverage this repo inform consumers and organizations of the eco-cost of their
-              AI usage, let them compare models and server regions, and track the
-              impact of their AI usage over time.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- building the coalition -->
-    <section class="reveal">
-      <div class="wrap">
-        <h2 class="sec-title">Building the coalition</h2>
-        <div class="coalition">
-          <div>
-            <i class="ic fa-regular fa-magnifying-glass-chart" aria-hidden="true"></i>
-            <h3>Research and data</h3>
-            <p>
-              Researchers, data scientists, and organizations develop
-              evaluation and estimation methods, publish data, and perform
-              monitoring.
-            </p>
-          </div>
-          <div>
-            <i class="ic fa-regular fa-layer-group" aria-hidden="true"></i>
-            <h3>Products and platforms</h3>
-            <p>
-              Like-minded product and platform providers publish data
-              and make eco-cost information accessible to users.
-            </p>
-          </div>
-          <div>
-            <i class="ic fa-regular fa-hand-holding-heart" aria-hidden="true"></i>
-            <h3>Funders and philanthropies</h3>
-            <p>
-              Funding orgs establish the repository, evangelize the effort and API and support
-              research, especially when direct estimates from model builders and/or datacenters are difficult to directly ascertain. 
-            </p>
-          </div>
-          <div>
-            <i class="ic fa-regular fa-server" aria-hidden="true"></i>
-            <h3>Hyperscalers and providers</h3>
-            <p>
-              Participating providers contribute vetted inference
-              energy and emissions data, increasing the confidence of the estimates. 
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ecocost in the product -->
-    <section class="reveal">
-      <div class="wrap">
-        <h2 class="sec-title">EcoCost in an AI product</h2>
-        <div class="prose muted">
-          <p>
-            Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
-            Here, a compact label beside the AI run's price surfaces
-            emissions, and an expanded view explains resource use, compute
-            time, and the location and energy mix behind the estimate.
-          </p>
-        </div>
-
-        <div class="figure-grid">
-          <figure class="figure">
-            <video
-              id="ecocostVideo"
-              controls
-              muted
-              loop
-              playsinline
-              preload="none"
-              width="1920"
-              height="1080"
-              poster="images/ecocost-video-poster.jpg"
-              aria-label="See EcoCost in action"
-            >
-              <source src="assets/ecocost-16-9.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-              <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
-            </video>
-            <figcaption>
-              What one AI query costs in electricity, water and carbon, and why
-              it matters where it runs.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid">
-          <figure class="figure">
-            <img
-              src="images/mockup-run-label.png"
-              alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
-            />
-            <figcaption>
-              Mobile and desktop Farmer.AI interfaces with an eco-cost label
-              beside the desktop run price. The 5 g CO₂ here is a placeholder
-              from an early design.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid mockups">
-          <figure class="figure">
-            <img
-              src="images/mockup-desktop.png"
-              alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
-            />
-            <figcaption>
-              An expanded cost and environmental impact view.
-            </figcaption>
-          </figure>
-          <figure class="figure">
-            <img
-              class="device"
-              src="images/mockup-mobile.png"
-              alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
-            />
-            <figcaption>The same view as a bottom sheet on mobile.</figcaption>
-          </figure>
-        </div>
-
-        <div class="prose muted">
-          <p>
-            The figures in the mockups come from the calculations of the ecocost repository. The run
-            used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
-            tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
-            about 0.15 ml of water (almost all of it at the power plant),
-            and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
-          </p>
-          <p>
-            The request ran in Norway, where ecocost's grid data shows about
-            90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
-            explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
-          </p>
-        </div>
-      </div>
-    </section>
 
     <!-- playground: runs the real ecocost package in the browser via Pyodide -->
     <section class="reveal" id="playground">
@@ -1444,6 +1326,186 @@
               </details>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the problem / theory of change / how it works -->
+    <section class="reveal">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <h2>The problem</h2>
+            <p>
+              Every AI query consumes electricity and water, but AI users and
+              builders lack a common resource for comparing environmental
+              performance across models and server regions. Without this
+              information, we cannot readily factor environmental impact
+              into our AI model and provider choices. Gathering this information
+              isn't easy either: models are released constantly, datacenters
+              often don't publish their ecological emissions, and data quality
+              estimates from across the ecosystem can vary widely.
+            </p>
+          </div>
+          <div>
+            <h2>Theory of change</h2>
+            <p>
+              If AI services displayed their environmental impact, users, organizations and governments
+              could consider ecological costs when choosing models and providers,
+              alongside accuracy, latency, <a href="https://gooey.ai/sovereignty">sovereign-deployability</a> and price. 
+              We hope that, like other forms of product labeling of externalities (think "organic" or nutrition information), displaying eco-costs will
+              shape market demand, push consumers to demand cleaner AI, and create greater economic incentives for frontier labs and datacenters to lower their water, carbon, and power consumption. Additionally, by combining our efforts into a shared collaborative knowledge source - a code repository that can be updated by AI agents and vetted by human maintainers - we hope to aggregate relevant, up-to-date, high-quality research around AI eco-costs that the entire industry can rely on.
+            </p>
+          </div>
+          <div>
+            <h2>How it works</h2>
+            <p>
+              The hard part is aggregating worldwide research and estimates of emissions.
+              This public repository is an ecosystem effort to collate emissions data into standardized, easy-to-integrate per-token
+              estimates of energy, emissions, and water use. We hope that data scientists, researchers,
+              hyperscalers, and AI research agents contribute high-quality, vetted data.
+              Repo maintainers and AI agents will continually curate the information to
+              improve confidence in the estimates. Data centers, telcos, energy grids, and hyperscalers can also upload their best estimates.
+              Connected AI platforms that leverage this repo inform consumers and organizations of the eco-cost of their
+              AI usage, let them compare models and server regions, and track the
+              impact of their AI usage over time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- building the coalition -->
+    <section class="reveal">
+      <div class="wrap">
+        <h2 class="sec-title">Building the coalition</h2>
+        <div class="coalition">
+          <div>
+            <i class="ic fa-regular fa-magnifying-glass-chart" aria-hidden="true"></i>
+            <h3>Research and data</h3>
+            <p>
+              Researchers, data scientists, and organizations develop
+              evaluation and estimation methods, publish data, and perform
+              monitoring.
+            </p>
+          </div>
+          <div>
+            <i class="ic fa-regular fa-layer-group" aria-hidden="true"></i>
+            <h3>Products and platforms</h3>
+            <p>
+              Like-minded product and platform providers publish data
+              and make eco-cost information accessible to users.
+            </p>
+          </div>
+          <div>
+            <i class="ic fa-regular fa-hand-holding-heart" aria-hidden="true"></i>
+            <h3>Funders and philanthropies</h3>
+            <p>
+              Funding orgs establish the repository, evangelize the effort and API and support
+              research, especially when direct estimates from model builders and/or datacenters are difficult to directly ascertain. 
+            </p>
+          </div>
+          <div>
+            <i class="ic fa-regular fa-server" aria-hidden="true"></i>
+            <h3>Hyperscalers and providers</h3>
+            <p>
+              Participating providers contribute vetted inference
+              energy and emissions data, increasing the confidence of the estimates. 
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ecocost in the product -->
+    <section class="reveal">
+      <div class="wrap">
+        <h2 class="sec-title">EcoCost in an AI product</h2>
+        <div class="prose muted">
+          <p>
+            Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
+            Here, a compact label beside the AI run's price surfaces
+            emissions, and an expanded view explains resource use, compute
+            time, and the location and energy mix behind the estimate.
+          </p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="video-box">
+              <video
+                id="ecocostVideo"
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                width="1920"
+                height="1080"
+                poster="images/ecocost-video-poster.jpg"
+                aria-label="See EcoCost in action"
+              >
+                <source src="assets/ecocost-16-9.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+                <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
+              </video>
+              <button class="video-sound" id="ecocostSound" type="button" aria-label="Turn sound on" hidden>
+                <i class="fa-regular fa-volume-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <figcaption>
+              What one AI query costs in electricity, water and carbon, and why
+              it matters where it runs.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="figure">
+            <img
+              src="images/mockup-run-label.png"
+              alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
+            />
+            <figcaption>
+              Mobile and desktop Farmer.AI interfaces with an eco-cost label
+              beside the desktop run price. The 5 g CO₂ here is a placeholder
+              from an early design.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="figure-grid mockups">
+          <figure class="figure">
+            <img
+              src="images/mockup-desktop.png"
+              alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
+            />
+            <figcaption>
+              An expanded cost and environmental impact view.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <img
+              class="device"
+              src="images/mockup-mobile.png"
+              alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
+            />
+            <figcaption>The same view as a bottom sheet on mobile.</figcaption>
+          </figure>
+        </div>
+
+        <div class="prose muted">
+          <p>
+            The figures in the mockups come from the calculations of the ecocost repository. The run
+            used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
+            tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
+            about 0.15 ml of water (almost all of it at the power plant),
+            and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
+          </p>
+          <p>
+            The request ran in Norway, where ecocost's grid data shows about
+            90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
+            explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
+          </p>
         </div>
       </div>
     </section>
@@ -1942,11 +2004,20 @@
           matchMedia("(prefers-reduced-motion: reduce)").matches
         )
           return;
+        var sound = document.getElementById("ecocostSound");
         var onScreen = false;
         var userPaused = false;
         var play = function () {
           video.play().catch(function (err) {
-            if (err.name === "NotAllowedError") video.controls = true;
+            if (err.name !== "NotAllowedError") return;
+            if (!video.muted) {
+              // Some browsers won't resume with sound without a new click.
+              video.muted = true;
+              play();
+              return;
+            }
+            video.controls = true;
+            sound.hidden = true;
           });
         };
         var toggle = function () {
@@ -1955,6 +2026,22 @@
           if (userPaused) video.pause();
           else play();
         };
+        sound.addEventListener("click", function () {
+          video.muted = !video.muted;
+          if (!video.muted && video.paused) {
+            userPaused = false;
+            play();
+          }
+        });
+        video.addEventListener("volumechange", function () {
+          sound.setAttribute(
+            "aria-label",
+            video.muted ? "Turn sound on" : "Turn sound off",
+          );
+          sound.firstElementChild.className =
+            "fa-regular " + (video.muted ? "fa-volume-xmark" : "fa-volume");
+        });
+        sound.hidden = false;
         video.controls = false;
         video.tabIndex = 0;
         video.title = "Click to pause or play";
@@ -2003,8 +2090,8 @@
     </script>
 
     <script>
-      // API playground. Loads Pyodide and the published ecocost wheel on first
-      // approach, then calls estimate() on every form change. Bump
+      // API playground. Loads Pyodide and the published ecocost wheel once
+      // scrolled to, then calls estimate() on every form change. Bump
       // ECOCOST_VERSION together with the example figures quoted on this page.
       (function () {
         var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
@@ -2306,7 +2393,8 @@
         });
 
         renderSnippet(args());
-        // Start loading shortly before the section scrolls into view.
+        // The section sits just below the hero, so wait until it is properly on
+        // screen; otherwise every visit would download Pyodide.
         if ("IntersectionObserver" in window) {
           var io = new IntersectionObserver(
             function (entries) {
@@ -2315,7 +2403,7 @@
                 boot();
               }
             },
-            { rootMargin: "600px 0px" },
+            { rootMargin: "0px 0px -30% 0px" },
           );
           io.observe(root);
         } else {
