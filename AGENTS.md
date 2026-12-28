@@ -139,7 +139,8 @@ leaderboard layout: `language/_src/body-boards.tmpl` and `language/assets/langua
 `scripts/language_boards.py`. It adds the speech recognition, word error rate, text model and native audio boards, and
 computes the "Which chain should you pick?" cards, so it needs no `picks.frag`. Write the data file with
 `python3 scripts/build_language_boards.py <evaluation run folder> <slug>`, and give `page.json` a `boards_intro` and a
-`wer_example` (a real recording and what one recognizer heard; the build checks the words that differ). Boards the
+`wer_example` (a real recording and what one recognizer heard; the build checks the words that differ; mark a difference
+`forgiven` only when `llm_wer.csv` lists it for that recording). Boards the
 evaluation did not run, such as live voice calls, are left out rather than filled with sample values.
 
 Each language also has an `ai-agent` page (`language/<slug>/ai-agent/`), generated from

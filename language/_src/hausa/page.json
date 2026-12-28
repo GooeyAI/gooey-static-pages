@@ -148,7 +148,8 @@
     "hears": "Yau na yi jijjiga kuma ina da jikin wata takwas.",
     "differences": [
       {"from": "cikin", "to": "jikin", "note": "“Pregnancy” became “body”"},
-      {"from": "8", "to": "takwas", "note": "Same number, written as a word"}
+      {"from": "8", "to": "takwas", "note": "Same number, written as a word",
+    "forgiven": true}
     ]
   },
   "labSpeech": "Intron",

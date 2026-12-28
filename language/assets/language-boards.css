@@ -63,6 +63,7 @@
 .bd-bar i { display: block; height: 100%; border-radius: 2px; background: var(--icon-muted); }
 .bd-bar i.sov { background: var(--brand-blue); }
 .bd-v, .bd-v2 { width: 52px; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+#board-speech .bd-v2 { width: 60px; white-space: nowrap; }
 .bd-row .bd-v { font-weight: 600; }
 .bd-row .bd-v2 { color: var(--text-secondary); }
 .bd-cut { display: flex; height: 22px; align-items: center; gap: 8px; color: var(--brand-blue); font-size: 12px; font-weight: 500; line-height: 14px; }
@@ -78,7 +79,8 @@
 .wer-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 17px; }
 .wer-table th { padding: 0; color: var(--text-secondary); font-size: 12px; font-weight: 500; line-height: 14px; text-align: left; }
 .wer-table td { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
-.wer-table :is(th, td):last-child { width: 72px; text-align: right; }
+.wer-table :is(th, td):not(:first-child) { width: 76px; text-align: right; white-space: nowrap; }
+.bd-top p strong { color: var(--text-primary); font-weight: 600; }
 .wer-table td strong { display: block; font-weight: 600; }
 .wer-table td span { display: block; margin-top: 2px; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
 .wer-table tfoot td { border: 0; padding-bottom: 0; font-weight: 600; }
@@ -251,6 +253,8 @@
   #board-text .bd-name { width: 152px; white-space: normal; }
   #board-native .bd-name { width: 130px; }
   .bd-v, .bd-v2 { width: 44px; }
+  #board-speech .bd-v2 { width: 60px; }
+  .wer-table :is(th, td):not(:first-child) { width: 68px; }
   .boards .board-key { order: 0; }
   .boards .cta-band h2 { font-size: 22px; }
   .boards .language-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

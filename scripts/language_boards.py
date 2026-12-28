@@ -148,7 +148,8 @@ def with_cut(entries: list[dict], used: set, draw) -> tuple[list[str], int]:
 
 def wer_card(page: dict) -> str:
     """The worked example: a real recording and what one recognizer heard. The words that differ, the count and the
-    percentage come from comparing the two texts the way the evaluation does (case and punctuation ignored)."""
+    percentages come from comparing the two texts the way the evaluation does (case and punctuation ignored). A difference
+    marked "forgiven" is one the evaluation's judge accepted for this recording, so it counts for WER but not LLM-WER."""
     ex = page["wer_example"]
     says, hears = ex["says"].split(), ex["hears"].split()
     bare = lambda w: re.sub(r"[^\w']", "", w).lower()
@@ -164,18 +165,20 @@ def wer_card(page: dict) -> str:
                         for k, w in enumerate(words))
 
     rows = "".join(f'<tr><td><strong>{escape(d["from"])} → {escape(d["to"])}</strong><span>{escape(d["note"], quote=False)}</span></td>'
-                   "<td>Error</td></tr>" for d in ex["differences"])
+                   f'<td>Error</td><td>{"Forgiven" if d.get("forgiven") else "Error"}</td></tr>' for d in ex["differences"])
+    kept = sum(1 for d in ex["differences"] if not d.get("forgiven"))
+    share = lambda n: f"{round(100 * n / len(says))}%"
     return f"""<article class="bd-card" id="board-wer">
-              <div class="bd-top"><h3>{img("icon-bullseye", 16)}How word error rate works</h3>
-              <p>We compare the transcript with what the speaker said. Every word that differs counts as an error.</p></div>
+              <div class="bd-top"><h3>{img("icon-bullseye", 16)}How WER and LLM-WER work</h3>
+              <p>We compare each transcript with what the speaker said and score it twice. <strong>Word error rate (WER)</strong> counts every word that differs. <strong>LLM-WER</strong> asks an AI model to judge each difference, and forgives those that mean the same, such as spelling variants or a number written as a word.</p></div>
               <div class="wer-ex">
                 <div><span>The speaker says</span><b lang="{ex["lang"]}">{marked(says)}</b><em>“{escape(ex["english"], quote=False)}”</em></div>
                 <div><span>The model hears</span><b lang="{ex["lang"]}">{marked(hears)}</b></div>
               </div>
-              <table class="wer-table"><thead><tr><th scope="col">Difference</th><th scope="col">Counts as</th></tr></thead>
+              <table class="wer-table"><thead><tr><th scope="col">Difference</th><th scope="col">WER</th><th scope="col">LLM-WER</th></tr></thead>
               <tbody>{rows}</tbody>
-              <tfoot><tr><td>Word error rate: {len(diff)} of {len(says)} words</td><td>{round(100 * len(diff) / len(says))}%</td></tr></tfoot></table>
-              <p class="bd-foot">We rank speech models by the average over all {page["questions"]} voice notes. The {page["lang"]} Index uses a version that forgives spelling and number variants, so its order can differ.</p>
+              <tfoot><tr><td>Errors in {len(says)} words</td><td>{len(diff)} ({share(len(diff))})</td><td>{kept} ({share(kept)})</td></tr></tfoot></table>
+              <p class="bd-foot">Each model’s scores are averages over all {page["questions"]} voice notes. We rank the speech models by WER. The {page["lang"]} Index uses LLM-WER, so spelling variants don’t lower a chain’s score.</p>
             </article>"""
 
 
@@ -185,7 +188,7 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
     speech, text, native = data["speech"], data["text"], data["native_audio"]
     top_wer = max(s["wer"] for s in speech) * 1.12
     s_rows, n_speech = with_cut(speech, {r[1] for r in csv_rows}, lambda s: row(
-        speech_icon(s["name"], 20), s["name"], 100 * s["wer"] / top_wer, self_hosted(s["name"]), [one(s["wer"]) + "%"]))
+        speech_icon(s["name"], 20), s["name"], 100 * s["wer"] / top_wer, self_hosted(s["name"]), [one(s["wer"]) + "%", one(s["llm_wer"]) + "%"]))
     t_rows, n_text = with_cut(text, {r[0] for r in csv_rows}, lambda t: row(
         model_icon(t["name"], 20), t["name"], t["answers"], t["name"] in open_models, [str(build.js_round(t["answers"]))]))
     n_rows = ['<div class="bd-group">Audio input · WhatsApp voice notes</div>'] + [
@@ -199,9 +202,9 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
             </article>"""
     cards = "\n            ".join([
         card("speech", "icon-microphone", "Best speech recognition",
-             "Word error rate (WER): the share of words the model gets wrong. Lower is better.",
-             table("Best speech recognition", ["WER"], s_rows),
-             "Blue can run on your own servers. Case and punctuation don’t count as errors."),
+             "WER is the share of words that differ from what was said. LLM-WER leaves out differences that mean the same. Lower is better.",
+             table("Best speech recognition", ["WER", "LLM-WER"], s_rows),
+             "Bars show WER. Blue can run on your own servers. Case and punctuation don’t count as errors."),
         wer_card(page),
         card("text", "icon-language", "Best text models",
              f"Each model answers the {page['questions']} voice notes after speech recognition, averaged over all "
@@ -416,8 +419,9 @@ def wer_faq(page: dict, data: dict) -> tuple[str, str]:
     return ("What is word error rate?",
             f"Word error rate (WER) is the share of words a speech model gets wrong when its transcript is compared with what the "
             f"speaker said. Lower is better. {escape(best['name'])} had the lowest in our {page['snapshot']} {lang} benchmark, "
-            f"{one(best['wer'])}% on average across {page['questions']} voice notes. The {lang} Index uses LLM-WER, a version that "
-            "does not count spelling variants or numbers written as words as errors.")
+            f"{one(best['wer'])}% on average across {page['questions']} voice notes. We also report LLM-WER, where an AI model judges each "
+            f"difference and forgives those that mean the same, such as spelling variants or numbers written as words. On that measure "
+            f"{escape(best['name'])} scored {one(best['llm_wer'])}%. The {lang} Index uses LLM-WER.")
 
 
 def config(page: dict, data: dict, csv_rows: list) -> dict:
