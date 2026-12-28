@@ -510,6 +510,26 @@
       }
 
       /* ---------- figures ---------- */
+      .product-video {
+        max-width: 640px;
+        margin: 32px auto;
+      }
+      .product-video h3 {
+        margin: 0 0 16px;
+        font-family: var(--gy-font-serif);
+        font-weight: 400;
+        font-size: clamp(22px, 2.4vw, 28px);
+        line-height: 130%;
+      }
+      .product-video video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border: 1px solid var(--gy-line-soft);
+        border-radius: 16px;
+        background: var(--gy-surface-50);
+      }
       .figure-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -1257,6 +1277,23 @@
             emissions, and an expanded view explains resource use, compute
             time, and the location and energy mix behind the estimate.
           </p>
+        </div>
+
+        <div class="product-video">
+          <h3 id="product-video-title">See EcoCost in Action</h3>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1080"
+            height="1080"
+            poster="images/ecocost-video-poster.jpg"
+            aria-labelledby="product-video-title"
+          >
+            <source src="assets/ecocost-linkedin.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+            <a href="assets/ecocost-linkedin.mp4">Watch the EcoCost video</a>.
+          </video>
         </div>
 
         <div class="figure-grid">
