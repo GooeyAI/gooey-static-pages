@@ -3,14 +3,12 @@
 
     python3 scripts/check_language_pages.py
 
-The language, ai-agent, speech-to-text and model pages are Astro pages built from prepared data
-(scripts/prepare_pages.py); the model EcoCost pages are still written by scripts/build_language_pages.py. This fails
-when:
+The language, ai-agent, speech-to-text, model and model EcoCost pages are Astro pages built from prepared data
+(scripts/prepare_pages.py). This fails when:
 
   * a chain uses a model or speech engine language/_src/registry.json has no logo / name for;
   * a built page (dist/) or the shared script points at an image or data file that doesn't exist;
-  * an EcoCost page differs from what the generator would write today, or carries CSS or script of its own;
-  * an old Python-built copy of an Astro page is still in the repo.
+  * an old Python-built copy of one of these pages is still in the repo.
 
 All of them are covered: /language/<name>, /language/<name>/ai-agent, /language/<name>/speech-to-text,
 /models/<model>/<language> and /models/<model>/ecocost, and the links between them (every internal link resolves, no
@@ -26,17 +24,13 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_language_pages as build  # noqa: E402
+import build_model_ecocost  # noqa: E402
 import build_model_pages  # noqa: E402
 import site_paths  # noqa: E402
-from site_header import HEADER_CSS  # noqa: E402
 
 LANG = build.LANG
 DIST = site_paths.built()
 JS = (LANG / "assets" / "language-page.js").read_text(encoding="utf-8")
-# The one inline script a page may carry besides its config: the structured data in <head>, written by scripts/seo.py
-LD_JSON = '<script type="application/ld+json">'
-
-
 REGISTRY = "language/_src/registry.json"
 
 
@@ -96,26 +90,6 @@ def resolve(page: pathlib.Path, text: str, href: str) -> pathlib.Path:
     return target / "index.html" if target.is_dir() else target
 
 
-def check_ecocost(path: pathlib.Path, expected: str) -> list[str]:
-    """A model's EcoCost page (models/<model>/ecocost/index.html), still written by Python."""
-    problems = []
-    rel = str(path.relative_to(build.ROOT))
-    actual = path.read_text(encoding="utf-8") if path.exists() else ""
-    if actual != expected:
-        return [f"{rel}: differs from the generator's output; run `python3 scripts/build_language_pages.py`"]
-    styles = re.findall(r"<style>(.*?)</style>", actual, re.S)
-    if len(styles) != 1 or styles[0].strip() != HEADER_CSS.strip():
-        problems.append(f"{rel}: has CSS other than the shared header; put it in language/assets/model-ecocost.css")
-    scripts = re.findall(r"<script(?: [^>]*)?>", actual)
-    want = [LD_JSON, "<script>", '<script src="../language/assets/model-ecocost.js">', '<script src="../language/assets/language-links.js">']
-    if scripts != want:
-        problems.append(f"{rel}: unexpected <script> tags {scripts}")
-    for ref in sorted(set(re.findall(r'(?:src|href)="((?:\.\./language/|assets/)[^"?#]+)"', actual))):
-        if not (build.ROOT / "models" / ref).resolve().exists():   # every /models/ page has <base href="/models/">
-            problems.append(f"{rel}: {ref} does not exist")
-    return problems
-
-
 def check_links(pages: dict[pathlib.Path, str]) -> list[str]:
     """Links between the generated pages: they resolve, nothing is an orphan, and the pages that should link do."""
     problems, inbound, out = [], {p: set() for p in pages}, {}
@@ -167,17 +141,16 @@ def main() -> int:
         problems.extend(check_agent(slug))
     for slug in build.stt_slugs():
         problems.extend(check_stt(slug))
-    models = [f"models/{build_model_pages.MODELS[m]['slug']}/{slug}/index.html" for m, slug in build_model_pages.model_slugs()]
-    for rel in models:
+    slug_of = {m: meta["slug"] for m, meta in build_model_pages.MODELS.items()}
+    models = [f"models/{slug_of[m]}/{slug}/index.html" for m, slug in build_model_pages.model_slugs()]
+    ecocost = [f"models/{slug_of[m]}/ecocost/index.html" for m in build_model_ecocost.models()]
+    for rel in models + ecocost:
         problems.extend(built_assets(rel))
-    pages = build.all_pages()   # the model EcoCost pages
-    for path, html in pages.items():
-        problems.extend(check_ecocost(path, html))
-    # the Astro-built pages join the link graph from dist/, under their served path
+    # the link graph, from the built pages in dist/ under their served path
     built = [f"language/{slug}/index.html" for slug in slugs] + [f"language/{slug}/ai-agent/index.html" for slug in build.agent_slugs()] + [
-        f"language/{slug}/speech-to-text/index.html" for slug in build.stt_slugs()] + models
-    astro = {build.ROOT / rel: (DIST / rel).read_text(encoding="utf-8") for rel in built if (DIST / rel).exists()}
-    problems.extend(check_links({**pages, **astro}))
+        f"language/{slug}/speech-to-text/index.html" for slug in build.stt_slugs()] + models + ecocost
+    pages = {build.ROOT / rel: (DIST / rel).read_text(encoding="utf-8") for rel in built if (DIST / rel).exists()}
+    problems.extend(check_links(pages))
 
     # images the shared script builds at run time
     for name in sorted(set(re.findall(r'"((?:logo|icon|map)-[\w-]+)"', JS)) | set(build.LOGO_FILES.values())
@@ -187,7 +160,7 @@ def main() -> int:
 
     # an old Python-built copy of an Astro page (merged in from master, say) is stale and isn't served
     old = [*LANG.glob("*/index.html"), *LANG.glob("*/ai-agent/index.html"), *LANG.glob("*/speech-to-text/index.html"),
-           *(p for p in (build.ROOT / "models").glob("*/*/index.html") if p.parent.name != "ecocost")]
+           *(build.ROOT / "models").glob("*/*/index.html")]
     for page in sorted(old):
         problems.append(f"{page.relative_to(build.ROOT)}: this page is built by Astro now; delete this file")
 
@@ -195,7 +168,7 @@ def main() -> int:
         print("\n".join(problems))
         return 1
     print(f"ok: {len(slugs)} language, {len(build.agent_slugs())} ai-agent, {len(build.stt_slugs())} speech-to-text, "
-          f"{len(models)} model and {len(pages)} model EcoCost page(s) are built and in sync, "
+          f"{len(models)} model and {len(ecocost)} model EcoCost page(s) are built, "
           f"and their links resolve ({', '.join(slugs)})")
     return 0
 

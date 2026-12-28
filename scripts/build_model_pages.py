@@ -29,9 +29,6 @@ have yet is simply left out (the Figma frame's translation / transcription score
      same speech recognition as this model's best chain is used (like for like), else that model's best chain.
 
 Otherwise the section, its sentence in the comparison paragraph and its FAQ answer are left out.
-
-Each model's EcoCost page (scripts/build_model_ecocost.py) is still written as HTML; it uses ICONS, FLAGS and fill()
-from here until it moves to Astro too.
 """
 
 from __future__ import annotations
@@ -51,54 +48,17 @@ import seo  # noqa: E402
 ROOT, LANG, SRC = b.ROOT, b.LANG, b.SRC
 csv.field_size_limit(10**8)
 MODELS = json.loads((SRC / "models.json").read_text(encoding="utf-8"))
-
-
-def fill(template: str, slots: dict) -> str:
-    out = template
-    for key, value in slots.items():
-        out = out.replace("{{%s}}" % key, str(value))
-    left = re.findall(r"\{\{\w+\}\}", out)
-    if left:
-        raise SystemExit(f"unfilled template slots {sorted(set(left))}")
-    return out
 DOCS_EVAL = "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr"
 CONTACT = "https://gooey.ai/contact/"
 API = "https://gooey.ai/api/"
 esc = html.escape
 
 ASSET = "../language/assets/"  # <base href="/models/"> makes paths relative to models/
-ICONS = {
-    "cloud": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5a3 3 0 0 1-.4-5.97A4 4 0 0 1 11.8 5.6 3.5 3.5 0 0 1 11.5 12.5z"/></svg>',
-    "globe": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.7 1.8 2.5 3.8 2.5 6S9.7 12.2 8 14c-1.7-1.8-2.5-3.8-2.5-6S6.3 3.8 8 2z"/></svg>',
-    "shield": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 13 3.6v4c0 3-2.2 5.2-5 6.6-2.8-1.4-5-3.6-5-6.6v-4z"/><path d="m5.8 8 1.5 1.5 3-3"/></svg>',
-    "server": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1.2"/><rect x="2.5" y="9" width="11" height="4.5" rx="1.2"/><path d="M5 4.8h.01M5 11.3h.01"/></svg>',
-    "mic": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2"/></svg>',
-    "leaf": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5C2.5 7 6 3 13.5 2.5c0 7-4 11-11 11zM2.5 13.5c1.8-3.2 4-5.3 6.5-6.8"/></svg>',
-    "drop": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2s4.5 4.4 4.5 7.5a4.5 4.5 0 0 1-9 0C3.5 6.4 8 2 8 2z"/></svg>',
-    "bolt": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5 3.5 9H8l-1 5.5L12.5 7H8z"/></svg>',
-    "bulb": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5h4M6.5 14.5h3M8 1.8a4.2 4.2 0 0 0-2.3 7.7c.4.3.6.7.6 1.2v.3h3.4v-.3c0-.5.2-.9.6-1.2A4.2 4.2 0 0 0 8 1.8z"/></svg>',
-    "coin": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.5"/><path d="M8 4v8M10.2 5.9C9.8 5.3 9 5 8 5c-1.2 0-2.2.5-2.2 1.5S6.7 8 8 8s2.2.5 2.2 1.5S9.2 11 8 11c-1 0-1.8-.3-2.2-.9"/></svg>',
-    "check": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5"/></svg>',
-    "info": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.2v3.8M8 5h.01"/></svg>',
-    "lock": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>',
-    "chev": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>',
-}
 
 # Monetary pricing is not published yet: every evaluated chain was billed the same flat Gooey.AI run charge, so cost
 # slots show "Coming soon" (greyed out; the components write it) instead of a figure, as on the language pages.
 # EcoCost figures stay live.
 PRICING_COMING_SOON = True
-
-# Round flags shown before a hosting region in "Where you can run it" (names as in models.json hosted_in / zdr_in).
-_ROUND = '<svg class="md-flag" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="f{id}"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#f{id})">{body}</g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/></svg>'
-FLAGS = {
-    "Global": ICONS["globe"].replace("<svg ", '<svg class="md-flag" ', 1),
-    "US": _ROUND.format(id="us", body='<rect width="16" height="16" fill="#fff"/>' + "".join(
-        f'<rect y="{y}" width="16" height="1.25" fill="#d22f27"/>' for y in (0, 2.5, 5, 7.5, 10, 12.5, 15))
-        + '<rect width="8" height="8.75" fill="#1e50a0"/>'),
-    "Germany": _ROUND.format(id="de", body='<rect width="16" height="5.4" fill="#1a1a1a"/><rect y="5.3" width="16" height="5.4" fill="#d22f27"/><rect y="10.6" width="16" height="5.4" fill="#f1b31c"/>'),
-    "France": _ROUND.format(id="fr", body='<rect width="5.4" height="16" fill="#1e50a0"/><rect x="5.3" width="5.4" height="16" fill="#fff"/><rect x="10.6" width="5.4" height="16" fill="#d22f27"/>'),
-}
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -496,10 +456,3 @@ def model_parts(model: str, lslug: str) -> dict:
         "hero": hero, "compare": compare, "table": table, "changed": changed, "run": run, "planet": planet,
         "faq": b.faq_list(faq, open_first=1), "footer": footer,
     }
-
-
-def pages() -> dict[pathlib.Path, str]:
-    """The /models/ pages still written as HTML: each model's EcoCost page (scripts/build_model_ecocost.py). The pages
-    per language are Astro pages (model_parts)."""
-    import build_model_ecocost  # imported here: it imports this module
-    return dict(build_model_ecocost.pages())

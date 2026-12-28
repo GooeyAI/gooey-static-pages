@@ -1,5 +1,5 @@
 ---
-// The model page's line icons (16 x 16, drawn in the text colour): <Icon name="leaf" />. Each is [stroke width, the
+// The model and model EcoCost pages' line icons (16 x 16, drawn in the text colour): <Icon name="leaf" />. Each is [stroke width, the
 // SVG's shapes]; the shapes are this file's own markup, so they're inserted as HTML.
 const ICONS = {
   cloud: [
@@ -49,6 +49,14 @@ const ICONS = {
     '<rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>',
   ],
   chev: ["1.5", '<path d="m6 3.5 4.5 4.5L6 12.5"/>'],
+  brain: [
+    "1.3",
+    '<path d="M6 2.5a2 2 0 0 0-2 2v.2A2.2 2.2 0 0 0 2.5 7a2.2 2.2 0 0 0 .8 1.7A2.2 2.2 0 0 0 4.5 12 2 2 0 0 0 8 13V3.6A2 2 0 0 0 6 2.5zM10 2.5a2 2 0 0 1 2 2v.2A2.2 2.2 0 0 1 13.5 7a2.2 2.2 0 0 1-.8 1.7A2.2 2.2 0 0 1 11.5 12 2 2 0 0 1 8 13"/>',
+  ],
+  stopwatch: [
+    "1.3",
+    '<circle cx="8" cy="9" r="5.25"/><path d="M8 9V6.5M6.5 1.75h3M12 4.5l1-1"/>',
+  ],
 } as const;
 
 interface Props {

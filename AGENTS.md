@@ -6,8 +6,8 @@ Each hand-written page is a folder in `public/` (`public/sovereignty/`,
 `public/rural-journalism/`) holding a single self-contained
 `index.html`, edited directly and served at the folder's name (`/sovereignty`).
 `npm run build` (Astro; Node version in `.nvmrc`) copies `public/` into `dist/`,
-builds the Astro routes, and copies the runtime assets and data from `language/`
-and the model EcoCost pages, share images and assets from `models/`.
+builds the Astro routes, and copies the runtime assets, data and share images from
+`language/` and `models/`.
 The move to Astro is planned in `docs/astro-migration.md`. Pages already moved
 (`digital-public-good`, `lokalibrary`, `language-evaluation`, `ecocost` and the
 `research` index) are `src/pages/<name>/index.astro`; their images and other
@@ -100,12 +100,12 @@ This runs in CI on every PR (`.github/workflows/checks.yml`).
 ## 4. Every page carries one of two headers, each kept in one place
 
 Pages built with Astro carry the **MegaMenu** (the Figma file "MegaMenu"): `src/components/Header.astro`, through
-`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages and the generated model
-EcoCost pages carry the older header: logo, page title and Login button. The research paper pages have no shared header yet. The
-older header's canonical HTML and CSS are in `scripts/site_header.py`, and each page that uses it embeds a
-byte-identical copy (aside from its own `<span class="h-title">` text). There's no shared include, because each page
-is served standalone through the gooey.ai proxy; the copies drifted apart before this rule existed. A page switches
-to the MegaMenu when it moves to Astro.
+`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages carry the older
+header: logo, page title and Login button. The research paper pages have no shared header yet. The older header's
+canonical HTML and CSS are in `scripts/site_header.py`, and each page that uses it embeds a byte-identical copy (aside
+from its own `<span class="h-title">` text). There's no shared include, because each page is served standalone through
+the gooey.ai proxy; the copies drifted apart before this rule existed. A page switches to the MegaMenu when it
+moves to Astro.
 
 The gooey.ai proxy replaces the first `>Login<` in a page with `>Hi, <first name><`. On the MegaMenu that is the Login
 button in the bar, shown at every width, so a signed-in visitor sees "Hi, <name>" there. Nothing before `<Header />` may
@@ -123,8 +123,7 @@ behaviour). Its icons are Figma's exports in `public/mega-menu/`, unedited; its 
 `src/assets/mega-menu/` and resized at build time. Every link must resolve (section 2).
 
 **Changing the older header on purpose:** edit `HEADER_CSS`/`HEADER_HTML` in `scripts/site_header.py`, then paste the
-result into the hand-written pages listed in `PAGES` and rebuild the model EcoCost pages, whose builder uses those
-constants.
+result into the hand-written pages listed in `PAGES`.
 
 Either way, verify with:
 
@@ -156,7 +155,8 @@ section components. Each language is **one content file** plus its data; no page
   (head tags from `scripts/seo.py`, rendered by `BaseLayout`). Don't add HTML strings to the JSON. Keep text next to an
   `{expression}` inside an inline element on one line with `<!-- prettier-ignore -->`: Prettier's line breaks can
   become visible spaces.
-- Shared components in `src/components/language/`: `Faq.astro`, `LanguageFooter.astro` (the footer's other languages,
+- Shared components in `src/components/language/`: `Icon.astro` and `Flag.astro` (the model and EcoCost pages' line
+  icons and region flags), `Faq.astro`, `LanguageFooter.astro` (the footer's other languages,
   from `language_list`), `VoiceNote.astro` (the hub and speech-to-text hero voice note, played by `initVoiceNote` in
   `language/assets/language-samples.js`; its waveform is `WAVE` in `build_language_pages.py`, which the model pages
   use too), and `Art.astro` (an illustration or its labelled placeholder).
@@ -213,23 +213,29 @@ optional previous version) and the language's data, through `model_parts` in `sc
 gooey.ai must proxy it like `language`. A model page's "What changed since <previous model>" section (`Changed.astro`)
 appears only when `models.json` lists the model it replaced (`replaces`) and an archived snapshot of the language (the
 content file's `archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
-`scripts/build_model_pages.py`. Each model's EcoCost page (`models/<model-slug>/ecocost/`) is still HTML written by
-`scripts/build_model_ecocost.py`.
+`scripts/build_model_pages.py`.
+
+Each model with an `ecocost` id in `models.json` also has an EcoCost page (`models/<model-slug>/ecocost/`), an Astro
+page too (`src/pages/models/[model]/ecocost/index.astro`, sections in `src/components/language/model-ecocost/`). It is
+filled from `models.json` and `language/_src/models-ecocost.json` (written by `scripts/fetch_model_ecocost.py`) through
+`ecocost_parts` in `scripts/build_model_ecocost.py` and `prepare_pages.py`
+(`src/data/prepared/model-ecocost/<model>.json`), with `language/assets/model-ecocost.{css,js}`. The script formats
+figures the same way as the Python, so change both together.
 
 Links between the page kinds are relative paths, so `check_links.py` can verify them.
 `language/assets/language-links.js` rewrites them to `gooey.ai` URLs when a page is served through the proxy.
 `check_language_pages.py` also fails if a generated page is not linked from another one, or lacks the links it
 should have (model page to its language page and agent page; language page to its agent page, speech-to-text
-page and every model page; speech-to-text page to its language page and agent page).
+page and every model page; speech-to-text page to its language page and agent page; model page to its EcoCost page and
+back).
 
 After any of those change:
 
 ```bash
-python3 scripts/build_language_pages.py     # rewrite the model EcoCost pages
-python3 scripts/prepare_pages.py            # rewrite the language, ai-agent, speech-to-text and model pages' prepared JSON
+python3 scripts/prepare_pages.py            # rewrite these pages' prepared JSON
 python3 scripts/build_og_images.py          # render any share image whose card changed
-python3 scripts/check_language_pages.py     # fail if a page is stale or off-template
 npm run build
+python3 scripts/check_language_pages.py     # fail if a page is missing, or has a broken link or asset
 python3 scripts/check_og_images.py          # fail if a page's share image is missing
 ```
 
@@ -252,8 +258,7 @@ To add a language:
    `picks`, `labs` and `agent` block. Ask the team for the language's bulk evaluation run URL and set it as
    `hero.bulk_url`, then run `python3 scripts/fetch_language_workflows.py <slug>`.
 3. Add the language's name to `language/_src/languages.json` if it isn't there (the footer's language list).
-4. Run the commands above (`build_language_pages.py`, `prepare_pages.py`, `build_og_images.py`, `npm run build`) and
-   commit what they write.
+4. Run the commands above (`prepare_pages.py`, `build_og_images.py`, `npm run build`) and commit what they write.
 
 ## 6. Every page's title, description and share image come from one place
 

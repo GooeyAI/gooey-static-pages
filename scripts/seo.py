@@ -147,17 +147,9 @@ def breadcrumbs(path: str, trail: list[tuple[str, str | None]]) -> dict:
         {"@type": "ListItem", "position": i + 1, "name": n, "item": link or u} for i, (n, link) in enumerate(trail)]}
 
 
-def faq(path: str, body: str) -> list[dict]:
-    """FAQPage from the page's own FAQ section (<section id="faq">, one <details> per question), so the structured
-    data can never say something the page doesn't. A question whose answer is a "coming soon" placeholder is left out."""
-    m = re.search(r'<section[^>]*\bid="faq".*?</section>', body, re.S)
-    if not m:
-        return []
-    return faq_page(path, re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", m.group(0), re.S))
-
-
 def faq_page(path: str, items: list[tuple[str, str]]) -> list[dict]:
-    """FAQPage from the question and answer pairs (HTML) the page shows."""
+    """FAQPage from the question and answer pairs (HTML) the page shows, without the answers that are a "coming soon"
+    placeholder."""
     pairs = []
     for q, a in items:
         if "pricing-pending" in a:

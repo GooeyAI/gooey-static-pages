@@ -1,6 +1,6 @@
 /* /models/<model>/ecocost/ (a model's EcoCost page), Figma "Language pages", frame "Model page", node 1312:3233.
-   Loaded after language-page.css, which gives the tokens, fonts, header, crumbs and footer; everything here is
-   scoped to main.mo. Written by scripts/build_model_ecocost.py. */
+   Loaded after language-page.css, which gives the tokens, fonts, crumbs and FAQ rows; everything here is scoped to
+   main.mo. The markup is in src/components/language/model-ecocost/. */
 
 .mo-page {
   --green: #00665c;
@@ -904,7 +904,7 @@
 }
 
 /* FAQ: the language pages' .faq-list rows, at this page's width */
-.mo-faq {
+.mo-faq .container {
   max-width: 760px;
 }
 

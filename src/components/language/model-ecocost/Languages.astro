@@ -1,0 +1,76 @@
+---
+// "<model> language scores": the model's best chain in each language of the Gooey Language Index, best score first, or
+// that it hasn't been tested yet.
+import Icon from "../Icon.astro";
+
+interface Props {
+  model: string;
+  leaderboard: string;
+  languages: {
+    lang: string;
+    href: string;
+    flag: string | null;
+    score: number;
+    rank: number;
+    n: number;
+    chain: string;
+    time: string;
+  }[];
+}
+const { model, leaderboard, languages } = Astro.props;
+---
+
+<section class="mo-section" id="languages" aria-labelledby="lang-title">
+  <div class="container">
+    <div class="mo-ability">
+      <div class="mo-ability-head">
+        <div>
+          <h2 id="lang-title">{model} language scores</h2>
+          <p>
+            {languages.length > 0
+              ? `Tested in ${languages.length} language${languages.length === 1 ? "" : "s"} of the Gooey Language Index. Each score is how well its best chain’s answers to spoken questions match an expert’s, out of 100.`
+              : `Not tested yet. ${model} joins the Gooey Language Index in a coming round. Results will show here for every language, not just one.`}
+          </p>
+        </div>
+        <a
+          class="mo-btn secondary"
+          href={leaderboard}
+          data-cta="model-ecocost-leaderboard"
+        >
+          See the language leaderboard →
+        </a>
+      </div>
+      {languages.length > 0 && (
+        <ul class="mo-lang-list">
+          {languages.map((l) => (
+            <li>
+              <a href={l.href}>
+                {l.flag ? (
+                  <img
+                    class="mo-flag"
+                    src={`../language/assets/flags/${l.flag}.svg`}
+                    alt=""
+                    width="32"
+                    height="32"
+                  />
+                ) : (
+                  <span class="mo-flag" />
+                )}
+                <span class="mo-lang">{l.lang}</span>
+                <!-- prettier-ignore -->
+                <b>{l.score}<small>/100</small></b>
+                <span class="mo-rank">
+                  #{l.rank} of {l.n} models
+                </span>
+                <span class="mo-chain">
+                  {l.chain} · {l.time} s
+                </span>
+                <Icon name="chev" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>

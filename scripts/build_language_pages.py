@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Compute the /language/<name> pages and their ai-agent and speech-to-text pages, and write the model EcoCost pages.
-
-    python3 scripts/build_language_pages.py              # rewrite the model EcoCost pages
-    python3 scripts/build_language_pages.py --check      # fail if one is stale
+"""Compute the /language/<name> pages and their ai-agent and speech-to-text pages. scripts/prepare_pages.py runs this.
 
 /language/<name>/ itself is an Astro page (src/pages/language/[slug]/index.astro). Its values come from hub_parts()
 here, which scripts/prepare_pages.py writes to src/data/prepared/language/<slug>.json; its layout and behaviour live
@@ -20,8 +17,8 @@ engines (logos, makers, short names) are in language/_src/registry.json.
 The ai-agent and speech-to-text pages are Astro pages too (src/pages/language/[slug]/ai-agent/ and speech-to-text/),
 filled from agent_parts() and stt_parts() the same way. Everything on them that is not wording (recommended chains,
 scores, costs, CO2e, FAQ numbers, transcripts) is computed from the same data. So are the /models/<model>/<language>/
-pages, from model_parts() in scripts/build_model_pages.py. This script still writes each model's EcoCost page
-(/models/<model>/ecocost/, scripts/build_model_ecocost.py) as HTML.
+pages, from model_parts() in scripts/build_model_pages.py, and /models/<model>/ecocost/, from ecocost_parts() in
+scripts/build_model_ecocost.py.
 """
 
 from __future__ import annotations
@@ -37,7 +34,6 @@ from html import escape
 from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_header import HEADER_CSS, HEADER_HTML  # noqa: E402
 from language_faq import PRICING_COMING_SOON, faq_items  # noqa: E402
 import seo  # noqa: E402
 
@@ -254,26 +250,15 @@ def archive_for(page: dict) -> list:
     return out
 
 
-def language_list(current: str, href=None) -> dict:
+def language_list(current: str | None, href=None) -> dict:
     """The footer's other-languages list (src/components/language/LanguageFooter.astro). `href(slug)` gives the link
-    for a language that has a page; a language without one (or no `href`) gets None."""
+    for a language that has a page; a language without one (or no `href`) gets None. `current`, the page's own language,
+    is left out."""
     cfg = json.loads((SRC / "languages.json").read_text())
     slug_of = {content(s)["lang"]: s for s in slugs()}
     items = [{"name": n, "flag": cfg.get("flags", {}).get(n), "href": href(slug_of[n]) if href and n in slug_of else None}
              for n in cfg["languages"] if n != current]
     return {"languages": items, "all": cfg["all"], "newLanguageUrl": NEW_LANGUAGE_URL}
-
-
-def language_pill(name: str, link: str | None, cfg: dict, asset: str = "assets/") -> str:
-    """One footer language on a model page: a pill with the country's round flag (`flags` in languages.json) and the
-    name. A language with a page links to it and shows an arrow; one without is a muted pill. `asset` is the assets
-    folder relative to the page's <base href>."""
-    code = cfg.get("flags", {}).get(name)
-    flag = f'<img class="lang-flag" src="{asset}flags/{code}.svg" alt="" width="24" height="24" />' if code else ""
-    if not link:
-        return f'<li><span class="lang-pill">{flag}<span>{name}</span></span></li>'
-    arrow = f'<img class="lang-arrow" src="{asset}kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" />'
-    return f'<li><a class="lang-pill" href="{link}">{flag}<span>{name}</span>{arrow}</a></li>'
 
 
 def ordinal_date(snapshot: str) -> str:
@@ -1067,35 +1052,3 @@ def stt_parts(slug: str) -> dict:
             "models": cards, "steps": steps, "api": {"recognizer": api["label"], "prompt": prompt, "curl": curl},
             "faq": faq_list(faq), "cta": {"chain": name(top), "buildUrl": new_url(lang, top, "voice agent")},
             "footer": language_list(lang, lambda s: f"{s}/speech-to-text/" if "stt" in content(s) else None)}
-
-
-def all_pages() -> dict[pathlib.Path, str]:
-    """Every page still written as HTML (the model EcoCost pages): output path -> HTML."""
-    import build_model_pages  # imported here: it imports this module
-    return build_model_pages.pages()
-
-
-def main(argv: list[str]) -> int:
-    check = "--check" in argv
-    pages = all_pages()
-    stale = []
-    for out, html in pages.items():
-        rel = out.relative_to(ROOT)
-        if check:
-            if not out.exists() or out.read_text(encoding="utf-8") != html:
-                stale.append(str(rel))
-        else:
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(html, encoding="utf-8")
-            print(f"wrote {rel}")
-    if stale:
-        print("stale (run: python3 scripts/build_language_pages.py):")
-        for item in stale:
-            print("  " + item)
-        return 1
-    if check:
-        print(f"ok: {len(pages)} language page(s) match their template + data")
-    return 0
-
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))

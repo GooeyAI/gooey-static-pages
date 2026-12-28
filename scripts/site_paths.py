@@ -4,7 +4,8 @@
 
     public/<route>/      hand-written pages, plus research/papers/ (build_papers.py), copied as they are
     src/pages/<route>/   pages built with Astro (index.astro); their assets stay in public/<route>/
-    language/, models/   generated pages (build_language_pages.py), copied by astro.config.mjs, without language/_src/
+    language/, models/   the generated Astro pages' assets, data and share images, copied by astro.config.mjs, without
+                         language/_src/
 
 So a served path such as research/index.html is kept at public/research/index.html (or src/pages/research/index.astro
 once it is built with Astro), but language/... and models/... are kept at the repo root. Builders write to

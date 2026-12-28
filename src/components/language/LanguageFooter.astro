@@ -1,8 +1,9 @@
 ---
-// The footer's list of other languages on the language, ai-agent, speech-to-text and model pages, from language_list()
-// in scripts/build_language_pages.py. A language with a page of this kind links to it; one without is a muted pill.
-// The "Your language" pill shows when the page gives newLanguageUrl; anything in the default slot (list items) goes
-// before the last item. `assets` is language/assets/ relative to the page's <base href>.
+// The footer's list of other languages on the language, ai-agent, speech-to-text, model and model EcoCost pages, from
+// language_list() in scripts/build_language_pages.py. A language with a page of this kind links to it; one without is a
+// muted pill. The "Your language" pill shows when the page gives newLanguageUrl; anything in the default slot (list
+// items) goes before the last item, which links to `allHref` if the page gives it. `assets` is language/assets/
+// relative to the page's <base href>.
 interface Language {
   name: string;
   flag: string | null;
@@ -14,6 +15,7 @@ interface Props {
   assets?: string;
   languages: Language[];
   all: string;
+  allHref?: string;
   newLanguageUrl: string | null;
 }
 const {
@@ -22,6 +24,7 @@ const {
   assets = "assets/",
   languages,
   all,
+  allHref,
   newLanguageUrl,
 } = Astro.props;
 const arrow = `${assets}kinyarwanda/icon-arrow-ur.svg`;
@@ -79,7 +82,7 @@ const arrow = `${assets}kinyarwanda/icon-arrow-ur.svg`;
       </li>
     )}
     <slot />
-    <li class="lang-all">{all}</li>
+    <li class="lang-all">{allHref ? <a href={allHref}>{all}</a> : all}</li>
   </ul>
 </div>
 

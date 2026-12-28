@@ -1,16 +1,8 @@
 ---
 // "Where you can run it": the provider's cloud (with the regions models.json gives as hosted_in and zdr_in), an
 // in-region or sovereign cloud, and your own servers (open-weight chains only: this model's, or the best other one).
-import Icon from "./Icon.astro";
-
-// Round flags before a region name; "Global" is the globe icon. The shapes are this file's own markup.
-const FLAGS: Record<string, string> = {
-  US: '<clipPath id="fus"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fus)"><rect width="16" height="16" fill="#fff"/><rect y="0" width="16" height="1.25" fill="#d22f27"/><rect y="2.5" width="16" height="1.25" fill="#d22f27"/><rect y="5" width="16" height="1.25" fill="#d22f27"/><rect y="7.5" width="16" height="1.25" fill="#d22f27"/><rect y="10" width="16" height="1.25" fill="#d22f27"/><rect y="12.5" width="16" height="1.25" fill="#d22f27"/><rect y="15" width="16" height="1.25" fill="#d22f27"/><rect width="8" height="8.75" fill="#1e50a0"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>',
-  Germany:
-    '<clipPath id="fde"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#fde)"><rect width="16" height="5.4" fill="#1a1a1a"/><rect y="5.3" width="16" height="5.4" fill="#d22f27"/><rect y="10.6" width="16" height="5.4" fill="#f1b31c"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>',
-  France:
-    '<clipPath id="ffr"><circle cx="8" cy="8" r="8"/></clipPath><g clip-path="url(#ffr)"><rect width="5.4" height="16" fill="#1e50a0"/><rect x="5.3" width="5.4" height="16" fill="#fff"/><rect x="10.6" width="5.4" height="16" fill="#d22f27"/></g><circle cx="8" cy="8" r="7.75" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>',
-};
+import Flag from "../Flag.astro";
+import Icon from "../Icon.astro";
 
 interface Props {
   model: string;
@@ -79,20 +71,9 @@ const zdr = zdrIn.length > 0;
                     {fact.label}
                   </span>
                   <b>
-                    {fact.names.map((n) =>
-                      n === "Global" ? (
-                        <Icon name="globe" class="md-flag" />
-                      ) : (
-                        FLAGS[n] && (
-                          <svg
-                            class="md-flag"
-                            viewBox="0 0 16 16"
-                            aria-hidden="true"
-                            set:html={FLAGS[n]}
-                          />
-                        )
-                      ),
-                    )}
+                    {fact.names.map((n) => (
+                      <Flag name={n} />
+                    ))}
                     <span>{fact.names.join(", ")}</span>
                   </b>
                 </div>

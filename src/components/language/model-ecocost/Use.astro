@@ -1,0 +1,118 @@
+---
+// "<model> carbon, energy and water use": the conversation-turns slider and region picker, the three tiles and the
+// formula they rescale (language/assets/model-ecocost.js, from window.MODEL_ECOCOST), how sure the estimate is, and the
+// other models' EcoCost pages. The first figures shown are for 1,000 turns, where the slider starts.
+import type { ComponentProps } from "astro/types";
+import Flag from "../Flag.astro";
+import Icon from "../Icon.astro";
+import Confidence from "./Confidence.astro";
+
+interface Props {
+  model: string;
+  turn: string;
+  manyPlaces: boolean;
+  sameEnergy: boolean;
+  totals: {
+    carbon: string;
+    energy: string;
+    led: string;
+    likely: string | null;
+  };
+  /** The places' names, for the region picker. */
+  places: string[];
+  grid: { low: string; lowPlace: string; high: string; highPlace: string };
+  confidence: {
+    level: ComponentProps<typeof Confidence>["level"];
+    reason: string;
+  };
+  /** The one place the model runs in; null when there are several. */
+  region: { name: string; flag: string } | null;
+  carbon: string;
+  water: string;
+  energy: string;
+  tree: string;
+  waterMostly: string;
+  others: { model: string; href: string }[];
+}
+const {
+  model,
+  turn,
+  manyPlaces,
+  sameEnergy,
+  totals,
+  places,
+  grid,
+  confidence,
+  region,
+  carbon,
+  water,
+  energy,
+  tree,
+  waterMostly,
+  others,
+} = Astro.props;
+const picture = (name: string) =>
+  `../language/assets/models/picture-${name}.png`;
+const ticks = ["1", "10", "100", "1k", "10k", "100k", "1M"];
+---
+
+<section class="mo-section" id="ecocost" aria-labelledby="eco-title">
+  <div class="container">
+    <h2 id="eco-title">{model} carbon, energy and water use</h2>
+    <p class="mo-sub">
+      The same estimate Gooey shows after every run.
+      {manyPlaces
+        ? "Pick a region and move the slider to see it at your volume."
+        : "Move the slider to see it at your volume."}
+    </p>
+    <div class="mo-controls">
+      <div class="mo-slider">
+        <input
+          id="moTurns"
+          type="range"
+          min="0"
+          max="6"
+          step="0.01"
+          value="3"
+          aria-label="Conversation turns"
+        />
+        <div class="mo-ticks" aria-hidden="true">
+          {ticks.map((t) => (
+            <span>{t}</span>
+          ))}
+        </div>
+      </div>
+      <!-- prettier-ignore -->
+      <span class="mo-control-label"><output id="moTurnsOut" for="moTurns">1,000</output> conversation turns <span class="mo-tip" tabindex="0" aria-label={`A turn is ${turn}`}><Icon name="info" /><span role="tooltip">A turn is {turn}.</span></span></span>
+      <!-- prettier-ignore -->
+      {region ? <span class="mo-control-label"><span class="mo-in">in</span><Flag name={region.flag} />{region.name}</span>
+        : <label class="mo-select"><span class="mo-in">in</span><span class="mo-select-box"><Icon name="globe" /><select id="moRegion" aria-label="Where it runs"><option value="all">All {places.length} regions</option>{places.map((name, i) => <option value={i}>{name}</option>)}</select></span></label>}
+    </div>
+    <div class="mo-eco-tiles">
+      <!-- prettier-ignore -->
+      <div class="mo-eco-tile" data-k="carbon"><img src={picture("leaf")} alt="" width="56" height="56" loading="lazy" /><p class="mo-eco-v green"><b>{carbon}</b><small>CO₂e</small></p><p class="mo-eco-eq">About {tree} of a tree’s CO₂ uptake</p><p class="mo-eco-sub">{manyPlaces ? "Depends on the region’s grid" : `Likely ${totals.likely}`}</p></div>
+      <!-- prettier-ignore -->
+      <div class="mo-eco-tile" data-k="water"><img src={picture("drop")} alt="" width="56" height="56" loading="lazy" /><p class="mo-eco-v"><b>{water}</b><small>water</small></p><p class="mo-eco-eq">Estimated water footprint</p><p class="mo-eco-sub">Mostly {waterMostly}; hydro counts reservoir evaporation</p></div>
+      <!-- prettier-ignore -->
+      <div class="mo-eco-tile" data-k="energy"><img src={picture("bolt")} alt="" width="56" height="56" loading="lazy" /><p class="mo-eco-v"><b>{energy}</b><small>electricity</small></p><p class="mo-eco-eq">About {totals.led}</p><p class="mo-eco-sub">At the meter, {sameEnergy ? "the same in every region" : "data centre included"}</p></div>
+    </div>
+    <div class="mo-formula">
+      <!-- prettier-ignore -->
+      <div><small>Energy per 1,000 turns</small><b>{totals.energy}</b><span>The model’s part.{sameEnergy && " Same in every region."}</span></div>
+      <i aria-hidden="true">×</i>
+      <!-- prettier-ignore -->
+      <div><small>Grid carbon intensity</small><b>{manyPlaces ? `${grid.low} to ${grid.high}` : grid.low} g CO₂e per kWh</b><span>The region’s part. See Where it runs.</span></div>
+      <i aria-hidden="true">=</i>
+      <!-- prettier-ignore -->
+      <div><small>EcoCost</small><b class="green">{totals.carbon} CO₂e</b><span>{manyPlaces ? `Lowest in ${grid.lowPlace}, highest in ${grid.highPlace}.` : "Per 1,000 turns, point estimate."}</span></div>
+    </div>
+    <!-- prettier-ignore -->
+    <p class="mo-confidence"><Confidence level={confidence.level} /><span>{confidence.reason}</span><a class="mo-link" href="#method">How we calculate EcoCost ↓</a></p>
+    <nav class="mo-others" aria-labelledby="others-title">
+      <span id="others-title">Compare EcoCost:</span>
+      {others.map((o) => (
+        <a href={o.href}>{o.model}</a>
+      ))}
+    </nav>
+  </div>
+</section>

@@ -1,6 +1,6 @@
-// Interactions for the /models/<model>/ecocost/ pages (HTML from scripts/build_model_ecocost.py): the EcoCost
+// Interactions for the /models/<model>/ecocost/ pages (src/components/language/model-ecocost/): the EcoCost
 // section's conversation-turns slider (1 to 1M, log scale) and region picker rescale the three tiles and the formula.
-// Figures are per turn in window.MODEL_ECOCOST and are formatted exactly as the build formats them.
+// Figures are per turn in window.MODEL_ECOCOST and are formatted exactly as scripts/build_model_ecocost.py formats them.
 const O = window.MODEL_ECOCOST;
 const UNITS = {
   carbon: [[1e-3, "mg"], [1, "g"], [1e3, "kg"], [1e6, "t"]],
@@ -130,8 +130,3 @@ if (steps && shot && shot.querySelector(".mo-spot") && document.querySelector(".
   window.addEventListener("resize", () => { if (narrow.matches) { active = -1; sync(); } });
   if (img.complete) sync(); else img.addEventListener("load", sync);
 }
-
-const header = document.getElementById("siteHeader");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 220);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();

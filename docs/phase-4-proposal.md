@@ -542,3 +542,40 @@ Checked:
 - The slider, the sample cards, the FAQ and `cta_click` reaching `gtag`, with no console errors.
 
 Still open for the team: item 2 (the footer's "Email me when …" text has no link). It is in `footer-note`.
+
+## 13. Step B, model EcoCost pages (done 2026-12-28)
+
+The 6 pages at `models/<model>/ecocost/` are Astro pages, ported the way section 12 describes: `ecocost_parts()` in
+`scripts/build_model_ecocost.py` replaces `render_ecocost_page()`, `prepare_pages.py` writes
+`src/data/prepared/model-ecocost/<model>.json`, and `src/pages/models/[model]/ecocost/index.astro` renders it with one
+component per section in `src/components/language/model-ecocost/`: `Hero` (with `Tiles`), `Use` (slider, region picker,
+tiles, formula), `Where`, `InGooey`, `Calculation`, `Languages`, `Cta`, and the shared `Faq` and `LanguageFooter`.
+
+- **Shared pieces.** `Icon.astro` moved up to `src/components/language/`, and the region flags came out of `Run.astro`
+  into `Flag.astro`, as two page kinds use them now. `Faq` takes an optional `title`; `LanguageFooter` takes an optional
+  `allHref`, since "All N languages" is a link on these pages.
+- **Grid source colours** stay in the data (`MIX`), as the chart's ring colours do in `registry.json`: the bar and its
+  legend share them.
+- **Deleted:** `model-ecocost.tmpl`, the 6 `index.html` files and their `PAGES` entries, `fill()`, `language_pill()`,
+  `seo.faq()`, the Python `ICONS` and `FLAGS`, and `build_language_pages.py`'s command line: no page is written as HTML
+  by it any more. `prepare_pages.py --check` covers what its `--check` did.
+
+Checked:
+
+- `<main>` DOM, `window.MODEL_ECOCOST` and every SEO tag: identical on all 6 pages, except that the FAQ's width class is
+  on its section, as on the model pages.
+- The same on made-up data, for the branches no live page uses: prices, a Build button, an unnamed provider, high and
+  medium confidence, regions that differ in energy, energy from a proxy, no tiles, a model tested in no language or in
+  one.
+- In a browser through `proxy_preview.py`, at 1440px and 375px: same elements, boxes (within 1px), text styles and
+  text, once the old content column is copied onto the new page. The real differences are the chrome's, as in section 12.
+- The slider, the region picker, the tooltip, the FAQ, the "EcoCost in Gooey" carousel and `cta_click`: same results on
+  both, with no page errors.
+
+**Found while checking, for the maintainer:** in-page links (`#method`, and the skip link's `#main`) leave the page. They
+resolve against the page's `<base href="/models/">` or `/language/`, and `/models/` is a 404. The Python-built pages do
+the same, so the port keeps it.
+
+Also for the maintainer: `zeroentropy.dev`, cited as the source of the "Prefill" figure on all 6 pages, no longer exists
+(DNS says NXDOMAIN), so `check_links.py` fails on them. The URL is in `language/_src/models-ecocost.json`, which
+`scripts/fetch_model_ecocost.py` copies from the `ecocost` package, so the lasting fix is a new source there.

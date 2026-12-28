@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Write what the Astro language and model pages render: src/data/prepared/<kind>/<slug>.json, for the language page
-(language/), its ai-agent page (ai-agent/) and its speech-to-text page (speech-to-text/), and
-src/data/prepared/model/<model>/<language>.json for each model's page in a language.
+(language/), its ai-agent page (ai-agent/) and its speech-to-text page (speech-to-text/);
+src/data/prepared/model/<model>/<language>.json for each model's page in a language, and
+src/data/prepared/model-ecocost/<model>.json for its EcoCost page.
 
     python3 scripts/prepare_pages.py            # rewrite every file
     python3 scripts/prepare_pages.py --check    # fail if a file doesn't match its inputs (CI)
 
-Every number, unit, chart position, FAQ answer and SEO tag comes from the same Python as the generated pages
-(scripts/build_language_pages.py: hub_parts, agent_parts, stt_parts; scripts/build_model_pages.py: model_parts), so the Astro
-page can't disagree with them. Run it after the data in language/data/<code>/, a language's content file
-(language/_src/languages/<slug>.json) or language/_src/models.json changes, and commit the result.
+Every number, unit, chart position, FAQ answer and SEO tag is computed in scripts/build_language_pages.py (hub_parts,
+agent_parts, stt_parts), scripts/build_model_pages.py (model_parts) and scripts/build_model_ecocost.py (ecocost_parts).
+Run this after the data in language/data/<code>/, a language's content file (language/_src/languages/<slug>.json),
+language/_src/models.json or language/_src/models-ecocost.json changes, and commit the result.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_language_pages as build  # noqa: E402
+import build_model_ecocost  # noqa: E402
 import build_model_pages  # noqa: E402
 
 OUT = build.ROOT / "src" / "data" / "prepared"
@@ -34,11 +36,16 @@ def per_model():
             for model, slug in build_model_pages.model_slugs()}
 
 
+def per_model_ecocost():
+    return {build_model_pages.MODELS[model]["slug"]: build_model_ecocost.ecocost_parts(model)
+            for model in build_model_ecocost.models()}
+
+
 # folder under OUT -> its pages: file name (its route's [params], joined by "/") -> what the page renders
 KINDS = {"language": per_language(build.slugs, build.hub_parts),
          "ai-agent": per_language(build.agent_slugs, build.agent_parts),
          "speech-to-text": per_language(build.stt_slugs, build.stt_parts),
-         "model": per_model}
+         "model": per_model, "model-ecocost": per_model_ecocost}
 
 
 def files() -> dict[pathlib.Path, str]:
