@@ -299,19 +299,13 @@
       .award-strip {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 14px;
-        align-items: center;
+        gap: 4px 12px;
+        align-items: baseline;
         margin-top: 20px;
-        padding: 16px 18px;
-        border: 1px solid var(--gy-line-soft);
-        border-left: 4px solid var(--gy-teal-700);
-        border-radius: 12px;
-        background: var(--gy-surface-50);
       }
       .award-strip .award-icon {
         color: var(--gy-teal-700);
-        font-size: 20px;
-        line-height: 1;
+        font-size: 15px;
       }
       .award-strip h2 {
         margin: 0 0 3px;
@@ -334,21 +328,14 @@
         text-wrap: pretty;
       }
       .award-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 32px;
-        padding: 6px 10px;
-        border: 1px solid var(--gy-line);
-        border-radius: 8px;
-        background: var(--gy-white);
         font-size: 13px;
         font-weight: 600;
-        text-decoration: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
         white-space: nowrap;
       }
       .award-link:hover {
-        background: var(--gy-surface-100);
-        text-decoration: none;
+        color: var(--gy-teal-700);
       }
       .award-video h2 {
         margin: 0 0 12px;
