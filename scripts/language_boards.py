@@ -258,7 +258,7 @@ def boards(page: dict, data: dict, csv_rows: list) -> dict:
         jump("board-speech", "icon-microphone", "Speech recognition", f"{len(speech)} models, ranked by word error rate", "speech"),
         jump("board-text", "icon-language", "Text models", f"{len(text)} language models, spoken questions", "text"),
         jump("board-native", "icon-bolt", "Native audio", f"{len(native)} models that listen without a transcript", "native"),
-        jump("whatsapp", "icon-whatsapp", f"Best {len(csv_rows)} for WhatsApp", "Speech and text models paired, best answers first", "whatsapp"),
+        jump("whatsapp", "icon-message", f"Best {len(csv_rows)} chains", "Speech and text models paired, best answers first", "whatsapp"),
     ])
     makers = build.js_dict("MAKERS")
     vendors = " and ".join(dict.fromkeys(makers[a["name"]] for a in sorted(native, key=lambda a: makers[a["name"]], reverse=True)))
@@ -449,7 +449,7 @@ def lab(page: dict, data: dict, csv_rows: list, frag: str) -> str:
     wer = one(data["speech"][place - 1]["wer"])
     rank = "the lowest" if place == 1 else f"{ordinal(place)} lowest"
     out = frag.replace("{{lab_wer}}", f"{wer}%, {rank} of {len(data['speech'])}").replace(
-        "{{lab_chains}}", f"{sum(1 for r in csv_rows if r[1] == name)} of {len(csv_rows)} WhatsApp chains")
+        "{{lab_chains}}", f"{sum(1 for r in csv_rows if r[1] == name)} of {len(csv_rows)} chains")
     note = (f'<p class="lab-note">Facts come from {name}’s website and press coverage. Leaderboard figures are from our '
             f'{page["updated"]} run.</p>\n          ')
     return out.replace('<div class="lab-partner">', note + '<div class="lab-partner">')
