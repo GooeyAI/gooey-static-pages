@@ -294,13 +294,13 @@
         color: var(--gy-ink-muted);
         margin: 0 0 18px;
         max-width: 52ch;
-        text-wrap: pretty;
+        text-wrap: balance;
       }
       .award-strip {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 14px;
-        align-items: start;
+        align-items: center;
         margin-top: 20px;
         padding: 16px 18px;
         border: 1px solid var(--gy-line-soft);
@@ -334,8 +334,6 @@
         text-wrap: pretty;
       }
       .award-link {
-        grid-column: 2;
-        justify-self: start;
         display: inline-flex;
         align-items: center;
         min-height: 32px;
@@ -374,6 +372,38 @@
         width: 100%;
         height: 100%;
         border: 0;
+      }
+      .talk-play img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .talk-play-icon {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .talk-play-icon i {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(10, 16, 33, 0.75);
+        color: var(--gy-white);
+        font-size: 22px;
+      }
+      .talk-play:hover .talk-play-icon i {
+        background: var(--gy-ink);
+      }
+      .talk-play:focus-visible {
+        position: absolute;
+        inset: 0;
+        border-radius: 15px;
+        outline: 3px solid var(--gy-teal-700);
+        outline-offset: -3px;
       }
       .hero-lede {
         margin: 0;
@@ -1116,6 +1146,13 @@
 
       /* ---------- responsive ---------- */
       @media (max-width: 640px) {
+        .award-strip {
+          grid-template-columns: auto minmax(0, 1fr);
+        }
+        .award-link {
+          grid-column: 2;
+          justify-self: start;
+        }
         /* stack each row so the second column isn't cut off */
         table.tbl {
           min-width: 0;
@@ -1197,14 +1234,17 @@
         <div class="award-video">
           <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
           <div class="award-video-frame">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM"
-              title="Sean Blagsvedt presents EcoCost at NeurIPS 2026"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+            <a
+              class="talk-play"
+              id="talkPlay"
+              href="https://www.youtube.com/watch?v=Xz9rfc0BYpM"
+              target="_blank"
+              rel="noopener"
+              aria-label="Play video: Sean Blagsvedt presents EcoCost at NeurIPS 2026"
+            >
+              <img src="images/neurips-talk-poster.jpg" alt="" width="640" height="360" />
+              <span class="talk-play-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </a>
           </div>
         </div>
         <aside class="award-strip" aria-label="EcoCost award">
@@ -1989,6 +2029,27 @@
         box.addEventListener("click", close);
         addEventListener("keydown", function (e) {
           if (e.key === "Escape") close();
+        });
+      })();
+
+      // Load YouTube only when the talk is played. Without JS, or with a
+      // modified click, the link opens it on YouTube.
+      (function () {
+        var link = document.getElementById("talkPlay");
+        if (!link) return;
+        link.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          var frame = document.createElement("iframe");
+          frame.src =
+            "https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM?autoplay=1";
+          frame.title = "Sean Blagsvedt presents EcoCost at NeurIPS 2026";
+          frame.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allowFullscreen = true;
+          link.replaceWith(frame);
+          frame.focus();
         });
       })();
 
