@@ -1263,11 +1263,12 @@
         <div class="figure-grid">
           <figure class="figure">
             <video
+              id="ecocostVideo"
               controls
-              autoplay
               muted
               loop
               playsinline
+              preload="none"
               width="1920"
               height="1080"
               poster="images/ecocost-video-poster.jpg"
@@ -1277,7 +1278,10 @@
               Your browser does not support embedded video.
               <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
             </video>
-            <figcaption>See EcoCost in action.</figcaption>
+            <figcaption>
+              What one AI query costs in electricity, water and carbon, and why
+              it matters where it runs.
+            </figcaption>
           </figure>
         </div>
 
@@ -1924,6 +1928,52 @@
         addEventListener("keydown", function (e) {
           if (e.key === "Escape") close();
         });
+      })();
+
+      // Play the EcoCost video (muted) only while it is on screen, so it isn't
+      // downloaded until needed. The control bar is hidden: click, Space or Enter
+      // pauses and resumes, and a visitor's own pause is respected. The controls
+      // stay when autoplay can't run (reduced motion, no JS, or blocked).
+      (function () {
+        var video = document.getElementById("ecocostVideo");
+        if (
+          !video ||
+          !("IntersectionObserver" in window) ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        var onScreen = false;
+        var userPaused = false;
+        var play = function () {
+          video.play().catch(function (err) {
+            if (err.name === "NotAllowedError") video.controls = true;
+          });
+        };
+        var toggle = function () {
+          if (video.controls) return; // the native controls handle it
+          userPaused = !video.paused;
+          if (userPaused) video.pause();
+          else play();
+        };
+        video.controls = false;
+        video.tabIndex = 0;
+        video.title = "Click to pause or play";
+        video.style.cursor = "pointer";
+        video.addEventListener("click", toggle);
+        video.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          if (video.controls) return;
+          e.preventDefault();
+          toggle();
+        });
+        new IntersectionObserver(
+          function (entries) {
+            onScreen = entries[entries.length - 1].isIntersecting;
+            if (!onScreen) video.pause();
+            else if (!userPaused) play();
+          },
+          { threshold: 0.25 },
+        ).observe(video);
       })();
 
       // Fade sections in as they scroll into view.
