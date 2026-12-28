@@ -1,0 +1,6 @@
+Speech engine,LLM-WER % (mean),Recordings
+Omnilingual,11.8470,184
+Gemini Transcribe,11.9126,184
+ElevenLabs,11.9515,184
+Intron,19.3689,184
+Mansa,26.2735,184

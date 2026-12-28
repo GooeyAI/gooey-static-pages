@@ -673,7 +673,7 @@ def render_model(model: str, lslug: str) -> str:
 
     slots = {
         "header": b.HEADER_HTML.format(title=f"{model} in {lang}").rstrip("\n"),
-        "lang": lang, "model": esc(model), "hub": hub, "agent": agent, "bulk_url": L["bulk_url"],
+        "lang": lang, "a_lang": b.article(lang), "model": esc(model), "hub": hub, "agent": agent, "bulk_url": L["bulk_url"],
         "meta_line": f'<img src="{ASSET}kinyarwanda/{b.logo24(model)}.svg" alt="" width="16" height="16" />{esc(meta["maker"])}<span>·</span>{meta["kind"]}<span>·</span>Evaluated {L["updated"]}',
         "lead": lead, "stats": stat_html, "wave": wave, "vn_time": voice["time"], "vn_text": voice["text"], "vn_sub": voice["sub"],
         "compare_p1": compare_p1, "compare_p2": compare_p2, "chips": "".join(f"<span>{esc(x)}</span>" for x in chips),
@@ -683,7 +683,7 @@ def render_model(model: str, lslug: str) -> str:
         "sample_intro": (f"Three of the {L['questions']} questions. Answers are from {esc(model)} with {esc(speech)}"
                          f"{' speech recognition' if c['speech'] != b.DIRECT_AUDIO else ''}, each graded against an expert’s."),
         "changed": changed, "run": run, "planet_left": planet_left, "planet_right": planet_right,
-        "faq_items": faq_items, "cta_title": f"Build a {lang} agent with {model}",
+        "faq_items": faq_items, "cta_title": f"Build {b.article(lang)} agent with {model}",
         "cta_text": f"Start from {esc(model)} with {esc(speech)}, the best-scoring chain for this model. Free to start.",
         "other_title": f"{model} in other languages", "other_languages": other_languages,
         "email": f"Email me when {model}’s {lang} results change",

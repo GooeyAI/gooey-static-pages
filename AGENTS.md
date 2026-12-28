@@ -134,7 +134,7 @@ all share one layout so that twenty of them stay identical. Their
 - A model or speech engine the shared script doesn't know yet (logo, maker, label size,
   ring colour) is added once to `language-page.js`; the check tells you what is missing.
 
-A language with leaderboard data (`language/data/<code>/boards-<snapshot>.json`, Hausa and Swahili so far) gets the newer
+A language with leaderboard data (`language/data/<code>/boards-<snapshot>.json`, Hausa, Swahili and Amharic so far) gets the newer
 leaderboard layout: `language/_src/body-boards.tmpl` and `language/assets/language-boards.css`, filled by
 `scripts/language_boards.py`. It adds the speech recognition, word error rate, text model and native audio boards, and
 computes the "Which chain should you pick?" cards, so it needs no `picks.frag`. Write the data file with

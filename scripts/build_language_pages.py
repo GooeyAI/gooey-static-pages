@@ -48,7 +48,7 @@ from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_header import HEADER_CSS, HEADER_HTML  # noqa: E402
-from language_faq import faq_items, pricing_pending, render_faq  # noqa: E402
+from language_faq import article, faq_items, pricing_pending, render_faq  # noqa: E402
 import seo  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -850,7 +850,7 @@ def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot") -> str
 def eval_new_url(lang: str) -> str:
     """The "Build your own eval" buttons (chains table, CTA band and FAQ): gooey.ai/new/ asked to build this
     language's evaluation from the visitor's own dataset."""
-    return "https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
+    return "https://gooey.ai/new/?text=" + quote_plus(f"Build {article(lang)} Evaluation with my dataset")
 
 
 # The CTA band's "Propose language" card: an email to the research team with the details we need already asked.
@@ -989,8 +989,8 @@ def render_agent(slug: str) -> str:
                               "energyKwh": per and per["energyKwh"]}, "channels": channels}
 
     slots = {
-        "header": HEADER_HTML.format(title=f"Build a {lang} AI agent").rstrip("\n"),
-        "slug": slug, "lang": lang, "art_hero": art("hero"), "art_channel": art("channel"),
+        "header": HEADER_HTML.format(title=f"Build {article(lang)} AI agent").rstrip("\n"),
+        "slug": slug, "lang": lang, "a_lang": article(lang), "art_hero": art("hero"), "art_channel": art("channel"),
         "build_url": new_url(lang, top),
         "chain_rows": "\n".join(chain_rows), "model_rows": "\n".join(model_rows), "file_rows": file_rows,
         "channel_whatsapp": channels["whatsapp"],
@@ -1007,12 +1007,12 @@ def render_agent(slug: str) -> str:
     left = re.findall(r"\{\{\w+\}\}", body)
     if left:
         raise SystemExit(f"{slug} ai-agent: unfilled template slots {sorted(set(left))}")
-    launch = f"Launch a {lang} AI agent on WhatsApp, phone calls or the web, built on the most accurate AI in our tests"
+    launch = f"Launch {article(lang)} AI agent on WhatsApp, phone calls or the web, built on the most accurate AI in our tests"
     descriptions = [f"{launch}: {chain_label(top)} ({top['score']}/100).", f"{launch} ({top['score']}/100).",
-                    f"Launch a {lang} AI agent on WhatsApp, phone calls or the web with {chain_label(top)}, "
+                    f"Launch {article(lang)} AI agent on WhatsApp, phone calls or the web with {chain_label(top)}, "
                     f"the most accurate AI in our tests."]
     page = json.loads((SRC / slug / "page.json").read_text())
-    title = f"Build a {lang} AI agent"
+    title = f"Build {article(lang)} AI agent"
     card = {"eyebrow": f"AI agent · {a['country']}", "title": title, "date": page["updated"],
             "lead": ["Recommended chain", chain_label(top)],
             "stats": [[f"{lang} Index", str(top["score"]), "/ 100", "most accurate tested"],
@@ -1021,7 +1021,7 @@ def render_agent(slug: str) -> str:
             "visual": {"kind": "art", "src": "language/assets/more/ai-agent.png"}}
     alt = (f"{title}: {chain_label(top)}, the most accurate chain tested, scored {top['score']} out of 100 "
            f"with a {top['time']:.1f} s median reply.")
-    titles = [f"Build a {lang} AI Agent for WhatsApp & Phone{seo.BRAND}", f"Build a {lang} AI Agent{seo.BRAND}"]
+    titles = [f"Build {article(lang)} AI Agent for WhatsApp & Phone{seo.BRAND}", f"Build {article(lang)} AI Agent{seo.BRAND}"]
     seo_tags = sub_seo(page, f"language/{slug}/ai-agent", titles, descriptions, card, alt, body, "AI agent")
     head = AGENT_HEAD.format(lang=lang, header_css=HEADER_CSS, seo=seo_tags)
     cfg = json.dumps(config, ensure_ascii=False, separators=(", ", ": "))

@@ -33,7 +33,7 @@ class LanguageFAQTests(unittest.TestCase):
             "Can AI models understand and answer questions in Example?",
             "Can I run Example AI on my own servers?",
             "Which Example AI models are best for phone calls and WhatsApp?",
-            "How much does a Example AI workflow cost?",
+            "How much does an Example AI workflow cost?",
             "What does the Example Index measure?",
             "How were the Example AI models evaluated?",
             "What is the environmental impact of Example AI models?",
@@ -56,7 +56,7 @@ class LanguageFAQTests(unittest.TestCase):
         self.assertIn("10.0 seconds", answer)
 
     def test_pricing_keeps_per_chain_averages(self):
-        answer = dict(self.items())["How much does a Example AI workflow cost?"]
+        answer = dict(self.items())["How much does an Example AI workflow cost?"]
         self.assertIn("$0.04–$0.06", answer)
         self.assertIn("$40.00–$60.00 per 1,000", answer)
         self.assertIn("each chain’s average independently", answer)
@@ -64,7 +64,7 @@ class LanguageFAQTests(unittest.TestCase):
 
     def test_pricing_coming_soon_preserves_question_without_amounts(self):
         answers = dict(self.items(pricing_coming_soon=True))
-        answer = answers["How much does a Example AI workflow cost?"]
+        answer = answers["How much does an Example AI workflow cost?"]
         self.assertIn('class="pricing-pending"', answer)
         self.assertIn("Coming soon", answer)
         self.assertNotIn("$", answer)
@@ -149,7 +149,6 @@ class LanguageFAQTests(unittest.TestCase):
                 if slug == "hausa":
                     self.assertIn("Claude Fable 5.2 + ElevenLabs Scribe v3 is the highest-scoring chain below our 10-second", section)
                     self.assertIn("qualified clinical review", section)
-
 
 if __name__ == "__main__":
     unittest.main()

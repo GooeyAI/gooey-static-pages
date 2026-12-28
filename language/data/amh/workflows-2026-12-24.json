@@ -1,0 +1,147 @@
+{
+  "source": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+  "fetched": "2026-12-24",
+  "note": "Every chain ran the saved Amharic Eval agent with its model and speech recognizer set per run, so the saved workflow does not show the chain's model; pages link eval_run (the chain's run of question 1).",
+  "workflows": [
+    {
+      "tested_as": "0 Claude Fable 5.2 + Gemini Transcribe - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "1 Claude Fable 5.2 + Omnilingual - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "2 Claude Fable 5.2 + ElevenLabs - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=m165cx59k41o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "3 Claude Fable 5.2 + Intron - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=z6t1ten23tv8&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "4 GPT-6.3 Astra + ElevenLabs - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=dmog90ycz9t3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "5 GPT-6.3 Astra + Gemini Transcribe - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "6 GPT-6.3 Astra + Omnilingual - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=5itn97i6x6yr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "7 Claude Fable 5.2 + Mansa - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=nsl9e1v6pddn&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "8 GPT-6.3 Astra + Intron - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=8p9nklse3524&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "9 Ergo 1.0 + Gemini Transcribe - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "10 GPT-6.3 Astra + Mansa - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "11 Ergo 1.0 + Omnilingual - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=xkrsowv5ta0l&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "12 Ergo 1.0 + ElevenLabs - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=le7dendcuttl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "13 Ergo 1.0 + Intron - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=kgn1yrjty2fm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "14 Kimi K3.1 Pro + Gemini Transcribe - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=utikgpr09g08&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "15 Kimi K3.1 Pro + ElevenLabs - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=ymvuipyt7ion&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "16 Kimi K3.1 Pro + Omnilingual - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=9wjriimc77jy&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "17 DeepSeek V4.1 Flash 1214 + Gemini Transcribe - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "18 DeepSeek V4.1 Flash 1214 + Omnilingual - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=t8dlge2f39b1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "tested_as": "19 DeepSeek V4.1 Flash 1214 + ElevenLabs - Amharic",
+      "title_now": "Amharic Eval",
+      "retitled": true,
+      "url": "https://gooey.ai/bulk/amharic-asr-x-llm-eval-all-llms-eval-4odu9k475iyp/",
+      "eval_run": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    }
+  ]
+}

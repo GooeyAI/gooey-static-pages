@@ -24,6 +24,10 @@ def join_names(names: list[str]) -> str:
     return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
 
 
+def article(lang: str) -> str:
+    return f"an {lang}" if lang[0] in "AEIOU" else f"a {lang}"
+
+
 def score(accuracy: float) -> int:
     # Match the whole-number Index displayed by language-page.js, including .5 ties.
     return math.floor(accuracy * 100 + 0.5 + 1e-9)
@@ -59,7 +63,7 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
     high = score(top[2])
     items = [(f"What is the best AI for {lang}?",
               f"{label(top)} was the highest-scoring chain in our {snapshot} {lang} benchmark. "
-              f"It achieved a {lang} Index of {high}/100 with a median response time of {top[3]:.1f} seconds "
+              f"It achieved {article(lang)} Index of {high}/100 with a median response time of {top[3]:.1f} seconds "
               f"across {page['questions']} questions; see the {results}. "
               "This result applies to the tested questions and workflows, not every use case.")]
 
@@ -95,7 +99,7 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
 
     observed = pricing.get("workflows", [])
     if pricing_coming_soon:
-        items.append((f"How much does a {lang} AI workflow cost?",
+        items.append((f"How much does {article(lang)} AI workflow cost?",
                       '<span class="pricing-pending">Coming soon. '
                       f'Pricing comparisons for {lang} AI workflows will be available here.</span>'))
     elif observed and len(observed) == len(rows) and any(w.get("observed_run_cost_usd") for w in observed) and all(
@@ -110,7 +114,7 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
         per_thousand = (dollars(minimum * 1000) if minimum == maximum else
                         f"{dollars(minimum * 1000)}–{dollars(maximum * 1000)}")
         price_source = link(f"data/{code}/pricing-{snapshot}.json", "pricing snapshot")
-        items.append((f"How much does a {lang} AI workflow cost?",
+        items.append((f"How much does {article(lang)} AI workflow cost?",
                       f"In our {snapshot} benchmark, the observed average whole-workflow Gooey.AI charge was "
                       f"{per_run} per question, or {per_thousand} per 1,000 questions, depending on the chain. "
                       f"The {price_source} calculates each chain’s average independently from its own recorded runs, "

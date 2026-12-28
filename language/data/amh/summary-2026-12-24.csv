@@ -1,0 +1,28 @@
+# title: Amharic Evaluation of Audio AI Models
+# country: ET
+# byline: Gooey.AI
+# date: 2026-12-24
+# url: Gooey.AI/language/amharic
+# x: Accuracy, 0, 1, 0.1
+# y: Latency, 0, 18, 2
+Workflow,Accuracy (mean),Latency (median)
+Claude Fable 5.2 + Gemini Transcribe,0.78154348,9.587
+Claude Fable 5.2 + Omnilingual,0.77927717,11.277
+Claude Fable 5.2 + ElevenLabs,0.77797283,9.591
+Claude Fable 5.2 + Intron,0.75880435,11.508
+GPT-6.3 Astra + ElevenLabs,0.75730978,8.814
+GPT-6.3 Astra + Gemini Transcribe,0.74987500,8.704
+GPT-6.3 Astra + Omnilingual,0.74679348,10.361
+Claude Fable 5.2 + Mansa,0.73995652,15.489
+GPT-6.3 Astra + Intron,0.73536413,10.409
+Ergo 1.0 + Gemini Transcribe,0.70300000,8.478
+GPT-6.3 Astra + Mansa,0.70014130,14.078
+Ergo 1.0 + Omnilingual,0.69685870,9.977
+Ergo 1.0 + ElevenLabs,0.67966304,8.401
+Ergo 1.0 + Intron,0.67177717,10.133
+Kimi K3.1 Pro + Gemini Transcribe,0.66895652,15.381
+Kimi K3.1 Pro + ElevenLabs,0.65214674,15.376
+Kimi K3.1 Pro + Omnilingual,0.65100000,17.038
+DeepSeek V4.1 Flash 1214 + Gemini Transcribe,0.64939674,7.300
+DeepSeek V4.1 Flash 1214 + Omnilingual,0.64305435,9.049
+DeepSeek V4.1 Flash 1214 + ElevenLabs,0.64175543,7.075

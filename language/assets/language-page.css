@@ -3167,8 +3167,8 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 /* Selected-chain panel */
 .hub .panel { gap: 16px; }
 .hub .panel .p-head { display: flex; flex-direction: column; gap: 4px; }
-.hub .panel .p-name { margin: 0; font-weight: 600; }
-.hub .panel .p-sub { margin: 0; }
+.hub .panel .p-name { margin: 0; flex-wrap: wrap; font-weight: 600; }
+.hub .panel .p-sub { margin: 0; white-space: normal; }
 .hub .panel .p-stats { grid-template-columns: 1fr 1fr; margin: 0; padding: 16px 0; border-block: 1px solid var(--line-soft); }
 .hub .panel .p-stat span, .hub .panel .p-stat small { color: var(--text-secondary); font-weight: 500; }
 .hub .panel .p-desc { margin: 0; }
@@ -3385,7 +3385,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 /* Continue the map's grey dot grid across the whole box. Each background tile holds one dot, on the same pitch
    and offset as the dots in the map image (placed at 64px, 40px), so the two grids line up. */
 .hub .top-art { background-image: radial-gradient(circle, rgba(209, 211, 217, 0.5) 0.8px, transparent 1.2px); background-position: 64px 40px; background-size: 10.5px 10.5px; }
-.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: 64.5px 40.5px; background-size: 11px 11px; }
+.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led, .hub .top-art.map-ethiopia-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: 64.5px 40.5px; background-size: 11px 11px; }
 @media (max-width: 1100px) { .hub .top-art { background-image: none; } }
 
 /* Leaderboard column of the lab card: no panel fill, just the Africa map's fine dot grid, faded in the middle so
