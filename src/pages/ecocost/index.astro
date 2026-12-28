@@ -104,6 +104,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin: 0 auto;
         padding: 80px var(--pad-x) var(--gooey-space-6);
       }
+      /* text beside the talk video and award; stacked on small screens */
+      @media (min-width: 992px) {
+        .hero {
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+          gap: var(--gooey-space-6);
+          align-items: center;
+        }
+      }
+      @media (max-width: 991px) {
+        .hero-media {
+          margin-top: var(--gooey-space-6);
+        }
+      }
       .hero .tag {
         display: inline-flex;
         align-items: center;
@@ -133,7 +147,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--gooey-ink-muted);
         margin: 0 0 var(--gooey-space-5);
         max-width: 52ch;
-        text-wrap: pretty;
+        text-wrap: balance;
       }
       @media (min-width: 1200px) {
         .hero-dek { font-size: var(--gooey-text-xl); }
@@ -141,23 +155,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .award-strip {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: var(--gooey-space-4);
+        gap: var(--gooey-space-1) var(--gooey-space-3);
         align-items: center;
-        max-width: 900px;
-        margin: 0 0 var(--gooey-space-6);
-        padding: var(--gooey-space-4) var(--gooey-space-5);
-        border: 1px solid var(--gooey-line-soft);
-        border-left: 4px solid var(--gooey-teal-700);
+        margin-top: var(--gooey-space-5);
+        padding: var(--gooey-space-4);
         border-radius: var(--gooey-radius-md);
-        background: var(--gooey-surface-50);
+        background: var(--gooey-ok-wash);
+      }
+      /* let the description run under the link */
+      .award-strip > div {
+        display: contents;
       }
       .award-strip .award-icon {
         color: var(--gooey-teal-700);
-        font-size: var(--gooey-text-lg);
-        line-height: var(--gooey-leading-none);
+        font-size: var(--gooey-text-base);
       }
       .award-strip h2 {
-        margin: 0 0 var(--gooey-space-1);
+        margin: 0;
         font-family: var(--gooey-font-ui);
         font-size: var(--gooey-text-base);
         font-weight: var(--gooey-weight-bold);
@@ -170,6 +184,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         text-decoration: underline;
       }
       .award-strip p {
+        grid-column: 2 / -1;
+        grid-row: 2;
         margin: 0;
         color: var(--gooey-ink-muted);
         font-size: var(--gooey-text-sm);
@@ -179,10 +195,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       .award-link {
         display: inline-flex;
         align-items: center;
-        min-height: 32px;
-        padding: var(--gooey-space-2) var(--gooey-space-3);
-        border: 1px solid var(--gooey-line-default);
-        border-radius: var(--gooey-radius-xs);
+        gap: var(--gooey-space-2);
+        padding: var(--gooey-space-1) var(--gooey-space-3);
+        border-radius: var(--gooey-radius-full);
         background: var(--gooey-white);
         font-size: var(--gooey-text-sm);
         font-weight: var(--gooey-weight-semibold);
@@ -190,12 +205,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         white-space: nowrap;
       }
       .award-link:hover {
-        background: var(--gooey-surface-100);
-        text-decoration: none;
-      }
-      .award-video {
-        max-width: 900px;
-        margin: 0 0 var(--gooey-space-6);
+        background: var(--gooey-ink);
+        color: var(--gooey-white);
       }
       .award-video h2 {
         margin: 0 0 var(--gooey-space-3);
@@ -219,6 +230,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         width: 100%;
         height: 100%;
         border: 0;
+      }
+      .talk-play img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .talk-play-icon {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .talk-play-icon i {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: var(--gooey-radius-full);
+        background: color-mix(in srgb, var(--gooey-ink) 75%, transparent);
+        color: var(--gooey-white);
+        font-size: var(--gooey-text-xl);
+      }
+      .talk-play:hover .talk-play-icon i {
+        background: var(--gooey-ink);
+      }
+      .talk-play:focus-visible {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--gooey-radius-lg);
+        outline: 3px solid var(--gooey-teal-700);
+        outline-offset: -3px;
       }
       .hero-lede {
         margin: 0;
@@ -296,6 +339,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-size: var(--gooey-text-base);
         line-height: var(--gooey-leading-normal);
       }
+      .two-col h2,
       .two-col h3 {
         font-family: var(--gooey-font-heading);
         font-weight: var(--gooey-weight-regular);
@@ -304,6 +348,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         margin: 0;
       }
       @media (min-width: 1200px) {
+        .two-col h2,
         .two-col h3 { font-size: var(--gooey-text-xl); }
       }
       .two-col p {
@@ -384,7 +429,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         flex-direction: column;
         gap: var(--gooey-space-3);
       }
-      figure.figure img {
+      figure.figure img,
+      figure.figure video {
         width: 100%;
         height: auto;
         display: block;
@@ -392,23 +438,133 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         border: 1px solid var(--gooey-line-soft);
         box-shadow: 0 0 20px 0 color-mix(in srgb, var(--gooey-ink) 6%, transparent);
       }
+      .video-box {
+        position: relative;
+      }
+      .video-sound {
+        position: absolute;
+        right: var(--gooey-space-3);
+        bottom: var(--gooey-space-3);
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--gooey-radius-full);
+        background: color-mix(in srgb, var(--gooey-ink) 60%, transparent);
+        color: var(--gooey-white);
+        font-size: var(--gooey-text-base);
+        cursor: pointer;
+      }
+      .video-sound:hover {
+        background: color-mix(in srgb, var(--gooey-ink) 85%, transparent);
+      }
+      .video-sound[hidden] {
+        display: none;
+      }
       figure.figure figcaption {
         font-size: var(--gooey-text-sm);
         line-height: var(--gooey-leading-normal);
         color: var(--gooey-ink-meta);
       }
-      /* desktop and mobile mockups side by side at equal height */
-      .figure-grid.mockups {
-        grid-template-columns: minmax(0, 3.07fr) minmax(0, 1fr);
-        align-items: start;
+      /* product section: text beside a carousel of the video and mockups */
+      .product-row {
+        display: grid;
+        gap: var(--gooey-space-6);
       }
-      @media (max-width: 760px) {
-        .figure-grid.mockups {
-          grid-template-columns: 1fr;
+      .product-row > * {
+        min-width: 0;
+      }
+      @media (min-width: 992px) {
+        .product-row {
+          grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+          grid-template-rows: auto 1fr;
+          gap: var(--gooey-space-4) var(--gooey-space-6);
         }
-        .figure-grid.mockups figure:last-child img {
-          max-width: 300px;
+        .product-row .carousel {
+          grid-column: 2;
+          grid-row: 1 / 3;
         }
+      }
+      .carousel-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        border-radius: var(--gooey-radius-lg);
+      }
+      .carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+      .carousel-track figure.figure {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .carousel-track figure.figure img,
+      .carousel-track figure.figure video {
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        box-shadow: none;
+      }
+      .carousel-track figure.figure img.device {
+        object-fit: contain;
+      }
+      .carousel-track figcaption {
+        text-align: center;
+      }
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--gooey-space-3);
+        margin-top: var(--gooey-space-3);
+      }
+      .carousel-controls[hidden] {
+        display: none;
+      }
+      .carousel-controls button {
+        cursor: pointer;
+      }
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--gooey-line-default);
+        border-radius: var(--gooey-radius-full);
+        background: var(--gooey-white);
+        color: var(--gooey-ink);
+        font-size: var(--gooey-text-md);
+      }
+      .carousel-arrow:hover {
+        background: var(--gooey-surface-100);
+      }
+      .carousel-dots {
+        display: flex;
+      }
+      .carousel-dot {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+      .carousel-dot::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: var(--gooey-radius-full);
+        background: var(--gooey-ink-meta);
+        opacity: 0.5;
+      }
+      .carousel-dot[aria-current="true"]::after {
+        width: 20px;
+        background: var(--gooey-teal-700);
+        opacity: 1;
       }
       /* the phone mockup brings its own device frame */
       figure.figure img.device {
@@ -460,6 +616,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--gooey-ink-muted);
         text-wrap: pretty;
       }
+      .steps ul + p {
+        margin-top: var(--gooey-space-3);
+      }
       .steps ul {
         margin: var(--gooey-space-3) 0 0;
         padding-left: var(--gooey-space-5);
@@ -477,6 +636,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         font-weight: var(--gooey-weight-regular);
         font-size: var(--gooey-text-lg);
         margin: var(--gooey-space-6) 0 var(--gooey-space-1);
+      }
+      .tbl-head + .prose {
+        margin-top: var(--gooey-space-3);
       }
       .tbl-wrap {
         margin-top: var(--gooey-space-4);
@@ -938,7 +1100,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         }
         .award-link {
           grid-column: 2;
+          grid-row: 3;
           justify-self: start;
+          margin-top: var(--gooey-space-2);
+        }
+        /* stack each row so the second column isn't cut off */
+        table.tbl {
+          min-width: 0;
+        }
+        table.tbl thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+        table.tbl tbody,
+        table.tbl tr,
+        table.tbl td {
+          display: block;
+        }
+        table.tbl td:first-child {
+          width: auto;
+          padding-bottom: 0;
+          border-bottom: 0;
+          white-space: normal;
+        }
+        table.tbl td:last-child {
+          padding-top: var(--gooey-space-1);
         }
         ol.steps > li {
           grid-template-columns: 1fr;
@@ -954,32 +1143,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <!-- hero -->
     <header class="hero" id="top">
+      <div class="hero-text">
       <span class="tag">A Gooey.AI Proposal · Updated 16 Nov 2026</span>
       <h1>EcoCost labeling for AI&nbsp;inference</h1>
       <p class="hero-dek">
         How we make the environmental cost of AI visible.
       </p>
-      <aside class="award-strip" aria-label="EcoCost award">
-        <i class="fa-regular fa-trophy award-icon" aria-hidden="true"></i>
-        <div>
-          <h2><a href="https://www.linkedin.com/posts/neurips2026-globalsouthai-ecocost-ugcPost-7537369566046326784-5Tuy/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAD_OP40BeWaBMVKcH16vx2ZAS7kHYrw6nso" target="_blank" rel="noopener">Runner-Up at GlobalSouthAI @ NeurIPS 2026</a></h2>
-          <p>EcoCost was awarded Runner-Up in the 3-Minute Presentation (3MT) Competition at GlobalSouthAI @ NeurIPS 2026, held in Paris on 9 December 2026.</p>
-        </div>
-        <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster</a>
-      </aside>
-      <section class="award-video" aria-labelledby="award-video-title">
-        <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
-        <div class="award-video-frame">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM"
-            title="Sean Blagsvedt presents EcoCost at NeurIPS 2026"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-      </section>
       <p class="hero-lede">
         We believe all AI consumers and organizations should be able to easily 
         understand the environmental impact of their AI use. Hence, EcoCost is a public repository
@@ -1002,6 +1171,33 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           rel="noopener"
           ><i class="fa-brands fa-discord" aria-hidden="true"></i> Join Discord</a
         >
+      </div>
+      </div>
+      <div class="hero-media">
+        <div class="award-video">
+          <h2 id="award-video-title">Watch our Founder-CEO Sean Blagsvedt present EcoCost at NeurIPS 2026</h2>
+          <div class="award-video-frame">
+            <a
+              class="talk-play"
+              id="talkPlay"
+              href="https://www.youtube.com/watch?v=Xz9rfc0BYpM"
+              target="_blank"
+              rel="noopener"
+              aria-label="Play video: Sean Blagsvedt presents EcoCost at NeurIPS 2026"
+            >
+              <img src="images/neurips-talk-poster.jpg" alt="" width="640" height="360" />
+              <span class="talk-play-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+        <aside class="award-strip" aria-label="EcoCost award">
+          <i class="fa-regular fa-trophy award-icon" aria-hidden="true"></i>
+          <div>
+            <h2><a href="https://www.linkedin.com/posts/neurips2026-globalsouthai-ecocost-ugcPost-7537369566046326784-5Tuy/" target="_blank" rel="noopener">Runner-Up at GlobalSouthAI @ NeurIPS 2026</a></h2>
+            <p>EcoCost was awarded Runner-Up in the 3-Minute Presentation (3MT) Competition at GlobalSouthAI @ NeurIPS 2026, held in Paris on 9 December 2026.</p>
+          </div>
+          <a class="award-link" href="https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view" target="_blank" rel="noopener">View the Poster <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+        </aside>
       </div>
     </header>
 
@@ -1096,62 +1292,84 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <section class="reveal">
       <div class="wrap">
         <h2 class="sec-title">EcoCost in an AI product</h2>
-        <div class="prose muted">
-          <p>
-            Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
-            Here, a compact label beside the AI run's price surfaces
-            emissions, and an expanded view explains resource use, compute
-            time, and the location and energy mix behind the estimate.
-          </p>
-        </div>
-
-        <div class="figure-grid">
-          <figure class="figure">
-            <img
-              src="images/mockup-run-label.png"
-              alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
-            />
-            <figcaption>
-              Mobile and desktop Farmer.AI interfaces with an eco-cost label
-              beside the desktop run price. The 5 g CO₂ here is a placeholder
-              from an early design.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="figure-grid mockups">
-          <figure class="figure">
-            <img
-              src="images/mockup-desktop.png"
-              alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
-            />
-            <figcaption>
-              An expanded cost and environmental impact view.
-            </figcaption>
-          </figure>
-          <figure class="figure">
-            <img
-              class="device"
-              src="images/mockup-mobile.png"
-              alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
-            />
-            <figcaption>The same view as a bottom sheet on mobile.</figcaption>
-          </figure>
-        </div>
-
-        <div class="prose muted">
-          <p>
-            The figures in the mockups come from the calculations of the ecocost repository. The run
-            used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
-            tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
-            about 0.15 ml of water (almost all of it at the power plant),
-            and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
-          </p>
-          <p>
-            The request ran in Norway, where ecocost's grid data shows about
-            90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
-            explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
-          </p>
+        <div class="product-row">
+          <div class="prose muted">
+            <p>
+              Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
+              Here, a compact label beside the AI run's price surfaces
+              emissions, and an expanded view explains resource use, compute
+              time, and the location and energy mix behind the estimate.
+            </p>
+          </div>
+          <div class="carousel" role="region" aria-roledescription="carousel" aria-label="EcoCost in an AI product">
+            <div class="carousel-track" id="product-slides" tabindex="0" aria-label="Video and product mockups. Use left and right arrow keys to browse.">
+              <figure class="figure">
+                <div class="video-box">
+                  <video
+                    id="ecocostVideo"
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    width="1920"
+                    height="1080"
+                    poster="images/ecocost-video-poster.jpg"
+                    aria-label="See EcoCost in action"
+                  >
+                    <source src="assets/ecocost-16-9.mp4" type="video/mp4" />
+                    Your browser does not support embedded video.
+                    <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
+                  </video>
+                  <button class="video-sound" id="ecocostSound" type="button" aria-label="Turn sound on" hidden>
+                    <i class="fa-regular fa-volume-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <figcaption>What one AI query costs</figcaption>
+              </figure>
+              <figure class="figure">
+                <img
+                  src="images/mockup-run-label.png"
+                  alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
+                />
+                <figcaption>Eco-cost label in Farmer.AI</figcaption>
+              </figure>
+              <figure class="figure">
+                <img
+                  src="images/mockup-desktop.png"
+                  alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
+                />
+                <figcaption>Cost and environmental impact</figcaption>
+              </figure>
+              <figure class="figure">
+                <img
+                  class="device"
+                  src="images/mockup-mobile.png"
+                  alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
+                />
+                <figcaption>The same view on mobile</figcaption>
+              </figure>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button type="button" class="carousel-arrow" data-direction="-1" aria-label="Previous slide" aria-controls="product-slides"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
+              <div class="carousel-dots" role="group" aria-label="Choose a slide"></div>
+              <button type="button" class="carousel-arrow" data-direction="1" aria-label="Next slide" aria-controls="product-slides"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="prose muted product-notes">
+            <p>
+              The figures in the mockups come from the calculations of the ecocost repository. The run
+              used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
+              tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
+              about 0.15 ml of water (almost all of it at the power plant),
+              and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
+            </p>
+            <p>
+              The request ran in Norway, where ecocost's grid data shows about
+              90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
+              explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1334,7 +1552,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <p>
                 The first version is live:
                 <a href="https://github.com/GooeyAI/ecocost">GooeyAI/ecocost</a>
-                on GitHub, installable with <code>pip install ecocost</code>.
+                on GitHub, installable with <a href="https://pypi.org/project/ecocost/"><code>pip install ecocost</code></a>.
                 It is community-maintained and open to pull requests, and it
                 contains:
               </p>
@@ -1713,6 +1931,171 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         addEventListener("keydown", function (e) {
           if (e.key === "Escape") close();
         });
+      })();
+
+      // Load YouTube only when the talk is played. Without JS, or with a
+      // modified click, the link opens it on YouTube.
+      (function () {
+        var link = document.getElementById("talkPlay");
+        if (!link) return;
+        link.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          var frame = document.createElement("iframe");
+          frame.src =
+            "https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM?autoplay=1";
+          frame.title = "Sean Blagsvedt presents EcoCost at NeurIPS 2026";
+          frame.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allowFullscreen = true;
+          link.replaceWith(frame);
+          frame.focus();
+        });
+      })();
+
+      // Play the EcoCost video (muted) only while it is on screen, so it isn't
+      // downloaded until needed. The control bar is hidden: click, Space or Enter
+      // pauses and resumes, and a visitor's own pause is respected. The controls
+      // stay when autoplay can't run (reduced motion, no JS, or blocked).
+      (function () {
+        var video = document.getElementById("ecocostVideo");
+        if (
+          !video ||
+          !("IntersectionObserver" in window) ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        var sound = document.getElementById("ecocostSound");
+        var onScreen = false;
+        var userPaused = false;
+        var play = function () {
+          video.play().catch(function (err) {
+            if (err.name !== "NotAllowedError") return;
+            if (!video.muted) {
+              // Some browsers won't resume with sound without a new click.
+              video.muted = true;
+              play();
+              return;
+            }
+            video.controls = true;
+            sound.hidden = true;
+          });
+        };
+        var toggle = function () {
+          if (video.controls) return; // the native controls handle it
+          userPaused = !video.paused;
+          if (userPaused) video.pause();
+          else play();
+        };
+        sound.addEventListener("click", function () {
+          video.muted = !video.muted;
+          if (!video.muted && video.paused) {
+            userPaused = false;
+            play();
+          }
+        });
+        video.addEventListener("volumechange", function () {
+          sound.setAttribute(
+            "aria-label",
+            video.muted ? "Turn sound on" : "Turn sound off",
+          );
+          sound.firstElementChild.className =
+            "fa-regular " + (video.muted ? "fa-volume-xmark" : "fa-volume");
+        });
+        sound.hidden = false;
+        video.controls = false;
+        video.tabIndex = 0;
+        video.title = "Click to pause or play";
+        video.style.cursor = "pointer";
+        video.addEventListener("click", toggle);
+        video.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          if (video.controls) return;
+          e.preventDefault();
+          toggle();
+        });
+        new IntersectionObserver(
+          function (entries) {
+            onScreen = entries[entries.length - 1].isIntersecting;
+            if (!onScreen) video.pause();
+            else if (!userPaused) play();
+          },
+          { threshold: 0.25 },
+        ).observe(video);
+      })();
+
+      // Product carousel (same behaviour as the one on /lokalibrary).
+      (function () {
+        var carousel = document.querySelector(".carousel");
+        if (!carousel) return;
+        var track = carousel.querySelector(".carousel-track");
+        var slides = Array.from(track.children);
+        var dotsBox = carousel.querySelector(".carousel-dots");
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        var current = 0;
+        var target = 0;
+        var timer;
+        var goTo = function (i) {
+          target = (i + slides.length) % slides.length;
+          track.scrollTo({
+            left: target * track.clientWidth,
+            behavior: reduced.matches ? "instant" : "smooth",
+          });
+        };
+        var dots = slides.map(function (slide, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "carousel-dot";
+          b.setAttribute(
+            "aria-label",
+            "Show slide " + (i + 1) + ": " +
+              slide.querySelector("figcaption").textContent.trim().replace(/\s+/g, " "),
+          );
+          b.setAttribute("aria-controls", track.id);
+          b.addEventListener("click", function () {
+            goTo(i);
+          });
+          dotsBox.append(b);
+          return b;
+        });
+        var update = function () {
+          current = target = Math.max(
+            0,
+            Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)),
+          );
+          dots.forEach(function (d, i) {
+            d.setAttribute("aria-current", String(i === current));
+          });
+        };
+        carousel.querySelectorAll("[data-direction]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            goTo(target + Number(b.dataset.direction));
+          });
+        });
+        carousel.addEventListener("keydown", function (e) {
+          var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          goTo(target + d);
+        });
+        track.addEventListener(
+          "scroll",
+          function () {
+            clearTimeout(timer);
+            timer = setTimeout(update, 120);
+          },
+          { passive: true },
+        );
+        var width = track.clientWidth;
+        if ("ResizeObserver" in window)
+          new ResizeObserver(function () {
+            if (track.clientWidth === width) return;
+            width = track.clientWidth;
+            track.scrollTo({ left: current * width, behavior: "instant" });
+          }).observe(track);
+        carousel.querySelector(".carousel-controls").hidden = false;
+        update();
       })();
 
       // Fade sections in as they scroll into view.

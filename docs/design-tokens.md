@@ -94,6 +94,8 @@ The ported pages had colours with no token. Each now uses the nearest one:
 | `rgb(113, 117, 128)` | `--gooey-ink-meta` |
 | `rgb(35, 40, 55)` | `--gooey-ink` |
 | `rgb(42, 40, 186)` | `--gooey-ink-muted` |
+| `#e6f4f1` (EcoCost award card, master's #91) | `--gooey-ok-wash` |
+| `#171b1b` (behind LokaLibrary's roundtable photos, master's #88) | `--gooey-ink` |
 | ink, white or teal at an alpha; black at an alpha | `color-mix(in srgb, var(--gooey-*) N%, transparent)`, black as ink |
 | `0 0 16px 0 rgba(0, 0, 0, .12)` | `--gooey-shadow-md` |
 
