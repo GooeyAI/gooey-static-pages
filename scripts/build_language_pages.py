@@ -48,7 +48,7 @@ from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_header import HEADER_CSS, HEADER_HTML  # noqa: E402
-from language_faq import PRICING_COMING_SOON, faq_items, render_faq  # noqa: E402
+from language_faq import faq_items, pricing_pending, render_faq  # noqa: E402
 import seo  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -150,11 +150,13 @@ def chains_for(page: dict) -> tuple[list, list, list]:
 # A language's evaluation link must be its own bulk run, never the generic gooey.ai/bulk/ page:
 # ask the team for the specific run when adding or updating a language.
 BULK_RE = re.compile(r"^https://gooey\.ai/bulk/[a-z0-9-]+/$")
+# A language evaluated with the Gooey eval workflow (not the Bulk Runner) may link that eval's own run instead.
+EVAL_RUN_RE = re.compile(r"^https://gooey\.ai/eval/\?run_id=[a-z0-9]+&uid=[A-Za-z0-9]+$")
 
 
 def eval_url(page: dict) -> str:
     url = page["hero"]["bulk_url"]
-    if not BULK_RE.match(url):
+    if not (BULK_RE.match(url) or EVAL_RUN_RE.match(url)):
         raise SystemExit(f"{page['slug']}: hero.bulk_url must be this language's own evaluation run "
                          f"(https://gooey.ai/bulk/<run>/), not {url!r}. Ask the team for the specific run.")
     return url
@@ -350,7 +352,7 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> tuple[
                   <i class="rec-divider" aria-hidden="true"></i>
                   <div class="rec-more">
                     <span>{icon("icon-stopwatch", 14)}<b>{time:.1f} s</b> median reply</span>
-{"" if PRICING_COMING_SOON else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
+{"" if pricing_pending(page) else f'                    <span>{icon("icon-dollar", 14)}<b>{money(pricing[i])} / 1,000</b> questions</span>' + chr(10)}                  </div>
                 </div>
                 <div class="top-actions">
                   <a class="hero-btn primary" href="{new_url(lang, {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)})}" data-cta="language-top-card" target="_blank" rel="noopener noreferrer">Build {lang} agent</a>
@@ -422,7 +424,7 @@ def render(slug: str) -> str:
     config = {
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
-        "pricingComingSoon": PRICING_COMING_SOON,
+        "pricingComingSoon": pricing_pending(page),
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -576,7 +578,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     for ch in charts:
         cols = sorted(chains, key=ch["order"])
         height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
-        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        pending = pricing_pending(page) and ch["key"] == "cost"
         # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
         tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
         plot = []
@@ -809,7 +811,9 @@ def chain_label(c: dict) -> str:
 # "Build" CTAs open gooey.ai/new/ with a prompt naming the language and chain, e.g.
 # "Build Kinyarwanda WhatsApp bot with Claude and Intron". Keep SHORT_MODEL in step with SHORT in language-page.js.
 SHORT_MODEL = {"DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.7 Flash": "Gemini Flash",
-               "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi"}
+               "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi",
+               "Claude Fable 5.2": "Claude", "GPT-6.3 Astra": "GPT", "DeepSeek V4.1 Flash": "DeepSeek",
+               "Kimi K3.1 Pro": "Kimi", "Ergo 1.0": "Ergo"}
 
 
 def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot") -> str:

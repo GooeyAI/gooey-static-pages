@@ -1,6 +1,6 @@
 {
   "output_language": "English",
-  "dataset_description": "general-knowledge questions about Kenya",
+  "dataset_description": "46 health and agriculture questions (maternal and newborn health, crops and farming), each recorded by 4 speakers (2 men, 2 women), 184 recordings in all",
   "reference_description": "the reference answers supplied in the dataset",
-  "limitations": "this small dataset does not establish performance across all topics, accents or real-world conditions."
+  "limitations": "46 questions from 4 speakers do not establish performance across all topics, accents or real-world conditions."
 }

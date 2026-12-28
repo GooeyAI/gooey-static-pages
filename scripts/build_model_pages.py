@@ -120,9 +120,9 @@ ICONS = {
     "chev": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>',
 }
 
-# Monetary pricing is not published yet: every evaluated chain was billed the same flat Gooey.AI run charge, so cost
-# slots show "Coming soon" (greyed out) instead of a figure, as on the language pages. EcoCost figures stay live.
-PRICING_COMING_SOON = True
+# Monetary pricing is not published yet for most languages: cost slots show "Coming soon" (greyed out) instead of a
+# figure, as on the language pages, unless the language's page.json sets "show_pricing" (b.pricing_pending).
+# EcoCost figures stay live.
 PENDING = "Coming soon"
 
 # Round flags shown before a hosting region in "Where you can run it" (names as in models.json hosted_in / zdr_in).
@@ -172,7 +172,8 @@ def languages() -> dict[str, dict]:
         ranked = sorted(best.values(), key=lambda c: (-c["acc"], c["time"]))
         out[slug] = {"archive": archived_runs(a["code"], page), "slug": slug, "lang": a["lang"], "country": a["country"], "code": a["code"], "snapshot": a["snapshot"],
                      "updated": page["updated"], "questions": page["questions"], "bulk_url": page["hero"]["bulk_url"],
-                     "voice": page["hero"]["voice"], "flag": page["flag"], "facts": facts, "best": best, "ranked": ranked}
+                     "voice": page["hero"]["voice"], "flag": page["flag"], "facts": facts, "best": best, "ranked": ranked,
+                     "pricing_pending": b.pricing_pending(page)}
     return out
 
 
@@ -278,7 +279,9 @@ def samples_for(L: dict, chain: dict) -> dict:
     key = b.norm(chain["model"] + ("" if chain["speech"] == b.DIRECT_AUDIO else f" + {chain['speech']}"))
     i = index[key]
     col = lambda suffix: next(c for c in rows[0] if re.fullmatch(r"\(%d .+? - %s\) %s" % (i, re.escape(L["lang"]), suffix), c))
-    sem = next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
+    # a language whose Index is an overall score (Swahili) has "Overall Score" columns; the cards show that score
+    sem = next((c for c in rows[0] if c.startswith(f"Overall Score - Output Text - {i} ")), None) or \
+        next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
     out = []
     for s in base["samples"]:
         row = rows[s["questionNumber"] - 1]
@@ -300,6 +303,7 @@ def render_model(model: str, lslug: str) -> str:
     mslug = meta["slug"]
     best, ranked, facts = L["best"], L["ranked"], L["facts"]
     c = best[model]
+    pricing_pending = L["pricing_pending"]
     N = len(ranked)
     lang = L["lang"]
     scores = [x["score"] for x in ranked]
@@ -325,7 +329,7 @@ def render_model(model: str, lslug: str) -> str:
     # Each point is a verb phrase ("is …" / "can …"), so any mix reads as one sentence after "It".
     good, bad = [], []
     (good if c["time"] < 10 else bad).append("is fast enough for phone calls" if c["time"] < 10 else "is too slow for live phone calls")
-    if not same_cost and not PRICING_COMING_SOON:
+    if not same_cost and not pricing_pending:
         if c_rank == 1:
             good.append("is the cheapest of the " + str(N))
         elif c["cost"] >= max(costs) - 1e-9:
@@ -344,7 +348,7 @@ def render_model(model: str, lslug: str) -> str:
     contrast = "but" if (level == "below average") == (t_rank <= math.ceil(N / 3)) and level != "about average" else "and"
     phone = (" and well inside the 10-second limit for phone calls" if c["time"] <= 8 else
              " and inside the 10-second limit for phone calls" if c["time"] < 10 else " and over the 10-second limit for phone calls")
-    if PRICING_COMING_SOON:
+    if pricing_pending:
         cost_sentence = ""
     elif same_cost:
         cost_sentence = f"Every model was charged the same, about <strong>{b.money(c['cost'])}</strong> per 1,000 questions."
@@ -375,7 +379,7 @@ def render_model(model: str, lslug: str) -> str:
     if c["time"] < 10:
         chips.append("Phone-ready, under 10 s")
     chips.append("The most accurate of the " + str(N) if rank == 1 else f"{leader['score'] - c['score']} points below the leader")
-    if PRICING_COMING_SOON:
+    if pricing_pending:
         pass
     elif not same_cost and c["cost"] >= max(costs) - 1e-9:
         chips.append(f"Highest cost of the {N}")
@@ -390,7 +394,7 @@ def render_model(model: str, lslug: str) -> str:
     stats = [
         (f"{lang} answer score" if False else "Answer score", str(c["score"]), f"#{rank} of {N} · out of 100"),
         ("Response time", f"{c['time']:.1f} s", f"{rank_phrase(t_rank, [round(t, 1) for t in times], round(c['time'], 1))} · median per answer"),
-        ("Cost", PENDING, "per 1,000 questions") if PRICING_COMING_SOON else
+        ("Cost", PENDING, "per 1,000 questions") if pricing_pending else
         ("Cost", b.money(c["cost"]), f"{rank_phrase(c_rank, [round(x, 2) for x in costs], round(c['cost'], 2))} · per 1,000 questions"),
     ]
     stat_html = "\n".join(f'          <div class="md-stat{" pricing-pending" if v == PENDING else ""}"><span>{k}</span><b>{v}</b><small>{s}</small></div>'
@@ -429,7 +433,7 @@ def render_model(model: str, lslug: str) -> str:
     rows_html.append(f'<div class="md-th-label"><b>Response time</b><small>median per answer</small></div>' + "".join(
         cell(i == 0, f"{x['time']:.1f} s", f"#{t_rank} of {N}" if i == 0 else delta(round(x["time"], 1), round(c["time"], 1), lambda v: f"{v:.1f}", " s"),
              round(x["time"], 1) <= best_time) for i, x in enumerate(cols)))
-    if PRICING_COMING_SOON:
+    if pricing_pending:
         rows_html.append('<div class="md-th-label pricing-pending"><b>Cost</b><small>per 1,000 questions</small></div>' + "".join(
             f'<div class="md-td pricing-pending{" me" if i == 0 else ""}"><b>{PENDING}</b><small></small></div>' for i in range(len(cols))))
     else:
@@ -455,7 +459,7 @@ def render_model(model: str, lslug: str) -> str:
             ("Response time", "median per answer", unit(prev["time"]), f"{c['time']:.1f} s",
              chip(f"{abs(dt):.1f} seconds {'faster' if dt > 0 else 'slower'}" if abs(dt) >= 0.05 else "unchanged", "good" if dt > 0 else "")),
         ]
-        if PRICING_COMING_SOON:
+        if pricing_pending:
             rows.append(("Cost", "per 1,000 questions", "", PENDING, ""))
         row_html = "\n".join(
             f'              <div class="md-change-row{" pricing-pending" if z == PENDING else ""}"><span><b>{k}</b><small>{sub}</small></span>'
@@ -502,7 +506,7 @@ def render_model(model: str, lslug: str) -> str:
             <h3>{ICONS['cloud']}{card1_title}</h3>
             <p>{esc(card1_body)}</p>
             {hosted_rows}
-            <small class="md-foot{' pricing-pending' if PRICING_COMING_SOON else ''}">{'Pricing coming soon' if PRICING_COMING_SOON else 'About ' + b.money(c['cost']) + ' per 1,000 questions'}</small>
+            <small class="md-foot{' pricing-pending' if pricing_pending else ''}">{'Pricing coming soon' if pricing_pending else 'About ' + b.money(c['cost']) + ' per 1,000 questions'}</small>
           </article>
           <article class="md-run">
             <div class="md-diagram md-dg-region"><span class="md-region"><span>{esc(L['country'])}</span></span><span class="md-chip">{'Not yet for ' + esc(L['country']) if meta.get('in_region_note') else 'Ask us'}</span><span class="md-node md-a">{ICONS['mic']}<small>Your app</small></span><i class="md-arrow"></i><span class="md-node md-b">{ICONS['cloud']}<small>Cloud in {esc(L['country'])}</small></span></div>
@@ -525,7 +529,7 @@ def render_model(model: str, lslug: str) -> str:
     ref = host if (host and not own_sov) else None
     ref_full = ref["eco_full"] if ref else None
     ref_cov = bool(ref_full and ref_full.get("coverage") == "text_model_only")
-    cfg = {"subject": {} if PRICING_COMING_SOON else {"cost": c["cost"]}, "ref": None, "perMonth": 50000}
+    cfg = {"subject": {} if pricing_pending else {"cost": c["cost"]}, "ref": None, "perMonth": 50000}
     if covered:
         v = full["co2e_g_per_1000"]
         water_l, energy_kwh = full["water_ml_per_1000"] / 1000, full["energy_wh_per_1000"] / 1000
@@ -558,18 +562,18 @@ def render_model(model: str, lslug: str) -> str:
           <div class="md-eco">
             <p class="md-eco-cap">{ICONS['leaf']}Per 1,000 questions · {esc(label)}</p>
             <p class="md-eco-big"><b>Not covered</b></p>
-            <p class="md-eco-note">{esc(reason)} {'There is' if PRICING_COMING_SOON else 'We show cost, but'} no CO₂e, water or energy figure for this chain.</p>
+            <p class="md-eco-note">{esc(reason)} {'There is' if pricing_pending else 'We show cost, but'} no CO₂e, water or energy figure for this chain.</p>
             <a class="md-link plain" href="../ecocost/">How this is estimated (ecocost)</a>
           </div>"""
     if ref:
-        cfg["ref"] = {"label": host_label, **({} if PRICING_COMING_SOON else {"cost": ref["cost"]})}
+        cfg["ref"] = {"label": host_label, **({} if pricing_pending else {"cost": ref["cost"]})}
         if ref_cov and covered:
             rv = ref_full["co2e_g_per_1000"]["value"]
             cfg["ref"].update({"co2e": rv, "waterL": ref_full["water_ml_per_1000"] / 1000, "energyKwh": ref_full["energy_wh_per_1000"] / 1000})
     tiles = [("cost", "coin", "Cost"), ("co2e", "leaf", "CO₂e"), ("waterL", "drop", "Water"), ("energyKwh", "bolt", "Energy")]
     tiles_html = "".join(
         (f'<div class="md-vol-tile pricing-pending" data-k="{k}"><span>{ICONS[i]}{n}</span><b>{PENDING}</b><div class="md-track"><i></i></div><small></small></div>'
-         if k == "cost" and PRICING_COMING_SOON else
+         if k == "cost" and pricing_pending else
          f'<div class="md-vol-tile" data-k="{k}"><span>{ICONS[i]}{n}</span><b>—</b><div class="md-track"><i></i></div><small></small></div>')
         for k, i, n in tiles if k == "cost" or covered)
     ref_note = (f'<p class="md-vol-note"><i class="dot sov"></i>{esc(host_label)}, the best chain you can host yourself. Grey: {esc(label)}.</p>' if ref else
@@ -612,7 +616,7 @@ def render_model(model: str, lslug: str) -> str:
     eco_text = (f"Its estimated footprint is {full['co2e_g_per_1000']['value']:.1f} g CO₂e per 1,000 questions for the language-model step (confidence: {(full.get('confidence') or ['low'])[0]})." if covered
                 else "Its carbon footprint is not covered by our EcoCost estimate yet.")
     faq.append((f"What does {model} cost, and what is its carbon footprint?",
-                (f"Pricing is coming soon. {eco_text}" if PRICING_COMING_SOON else
+                (f"Pricing is coming soon. {eco_text}" if pricing_pending else
                  f"On Gooey.AI the observed charge for {label} was {b.money(c['cost'])} per 1,000 questions. {eco_text}")))
     faq.append(("How often are these results updated?",
                 f"The numbers on this page come from the {L['updated']} run of {L['questions']} questions. We update the page when we re-run the benchmark."))
@@ -660,9 +664,9 @@ def render_model(model: str, lslug: str) -> str:
     base = f"{model} in {lang}: Accuracy, Speed & Cost"
     title = seo.fit(base + seo.BRAND, base, f"{model} in {lang}{seo.BRAND}", hi=seo.TITLE_MAX, what=f"{model} in {lang} title")
     how = f"How {model} does on spoken {lang} questions: score {c['score']} out of 100 (#{rank} of {N} models), {c['time']:.1f} s response"
-    # While pricing is "Coming soon" the description leaves cost out (see PRICING_COMING_SOON).
+    # While pricing is "Coming soon" the description leaves cost out (see b.pricing_pending).
     hosting = "it can be self-hosted" if own_sov else "it cannot be self-hosted"
-    description = seo.fit(*([f"{how}, and {hosting}."] if PRICING_COMING_SOON else [f"{how}, {b.money(c['cost'])} per 1,000 questions."]),
+    description = seo.fit(*([f"{how}, and {hosting}."] if pricing_pending else [f"{how}, {b.money(c['cost'])} per 1,000 questions."]),
                           f"{how}.",
                           f"{model} on spoken {lang} questions: {c['score']}/100 (#{rank} of {N} models), {c['time']:.1f} s response.",
                           lo=seo.DESC_MIN, hi=seo.DESC_MAX, what=f"{model} in {lang} description")
