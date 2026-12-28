@@ -141,6 +141,8 @@ data collection.
 I'd do (b) without MDX, in the paper PR, because the papers are prose and Markdown is the Phase 7 direction. If that
 PR turns out to need MDX, it stops and asks. The paper PR is last, so this can be decided then.
 
+**Decided 2026-12-28: (b), without MDX** (section 14).
+
 ## 3. Schemas (`src/content.config.ts`)
 
 Collections, all with Zod schemas, so a missing or misspelled field fails `astro build` with the file and the field:
@@ -575,9 +577,48 @@ Checked:
 **Fixed after the port:** in-page links (`#method`, and the skip link's `#main`) left the page, on the old pages too. They
 resolve against `<base>`, which is `/language/` or `/models/` on these pages and the pages.dev address on every other
 page the proxy serves. `BaseLayout` now gives each one the page's own URL, `sovereignty` has the same script until
-Phase 5, and `compare_pages.mjs` fails when one leaves the page. The papers have a click handler for it: when they move to
-`BaseLayout`, delete that handler and `compare_pages.mjs`'s `PAPERS` exception.
+Phase 5, and `compare_pages.mjs` fails when one leaves the page.
 
 **For the maintainer:** `zeroentropy.dev`, cited as the source of the "Prefill" figure on all 6 pages, no longer exists
 (DNS says NXDOMAIN), so `check_links.py` fails on them. The URL is in `language/_src/models-ecocost.json`, which
 `scripts/fetch_model_ecocost.py` copies from the `ecocost` package, so the lasting fix is a new source there.
+
+## 14. Step B, research paper pages (done 2026-12-28)
+
+The 4 pages at `research/papers/<slug>/` are Astro pages. Each paper is now one Markdown file (decided 2026-12-28, section
+2), and this is the last page kind Python rendered.
+
+- **Content:** `src/content/papers/<slug>.md`, an Astro content collection (`src/content.config.ts`, a strict schema). The
+  front matter is TOML, not YAML: Astro reads both, and `scripts/build_papers.py` reads TOML with the standard library.
+- **Markdown:** `src/lib/paper-markdown.mjs`, a plugin for the Markdown processor Astro already ships, adds sections,
+  figures, attributions and section numbers. No MDX. `@astrojs/markdown-satteri` is named in `package.json` so that
+  `astro.config.mjs` can configure it; it was installed already, as a dependency of `astro`.
+- **`npm run build` runs `astro build --force`.** Astro caches rendered Markdown by the file's own text, so a changed
+  plugin or a replaced figure would otherwise keep the old HTML.
+- **Search tags** stay in Python: `paper_seo()`, written by `prepare_pages.py` to `src/data/prepared/papers/<slug>.json`.
+- **`src/data/paper-pages.json` is gone:** the research page reads the collection. So is `listed_as`: a paper's file name is
+  checked against the Papers list itself.
+- **Deleted:** `scripts/papers_content.py`, the page template, styles and block renderer in `build_papers.py`, the 4
+  `index.html` files, research's copy of Domine, and the papers' exceptions in `check_site_header.py` and
+  `compare_pages.mjs`. If `papers_content.py` changes on `master` before cutover, make the same change in the Markdown.
+
+**Intended differences:**
+
+- The MegaMenu and the footer, with the paper's toolbar sticky below the menu (decided 2026-12-17).
+- The Phase 3 rules. Text is 16px at 1.5 (was 17px at 1.72; decided 2026-12-28), titles are 32px (were up to 40px), the
+  gap between columns is 24px (was up to 56px), and the page uses the site's content column. The text keeps its 760px
+  width, so on a wide screen there is empty space to its right. The contents list moves above the text below 992px
+  (was 900px).
+- The reference numbers are drawn by CSS, so they aren't in copied text.
+- "Gooey.AI Research" goes to `/research/`, not `/research/index.html`, which gooey.ai redirects to the pages.dev host.
+- In the research page's JSON-LD, the papers are in the order the page lists them.
+
+**Two faults fixed on the way,** both on the old pages too: a contents link past a figure that hadn't loaded stopped up to
+about 1,000px short (figures now carry their size), and two papers scrolled sideways at 320px (long DOIs now wrap).
+
+Checked: the text, links, emphasis, heading ids and SEO tags of all 4 papers are identical to the old pages' (apart from
+the reference numbers); every contents link lands below the toolbar and is the only one highlighted, at 1440, 1280, 375
+and 320px; no page scrolls sideways or logs an error.
+
+**For the maintainer:** the PDF button on "Beyond Bias: Evaluating Cultural AI Through Participation and Interpretation"
+opens the page itself (a choice made on 2026-10-16), although the PDF is on the site. It is ported as it is.

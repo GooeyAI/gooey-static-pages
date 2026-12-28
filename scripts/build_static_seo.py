@@ -43,6 +43,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_papers  # noqa: E402
 import seo  # noqa: E402
 import site_paths  # noqa: E402
 
@@ -73,10 +74,9 @@ def venues() -> list[str]:
 
 
 def paper_pages() -> list[dict]:
-    """The research paper pages, as build_papers.py writes them (a paper needs its hosted PDF to get a page)."""
-    from papers_content import PAPERS
+    """The research paper pages, in the order the research page lists them."""
     return [{"@type": "ListItem", "position": i + 1, "name": p["title"], "url": seo.url(f"research/papers/{p['slug']}")}
-            for i, p in enumerate(q for q in PAPERS if site_paths.source(f"research/pdf/{q['slug']}.pdf").exists())]
+            for i, p in enumerate(build_papers.papers())]
 
 
 def card_for(c: dict) -> dict:

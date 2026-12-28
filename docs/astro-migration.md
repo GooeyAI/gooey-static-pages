@@ -74,8 +74,7 @@ phase, re-read `routers/static_pages.py` and update this section and `scripts/pr
    `/research/`) **before** the placeholder; Phase 4 keeps that or replaces it. Astro's HTML compression must not strip the
    comment. Check the built HTML; if it is stripped, emit it with `<Fragment set:html="<!-- GOOEY-BASE-HREF -->" />`.
 3. The header's login link contains the literal text `>Login<`, and nothing earlier in the document does.
-   Exception: the research paper pages (`research/papers/<slug>/`) have no Login link and no footer today. They stay
-   that way until Phase 4 decides otherwise, and checks must list them as exempt rather than fail on them.
+   The research paper pages (`research/papers/<slug>/`) had neither a Login link nor a footer until Phase 4.
 4. Every asset URL resolves under that `<base>`: paths relative to the page's folder, or root-absolute paths (such as
    Astro's `/_astro/…` or shared `/fonts/…`), which resolve against the `pages.dev` origin of the injected base. Prove
    each kind through the proxy imitation (section 5) rather than assuming.
@@ -97,7 +96,7 @@ Python that writes into hand-written pages or next to them today:
 |---|---|
 | `build_static_seo.py` | the block between `<!-- SEO: generated … -->` and `<!-- /SEO -->` in each hand-written page, from `scripts/static_seo.json` and the rules in `scripts/seo.py` (title ≤ 60 chars, description 120–155) |
 | `sync_research.py` | `<script type="application/json" id="research-data">` in `research/index.html`, and `research/data/*.csv`, from the Google Sheet (since Phase 3: `src/data/research.json`, which the page renders into that block) |
-| `build_papers.py` | `research/papers/<slug>/index.html`, and the `PAPER_PAGES` manifest between `/* BEGIN PAPER PAGES` and `/* END PAPER PAGES */` in `research/index.html` (since Phase 3: `src/data/paper-pages.json`) |
+| `build_papers.py` | `research/papers/<slug>/index.html`, and the `PAPER_PAGES` manifest between `/* BEGIN PAPER PAGES` and `/* END PAPER PAGES */` in `research/index.html` (since Phase 3: `src/data/paper-pages.json`; since Phase 4 it writes no files: the papers are `src/content/papers/*.md`) |
 | `build_og_images.py` | `og-<hash>.jpg` next to each page (needs Pillow and a Chromium browser) |
 | `build_sitemap.py` | `pages-sitemap.xml` at the root, read from every page's canonical link |
 
@@ -301,7 +300,7 @@ their body markup unchanged. One commit per page.
 6. **The footer note is a slot** (`footer-note` in `BaseLayout`), so it can carry links (replaces the prop of Phase 2
    decision 1). Research gets the footer too, with "Gooey.AI Research".
 7. **Assets only the old header or `@font-face` used are removed** from each ported page's folder. Research keeps its
-   Domine copy: the paper pages load it through `<base href="/research/">`.
+   Domine copy: the paper pages load it through `<base href="/research/">` (removed when they moved in Phase 4).
 
 **Done when:** all five pages pass the comparison (differences listed and explained) and the proxy smoke test.
 

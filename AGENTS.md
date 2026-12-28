@@ -104,12 +104,11 @@ This runs in CI on every PR (`.github/workflows/checks.yml`).
 ## 4. Every page carries one of two headers, each kept in one place
 
 Pages built with Astro carry the **MegaMenu** (the Figma file "MegaMenu"): `src/components/Header.astro`, through
-`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages carry the older
-header: logo, page title and Login button. The research paper pages have no shared header yet. The older header's
-canonical HTML and CSS are in `scripts/site_header.py`, and each page that uses it embeds a byte-identical copy (aside
-from its own `<span class="h-title">` text). There's no shared include, because each page is served standalone through
-the gooey.ai proxy; the copies drifted apart before this rule existed. A page switches to the MegaMenu when it
-moves to Astro.
+`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages carry the older header:
+logo, page title and Login button. The older header's canonical HTML and CSS are in `scripts/site_header.py`, and each
+page that uses it embeds a byte-identical copy (aside from its own `<span class="h-title">` text). There's no shared
+include, because each page is served standalone through the gooey.ai proxy; the copies drifted apart before this rule
+existed. A page switches to the MegaMenu when it moves to Astro.
 
 The gooey.ai proxy replaces the first `>Login<` in a page with `>Hi, <first name><`. On the MegaMenu that is the Login
 button in the bar, shown at every width, so a signed-in visitor sees "Hi, <name>" there. Nothing before `<Header />` may
@@ -250,8 +249,13 @@ language page). Each page's 1200x630 share card is drawn from its own numbers an
 `og-<hash>.jpg`; the hash changes when the card does, so a page can't point at a stale image without CI failing.
 Titles are kept to 60 characters and descriptions to 120-155, the lengths Google shows in full; the build fails
 outside those limits. Each page kind lists its wordings fullest first with shorter fallbacks (`seo.fit`), and a
-research paper's `description` is written in `scripts/papers_content.py`.
+research paper's `description` is written in `src/content/papers/<slug>.md`.
 `build_og_images.py` needs Pillow and a Chromium-family browser (set `OG_BROWSER` to choose one).
+
+A research paper (`/research/papers/<slug>/`) is one Markdown file, `src/content/papers/<slug>.md`: details in TOML
+front matter (checked by `src/content.config.ts`), text in the body. `src/lib/paper-markdown.mjs` turns its figures,
+quotations and section numbers into HTML, `src/pages/research/papers/[slug]/index.astro` is the page, and
+`scripts/build_papers.py` computes its search tags for `prepare_pages.py`. README.md says how to write and add one.
 
 To add a language:
 
@@ -335,7 +339,7 @@ the tokens its own `:root` already defines and add no new raw values. A value wi
 2. `npm ci` (once) and `npm run build`: the checks below that read pages read `dist/`
 3. `python3 scripts/check_route_clashes.py`
 4. `python3 scripts/check_links.py --base origin/master`
-5. `python3 scripts/check_site_header.py` (every page has a header, except the research papers)
+5. `python3 scripts/check_site_header.py` (every page has a header)
    `python3 scripts/check_tokens.py` (any change to CSS under `src/`)
    `python3 scripts/check_language_pages.py` and `python3 scripts/test_language_faq.py`
    (for `/language/<name>` pages, or any change to `language/_src/` or `scripts/language_faq.py`)

@@ -12,8 +12,7 @@ Run this before opening a PR that touches a page's header, or that adds a new pa
     keeps the button on one line with <!-- prettier-ignore -->.)
   * every other page must be in PAGES and contain site_header.py's HEADER_HTML with its title (compared with
     whitespace normalised) and HEADER_CSS verbatim;
-  * a page that is neither built with Astro nor in PAGES nor in NO_HEADER fails, so a page that loses its header by
-    accident is caught.
+  * a page that is neither built with Astro nor in PAGES fails, so a page that loses its header by accident is caught.
 
 If you're intentionally changing the old header's design: edit site_header.py, copy the new HEADER_CSS/HEADER_HTML
 into the hand-written pages and the generated pages' template, then re-run this script. The MegaMenu has one copy,
@@ -31,8 +30,6 @@ import site_paths  # noqa: E402
 from site_header import HEADER_CSS, HEADER_HTML, PAGES  # noqa: E402
 
 ROOT = site_paths.built()
-# The research paper pages have no header (or Login link) until Phase 4 of docs/astro-migration.md decides otherwise.
-NO_HEADER = ("research/papers/",)
 OLD_HEADER = 'id="siteHeader"'
 MEGA_HEADER = 'id="megaHeader"'
 LOGIN_BUTTON = '<span class="mega-login-text">Login</span>'
@@ -63,17 +60,8 @@ def check_astro_page(rel: str, text: str) -> list[str]:
 ASTRO_BUILT = {page for route in site_paths.ASTRO_PAGES.rglob("*.astro") for page in site_paths.served(route)}
 
 
-def built_with_astro(rel: str) -> bool:
-    if rel.startswith(NO_HEADER):
-        return False
-    return rel in ASTRO_BUILT
-
-
 def check_page(rel: str, text: str) -> list[str]:
-    if rel.startswith(NO_HEADER):
-        has_one = OLD_HEADER in text or MEGA_HEADER in text
-        return [f"{rel}: has a header, but NO_HEADER says it has none"] if has_one else []
-    if built_with_astro(rel):
+    if rel in ASTRO_BUILT:
         return check_astro_page(rel, text)
     if rel not in PAGES:
         return [f"{rel}: isn't in PAGES in scripts/site_header.py; add it with its title so this check covers it"]
@@ -101,10 +89,9 @@ def main() -> int:
         for p in problems:
             print(p)
         return 1
-    exempt = sum(1 for rel in seen if rel.startswith(NO_HEADER))
-    astro = sum(1 for rel in seen if built_with_astro(rel))
-    print(f"ok: {astro} Astro page(s) carry the MegaMenu, {len(seen) - exempt - astro} page header(s) match "
-          f"scripts/site_header.py; {exempt} page(s) have none by design")
+    astro = len(seen & ASTRO_BUILT)
+    print(f"ok: {astro} Astro page(s) carry the MegaMenu, {len(seen) - astro} page header(s) match "
+          "scripts/site_header.py")
     return 0
 
 

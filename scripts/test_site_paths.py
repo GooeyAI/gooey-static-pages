@@ -20,6 +20,10 @@ class ServedTests(unittest.TestCase):
         self.assertEqual(served(REPO / "src/data/prepared/model/kimi-k3/hausa.json"),
                          ["models/kimi-k3/hausa/index.html"])
 
+    def test_markdown_gives_its_own_page(self):
+        slug = "ai-across-cultures-shaping-ai"
+        self.assertEqual(served(REPO / f"src/content/papers/{slug}.md"), [f"research/papers/{slug}/index.html"])
+
     def test_shared_component_gives_built_pages(self):
         pages = served(REPO / "src/components/Footer.astro")
         self.assertIn("language/swahili/index.html", pages)

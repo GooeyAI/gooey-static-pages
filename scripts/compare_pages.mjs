@@ -42,9 +42,6 @@ import { chromium } from "playwright";
 const REPO = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(REPO, "dist");
 const USER = "Proxy Preview";
-// Until they move to Astro (Phase 4 of docs/astro-migration.md), the papers have no header or Login link, and scroll to
-// their in-page links with a click handler of their own.
-const PAPERS = /^research\/papers\//;
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   phone: { width: 375, height: 812 },
@@ -164,8 +161,7 @@ async function load(context, server, route, slash) {
     return found?.textContent ?? null;
   }, html);
   if (header === null) {
-    if (!PAPERS.test(route))
-      problems.push("no header (#siteHeader or #megaHeader)");
+    problems.push("no header (#siteHeader or #megaHeader)");
   } else if (!header.includes(`Hi, ${USER}`)) {
     problems.push("the proxy swapped >Login< somewhere other than the header");
   }
@@ -174,8 +170,7 @@ async function load(context, server, route, slash) {
       .filter((a) => a.href.split("#")[0] !== location.href.split("#")[0])
       .map((a) => `${a.getAttribute("href")} goes to ${a.href}`),
   );
-  if (!PAPERS.test(route))
-    problems.push(...leaving.map((l) => `in-page link ${l}`));
+  problems.push(...leaving.map((l) => `in-page link ${l}`));
   return { page, problems, notes };
 }
 

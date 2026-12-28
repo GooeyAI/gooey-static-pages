@@ -1,7 +1,9 @@
 // @ts-check
 import { cpSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
+import { paperMarkdown } from './src/lib/paper-markdown.mjs';
 
 const repo = new URL('./', import.meta.url);
 
@@ -35,4 +37,6 @@ export default defineConfig({
   // Ported pages keep their markup as written; collapsing whitespace can move inline elements.
   compressHTML: false,
   integrations: [generatedPages],
+  // The research papers are the only Markdown on the site.
+  markdown: { processor: satteri(paperMarkdown) },
 });

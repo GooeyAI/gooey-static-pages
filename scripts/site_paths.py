@@ -2,7 +2,7 @@
 
 `npm run build` (Astro, see docs/astro-migration.md) writes the site to dist/:
 
-    public/<route>/      hand-written pages, plus research/papers/ (build_papers.py), copied as they are
+    public/<route>/      hand-written pages, copied as they are
     src/pages/<route>/   pages built with Astro (index.astro); their assets stay in public/<route>/
     language/, models/   the generated Astro pages' assets, data and share images, copied by astro.config.mjs, without
                          language/_src/
@@ -23,6 +23,7 @@ PUBLIC = REPO / "public"
 SRC = REPO / "src"
 ASTRO_PAGES = SRC / "pages"
 PREPARED = SRC / "data" / "prepared"  # scripts/prepare_pages.py's output, one file per generated page
+CONTENT = SRC / "content"  # Markdown, one file per page, at the same path as the page's prepared file
 DIST = REPO / "dist"
 AT_REPO_ROOT = ("language", "models")  # served folders kept at the repo root, not in public/
 NOT_SERVED = REPO / "language" / "_src"
@@ -39,9 +40,9 @@ def source(path: str) -> pathlib.Path:
 
 
 def served(file: pathlib.Path) -> list[str]:
-    """The served paths a repo file ends up in (the inverse of source()): its own for a page or asset, its pages for a
-    prepared data file, every Astro page's for a file they share (a layout, component, style or src/data/seo.json),
-    none if the site doesn't serve it."""
+    """The served paths a repo file ends up in (the inverse of source()): its own for a page or asset, its page for a
+    prepared data or Markdown file, every Astro page's for a file they share (a layout, component, style or
+    src/data/seo.json), none if the site doesn't serve it."""
     file = file.resolve()
     if PUBLIC in file.parents:
         return [file.relative_to(PUBLIC).as_posix()]
@@ -49,6 +50,8 @@ def served(file: pathlib.Path) -> list[str]:
         return _built_by(file) if file.suffix == ".astro" and file.is_file() else []  # a deleted page builds nothing
     if PREPARED in file.parents:
         return [_fill(route, file) for route in _routes() if _prepared_kind(route) == _kind(file)]
+    if CONTENT in file.parents:
+        return served((PREPARED / file.relative_to(CONTENT)).with_suffix(".json"))
     if SRC in file.parents:
         return [page for route in _routes() for page in _built_by(route)]
     if REPO in file.parents and NOT_SERVED not in file.parents:

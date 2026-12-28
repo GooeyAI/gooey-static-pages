@@ -1,8 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import research from '../../data/research.json';
-import paperPages from '../../data/paper-pages.json';
 import { scriptJson as json } from '../../lib/script-json';
+
+const papers = await getCollection('papers');
+const paperPages = Object.fromEntries(
+  papers.map(({ id, data }) => [id, { page: `papers/${id}/`, pdf: data.pdf }]),
+);
 ---
 <BaseLayout route="research">
   <script slot="head" is:inline src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>
@@ -786,7 +791,7 @@ import { scriptJson as json } from '../../lib/script-json';
   <Fragment slot="after-footer">
     <!-- Content snapshot from the Google Sheet, from src/data/research.json. Regenerate with scripts/sync_research.py. -->
     <script type="application/json" id="research-data" is:inline set:html={json(research)} />
-    <!-- Paper pages, from src/data/paper-pages.json, written by scripts/build_papers.py. -->
+    <!-- Paper pages, from src/content/papers/. -->
     <script is:inline set:html={`const PAPER_PAGES = ${json(paperPages, 2)};`} />
     <script is:inline>
       /* =====================================================================
