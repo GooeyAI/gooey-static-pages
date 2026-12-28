@@ -134,6 +134,14 @@ all share one layout so that twenty of them stay identical. Their
 - A model or speech engine the shared script doesn't know yet (logo, maker, label size,
   ring colour) is added once to `language-page.js`; the check tells you what is missing.
 
+A language with leaderboard data (`language/data/<code>/boards-<snapshot>.json`, Hausa so far) gets the newer
+leaderboard layout: `language/_src/body-boards.tmpl` and `language/assets/language-boards.css`, filled by
+`scripts/language_boards.py`. It adds the speech recognition, word error rate, text model and native audio boards, and
+computes the "Which chain should you pick?" cards, so it needs no `picks.frag`. Write the data file with
+`python3 scripts/build_language_boards.py <evaluation run folder> <slug>`, and give `page.json` a `boards_intro` and a
+`wer_example` (a real recording and what one recognizer heard; the build checks the words that differ). Boards the
+evaluation did not run, such as live voice calls, are left out rather than filled with sample values.
+
 Each language also has an `ai-agent` page (`language/<slug>/ai-agent/`), generated from
 `language/_src/agent.tmpl`, `language/_src/<slug>/agent.json` and the shared
 `language/assets/language-agent.{css,js}`. Its illustrations are `language/assets/ai-agent/hero.*` and

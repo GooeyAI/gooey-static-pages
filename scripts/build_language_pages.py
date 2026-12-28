@@ -86,8 +86,8 @@ HEAD = """<!doctype html>
     <style>
 {header_css}    </style>
     <link rel="stylesheet" href="assets/language-page.css" />
-  </head>
-  <body class="layout-{layout} hub">
+{extra_css}  </head>
+  <body class="layout-{layout} hub{body_class}">
 """
 
 TAIL = """
@@ -431,6 +431,12 @@ def render(slug: str) -> str:
         "modelSlugs": {m: v["slug"] for m, v in json.loads((SRC / "models.json").read_text()).items()},
     }
 
+    # A language with leaderboard data (boards-<snapshot>.json) gets the leaderboard layout: scripts/language_boards.py
+    import language_boards  # imported here: it imports this module
+    boards = language_boards.load(page)
+    if boards:
+        config["boards"] = language_boards.config(page, boards, csv_rows)
+
     hero = page["hero"]
     pin = '\n            <i class="map-pin" aria-hidden="true"></i>' if hero["map"].get("pin") else ""
     map_img = f'<img src="assets/kinyarwanda/{hero["map"]["file"]}" alt="" width="273" height="252" />{pin}'
@@ -450,12 +456,16 @@ def render(slug: str) -> str:
     lead_html, rec_card = hero_top(page, csv_rows, pricing, ecocost)
     faq_context = json.loads((d / "faq.json").read_text()) if (d / "faq.json").exists() else {}
     data_dir = DATA / page["code"]
-    faq = render_faq((SRC / "faq.tmpl").read_text(), faq_items(
+    questions = faq_items(
         page, csv_rows,
         json.loads((data_dir / f"pricing-{page['snapshot']}.json").read_text()),
         json.loads((data_dir / f"ecocost-{page['snapshot']}.json").read_text()),
         faq_context, models_meta,
-    ) + [contact_faq(page["lang"]), new_language_faq(page["lang"])])
+    ) + [contact_faq(page["lang"]), new_language_faq(page["lang"])]
+    if boards:
+        after = next((i for i, (q, _) in enumerate(questions) if q.endswith("cost?")), 0) + 1
+        questions.insert(after, language_boards.wer_faq(page, boards))
+    faq = render_faq((SRC / "faq.tmpl").read_text(), questions, first_only=bool(boards))
 
     slots = {
         "header": HEADER_HTML.format(title=f"Best AI for {page['lang']}").rstrip("\n"),
@@ -465,7 +475,8 @@ def render(slug: str) -> str:
         "voice_note": voice_note(page),
         "n": str(n), "n_sov": str(n_sov), "n_priv": str(n - n_sov), "questions": str(page["questions"]),
         "board_hint": page["board"]["hint"], "speech_key": speech_key,
-        "picks_section": pick_runs((d / "picks.frag").read_text().rstrip("\n"), page, csv_rows),
+        "picks_section": (language_boards.picks(page, csv_rows) if boards else
+                          pick_runs((d / "picks.frag").read_text().rstrip("\n"), page, csv_rows)),
         "featured_section": featured_labs((d / "featured.frag").read_text().rstrip("\n"), page["lang"]),
         "faq_section": faq,
         "contact_url": CONTACT_URL, "partner_url": escape(partner_url(page["lang"]), quote=True),
@@ -476,16 +487,23 @@ def render(slug: str) -> str:
         "model_nav": model_nav, "samples_intro": page["samples_intro"],
         "language_list": language_list(page["lang"], lambda s: f"{s}/"), "slug": slug,
         "speech_card": speech_card(slug, page["lang"]),
-        "metric_charts": metric_charts(page, csv_rows, pricing, ecocost, config["workflows"]),
+        "metric_charts": (language_boards.charts(page, boards, csv_rows, pricing, ecocost, config["workflows"]) if boards else
+                          metric_charts(page, csv_rows, pricing, ecocost, config["workflows"])),
     }
-    body = (SRC / "body.tmpl").read_text()
+    if boards:
+        slots["lead_html"], slots["rec_card"] = language_boards.hero(page, csv_rows, pricing, ecocost)
+        slots["featured_section"] = language_boards.lab(page, boards, csv_rows, slots["featured_section"])
+        slots |= language_boards.boards(page, boards, csv_rows)
+    body = (SRC / ("body-boards.tmpl" if boards else "body.tmpl")).read_text()
     for key, value in slots.items():
         body = body.replace("{{%s}}" % key, value)
     left = re.findall(r"\{\{\w+\}\}", body)
     if left:
         raise SystemExit(f"{slug}: unfilled template slots {sorted(set(left))}")
 
-    head = HEAD.format(layout=page["layout"], header_css=HEADER_CSS, seo=hub_seo(page, csv_rows, body))
+    head = HEAD.format(layout=page["layout"], header_css=HEADER_CSS, seo=hub_seo(page, csv_rows, body),
+                       extra_css='    <link rel="stylesheet" href="assets/language-boards.css" />\n' if boards else "",
+                       body_class=" boards" if boards else "")
     cfg_json = json.dumps(config, ensure_ascii=False, separators=(", ", ": "))
     return head + body.rstrip("\n") + "\n" + TAIL.format(config=cfg_json)
 

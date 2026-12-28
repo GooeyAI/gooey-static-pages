@@ -151,20 +151,24 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
         if covered:
             confidence = sorted({c for w in covered for c in w.get("confidence", [])})
             confidence_note = (f" with {escape(join_names(confidence))} confidence" if confidence else "")
-            eco_answer = (f"Our EcoCost estimates cover text-model inference for {len(covered)} of the {len(rows)} tested {lang} chains, "
+            share = f"all {len(rows)}" if len(covered) == len(rows) else f"{len(covered)} of the {len(rows)}"
+            eco_answer = (f"Our EcoCost estimates cover text-model inference for {share} tested {lang} chains, "
                           f"not their full environmental impact. The {eco_source} reports estimated CO₂e per 1,000 questions "
                           f"and uncertainty ranges{confidence_note}. ")
         else:
             eco_answer = f"The {eco_source} contains no covered text-model estimates for the tested {lang} chains. "
         items.append((f"What is the environmental impact of {lang} AI models?",
-                      eco_answer + "Speech recognition and direct-audio inference are excluded, and missing estimates are not zero; "
+                      eco_answer + "Speech recognition and direct-audio inference are excluded"
+                      f"{'' if len(covered) == len(rows) else ', and missing estimates are not zero'}; "
                       "these data cannot establish the lowest-impact complete voice workflow."))
     return items
 
 
-def render_faq(template: str, items: list[tuple[str, str]]) -> str:
+def render_faq(template: str, items: list[tuple[str, str]], first_only: bool = False) -> str:
+    """The FAQ section. Every answer starts open, or only the first with first_only (the leaderboard layout)."""
     if not items:
         return ""
     # Preserve the existing native, keyboard-accessible details interaction and styling.
-    markup = "\n".join(f"            <details open><summary>{q}</summary><p>{answer}</p></details>" for q, answer in items)
+    markup = "\n".join(f"            <details{'' if first_only and i else ' open'}><summary>{q}</summary><p>{answer}</p></details>"
+                       for i, (q, answer) in enumerate(items))
     return template.replace("{{faq_items}}", markup).rstrip("\n")

@@ -20,9 +20,9 @@ const group = c => (c.sovereign ? "sov" : "priv");
 const fullName = c => c.model + (c.speech === "Built-in audio" ? "" : " + " + c.speech);
 const bestOf = (list, key, desc) => [...list].sort((a, b) => (desc ? b[key] - a[key] : a[key] - b[key]))[0];
 const bestSovereign = bestOf(chains.filter(c => c.sovereign), "acc", true);
-const LOGO_FILES = { "DeepSeek V4": "logo-deepseek", "Gemini 3.1 Pro": "logo-gemini", "Gemini 3.7 Flash": "logo-gemini", "GPT-5.6 Sol": "logo-openai", "Claude Sonnet 5": "logo-claude", "Kimi K3": "logo-kimi", "GPT-5.1": "logo-openai", "GPT Realtime": "logo-openai", "Gemini 3 Pro": "logo-gemini", "Gemini 3 Flash": "logo-gemini" , "Claude Fable 5.2": "logo-claude", "GPT-6.3 Astra": "logo-openai", "DeepSeek V4.1 Flash": "logo-deepseek", "DeepSeek V4.1 Flash 1214": "logo-deepseek", "Kimi K3.1 Pro": "logo-kimi", "Ergo 1.0": "logo-ergo"};
+const LOGO_FILES = { "DeepSeek V4": "logo-deepseek", "Gemini 3.1 Pro": "logo-gemini", "Gemini 3.7 Flash": "logo-gemini", "GPT-5.6 Sol": "logo-openai", "Claude Sonnet 5": "logo-claude", "Kimi K3": "logo-kimi", "GPT-5.1": "logo-openai", "GPT Realtime": "logo-openai", "Gemini 3 Pro": "logo-gemini", "Gemini 3 Flash": "logo-gemini" , "Claude Fable 5.2": "logo-claude", "GPT-6.3 Astra": "logo-openai", "DeepSeek V4.1 Flash": "logo-deepseek", "DeepSeek V4.1 Flash 1214": "logo-deepseek", "Kimi K3.1 Pro": "logo-kimi", "Ergo 1.0": "logo-ergo", "Gemini 4 Neon": "logo-gemini", "MiniMax M4": "logo-minimax" };
 const SPEECH_FILES = { Omnilingual: "logo-meta", Intron: "logo-intron", "GPT Transcribe": "logo-openai", "Kikuyu Whisper v2": "icon-mic-legend", Mbaza: "icon-mic-legend", Sunbird: "icon-mic-legend", "Mbaza + Translate": "icon-mic-legend", "Built-in audio": "icon-mic" , "Gemini Transcribe": "logo-gemini", "MAI Transcribe": "logo-microsoft", ElevenLabs: "logo-elevenlabs", Mansa: "icon-mic-legend"};
-const MAKERS = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Google", "Gemini 3.7 Flash": "Google", "GPT-5.6 Sol": "OpenAI", "Claude Sonnet 5": "Anthropic", "Kimi K3": "Moonshot AI", "GPT-5.1": "OpenAI", "GPT Realtime": "OpenAI", "Gemini 3 Pro": "Google", "Gemini 3 Flash": "Google" , "Claude Fable 5.2": "Anthropic", "GPT-6.3 Astra": "OpenAI", "DeepSeek V4.1 Flash": "DeepSeek", "DeepSeek V4.1 Flash 1214": "DeepSeek", "Kimi K3.1 Pro": "Moonshot AI", "Ergo 1.0": "Amazon"};
+const MAKERS = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Google", "Gemini 3.7 Flash": "Google", "GPT-5.6 Sol": "OpenAI", "Claude Sonnet 5": "Anthropic", "Kimi K3": "Moonshot AI", "GPT-5.1": "OpenAI", "GPT Realtime": "OpenAI", "Gemini 3 Pro": "Google", "Gemini 3 Flash": "Google" , "Claude Fable 5.2": "Anthropic", "GPT-6.3 Astra": "OpenAI", "DeepSeek V4.1 Flash": "DeepSeek", "DeepSeek V4.1 Flash 1214": "DeepSeek", "Kimi K3.1 Pro": "Moonshot AI", "Ergo 1.0": "Amazon", "Gemini 4 Neon": "Google", "MiniMax M4": "MiniMax" };
 const SHORT = { "DeepSeek V4": "DeepSeek", "Gemini 3.1 Pro": "Gemini", "Gemini 3.7 Flash": "Gemini Flash", "GPT-5.6 Sol": "GPT", "Claude Sonnet 5": "Claude", "Kimi K3": "Kimi", "GPT-5.1": "GPT", "GPT Realtime": "GPT Realtime", "Gemini 3 Pro": "Gemini Pro", "Gemini 3 Flash": "Gemini Flash" , "Claude Fable 5.2": "Claude", "GPT-6.3 Astra": "GPT", "DeepSeek V4.1 Flash": "DeepSeek", "DeepSeek V4.1 Flash 1214": "DeepSeek", "Kimi K3.1 Pro": "Kimi", "Ergo 1.0": "Ergo"};
 // Rotated-label box [size, offset past the column centre] for a 12px label at -45 degrees (used by the build).
 const LABEL_BOX = { "DeepSeek V4": [65.054, 4.49], "Gemini 3.1 Pro": [67.175, 4.59], "Gemini 3.7 Flash": [75.2, 4.7], "Claude Sonnet 5": [77.075, 4.68], "GPT-5.6 Sol": [58.69, 4.95], "Kimi K3": [41.012, 5.31] , "Claude Fable 5.2": [76.42, 4.56], "GPT-6.3 Astra": [65.529, 4.76], "DeepSeek V4.1 Flash": [95.639, 4.2], "DeepSeek V4.1 Flash 1214": [70.4, 4.6], "Kimi K3.1 Pro": [67.451, 4.72], "Ergo 1.0": [41.825, 5.2]};
@@ -31,6 +31,10 @@ const speechIcon = (name, size = 16) => `<img src="assets/kinyarwanda/${SPEECH_F
 
 const INDEX = P.lang + " Index";
 const icon = (name, size = 16) => `<img src="assets/kinyarwanda/${name}.svg" alt="" width="${size}" height="${size}" />`;
+// Pages with leaderboard data (scripts/language_boards.py) use the newer layout: P.boards holds the call limit, the
+// native-audio rows and where each chain runs.
+const B = P.boards;
+const CALL_LIMIT = B ? B.limit : 10;
 let barTipTimer;
 // Hover cards are for mouse users on wide screens; on a phone a tap would leave one stuck over the chart.
 const CAN_HOVER = matchMedia("(hover: hover) and (min-width: 761px)");
@@ -45,14 +49,27 @@ function enhanceMetrics() {
   });
 }
 
+// The leaderboard layout's table: one-decimal scores, then the native-audio models, which are not ranked.
+function renderBoardTable(rows) {
+  const line = (rank, name, link, speech, value, time, url, blue, label, g) => `<div class="ct-row"${g ? ` data-g="${g}"` : ""} role="row"><span class="c-rank" role="cell">${rank}</span><span class="c-chain" role="cell"><span class="c-model">${model(name, 24)}<span class="c-name">${link ? `<a href="${link}">${name}</a>` : name}</span></span><span class="c-speech">${speechIcon(speech)}${speech}</span></span><span class="c-score" role="cell"><span class="bar"><i class="${blue ? "sovereign" : "private"}" style="width:${value.toFixed(2)}%"></i></span><b class="c-num">${value.toFixed(1)}</b></span><span class="c-time" role="cell">${time.toFixed(1)} s</span><span class="c-run" role="cell"><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${label} ${P.lang} agent on Gooey.AI">Open</a>${icon("icon-arrow-ur", 10)}</span></div>`;
+  document.getElementById("chainRows").innerHTML = rows.map((c, i) => line(i + 1, c.model, `../models/${P.modelSlugs[c.model]}/${P.slug}/`, c.speech, c.exact, c.time, c.workflow, c.sovereign, fullName(c), group(c))).join("")
+    + (B.native.length ? '<p class="ct-group">Native audio · no transcript, so scored on answers alone and not ranked with the chains</p>' : "")
+    + B.native.map(([name, answers, time, url]) => line("–", name, "", "Built-in audio", answers, time, url, false, name + " native audio", "")).join("");
+}
+
 function renderTable(sort = "accuracy") {
   const rows = sort === "speed" ? byTime : ranked;
+  if (B) { renderBoardTable(rows); return; }
   document.getElementById("chainRows").innerHTML = rows.map((c, i) => `<div class="ct-row" data-g="${group(c)}" role="row"><span class="c-rank" role="cell">${i + 1}</span><span class="c-chain" role="cell"><span class="c-model">${model(c.model, 24)}<span class="c-name"><a href="../models/${P.modelSlugs[c.model]}/${P.slug}/">${c.model}</a></span></span><span class="c-plus">+</span><span class="c-speech">${speechIcon(c.speech)}${c.speech}</span></span><span class="c-score" role="cell"><span class="bar"><i class="${c.sovereign ? "sovereign" : "private"}" style="width:${c.exact.toFixed(2)}%"></i></span><b class="c-num">${c.score}</b></span><span class="c-time" role="cell">${c.time.toFixed(1)} s</span><span class="c-run" role="cell"><a href="${c.workflow}" target="_blank" rel="noopener noreferrer" aria-label="Open the ${fullName(c)} ${P.lang} agent on Gooey.AI">Open ↗</a></span></div>`).join("");
 }
 
 function renderLabRank() {
   const list = document.getElementById("labRank");
   if (!list || !P.labSpeech) return;
+  if (B) {
+    list.innerHTML = ranked.filter(c => c.speech === P.labSpeech).map(c => `<li>${model(c.model, 16)}<span title="${fullName(c)}">${fullName(c).replace("DeepSeek V4.1 Flash 1214", "DeepSeek 1214")}</span><b>${c.exact.toFixed(1)}</b><small>#${c.rank}</small><span class="lr-bar"><i${c.sovereign ? ' class="sov"' : ""} style="width:${c.exact.toFixed(1)}%"></i></span></li>`).join("");
+    return;
+  }
   list.innerHTML = ranked.filter(c => c.speech === P.labSpeech).map(c => `<li><i class="sw${c.sovereign ? " sov" : ""}"></i>${model(c.model, 16)}<span>${c.model} + ${P.labSpeechShort || P.labSpeech}</span><b>${c.score}</b><small>#${c.rank}</small><span class="lr-bar"><i${c.sovereign ? ' class="sov"' : ""} style="width:${c.score}%"></i></span></li>`).join("");
 }
 
@@ -64,9 +81,9 @@ const SCATTER = {
   extraLabelled: () => (activeSnap === LATEST && P.scatter.labelBestSovereign ? [bestSovereign] : []),
   rows: [["score", INDEX], ["time", "Response"], ["cost", "Cost"], ["carbon", "CO₂e"]],
   metrics: {
-    score: { label: INDEX, title: INDEX + " vs Latency", get: c => c.exact, high: true, ...MD.score, tick: v => String(v), beat: "higher on the Index", hint: "Higher and faster is better" },
-    cost: { label: "Cost per 1,000 questions", title: "Cost vs Latency", get: c => c.cost, high: false, ...MD.cost, tick: v => "$" + Math.round(v), beat: "cheaper", hint: "Lower and faster is better" },
-    carbon: { label: "CO₂e per 1,000 questions", title: "CO₂e vs Latency", get: c => c.carbon, high: false, ...MD.carbon, tick: v => v + " g", beat: "lower-carbon", hint: "Lower and faster is better" }
+    score: { label: INDEX, title: INDEX + (B ? " vs latency" : " vs Latency"), get: c => c.exact, high: true, ...MD.score, tick: v => String(v), beat: "higher on the Index", hint: "Higher and faster is better" },
+    cost: { label: "Cost per 1,000 questions", title: B ? "Cost vs latency" : "Cost vs Latency", get: c => c.cost, high: false, ...MD.cost, tick: v => "$" + Math.round(v), beat: "cheaper", hint: "Lower and faster is better" },
+    carbon: { label: "CO₂e per 1,000 questions", title: B ? "CO₂e vs latency" : "CO₂e vs Latency", get: c => c.carbon, high: false, ...MD.carbon, tick: v => (B ? String(v) : v + " g"), beat: "lower-carbon", hint: "Lower and faster is better" }
   }
 };
 // Scale for the panel's Eco cost range: 0 to the widest "likely" estimate of any chain.
@@ -107,10 +124,12 @@ const scoreRankOf = c => scoreRanked.indexOf(c) + 1;
 const timeRankOf = c => timeRanked.indexOf(c) + 1;
 const RING = { "DeepSeek V4": "#4d6bfe", "Gemini 3.1 Pro": "#4285f4", "Gemini 3.7 Flash": "#4285f4", "GPT-5.6 Sol": "#10131c", "Claude Sonnet 5": "#d97757", "Kimi K3": "#1783ff", "GPT-5.1": "#10131c", "GPT Realtime": "#10131c", "Gemini 3 Pro": "#4285f4", "Gemini 3 Flash": "#4285f4" , "Claude Fable 5.2": "#d97757", "GPT-6.3 Astra": "#10131c", "DeepSeek V4.1 Flash": "#4d6bfe", "DeepSeek V4.1 Flash 1214": "#4d6bfe", "Kimi K3.1 Pro": "#1783ff", "Ergo 1.0": "#6b7280"};
 const FORMAT = { score: c => String(c.score), time: c => c.time.toFixed(1) + " s", cost: c => PRICING_COMING_SOON ? "Coming soon" : "$" + c.cost.toFixed(2), carbon: c => Number.isFinite(c.carbon) ? c.carbon.toFixed(1) + " g" : "Not covered" };
-const SC_W = 690, SC_H = 509;
+// Plot box in design pixels: its size, where the top and bottom gridlines sit, and the "too slow for calls" zone.
+const GEO = B ? { w: 654, h: 356, top: 20, span: 284, right: 654, zoneTop: 20, zoneH: 308 } : { w: 690, h: 509, top: 79, span: 325, right: 657, zoneTop: 71, zoneH: 333 };
+const SC_W = GEO.w, SC_H = GEO.h;
 const pctX = x => (x / SC_W * 100).toFixed(3) + "%";
 const pctY = y => (y / SC_H * 100).toFixed(3) + "%";
-const scatterY = (m, v) => 79 + (m.max - v) / (m.max - m.min) * 325;
+const scatterY = (m, v) => GEO.top + (m.max - v) / (m.max - m.min) * GEO.span;
 const beats = (m, a, b) => a.time <= b.time && (m.high ? m.get(a) >= m.get(b) : m.get(a) <= m.get(b)) && (a.time < b.time || m.get(a) !== m.get(b));
 const metricChains = m => chains.filter(c => Number.isFinite(m.get(c)));
 const frontierOf = m => metricChains(m).filter(c => !metricChains(m).some(o => beats(m, o, c)));
@@ -134,8 +153,27 @@ function buildUrl(c) {
   return "https://gooey.ai/new/?text=" + encodeURIComponent(text).replace(/%20/g, "+");
 }
 
+// The leaderboard layout's side panel.
+function renderBoardPanel(c) {
+  const i = LATEST.chains.indexOf(c);
+  const better = chains.some(o => scoreOf(o) > scoreOf(c));
+  const faster = chains.some(o => o !== c && scoreOf(o) >= scoreOf(c) && o.time < c.time);
+  const calls = c.time < CALL_LIMIT ? `Fast enough for phone calls, which need under ${CALL_LIMIT} s.` : `Too slow for phone calls, which need under ${CALL_LIMIT} s.`;
+  const verdict = !better ? " No other chain scores higher on the Index." : faster ? "" : " No other chain is both faster and higher on the Index.";
+  const facts = [Number.isFinite(c.cost) ? ["Per 1,000 questions", PRICING_COMING_SOON ? "Coming soon" : "$" + c.cost.toFixed(2)] : null, i >= 0 ? ["Where it runs", B.where[i]] : null].filter(Boolean);
+  const eco = Number.isFinite(c.carbon) ? `<div class="p-eco"><div class="p-lab">${icon("icon-leaf")}Eco cost</div><p class="p-eco-val"><b>${c.carbon.toFixed(1)} g</b> CO₂e per 1,000 questions</p><div class="p-range" role="img" aria-label="Likely ${c.carbonMin.toFixed(1)} to ${c.carbonMax.toFixed(1)} grams"><i class="likely" style="left:${ecoPct(c.carbonMin)};width:calc(${ecoPct(c.carbonMax)} - ${ecoPct(c.carbonMin)})"></i><i class="dot" style="left:${ecoPct(c.carbon)}"></i></div><span class="p-cap">Likely ${c.carbonMin.toFixed(1)} to ${c.carbonMax.toFixed(1)} g</span></div>` : "";
+  const direct = c.speech === "Built-in audio";
+  document.getElementById("chainPanel").innerHTML = `<div class="p-head"><div class="p-name">${model(c.model, 20)}<span>${c.model}</span></div>${direct ? "" : `<div class="p-name"><i>+</i>${speechIcon(c.speech, 20)}<span>${c.speech}</span></div>`}</div>
+    <div class="p-stats"><div class="p-stat"><span>${INDEX}</span><b>${c.score}</b><small>#${scoreRankOf(c)} of ${chains.length}</small></div><div class="p-stat"><span>Response</span><b>${c.time.toFixed(1)} s</b><small>#${timeRankOf(c)} of ${chains.length}</small></div></div>
+    <p class="p-desc">${calls}${verdict}</p>
+    ${facts.length ? `<dl class="p-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
+    ${eco}
+    <a class="p-btn" href="${buildUrl(c)}" data-cta="language-chain-panel" target="_blank" rel="noopener noreferrer">Build agent with this</a>`;
+}
+
 function renderPanel() {
   const c = selectedChain;
+  if (B) { renderBoardPanel(c); return; }
   const dominated = chains.some(o => o !== c && scoreOf(o) >= scoreOf(c) && o.time <= c.time && (scoreOf(o) > scoreOf(c) || o.time < c.time));
   const fast = c.time < 10 ? "Fast enough for phone calls (under 10 s)." : "Too slow for phone calls (over 10 s), fine for WhatsApp messages.";
   document.getElementById("chainPanel").innerHTML = `<div class="p-head">
@@ -157,7 +195,7 @@ function fitPanelHeight() {
   const keep = selectedChain;
   panel.style.height = "auto";
   panel.style.alignSelf = "flex-start";
-  let need = 509;
+  let need = B ? 0 : 509;
   chains.forEach(c => { selectedChain = c; renderPanel(); need = Math.max(need, panel.offsetHeight); });
   panel.style.height = "";
   panel.style.alignSelf = "";
@@ -255,16 +293,44 @@ function collapseLabels(root) {
   });
 }
 
+// The leaderboard layout names two points beside the point itself: the selected chain and the best sovereign one
+// (dropped when the two labels would touch). A label goes on the side of its point where it covers fewer other points.
+function labelPoints(root) {
+  const box = root.getBoundingClientRect();
+  const taken = [];
+  const dots = [...root.querySelectorAll(".sc-point")].map(p => { const r = p.getBoundingClientRect(); return { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }; });
+  [...new Set([selectedChain, ...SCATTER.extraLabelled()])].forEach(c => {
+    const point = root.querySelector(`.sc-point[data-i="${chains.indexOf(c)}"]`);
+    if (!point) return;
+    const at = point.getBoundingClientRect();
+    const label = document.createElement("span");
+    label.className = "sc-label" + (c === selectedChain ? " selected" : "");
+    label.dataset.g = group(c);
+    label.setAttribute("aria-hidden", "true");
+    label.innerHTML = model(c.model, 20) + `<span><b>${c.model}</b><span>${c.speech === "Built-in audio" ? "Built-in audio" : "+ " + speechIcon(c.speech, 12) + c.speech}</span></span>`;
+    root.appendChild(label);
+    const w = label.offsetWidth, h = label.offsetHeight;
+    const top = Math.max(0, at.top - box.top + at.height / 2 - h / 2);
+    const covered = x => dots.filter(d => x < d.right && d.left < x + w && top < d.bottom && d.top < top + h).length;
+    const sides = [at.right - box.left + 12, at.left - box.left - 12 - w].filter(x => x >= 0 && x + w <= box.width);
+    const left = sides.length ? sides.reduce((a, b) => (covered(b) < covered(a) ? b : a)) : Math.max(0, box.width - w);
+    label.style.left = left + "px";
+    label.style.top = top + "px";
+    if (taken.some(t => left < t.right + 4 && t.left < left + w + 4 && top < t.bottom + 4 && t.top < top + h + 4)) { label.remove(); return; }
+    taken.push({ left, top, right: left + w, bottom: top + h });
+  });
+}
+
 function renderScatter() {
   const m = SCATTER.metrics[yMetric];
   const root = document.getElementById("scatter");
   const out = [];
-  const zx = Math.max(SCATTER.x(10), SC_X0);
-  out.push(`<div class="sc-zone" style="left:${pctX(zx)};width:${pctX(657 - zx)};top:${pctY(71)};height:${pctY(333)}"></div><span class="sc-zone-label" style="left:${pctX(zx + 10)};top:${pctY(79)}">Async only</span>`);
+  const zx = Math.max(SCATTER.x(CALL_LIMIT), B ? 30 : SC_X0);
+  out.push(`<div class="sc-zone" style="left:${pctX(zx)};width:${pctX(GEO.right - zx)};top:${pctY(GEO.zoneTop)};height:${pctY(GEO.zoneH)}"></div>` + (B ? `<span class="sc-zone-label">Over ${CALL_LIMIT} s: too slow for calls</span>` : `<span class="sc-zone-label" style="left:${pctX(zx + 10)};top:${pctY(79)}">Async only</span>`));
   m.ticks.forEach(v => { const y = pctY(scatterY(m, v)); out.push(`<i class="sc-grid" style="top:${y}"></i><span class="sc-ytick" style="top:${y}">${m.tick(v)}</span>`); });
   SCATTER.xTicks.forEach(t => out.push(`<span class="sc-xtick" style="left:${pctX(SCATTER.x(t))}">${t} s</span>`));
-  out.push(`<span class="sc-axis-title">${m.label}</span><span class="sc-xtitle">Median response time</span>`);
-  const front = [...new Set([...frontierOf(m), ...SCATTER.extraLabelled(m)])].sort((a, b) => a.time - b.time);
+  out.push(`<span class="sc-axis-title">${m.label}</span>${B ? "" : '<span class="sc-xtitle">Median response time</span>'}`);
+  const front = [...new Set([...frontierOf(m), ...(B ? [] : SCATTER.extraLabelled(m))])].sort((a, b) => a.time - b.time);
   const pos = c => `${SCATTER.x(c.time).toFixed(1)},${scatterY(m, m.get(c)).toFixed(1)}`;
   out.push(`<svg class="sc-links" viewBox="0 0 ${SC_W} ${SC_H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${front.map(pos).join(" ")}" fill="none" stroke="#717580" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>`);
   const coveredChains = metricChains(m);
@@ -273,7 +339,9 @@ function renderScatter() {
     const style = `left:${pctX(SCATTER.x(c.time))};top:${pctY(scatterY(m, m.get(c)))};--ring:${RING[c.model]}`;
     const aria = `${fullName(c)}, Index ${c.score}, response ${c.time.toFixed(1)} seconds`;
     const i = chains.indexOf(c);
-    if (c === selectedChain) {
+    if (B) {
+      out.push(`<button type="button" class="sc-point${c === selectedChain ? " selected" : ""}" style="${style}" data-i="${i}" data-g="${group(c)}" aria-label="${aria}">${model(c.model, 12)}</button>`);
+    } else if (c === selectedChain) {
       out.push(`<button type="button" class="sc-point chip selected" style="${style}" data-i="${i}" data-g="${group(c)}" aria-label="${aria}">${model(c.model, 20)}<span class="label"><b>${SHORT[c.model]}</b><span>${c.speech === "Built-in audio" ? "direct audio" : "+ " + speechIcon(c.speech, 14) + c.speech}</span></span></button>`);
     } else if (front.includes(c) && !activeSnap.archived) {
       out.push(`<button type="button" class="sc-point chip" style="${style}" data-i="${i}" data-g="${group(c)}" aria-label="${aria}">${model(c.model, 16)}<span>${SHORT[c.model]}</span>${c.speech === "Built-in audio" ? "" : '<span class="plus">+</span>' + speechIcon(c.speech) + "<span>" + c.speech + "</span>"}</button>`);
@@ -296,12 +364,14 @@ function renderScatter() {
     button.addEventListener("blur", hideTip);
   });
   dodgeTies(root, m);
-  if (P.scatter.collapseLabels) collapseLabels(root);
+  if (B) labelPoints(root);
+  else if (P.scatter.collapseLabels) collapseLabels(root);
   document.getElementById("tradeText").textContent = m.front;
   document.getElementById("scatterHint").textContent = m.hint;
   const [, sourceText = ""] = m.note.split(/\s*(?=Source:)/);
   const source = document.getElementById("scatterSource");
-  source.replaceChildren(Object.assign(document.createElement("span"), { className: "src", textContent: activeSnap.archived ? m.note.replace(/^Source:\s*/, "") : sourceText.replace(/,\s*[A-Z][a-z]{2} \d{1,2}, \d{4}(?=\.?$)/, "") }));
+  if (B) source.textContent = m.note;
+  else   source.replaceChildren(Object.assign(document.createElement("span"), { className: "src", textContent: activeSnap.archived ? m.note.replace(/^Source:\s*/, "") : sourceText.replace(/,\s*[A-Z][a-z]{2} \d{1,2}, \d{4}(?=\.?$)/, "") }));
   root.setAttribute("aria-label", `${m.label} against response time for ${coveredChains.length} covered AI chains.`);
 }
 
@@ -449,7 +519,7 @@ async function loadSamples() {
   try {
     const response = await fetch(`${P.dataDir}/samples.json`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    renderSampleCards(cards, await response.json(), P.sample, { tag: true, runLink: false });
+    renderSampleCards(cards, await response.json(), P.sample, { tag: true, runLink: false, voiceNotes: Boolean(B) });
     // Questions are clamped to three lines; a clamped one shows its full text on hover/focus.
     cards.querySelectorAll(".q strong").forEach(q => {
       if (q.scrollHeight > q.clientHeight + 1) { q.classList.add("clamped"); q.tabIndex = 0; q.title = q.textContent; q.parentElement.dataset.full = q.textContent; }
@@ -491,3 +561,34 @@ document.querySelectorAll(".legend > [data-g]").forEach(item => {
 });
 
 initVoiceNote(document.getElementById("heroVoice"), P.lang);
+
+// Hero tabs (leaderboard layout): the best chain overall, or the best one on an open-weight model.
+const recTabs = [...document.querySelectorAll('.rec-tabs [role="tab"]')];
+function showRec(tab) {
+  recTabs.forEach(t => {
+    const on = t === tab;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+recTabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => showRec(tab));
+  tab.addEventListener("keydown", event => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const next = recTabs[(i + 1) % recTabs.length];
+    showRec(next);
+    next.focus();
+  });
+});
+// Labels are placed in pixels, so redraw the chart when its width changes.
+if (B) {
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    if (Math.round(entry.contentRect.width) === width) return;
+    width = Math.round(entry.contentRect.width);
+    renderScatter();
+  }).observe(document.getElementById("scatter"));
+}

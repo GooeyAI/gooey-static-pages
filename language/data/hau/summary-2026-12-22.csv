@@ -14,9 +14,7 @@ Claude Fable 5.2 + Intron,0.77740556,11.750
 GPT-6.3 Astra + Omnilingual,0.77146667,11.318
 GPT-6.3 Astra + Gemini Transcribe,0.76725000,9.149
 GPT-6.3 Astra + Intron,0.76705556,10.759
-GPT-6.3 Astra + Mansa,0.75645556,15.460
 Kimi K3.1 Pro + ElevenLabs,0.74731667,16.821
-Claude Fable 5.2 + Mansa,0.74012222,16.199
 Ergo 1.0 + ElevenLabs,0.73723333,9.026
 Ergo 1.0 + Intron,0.73706667,10.597
 Kimi K3.1 Pro + Intron,0.73048333,18.796
@@ -26,3 +24,5 @@ DeepSeek V4.1 Flash 1214 + ElevenLabs,0.70452222,8.090
 Ergo 1.0 + Gemini Transcribe,0.70055556,8.614
 Kimi K3.1 Pro + Gemini Transcribe,0.69684444,15.843
 DeepSeek V4.1 Flash 1214 + Omnilingual,0.67946667,10.512
+DeepSeek V4.1 Flash 1214 + Intron,0.67156667,9.759
+DeepSeek V4.1 Flash 1214 + Gemini Transcribe,0.66308333,8.253

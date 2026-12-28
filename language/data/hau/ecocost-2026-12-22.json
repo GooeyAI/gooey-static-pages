@@ -5,7 +5,7 @@
  "source_csv": "evaluation-latest.csv",
  "source": "EcoCost computed from the prompt, cached and completion tokens each agent run listed in the source CSV was billed for (thinking tokens included), as the Gooey.AI run pages show it.",
  "methodology_url": "https://github.com/GooeyAI/ecocost/blob/main/METHODOLOGY.md",
- "method_version": "0.2.16",
+ "method_version": "0.2.18",
  "normalization": "For each covered workflow, sum the 180 per-run values and multiply by 1000/180. Point, minimum, and maximum estimates are aggregated independently.",
  "scope": "Text-model inference only. Speech recognition is excluded.",
  "workflows": [
@@ -238,35 +238,6 @@
    "run_ids": [ "8uz6kfqp9ifq", "iztzs6eiapwl", "4l1glutm9kl7", "dkf05adtcln7", "eomqsmoeg0tj", "xhvcqqh5we3m", "vzc61ncs8dr5", "lqog0wern7ji", "hy0ut60btql1", "pfpx1y29dd34", "j96ctt4m0f3v", "s7wafjo0ft85", "hlwbt51as8za", "gytc9nmsnsuf", "zwa0u4dboyxy", "w3efbxa0h95o", "tar7z3lurk0r", "7vh9oi3ppqo4", "kg5jjnevxzgh", "oab77trq282l", "jnkrb7a0ihhv", "hxliggiyzgs3", "g2ldrfbhd569", "kh9i7xr9vka3", "uzhpjd4ef8z5", "fymgd7awsrxw", "lbdcqlsau3la", "331epl0u8m80", "frzhbg6df7iw", "1boa7l3m1pjz", "qgw24eiebfzq", "9as3e14ix5gh", "3zz6f4rsnnye", "rkizktnoko2m", "laopckzhm26a", "1gvz48mnnmmr", "il0caawnag1g", "yhe26p7chtoa", "c61j9806yp8t", "ew5t6mh6bjxf", "l1hppys22nht", "qwewb0kt8xdj", "a5imn39w9ofn", "77fewuh59svw", "n4yfnpo5ocl8", "ghxxyhguibti", "bph6ucljv7m0", "fao3979yr5mx", "bf675cf3hyiy", "yw38kfqtrq9j", "1lrdqkybm3w1", "ctuc92fz225c", "4zh6zh1nprvd", "skojpjbagxt4", "rq6qtmh7pz7c", "n0tg6fp64qy2", "oqk4w3j2wxrl", "e527gd98et2h", "u8pl6101kebi", "539znyyhex4s", "43k27svjjdcq", "mjmhjz0es750", "lca7xns62jdy", "kr9bdmty99vy", "szrx8fjyvkjf", "hd147pgcoqx8", "x0nez7rtfrp1", "843b9qsh5t2f", "bsk6vgf632cy", "g1h4i3p7bj4u", "ilwtvem750s2", "m6hxpap1gi3a", "igoqsf36oib1", "j9gb70ces0fb", "dxf0fuylktjq", "ippq5hvdjazb", "diisdwbsjnm3", "u8krk8mdit2y", "660jp7uczeo4", "19safkd49hic", "2wo8sm7e57o1", "4cmocbfjgvgk", "is4yxm34kinm", "k7nc9oxkk6og", "ugd56aat05sh", "0ya61n8q1qe3", "9rj2tedswusv", "efezjp4h8zln", "e3fyd3g5e6ut", "0x3sonfcm9lg", "gte86wpy71tg", "jiyl53nh7jeh", "6wgnww6ndlgk", "69et0c5t10p1", "3lzdnki6j9ua", "g0chcmwi8c92", "n8wr3a42doyb", "d0qbjuuadcku", "2dx5fg9jgodd", "s6ht2wjjhhqg", "gm55s2v5vlx6", "1h67lrv3fjjh", "kck60ylzopv6", "d48tlwlqbmje", "vdt96fzeup47", "cujnqcl0ldip", "e1e1cnjcx36b", "7hl5swadqy5h", "qjr625s3mlv6", "3ik0d1u7ztzw", "ykukbpi4p3gc", "o3ga74ndpzxq", "1wsh217vqopo", "sksc5op9t56q", "a7byjin58n0i", "1zqmljq2v98m", "4o04ptbfhvdd", "xpjho402rxs1", "p84yh4cdzoph", "20axw5qmki5r", "69zvsnlct4be", "1plgihzv3wqa", "unq58h5hfe1u", "kl65j8dubwdc", "3xy1kkp72iit", "96nbbgq9v1a6", "oxtoh9db29b4", "z86441gw5ey5", "ru7kqwk4ysuj", "ljacn8ir4u65", "zr7oe7yuediy", "7x6ewi4y6dnu", "vkcw7j7g80g5", "4xcrrx92jbfb", "2s0sbd05wwmw", "lv17di5oz71d", "1kv3t3iyl6yp", "0fvynvbi2bre", "876wyg0uk39s", "jy1902rjruuk", "evht1mxfw8ei", "98w48bf1u8fx", "3f9ghlkd5ixu", "ozvpmt3uetrz", "edbiuruz3u27", "aoxk5koqtpnf", "yie28z1i8e2q", "w3w785poqmmq", "z7g8jdapnr8u", "v4892905id9o", "gpt9w4b626sz", "i7gqks06obrm", "x1vm1o5hbpgs", "i3svgg2r8575", "l65ufu3b389i", "c5kowebr3kch", "qujn7d0d5equ", "wxmjry7qro47", "besrv2phmn3q", "cmw8gtagco7f", "sxwx2d2uql08", "dj33t6jj7j8i", "kc023uzj1cfp", "4ke630djunsp", "d5qcs53fq2ea", "fqa535n82amp", "eil1cp251urt", "oyvqray0jsn9", "9jch3fv9mnm0", "egbxza45i9oa", "y6xhqvbsjc4d", "g20gb4q9mufy", "oeilgqzt1jn2", "jnkbev3trbux", "5ji7mskcpgde", "vc3vq37gxwc7", "5wuknyop11o8", "0nqmd0u5ght3", "h7xzv7u8bxza", "zwsh0troqxfx" ]
   },
   {
-   "workflow": "GPT-6.3 Astra + Mansa",
-   "sample_size": 180,
-   "source_run_count": 180,
-   "coverage": "text_model_only",
-   "model_ids": [
-    "gpt-6.3-astra"
-   ],
-   "co2e_g_per_1000": {
-    "value": 86.18888888888888,
-    "min": 18.594444444444445,
-    "max": 380.7944444444445
-   },
-   "energy_wh_per_1000": 222.35555555555555,
-   "water_ml_per_1000": 826.4222222222222,
-   "confidence": [
-    "low"
-   ],
-   "reasons": [
-    "active_params_assumed",
-    "active_params_undisclosed",
-    "decode_utilization_assumed",
-    "embodied_carbon_assumed",
-    "model_inferred_from_sibling",
-    "provider_inferred_from_model",
-    "serving_overhead_assumed"
-   ],
-   "run_ids": [ "zynqzrvwfhm8", "eobyhg9ifke1", "anngq8g7e4w4", "1gfkl25nddhy", "lcwjg8o14x1y", "s174oaosl9n2", "10q877klbur5", "y2gxosk3znt5", "d2if0y9lbfjh", "vaywtcu1v7g0", "ahe1mjf15tlu", "nvl3xt4emmm9", "ro6xv4eputgz", "as4fyk3ywezo", "d53fs4c4z26d", "hcvbl8cg5st8", "6o2g16tijff4", "6syuy3r6tj43", "brsqiye57bsk", "ib1fyyj5dpyr", "1q798movbcpg", "k0p9wed8sbbo", "88vr282odfi9", "99ix0oyk757l", "n7x3c123zy8u", "4lfjtepkduuo", "o8zdrjfz8zym", "rbor96ebsh2b", "o4fndgwvk0w1", "1un6lv6h46qd", "s4kfs7ij1gmu", "1z1utotxnrcl", "2wa59qvi8st3", "df43m767ir5g", "lpzrtovp4syy", "krjkxa1tholc", "wyddz5fmxtjg", "gj4r8pm3151s", "6av789mv6osf", "4q2m9dsrqm3s", "zrji9g6xeqcg", "zbwb36kabp5j", "x119frnj2nad", "sle3ihqp8m6f", "2qocss4ht1yz", "0fhy04xionrs", "ktl8rctmk2yh", "mmfqbwut931p", "wxlfq1u9ahea", "iji5yj2ad57n", "cf3qvj8qho5h", "0fhl3l3iuidz", "fnagres9i76t", "g2dhviie0muf", "v82fktlr89la", "b99qel4ept0o", "agcp33oxgtyf", "e410agtbkyhn", "gt15myz3q4s2", "kfk2hsj011uy", "c2is6ofuit9g", "waag4v9knkne", "a7j972kpei5q", "28q9xbc1g07k", "bye43ewmdxyt", "i6743zpw4257", "1d2qdx2jsihi", "wvseowiarj2x", "iarsfp2b3eln", "urqoi6ukdpee", "48s42767hts1", "nmhwos3iiiq7", "ilo3cixy44uj", "f5zpg1l59w7r", "rcz9md1rhtl7", "7slqqkqsvdzq", "7l57a2pkcf7a", "75bllbx29qpj", "rox8fgz45h1x", "wxa0mhnoanwq", "ae5a6hxiulbb", "asvvchljhzce", "lxa0ozrpp519", "y1zef309dibq", "1lvtz6o2d8xm", "jey5exevmw0g", "9oyykatyylva", "jxczvv0cw0c2", "kq0kss5q523s", "c4nr30z733wl", "hoxtwyxnhvxg", "a4mj212xrz2l", "0lbe2quxdroh", "oikxg7vno2a2", "z02adcn8479f", "2qktmf86expv", "k3ljo4rs8i0q", "kgck1cf36liy", "wq6u8odzv76w", "hbwxjo55x9pa", "gm55s2v5vlx6", "hm6q58sjcldo", "yrfjpu3zniuf", "vnet96s4ugzu", "balhtkubi71w", "9on4bbgv0o0k", "1bgh03pl47g3", "ztuzwbfuxodo", "c90qerdlj21r", "xsikfudgoncb", "x50l4qc4hkpk", "ltsne4ypfh3z", "br4qrejwsnuk", "t2bxg5pta7h1", "w54d1bddvqro", "1i63rmprmnyc", "o4no77bbtcnc", "t8229smleh5b", "qexqel1lo8f9", "2uc00d38vh15", "vulg5rp9mkj2", "7sdbgckl9x3u", "jzvirf375ofg", "y5esizyqpmhx", "827uiyc4fuu8", "e49a0f12buqe", "jzxnbj4ek29p", "9qzbl09s1m3p", "q7thqssqlric", "n80k1x2zokt5", "nsp9je4ail96", "to82aayjmtc5", "xq5mavajygkx", "et9mktvx8gfo", "xael2mfmhfjk", "tkbyz2rytium", "pqjdr8o734hb", "5nkohhog4hx1", "cqp77bntoqtl", "1lirlpmn3d49", "90vkzkwzjhjt", "i8oh8f313ouu", "3f9ghlkd5ixu", "ar21rxikc561", "0s6lcdicjrw8", "e1wbufztay2s", "yie28z1i8e2q", "b8own983ziq7", "53a1ksb4brhs", "khh4iefnms5v", "saapbrurvs99", "ans8i9rn6njd", "slqrgay0trxr", "wqdzied1m02x", "kc2n74d9ktcc", "lhx9802geila", "croq8v7dlbxf", "i8255td05abz", "imwznagd3ixu", "40a1tcdd77y2", "ltnq0061n1q6", "eof0xv0j3lsb", "kx5uy42kzqgj", "ax1vpv73fqz9", "foxps5nxmk0a", "pf8kgce7nzmn", "yvr3xolfid07", "fflx0e1oz4d1", "zetfu9gv8qol", "9lvfdejy7mu5", "hxf8yr5fc5pk", "71qp9xprnezj", "jcjmdk4qn7x5", "3lj2tjq6d0d4", "okcdl8qjitb8", "oazmrsl6tud0", "nbuqt9p8xvb7", "swmvna413mfp", "87x7ix19so9b", "pymfedlqlkct" ]
-  },
-  {
    "workflow": "Kimi K3.1 Pro + ElevenLabs",
    "sample_size": 180,
    "source_run_count": 180,
@@ -296,34 +267,6 @@
    "run_ids": [ "d6gkn5sf13bi", "3ov8gl4aoc1r", "0e8upv85finz", "4t8jy0itiepc", "y17wdk4gd4et", "caj79gzgzlk9", "kewk5b47s4u1", "t8liur5m96mm", "jy2bo04cbj5c", "jp5k2zlr5rgo", "cuxuskx8dj66", "r5yjvvjs2uez", "3od2x9vh2oze", "kjnqkvt0x7m5", "tec2cq33nmn1", "abe3we8121h5", "wbvflhrrsono", "gk8q75g6o6vv", "yna8o1rvjfft", "fh4qkfx0zv0m", "eo3ekqovu9pu", "88qb99tly12p", "i0ibdzs6dvo6", "3psum8k4t9bq", "kuxnxxigxnkr", "if8fc95zgibf", "wnbzvyn21266", "udnkhovzw2n1", "y1ezq4s1rsuk", "40enl06e5ny3", "quf9s13znaqc", "1rjit3gq07w0", "e8ngsw4y2i0v", "14fbmdd96x7m", "n27uuw0hre6v", "9abi35l2jg9q", "0kofb82z7i8v", "690ucuanc729", "ia2x70l5kjhp", "awj2l29su0dw", "nj2txminaowm", "s26iskjbl87i", "74znnp0uqfmw", "w0qqhrvjbdb1", "pkezqu279flm", "0j35i1fk1vfh", "l838eeqvhutx", "nuemr983yj5x", "nehmxtjisstz", "78xm87va0nwd", "2afh9tesv2em", "i182spn9jzpu", "e7kxofs0dl37", "5rj026isxbd8", "6m2k82jp34wn", "2ks20zjsh1mp", "qbkzi1xmyhlr", "lxrkjiyolyj7", "yz3imf86ux11", "z069cqv4kvov", "evbdal377whr", "qrjwha1t1hla", "mlt5o5m09jvb", "ppfl2t39nb06", "nju2kzs8yj6h", "e0pb9k3oz6dy", "v3b5yvc0czu4", "zxtophfq6wne", "2jaav9mhnudg", "li9wi9yutmpk", "9qvr94acfi33", "c2pks2c7u4gc", "7pe0u7c7njjk", "cbnhij894j6k", "pkjhqz4u93x2", "ui1gvarvvfh6", "2m9guvpqpkma", "8rhpuum7u4gn", "3me0r21kjbwm", "1sh884qica9m", "jlowwa0r9n30", "ls8k6uadwwpi", "f57m3zcclhi3", "ktx48emumype", "6sxfs1cu47bt", "gw3k5adgw06b", "1y57sta7bvfc", "o3f4xqrv6g6a", "nek60bcprgsp", "78a676r5fsw9", "mx32n93gbjto", "6ky76ln9v3jh", "r0gvlsjo99ur", "bss5jxwcers9", "8ogvpitq6w0c", "vxbubb4sju8s", "uvfd7j2xu58o", "l9xk2g2a6x21", "gslydeksax75", "yum4ov58p24h", "1rct6i5l9c92", "dprhh4o92kmj", "r0x14e3zn2if", "ypwrf1ht0d3g", "x81idcambznz", "mse75899xztx", "2bwtvroxiaxr", "bqlr3ix4ncfg", "njchehufykq7", "suf4518ddvrt", "scnuokhewk0x", "8a6b08uieqpr", "jbdx4x4gofd5", "1s2w13j98x5v", "2bqcuhjpyy4o", "mq2vr4zaqxrv", "q8ynm7yvckgy", "jolinpuq4a83", "wr0tbmljbwq3", "plgnmr7bvp6e", "x1ujj2aayjfp", "9ptosdhjg68g", "yzm75cdmdpdj", "xn1javmytm3z", "bqewte9too8d", "8i4wjcxozgqt", "cm8qyf8beuk1", "utv2u4n5w55o", "au9ss2qjhgq3", "ybitpn1jubnb", "bbl7eguwh29g", "qf8013qbrwrt", "i9grfh2jjxid", "nmzdgg20d30k", "nc5nrr3tosna", "ubezhokgtvdq", "nut26xnhjgh5", "289ogjmf8n10", "s70p0txm2ckh", "hz6rsin2f3d6", "qcv8jnio4jlp", "b6zpz8jl831a", "jq932yu7lhck", "ouuwa3o8kxbw", "c91fsi7fa12n", "5zjxcoa1vo9i", "oo4y8uk8v7d1", "9h29xzywhre2", "wpbhk4y7ldj8", "0uja6tj8pdny", "1jp6b5a0jnt1", "pbw1pte32bin", "gj4vdo2y29yk", "rmsavw1jck0n", "4zspxshrgb36", "5z38x0ja7o3z", "zgv7dt7r0jyb", "hubjdtkluc0p", "1v5ek0ipu9zr", "ua8dw4y9qwtu", "ylo2cn32b83x", "9ke68bvp8h2a", "0u0702zni910", "2wsl333vpolk", "kaeuwmulbfx4", "nsts75qqm9r6", "ocbpdlorghxk", "8njjojuwp61d", "ffs2aa4ntnds", "lgaoewlvoi04", "nxjs2amizm0u", "4l47gd0b4j1d", "itz4k9qyzx21", "wpxjkz356p38", "009axmzsqod8", "ez0ev35kn0r7", "m1q5o0md32c3", "6vsynlsfktth", "34983ys09w0z", "cnwmxiauht0v" ]
   },
   {
-   "workflow": "Claude Fable 5.2 + Mansa",
-   "sample_size": 180,
-   "source_run_count": 180,
-   "coverage": "text_model_only",
-   "model_ids": [
-    "claude-fable-5-2"
-   ],
-   "co2e_g_per_1000": {
-    "value": 81.44,
-    "min": 22.615277777777777,
-    "max": 255.92166666666665
-   },
-   "energy_wh_per_1000": 222.03833333333333,
-   "water_ml_per_1000": 1081.8999999999999,
-   "confidence": [
-    "low"
-   ],
-   "reasons": [
-    "active_params_undisclosed",
-    "chips_assumed",
-    "decode_utilization_assumed",
-    "embodied_carbon_assumed",
-    "provider_inferred_from_model",
-    "serving_overhead_assumed"
-   ],
-   "run_ids": [ "wslzqrk2fu1k", "8gffz9gunqve", "i43emabd5oy8", "e2dkdff2pyt4", "m8cl28vkl695", "1zxly1gnvswr", "6szi8f820klk", "fv5j6byjoavc", "7hn09e1nu4iw", "evvq3s5tz490", "cxfqgqw00rsx", "n7jwl8h8wm1c", "kghbt387ldhj", "v9vpmenym3fu", "6bnbchw86bsq", "nw2v8rtq0t8r", "lpst9sn3yym7", "43vpj5z6pa3t", "u67a4y5xj1kz", "jt3rz9cff2zn", "yuuw0qmes4zt", "a8x5up0nvbu8", "3s92m1sirxic", "3wso6bvfqnte", "i2fps5mllprh", "91l5lmfdr77c", "oix22il8umjh", "nscbk2oxdiv9", "uy3wb79pssjc", "ojbhdblf3w97", "knk8o0vqkjbl", "une3pwuxltk8", "g60mey2s11xn", "xsw60aekt5zr", "0j5m79k3yqst", "cxotgs11bls0", "9dkpueyxvxgv", "05n23mn7qnjf", "9ys5jinukm6k", "18202klxqote", "s6glkuekdq2f", "e9fuv427tibm", "mv73ttf4omqh", "9fvlozd6llmz", "pgkmr2k5gid0", "4pid87vup08v", "2jptmat19kfx", "5bpx5d30xg5s", "4qta0eyty156", "4n3s77ckaxsc", "h4txywlbhbdx", "wc3pfrth8qat", "hyntqrbmx3l3", "fw79ncwpog22", "34lu04pkavpi", "9x9i6z1w7vy3", "zjstosuib59d", "ktlnw33swhea", "3mwl03oa83si", "25pq7vgruiu8", "wmoa4hcwuu1s", "shkfo0sd4igy", "deu5t095bkwg", "152358u3rxhi", "5ythq58q1r05", "st46g722jrro", "4ryvdjb9lq6d", "6yb6wk7itg7t", "e9ofc55vlng5", "fbwqqei9vqts", "0kjt9ri3uhvb", "by5w13o3to4l", "ptt26eax8p36", "4v051bfimpw6", "xv59m5gc8xn0", "p4psfetc94ul", "67brsirnek41", "cm8qnm16g7nu", "q7nidgzt07gl", "aaz5zaoxzqoe", "0v1sbbs0io58", "wa8hmv3t4mn5", "rc65a9m3qo1n", "xm6x01b8grdr", "8f94885k6y51", "m2aen0m2h7jk", "uysri2skfp77", "wr49y7npvhc9", "q9t5usont5db", "eymwkc5bq6av", "rhlc22pg7ay1", "qbjmxh33k368", "5oqckftpdqw2", "7a58now3b0u9", "z7kk9qcwoqdj", "88miqlwkm3wq", "1lwck9vk9i8h", "rdxsj8iiekeg", "u6iwhqo1x3j4", "eft7k1y8be2v", "8gr7v7rikozo", "nh2wmd8042k4", "iuwllxrjzonr", "8n0715ef1jt3", "cn8hivyd6clp", "9ja0j00ugznj", "1vpbkbynuhip", "yzzktou2owg3", "4d336g3m8gbj", "es5qke922qxt", "nhtncy5tm9vy", "7bs8363rgybg", "h5qtrfn29k3j", "3msvslwdhc0b", "ms82fmx83a7y", "kbp7iyry9cko", "5w5zbr4rnjlz", "fco26i3fdvr5", "dtunxwc370va", "yz49lnx4pizp", "5ob59poko31j", "1ulobhzqbs54", "u2n7u3daj4j2", "tz8d5a7jrkw7", "0mlc1ph91bpx", "w32jt429fyy2", "tggwimdu6tae", "fi0o8u4e3980", "iygfj9gpec16", "w8cwueb04pup", "n3gx5wr1quqa", "97hhmy6yin3g", "9mjf24owrwi1", "jaw2i45p4b1k", "gevfmk8rtuxr", "ikcw8ht3zei2", "c806ioqldhm8", "f11lfymjjg0f", "2mdacc61ge0f", "7d3f4hkwszgf", "ggeefr6dn3od", "0vf7ragi9xus", "591llzw2iyv0", "pcatzq3amoet", "o9jdltkwnqef", "xbde6ynjkzjx", "r0aofeoi6wct", "lihg2k9hf2p8", "59clbpzr8x25", "ymxrmnby43vp", "02lpy0bwxmt5", "xetxk84gx844", "wwzq5w3aaukv", "u6ij0x4zo7px", "ihj8gpdosid1", "63p66f6y3anr", "mdv8h3ymkuit", "9iu7t7jamh7m", "bb841kaarj77", "e01y3csyu9d9", "lnuag04dw14i", "wqwm31von7eq", "bbi81yvy4lyl", "amecnlviqy8q", "1spobqc519vq", "di2b6dx4rt0r", "cyrke35zo85l", "zqhgm6ttruwf", "zedj93y46twp", "zc35hapw3ftk", "oc6ptuokfk3w", "nf749ybrztip", "4uoje1lu79o7", "x8bsltvcnqtk", "94kc3bs0ozbq", "dd3hgvilbgoi", "9xd2djzop8y3", "6l7cxlv0w3ph", "44kp9ia71020", "4s5h8yyo53mn" ]
-  },
-  {
    "workflow": "Ergo 1.0 + ElevenLabs",
    "sample_size": 180,
    "source_run_count": 180,
@@ -332,12 +275,12 @@
     "bedrock/ergo-1.0"
    ],
    "co2e_g_per_1000": {
-    "value": 169.24944444444444,
-    "min": 33.93138888888888,
-    "max": 492.2
+    "value": 175.36444444444444,
+    "min": 59.28055555555556,
+    "max": 461.2111111111111
    },
    "energy_wh_per_1000": 441.22222222222223,
-   "water_ml_per_1000": 1680.95,
+   "water_ml_per_1000": 1569.1555555555553,
    "confidence": [
     "low"
    ],
@@ -347,7 +290,6 @@
     "embodied_carbon_assumed",
     "provider_unknown",
     "pue_assumed",
-    "region_assumed",
     "serving_overhead_assumed",
     "wue_assumed"
    ],
@@ -362,12 +304,12 @@
     "bedrock/ergo-1.0"
    ],
    "co2e_g_per_1000": {
-    "value": 175.1688888888889,
-    "min": 35.096666666666664,
-    "max": 509.5333333333333
+    "value": 181.51666666666668,
+    "min": 61.291111111111114,
+    "max": 477.5611111111111
    },
    "energy_wh_per_1000": 456.62777777777774,
-   "water_ml_per_1000": 1739.5777777777778,
+   "water_ml_per_1000": 1624.25,
    "confidence": [
     "low"
    ],
@@ -377,7 +319,6 @@
     "embodied_carbon_assumed",
     "provider_unknown",
     "pue_assumed",
-    "region_assumed",
     "serving_overhead_assumed",
     "wue_assumed"
    ],
@@ -450,12 +391,41 @@
     "bedrock/ergo-1.0"
    ],
    "co2e_g_per_1000": {
-    "value": 177.24944444444444,
-    "min": 35.49111111111111,
-    "max": 515.5555555555555
+    "value": 183.6211111111111,
+    "min": 61.95833333333333,
+    "max": 483.25
    },
    "energy_wh_per_1000": 462.00555555555553,
-   "water_ml_per_1000": 1760.072222222222,
+   "water_ml_per_1000": 1643.361111111111,
+   "confidence": [
+    "low"
+   ],
+   "reasons": [
+    "chips_assumed",
+    "decode_utilization_assumed",
+    "embodied_carbon_assumed",
+    "provider_unknown",
+    "pue_assumed",
+    "serving_overhead_assumed",
+    "wue_assumed"
+   ],
+   "run_ids": [ "gur7kous4zm3", "d3012jkzey16", "lleqgl3yfxr4", "bu5652y13zac", "9ncp8e665fu1", "8t50egtykzzg", "g83rdzo5xzlo", "lgzdg9isxqxd", "viov54uvc3e7", "5myjcvru6prw", "w14iugwinyne", "ioz1kchgqqib", "w9j719hvjpc8", "013kydy91sug", "49ygsy4hybje", "uq1u5kg4bj5o", "ivpzh7ux2fgt", "9nmrj5wuniyi", "lyc24g7vmi6y", "3g5nfbr6l11i", "n8t6sw3l5ewj", "a339w7zojz99", "7c5ntsnqlr7u", "u6gp3180srqu", "rbncx2i7ymdc", "b338gjlpp59f", "6iiwqhytq3g4", "cr9c1d61o9bs", "ephkpsl9nm1h", "vwxiwr8x1s4s", "wcr8s20yaqq5", "2xzm0cozzhqw", "w0aybn2km7ez", "eehkhg6960ul", "vaoqo1wo3t90", "x1dmky7b4xsj", "42qeltv7lfxy", "6ycwyiscnzrx", "bs8yyrgcymy0", "rnewhzuinf7l", "u0d9dxw8rwjq", "gkf7axirftyc", "ckx8rcfuxmfr", "qbohihwxzzd7", "ney4wnfi05s6", "ugoqbvcg68rw", "touvy58ggfrx", "d5w8748upt0e", "ws0mxe1d8pqu", "bj3ngsor8fy3", "l5mspapj1f3l", "7gvt16ytz49t", "g7gpejukpx3u", "epiq89v8kgvo", "zpva1gu9dta6", "1udc5syizjco", "e7yrzgcfyng7", "6fpf2iis84vj", "nxykkt5ep972", "ghf2koffdh13", "eeozxnkiz0ko", "65cathuoya8v", "ezor9vpev62o", "noq267bqchu8", "9f46eyejl0ik", "to4no754moao", "9cvnx8b97tum", "y36ij0zn6a6s", "fytfp9jjdcr9", "ny6ieyr130b3", "0znl0hysx8k2", "fzstbtb81mnk", "fviivlutso4s", "j9uzdxyf0g1r", "gcptf4ewtqck", "gaip9sra41m6", "mumszfkakx3p", "epss5i4n2ogt", "81ysfombfcsb", "y3i0mbeaail0", "u9d1rj0s3bh9", "6impb68dr5lh", "v1jamftoatuw", "gq70q1raikyn", "0ylcy21q13w6", "leerwqru4kxz", "i4y1bd8uac4q", "32zja79cntpc", "pfk5586nr4uj", "32edjtu2eqqr", "jfd6r0at1841", "a75kpfz2z4oy", "mv6h1ypmbywm", "s58ikok57myr", "24j0me8bjl34", "cpfhntus9p39", "1lkiea17vdcb", "yo5pntdje8po", "6xbylaaeoujm", "x6flnne7ffx7", "zbawpwlsesdt", "r95vz1z27dvj", "dy0ys7wub0gf", "1menz5nlubs4", "uq8v1m5jmbmt", "kxetf2l726uz", "f4hqy99i3koa", "3dzs54wpj32m", "4qk8w7powc0o", "j8u8fzakg3eb", "bgzejuyqnejs", "dnt4qh3ob3uh", "268zrjspc1fb", "ea7wcfmt620b", "t1jpqmrszoyb", "m8ctgihmbkgf", "kx8ecofjpyxf", "z1t4bkibh3ud", "9i2ynbd9htr1", "3t45lf6ysluv", "bd622xrszkju", "xhoq9cexr3u3", "v6di5sjaoocg", "i30b4wkvigdc", "6b68k1uxaogu", "xprpp0ko5212", "j2srox9a82ov", "eeb07h95xrzb", "a6nqfoe8pt99", "qabsan01wwoa", "wxedlbt57945", "urwbhfbce5hr", "7go0jlmm2a0c", "zii77kinpugj", "1dz7uhqpc3k6", "6nnfay3s9rmy", "swgwzgu6gkvq", "8wv252r0xnrs", "lq3u0im9vh3z", "ic88k3fkkwu5", "wasuv4jfdpfx", "zu8psre2qoxa", "broqkqs8ywu9", "kekfla6h44uv", "j98hec84kcvr", "afao85lrxeq8", "hpdh31ts8pu0", "e9rwz78n0a1k", "gjdd8g6fh6n5", "3p8ksfb5mv6b", "lyjz3ai0w7kz", "ez41bsy12xcv", "gttcddnfexob", "764uheaaj0zs", "ue6qjitxo3l5", "aw4rshhsugys", "8nmdfli8e5mu", "mo515u804bny", "be6mcgsl7103", "rq2asaxifto8", "itoqgm9v2je8", "06nkw0kuebss", "yyb2rb6qf3lu", "dhusai5qser5", "qds9rzfx58bi", "8qejjeltqdat", "py4b8apwxlkd", "p811nxeeiq0x", "g8w75wddo58b", "yt9af98zpl7o", "83kapco2feij", "d229suf5izuq", "lihudk0iuc2w", "0h65pg6ou9wm", "2r6w980sz7xw", "hloqsfknrb9l", "hqa6lf2mb6xk", "r90l6o735f5m", "wedw0efgwlkd", "rjcu04mtgkvk" ]
+  },
+  {
+   "workflow": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
+   "sample_size": 180,
+   "source_run_count": 180,
+   "coverage": "text_model_only",
+   "model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214"
+   ],
+   "co2e_g_per_1000": {
+    "value": 16.818166666666666,
+    "min": 3.3640555555555554,
+    "max": 50.63666666666666
+   },
+   "energy_wh_per_1000": 43.845555555555556,
+   "water_ml_per_1000": 167.01,
    "confidence": [
     "low"
    ],
@@ -469,17 +439,7 @@
     "serving_overhead_assumed",
     "wue_assumed"
    ],
-   "run_ids": [ "gur7kous4zm3", "d3012jkzey16", "lleqgl3yfxr4", "bu5652y13zac", "9ncp8e665fu1", "8t50egtykzzg", "g83rdzo5xzlo", "lgzdg9isxqxd", "viov54uvc3e7", "5myjcvru6prw", "w14iugwinyne", "ioz1kchgqqib", "w9j719hvjpc8", "013kydy91sug", "49ygsy4hybje", "uq1u5kg4bj5o", "ivpzh7ux2fgt", "9nmrj5wuniyi", "lyc24g7vmi6y", "3g5nfbr6l11i", "n8t6sw3l5ewj", "a339w7zojz99", "7c5ntsnqlr7u", "u6gp3180srqu", "rbncx2i7ymdc", "b338gjlpp59f", "6iiwqhytq3g4", "cr9c1d61o9bs", "ephkpsl9nm1h", "vwxiwr8x1s4s", "wcr8s20yaqq5", "2xzm0cozzhqw", "w0aybn2km7ez", "eehkhg6960ul", "vaoqo1wo3t90", "x1dmky7b4xsj", "42qeltv7lfxy", "6ycwyiscnzrx", "bs8yyrgcymy0", "rnewhzuinf7l", "u0d9dxw8rwjq", "gkf7axirftyc", "ckx8rcfuxmfr", "qbohihwxzzd7", "ney4wnfi05s6", "ugoqbvcg68rw", "touvy58ggfrx", "d5w8748upt0e", "ws0mxe1d8pqu", "bj3ngsor8fy3", "l5mspapj1f3l", "7gvt16ytz49t", "g7gpejukpx3u", "epiq89v8kgvo", "zpva1gu9dta6", "1udc5syizjco", "e7yrzgcfyng7", "6fpf2iis84vj", "nxykkt5ep972", "ghf2koffdh13", "eeozxnkiz0ko", "65cathuoya8v", "ezor9vpev62o", "noq267bqchu8", "9f46eyejl0ik", "to4no754moao", "9cvnx8b97tum", "y36ij0zn6a6s", "fytfp9jjdcr9", "ny6ieyr130b3", "0znl0hysx8k2", "fzstbtb81mnk", "fviivlutso4s", "j9uzdxyf0g1r", "gcptf4ewtqck", "gaip9sra41m6", "mumszfkakx3p", "epss5i4n2ogt", "81ysfombfcsb", "y3i0mbeaail0", "u9d1rj0s3bh9", "6impb68dr5lh", "v1jamftoatuw", "gq70q1raikyn", "0ylcy21q13w6", "leerwqru4kxz", "i4y1bd8uac4q", "32zja79cntpc", "pfk5586nr4uj", "32edjtu2eqqr", "jfd6r0at1841", "a75kpfz2z4oy", "mv6h1ypmbywm", "s58ikok57myr", "24j0me8bjl34", "cpfhntus9p39", "1lkiea17vdcb", "yo5pntdje8po", "6xbylaaeoujm", "x6flnne7ffx7", "zbawpwlsesdt", "r95vz1z27dvj", "dy0ys7wub0gf", "1menz5nlubs4", "uq8v1m5jmbmt", "kxetf2l726uz", "f4hqy99i3koa", "3dzs54wpj32m", "4qk8w7powc0o", "j8u8fzakg3eb", "bgzejuyqnejs", "dnt4qh3ob3uh", "268zrjspc1fb", "ea7wcfmt620b", "t1jpqmrszoyb", "m8ctgihmbkgf", "kx8ecofjpyxf", "z1t4bkibh3ud", "9i2ynbd9htr1", "3t45lf6ysluv", "bd622xrszkju", "xhoq9cexr3u3", "v6di5sjaoocg", "i30b4wkvigdc", "6b68k1uxaogu", "xprpp0ko5212", "j2srox9a82ov", "eeb07h95xrzb", "a6nqfoe8pt99", "qabsan01wwoa", "wxedlbt57945", "urwbhfbce5hr", "7go0jlmm2a0c", "zii77kinpugj", "1dz7uhqpc3k6", "6nnfay3s9rmy", "swgwzgu6gkvq", "8wv252r0xnrs", "lq3u0im9vh3z", "ic88k3fkkwu5", "wasuv4jfdpfx", "zu8psre2qoxa", "broqkqs8ywu9", "kekfla6h44uv", "j98hec84kcvr", "afao85lrxeq8", "hpdh31ts8pu0", "e9rwz78n0a1k", "gjdd8g6fh6n5", "3p8ksfb5mv6b", "lyjz3ai0w7kz", "ez41bsy12xcv", "gttcddnfexob", "764uheaaj0zs", "ue6qjitxo3l5", "aw4rshhsugys", "8nmdfli8e5mu", "mo515u804bny", "be6mcgsl7103", "rq2asaxifto8", "itoqgm9v2je8", "06nkw0kuebss", "yyb2rb6qf3lu", "dhusai5qser5", "qds9rzfx58bi", "8qejjeltqdat", "py4b8apwxlkd", "p811nxeeiq0x", "g8w75wddo58b", "yt9af98zpl7o", "83kapco2feij", "d229suf5izuq", "lihudk0iuc2w", "0h65pg6ou9wm", "2r6w980sz7xw", "hloqsfknrb9l", "hqa6lf2mb6xk", "r90l6o735f5m", "wedw0efgwlkd", "rjcu04mtgkvk" ]
-  },
-  {
-   "workflow": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
-   "source_run_count": 180,
-   "sample_size": 0,
-   "coverage": "not_covered",
-   "model_ids": [
-    "deepseek/deepseek-v4.1-flash-1214"
-   ],
-   "reason": "The EcoCost method does not include DeepSeek V4.1 Flash 1214 yet."
+   "run_ids": [ "z4udn8jk3yvu", "bnsj8lh1u1y7", "qurlnktl0tzr", "o7jwlk3stvrr", "64c4ejcmerdz", "x8qunmry37hn", "gspdypb8jh5d", "l74d3sg24fsd", "qk7gh4sjaoyx", "nraa4zpgons1", "fry4i8q1qwnr", "rhyct3sh1myw", "f4msukkwgw9p", "c9nenqkpeusy", "ynwv2w63o4oc", "lasaik7mv7ea", "3zxfulxsohyu", "79ln6vwaul0d", "gob7x964x4qe", "t4vhsqc9tkkg", "xbzpazv89lj7", "r2rjiy2ftzlj", "z4v2l0szz4o2", "sidsk2vkjt5y", "nc1vi543qy47", "dgzlsa86yxty", "x0a1jjje91e3", "mgfwifmlzzbn", "81qpjzkmi0bt", "neqmslkisive", "4d60qm6g8sp5", "mht5zekijm6v", "w2gijahswxjz", "tugcc022q3tc", "nzubyowv15x9", "24xuqew4n6zj", "5c1grh6qbr3j", "kj2aai45ohwe", "i7n3416wpyc8", "84qgycz4h5p9", "lo0w55fvm76e", "hccotzqryh7h", "lctsiij8olfn", "qfgics3d8cgb", "8z85d4mipl1b", "2lir16eb2xoa", "f2uxv8lsjzyv", "woseexy2c73d", "pb5050wz3lm3", "i2fghh0zi3qy", "pi2us522fhw1", "yw4hx3y7r5e6", "3x011l2pra4d", "odxt69mz7990", "2bkmd9rfa9x2", "s3b94lz0jajw", "l97yiroedi5h", "gcw63wlvz3ak", "f6125admqskd", "1f3sllqig7iz", "v6yd0v3drft0", "9k39twxkhspa", "fxasjuk3lkvh", "kokuaik5f9od", "ovio3k2rftlj", "fesljtieorpc", "212asgl83vqc", "7qlai6u6tiex", "pzfydtymp3jv", "aw6s492ddcac", "6sxk6qnqfdxb", "affvfif7cfo4", "tam6b05koego", "bj7rzi4jm5qu", "crskf54xktwg", "zv8gvhr5103z", "aa2b7nnvcj94", "guuyccfu8srx", "5jzukjwfqdd3", "zat3lvm5aedo", "eebntf14s68d", "xstazisa4j4v", "xwn1hc034shf", "i4ie1d4mfklj", "1auygb0q2z7w", "epft8amyidh6", "8zhsigvqvs4l", "wuc15bntq3cn", "tlmnzbglp60f", "kyfxi7377pgy", "p6zuyxpc69yn", "iqov33zdx9q2", "bp822a9931hd", "06millp08w59", "05du7839mvhi", "qe1rj2ksrtlr", "6zibr6mwffhh", "ttsoy8dy3j4t", "ebpr1v6w9fy2", "c0nyqdtewyox", "mqplj3156bee", "rsc6lutoe56t", "b88zcmmfapve", "pi116wf46pf1", "no1sokvxmv6w", "shc6bb9wl1cm", "zhgeie6wl8qs", "o7rva0r87xgz", "8jku06cd7vhx", "0w2w2p9xze9b", "aslrb5fpxy0v", "5fd7f1i70gtu", "x2onwp644pf0", "95wosyezqlyu", "hlia0pis1elh", "b2ctvgdxaear", "o0trgu4dhuf3", "kptt9qmzul59", "z6tyjjwxc3me", "cfewmp0chy1b", "a6xueufrw71f", "djqio3reuz9o", "1zljvpin8tmh", "c1ek6283r8pz", "sx1eshv0hgmb", "jvk60s7jhqlo", "qq68oh63j94s", "hazndk68vdbl", "pb9uo1becwc7", "yboy2xoby31p", "s22ig7g7wq93", "ocohqrxu1kfn", "r85u3twveiuv", "v5digimuhho9", "qf7o9oodt46u", "sclukn5iplj0", "360yp5tys79m", "s2si0m6wsr4h", "rqr35f5yep4h", "5lq12hoso1oq", "1qsl8dyn1fr4", "7ntwl6axn0ab", "gagbh2erzg1v", "l93cdhxaqta2", "zdp5otzqisg1", "wsvmkgy9rc8p", "oenyuwsmy3zw", "mp2l9n9l8joz", "dphy3r8itez5", "q3leagsxhogk", "62f8u795g7s4", "48007iifi492", "1u45h8l18mn6", "rysu6g29w3hy", "b4jexohnrop4", "ppqbn1s1s0zz", "mbx2n8ekwnd5", "ovphl868ucu1", "04ny3jwj4myg", "65ps519vl915", "2a4c0eabv8n2", "ect8s64fqj37", "h4ipfn4ymwov", "th36i645o7kp", "riaxq0t0p9h1", "huznxxvzarsi", "eit4hdf23zv1", "snzknon82vuf", "hrwyhy4ky3qq", "765w49v7grdf", "2qn59i6one8g", "0707gtkpb40y", "3garo9bubju4", "5afhe3j95amj", "j4r6unw3qpip", "07okapxypon8", "sag6uj02knu9", "zp2zgd59h7d4", "njprmpqef17q", "y0tg8plklzid" ]
   },
   {
    "workflow": "Ergo 1.0 + Gemini Transcribe",
@@ -490,12 +450,12 @@
     "bedrock/ergo-1.0"
    ],
    "co2e_g_per_1000": {
-    "value": 166.3238888888889,
-    "min": 33.35333333333333,
-    "max": 483.7055555555556
+    "value": 172.35444444444445,
+    "min": 58.26777777777778,
+    "max": 453.2333333333333
    },
    "energy_wh_per_1000": 433.5888888888889,
-   "water_ml_per_1000": 1652.0555555555554,
+   "water_ml_per_1000": 1542.2222222222224,
    "confidence": [
     "low"
    ],
@@ -505,7 +465,6 @@
     "embodied_carbon_assumed",
     "provider_unknown",
     "pue_assumed",
-    "region_assumed",
     "serving_overhead_assumed",
     "wue_assumed"
    ],
@@ -542,13 +501,93 @@
   },
   {
    "workflow": "DeepSeek V4.1 Flash 1214 + Omnilingual",
+   "sample_size": 180,
    "source_run_count": 180,
-   "sample_size": 0,
-   "coverage": "not_covered",
+   "coverage": "text_model_only",
    "model_ids": [
     "deepseek/deepseek-v4.1-flash-1214"
    ],
-   "reason": "The EcoCost method does not include DeepSeek V4.1 Flash 1214 yet."
+   "co2e_g_per_1000": {
+    "value": 18.55688888888889,
+    "min": 3.6912777777777777,
+    "max": 56.01555555555556
+   },
+   "energy_wh_per_1000": 48.382777777777775,
+   "water_ml_per_1000": 184.3061111111111,
+   "confidence": [
+    "low"
+   ],
+   "reasons": [
+    "chips_assumed",
+    "decode_utilization_assumed",
+    "embodied_carbon_assumed",
+    "provider_unknown",
+    "pue_assumed",
+    "region_assumed",
+    "serving_overhead_assumed",
+    "wue_assumed"
+   ],
+   "run_ids": [ "dslqcoscrbw4", "rikqy9ds93dm", "kbbj2ahp6gtg", "8983umcydo9j", "fmjkf7inyrxy", "fai74chhad3s", "qedrewwr5tje", "ta2xwqbz7onu", "fv3411rmj397", "i6kl4ozexoa3", "7lll55e8e6sf", "sodfxsodaw4v", "0fzuvawugm8k", "25amy0wgh7zi", "racg9pz4xg9y", "zznzngb565v2", "n76af23yxv2j", "24l7299wyyfo", "jtjuqig0991q", "hu83mjm9rxrr", "4wke6d2vxgwp", "109y9zvun0di", "hjfohlz5rhdl", "ox5aim201vsh", "px9gxgjsy2x5", "n4lfhgfsv997", "uv25beluk6al", "9pzjvuk8z550", "mxm2572ch3yb", "1mvkcz7mbiqn", "vg74t1m6mw4b", "yfyzywy6rwb7", "tpfcb3h2i908", "t40i57f6lbhp", "cn16ae0f0te9", "j5ne9hv1a184", "8m6gu91bj78x", "sv93qq5c56m1", "lvjd73kbwx82", "i9ehbnpny2zu", "1b11tazpgfpb", "76611iw1bazy", "ja5hcwrel8ts", "5nviyep7h6o1", "qemb4x9xhynq", "n26ics37zybw", "213huptpw53b", "ychqvwmwrkoa", "85nukldxdig1", "55tbeblboig3", "ftqx4mg8ff7l", "1snfabyfywah", "uoc2xmr9sy5z", "jlkk2qv5lojk", "cxeobl0am91j", "0czb1kvycxqg", "35izd2bibskh", "f3nb3uksgnha", "zecb09i1o777", "san32w483p36", "wd063m95l23t", "6766cdreuto0", "ebnddhl9xc1j", "ki7azhgdwvxd", "smji559mdf3s", "af1bvd6e17yq", "gfmrqc91znfz", "1ddag2dziqs9", "lug8pt7mtp35", "24x271e94czy", "6e4r3br0ls1t", "76u6elc9msk6", "wra6d8b4nza8", "hfkt5y9ealgz", "zpdzwx6z82rl", "hlrj9agzp32i", "rohjtdhqf9me", "ny5d52lah35i", "d9f97dw8hggz", "jvuy75fycbrm", "onj459ajjvwd", "nbwh0vtftqik", "tgrnaog8tw24", "xxxwohfnxj39", "1g9hcfcj0kfw", "k4wsk3eojabe", "721b0lym6o2c", "hbk07dwahppt", "oiqdx3sd80ox", "3xqhv5d0ze8y", "czps8og6is3d", "euazxqdelsvp", "1jc3u8o3htdp", "pfj1vw44bwtc", "s2w4ccapi5e4", "z5496mvthf57", "x68ltwc70t55", "5yw9d23tsj6z", "2ra6jy70a1hs", "d9ik2a8gx5sc", "j7bstycwi6hx", "zdfz02c7hbyh", "llmiz5kwpkhk", "4xshxonah5s2", "0letcf8l4ydm", "v1ayrt9t87cl", "kchgaxohn3tz", "eunvxhxbkee9", "nzfsyq5ycogn", "vm4bufxs992z", "gkxqozoviyga", "jpajd1bwgbkl", "2nqxz2arxsoq", "98nnz98kv8ez", "pbkt66m3rt3g", "934jmwd3mr5m", "be3y3lyks8ab", "fijop2pwqeb9", "649zeeujfaau", "mqowagd6l6e4", "vvs9x78wq4ph", "m2rdyzytntj6", "5rgtsn4yz3g6", "j38whos47rf4", "nxr9cm8lrjhl", "lb937moidkzx", "bjj3f91jdh3z", "smdtgidtre7z", "zu25i6u2yzpr", "5z7skuqivvs8", "ts3yibfp5cog", "ye6ad7b575f1", "zhorlej9wjfn", "k2lisdhiti93", "hjhclga358qi", "lm5dsckl23tf", "bn7blip45u06", "jcef359y9gv4", "p36cqn7tctml", "wkeu7adcdlaj", "o7pkvhbya9a6", "xkju5wa7mft0", "kvv7ptbersz7", "q1jmr3gvd5bd", "rro0x2tz25b9", "gocp7pxkrn7s", "5b065rkpwvg4", "h48h6r082lx5", "fd1ms30yobz5", "o9pdoatv7pv9", "oo7b9iix0ul2", "73180lu1yw9b", "r5b1p5gggy19", "ylyebs68299r", "c7p4homy01o7", "pse26ogi7i6r", "wohjdp4f2g4o", "pxqx7ofrj9gp", "bay4zrl1qhmr", "68owt8uf5g04", "4b5fd2ld3ucr", "uxpeimr6s22m", "fenmpn96jbnf", "8b00nguj7n5q", "grxgnaxnupgj", "n0kwnvs79a4o", "pdokiszupkoc", "uikvcje3a6pe", "n9epyy9k0f55", "mjpxkhwhxgm9", "0f31uaqoa2je", "rtl6d6m4l99k", "tvyxvkw7hxl3", "7mkhetvq5ltr", "i5l91gdslgct", "o7p7jb63h7vj", "8wusne4evk8y", "ezg7wimmobvq", "vmqkz0a9k4y6", "6xbxc4enpwgc" ]
+  },
+  {
+   "workflow": "DeepSeek V4.1 Flash 1214 + Intron",
+   "sample_size": 180,
+   "source_run_count": 180,
+   "coverage": "text_model_only",
+   "model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214"
+   ],
+   "co2e_g_per_1000": {
+    "value": 16.489722222222223,
+    "min": 3.2988888888888885,
+    "max": 49.64277777777778
+   },
+   "energy_wh_per_1000": 42.99222222222222,
+   "water_ml_per_1000": 163.7472222222222,
+   "confidence": [
+    "low"
+   ],
+   "reasons": [
+    "chips_assumed",
+    "decode_utilization_assumed",
+    "embodied_carbon_assumed",
+    "provider_unknown",
+    "pue_assumed",
+    "region_assumed",
+    "serving_overhead_assumed",
+    "wue_assumed"
+   ],
+   "run_ids": [ "z4udn8jk3yvu", "q3lcn6ulitv9", "dog4ntt9tgk9", "o7jwlk3stvrr", "hklzmsk12pgo", "l65lat82pmbj", "gspdypb8jh5d", "tsefhf6rxiyz", "voxzdp0glx3l", "rehpjdnk9rdo", "fry4i8q1qwnr", "zk78sczuqzms", "sfnqczbj4yjy", "b3ugq1749a5g", "qaiiv87e9oql", "10lj84tnk3ff", "w12zar2eiahd", "79ln6vwaul0d", "gob7x964x4qe", "68ydnc02eaiu", "2tzepb5wckce", "3961icq9bt63", "yjhafuiri7oc", "72p5wopgmjhb", "s1m6xf851s1y", "e0beazbn4oof", "rk6wgpryhe3x", "zo9pyderendx", "0bav5n8iyyen", "2md1h8j4kzge", "0qq7hrkaf8f3", "1hf5qyjvc5ir", "2ec3rd49aut2", "j4jnrniskgt4", "iymas95vhso1", "24xuqew4n6zj", "onctckrap70i", "07bh3jwitjwh", "5exxo38dgxgr", "tcsdnehdr6bv", "lo0w55fvm76e", "ccx4iin3clzb", "8rfe3un019z9", "mam1s5yjdvxs", "7vg9rby90io6", "ik9at0bffb0t", "2k2htc2uq530", "214n5tud5qdc", "pfj3pe2vkbcj", "2al8ce8ekf6u", "xt0kj12mpdod", "wt9u0oyl9pq1", "dy0b6zuuxw04", "rjvuoydz1rox", "2bkmd9rfa9x2", "6y9ru2b2v6wj", "0jpvvrve10uu", "q4icloyin89e", "jmlo1xyfi2mr", "1f3sllqig7iz", "u8dl7idpgio2", "8lsv0nm4mcce", "8mjhguk8ancx", "558m7y2ltobv", "hxk8fuhdfgci", "j91el54i5win", "sjsuszimm2q2", "dtn4a2066dht", "irszhd0rdrmi", "ad21g2mmyhmr", "9m7nay60p30q", "jlzdyvzx1sup", "bmr8ds7ze7dl", "wzedj3waj35e", "iyhlwt4f6xcc", "28rsbu7r3y68", "p5iitypqlfll", "guuyccfu8srx", "5jzukjwfqdd3", "edw2cblu69cu", "qmuaftxmi6rq", "qctv538ee1mn", "vh7r021u7i9m", "7pk0uzhxyeay", "u3r8af6o3jzg", "pygch79tpvz1", "p3g1ngkwrxkz", "o4ww2kx0ldiz", "zw8xb5wohxx0", "7gjtfjzvu52r", "tuz4d36nhxel", "8fitlj6panuy", "bp822a9931hd", "9nh8hwvmd67j", "gijuc2bt8ltx", "srlzvsydza6u", "05vutvax9q9t", "gnv8nfvf9unl", "wmxtmonaevwy", "9hmb3rfn4wrx", "mqplj3156bee", "cakn04l7lwi9", "dgsxed0wn42t", "pi116wf46pf1", "c98zbjptn7cb", "25ad1gscqgsh", "l209n6k621pg", "o7rva0r87xgz", "qwx7uolxfe5t", "fjvkter654k5", "vzv2ez454b5k", "6jzayqpr898f", "02lkcx71q10e", "xsnht55fzvyq", "pequ4swfnjxx", "i8h64p73m8b5", "xws63gjf1swj", "nklvfkge6y36", "e1uh97g55ejd", "494426yuyw8z", "aiu02n3c1d5a", "g9o07foghzxj", "1zljvpin8tmh", "51cg5jyxw8nx", "y6e4i0s56t8b", "2bqf8jh50mov", "d2hgh3iz02tb", "n9yh6w8ft992", "k3ycb894wvy1", "ig8xg7gq35x6", "w9lyubpajiz8", "0zq81afwzsou", "xyt8oyg0s36s", "58vdjcagau6r", "fgiqbdpzskle", "k2ug2ye0muop", "18zchri3wlqi", "s2si0m6wsr4h", "koayaeetiwsz", "75f0s76z8m2x", "puby4ucterk9", "9j98lwv1q2z1", "gagbh2erzg1v", "kkzn8jk3xyq0", "4xlagqpcqcx0", "wsvmkgy9rc8p", "oenyuwsmy3zw", "wm1qhbmdusf5", "dphy3r8itez5", "sllqidox6cn6", "z07uph84exo2", "wrzcp2rrcol7", "91lhet7ig22j", "uxnbt5fum16u", "yabgco5vmxvj", "a6helbn1zj8c", "zgm5a30oanem", "b36ifxpvs7n3", "hcbb0jvr3imu", "qw3n27j1ie5v", "1wo3qmbouhl4", "8bmbmn3dc1do", "62tavbhdh8h0", "jd9k2ny9x8e0", "xtvpvzulgvsw", "hhqoo945y3bt", "66p96kk2vqr1", "snzknon82vuf", "3x1uh63wykqc", "q8jubx8l7x2w", "xlv7dvn6jy6h", "vy3p4om4aivn", "ds4f08ftkmhb", "txj446qq2khq", "8w8hsllrmass", "h9vpra5ya6xq", "uq31lqg77dmh", "z3pth29dlg14", "h989skhufbd3", "vwoubpoizu6o" ]
+  },
+  {
+   "workflow": "DeepSeek V4.1 Flash 1214 + Gemini Transcribe",
+   "sample_size": 180,
+   "source_run_count": 180,
+   "coverage": "text_model_only",
+   "model_ids": [
+    "deepseek/deepseek-v4.1-flash-1214"
+   ],
+   "co2e_g_per_1000": {
+    "value": 16.744333333333334,
+    "min": 3.3455555555555554,
+    "max": 50.419999999999995
+   },
+   "energy_wh_per_1000": 43.64333333333333,
+   "water_ml_per_1000": 166.2711111111111,
+   "confidence": [
+    "low"
+   ],
+   "reasons": [
+    "chips_assumed",
+    "decode_utilization_assumed",
+    "embodied_carbon_assumed",
+    "provider_unknown",
+    "pue_assumed",
+    "region_assumed",
+    "serving_overhead_assumed",
+    "wue_assumed"
+   ],
+   "run_ids": [ "g8nl09tfp7gx", "8cyx2ir3tu5h", "tzo1fxaxa8g0", "4vc3aqgdzbc7", "nl1oqwja95av", "5ugcz8k1js85", "c4uz2ovqo6hg", "vddjju3nyjbi", "uevnaxp8htr4", "dqxwefaimsim", "2nqcgu4y2wex", "dxg14ltqlur0", "wj5tncjdfvpi", "4ybrzjhsqmj2", "89cwi5wc0tlq", "dh4cuwgx5iln", "5ob6tpvd1xdz", "kgqrge4oh4o7", "jgszo5j5cw17", "2xp4u05d04eq", "53meds6t3bvr", "dfovu7pfylw6", "fnecyf9yd41r", "p1kn4gdzcyf6", "fvkwkd8x6kxz", "qnioc2497423", "t49kpk87lo7d", "aw8m1j7pg1ph", "jpwsz7u2cxsl", "j2oy7ss08oro", "selkhxn0j17w", "r0vxzhlmx0qq", "qgp93xz68ocd", "wkgjtn5tyyzt", "muwcf7an93cf", "oy6kby5bzk82", "80zrynbbabss", "b8pzoxaohh2s", "u9rc5m0cbt7f", "hf4u6u2tcbea", "g15t8lnn654m", "qapyu9xgql3i", "64jqu90jhhgz", "8nlgwn44y0gp", "6x788k9u8uke", "en7f1xj1dakd", "fd3vreokchf8", "qba35jlpwupf", "k3cix1l5mdzb", "z5nnhctp889f", "4qd78j62vn5l", "p9ijhwzxu76c", "7c736nkng7en", "8v8qf2ca0bkw", "l2p7pbfnsuwk", "z5mle3hj59g3", "4v5cvbqh8qac", "ky4eid3840w5", "w08wfh8bq6di", "hgwnbdgrwcs9", "upvi6ep64hbx", "nany5yrryv18", "cggqzu2roeuc", "hmpyxd7wwu1a", "bmri95tbeg2g", "22vrcx9j78yk", "f5xtqfoa11bf", "d2bphjs3t64p", "pjs9fj1541z6", "ot0qf8jc9htq", "wbg839j4zkbv", "ap5xax5xbb15", "m73wlgyaeran", "kivuf2fyh49t", "p1b6qm4xenm8", "2qkids71lzgf", "4oahpoli026j", "wer78h615v2v", "vwrq04qbrnjn", "77um0jcz4sk6", "2xthhnpcb2ot", "tztux0xk27z5", "bclpsh30ycd2", "0n30l82dfvly", "mr37mzxa5doq", "nzxzrvbgmk2t", "4b5zfq4pxwml", "s2o1ccu5i38l", "9iaz6z4asu1m", "95sjmctj7tou", "2r7z7mqm6lkz", "wzy8vntsnf3b", "rzroia3nurnu", "9nh8hwvmd67j", "xq980u84olnr", "lxx8p7kgc94z", "lan2x6ur8omi", "jgd2n6vu57u0", "wmxtmonaevwy", "hyxri43ofqf9", "mqplj3156bee", "bz6x1xkmgqgp", "mrbvi44t4spm", "q5eolr27x53f", "dyptbrzsqn6e", "6g8mlu2hjw1s", "ljeormm7kmbl", "40y9ges7o0c4", "7tvor5ejtbno", "5d43wbbogg26", "o3izpgoj69cn", "akvluk6cwhyr", "12eeinju12qu", "rxqyfvio8jhs", "vg6w0unn4qf7", "yw877ryu5nes", "ts2rezwpacjb", "g3n88m2e0xe6", "6exuw4nvywtw", "4mxq8px0ym63", "a6xueufrw71f", "f1rwpmtfq4po", "n5na89cjoavj", "g76z65jl0lw6", "hbvceg1s9hah", "ja6wgz2ef2at", "zi7qf8201yvk", "hazndk68vdbl", "xmpwkl7ghxru", "9wu0osvhrsz1", "z20ykf33bf40", "92ia03y5n9sd", "34p5enoz36es", "j1hb0ft0c9un", "one0wqvhagd7", "ze9sk8hhhzf6", "wutuhkgpdht5", "9qeb6qj0zzcm", "4wzmpqix318z", "stkah4lr24w4", "miwrfk3ofkfj", "7ntwl6axn0ab", "etkfx6dluizt", "oi05wdny0quk", "ndtmc96i48zk", "o1nyni24e480", "hl7nzivzz806", "m0ulpm7fg1vm", "mzif5v5u799i", "6w0k81blxbk3", "tqmp1vz6djyb", "av4eqbcb1eyn", "x9b7vvx5pc73", "5ydw7d4w87s3", "akfbkozwdkr5", "7btwe6mokq1n", "ls8brkc8q2bc", "9onllez6h8j3", "dulv1nw2241b", "b9fddw14wupr", "whsjqq25y0mq", "vs32xle23fls", "zooquiapo6z2", "26vi6glkr31f", "xhf1i5nnhckv", "99e0rnsgi91r", "f2fppaur0gs8", "kc09xesx7da1", "bc1agpcgq6oq", "59atv31y1xaa", "jeztzfsbkfat", "5b91sq0rug5f", "4s2r6m22852v", "i0j0cjqxk0w6", "8yvmcwrbwvcm", "rgasdijtb7na", "6a7d9vxj37iy", "vetkuxjm8v68", "uqo3di1u41cm", "zjsnq3hpqlqc" ]
   }
  ]
 }

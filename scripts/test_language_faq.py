@@ -121,7 +121,10 @@ class LanguageFAQTests(unittest.TestCase):
                 html = build.render(slug)
                 section = html.split('id="faq"', 1)[1].split("</section>", 1)[0]
                 # eight data questions + "Can Gooey.AI help us deploy" + "Can you evaluate a language that isn't listed?"
-                self.assertEqual(section.count("<summary>"), 10)
+                # leaderboard pages (boards-<snapshot>.json) also answer "What is word error rate?"
+                has_boards = '"boards":' in html
+                self.assertEqual("What is word error rate?" in section, has_boards)
+                self.assertEqual(section.count("<summary>"), 11 if has_boards else 10)
                 self.assertIn("Can you evaluate a language that isn", section)
                 self.assertNotIn("Does ChatGPT", section)
                 self.assertNotIn("still being verified", section)
