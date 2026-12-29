@@ -1,0 +1,85 @@
+<!-- ecocost in the product -->
+<section class="reveal">
+  <div class="wrap">
+    <h2 class="sec-title">EcoCost in an AI product</h2>
+    <div class="product-row">
+      <div class="prose muted">
+        <p>
+          Our hope is that AI tools - like Gooey.AI itself - show environmental information within their respective interfaces so that consumers and users can consider their impact, alongside other factors including a model's cost, intelligence, or speed. Below we show how we've integrated EcoCost information inside our own user interface in our <a href="https://gooey.ai/agent">agent builder</a>.
+          Here, a compact label beside the AI run's price surfaces
+          emissions, and an expanded view explains resource use, compute
+          time, and the location and energy mix behind the estimate.
+        </p>
+      </div>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="EcoCost in an AI product">
+        <div class="carousel-track" id="product-slides" tabindex="0" aria-label="Video and product mockups. Use left and right arrow keys to browse.">
+          <figure class="figure">
+            <div class="video-box">
+              <video
+                id="ecocostVideo"
+                controls
+                muted
+                loop
+                playsinline
+                preload="none"
+                width="1920"
+                height="1080"
+                poster="images/ecocost-video-poster.jpg"
+                aria-label="See EcoCost in action"
+              >
+                <source src="assets/ecocost-16-9.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+                <a href="assets/ecocost-16-9.mp4">Watch the EcoCost video</a>.
+              </video>
+              <button class="video-sound" id="ecocostSound" type="button" aria-label="Turn sound on" hidden>
+                <i class="fa-regular fa-volume-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <figcaption>What one AI query costs</figcaption>
+          </figure>
+          <figure class="figure">
+            <img
+              src="images/mockup-run-label.png"
+              alt="Mobile and desktop Farmer.AI interfaces with an eco-cost label beside the desktop run price"
+            />
+            <figcaption>Eco-cost label in Farmer.AI</figcaption>
+          </figure>
+          <figure class="figure">
+            <img
+              src="images/mockup-desktop.png"
+              alt="Gooey.AI Agent Builder on desktop. The run price in the header shows $0.04 and 0.97 mg CO₂e, and the open Run Cost &amp; Environment Impact dialog shows carbon, water, energy, and the Norway grid mix"
+            />
+            <figcaption>Cost and environmental impact</figcaption>
+          </figure>
+          <figure class="figure">
+            <img
+              class="device"
+              src="images/mockup-mobile.png"
+              alt="The same Run Cost &amp; Environment Impact view as a bottom sheet on mobile"
+            />
+            <figcaption>The same view on mobile</figcaption>
+          </figure>
+        </div>
+        <div class="carousel-controls" hidden>
+          <button type="button" class="carousel-arrow" data-direction="-1" aria-label="Previous slide" aria-controls="product-slides"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
+          <div class="carousel-dots" role="group" aria-label="Choose a slide"></div>
+          <button type="button" class="carousel-arrow" data-direction="1" aria-label="Next slide" aria-controls="product-slides"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="prose muted product-notes">
+        <p>
+          The figures in the mockups come from the calculations of the ecocost repository. The run
+          used GPT OSS 20B on a Norwegian data center provider, with 2,100 input and 219 output
+          tokens. It came to 0.97 mg CO₂e (likely range 0.28–3.4 mg),
+          about 0.15 ml of water (almost all of it at the power plant),
+          and 22 mWh of electricity, about 8 seconds of a 10 W LED bulb.
+        </p>
+        <p>
+          The request ran in Norway, where ecocost's grid data shows about
+          90% hydro and 8% wind, at 28 g CO₂e per kWh (range 10–45). A link
+          explains how the estimate is made, in this case with low confidence given that the data hasn't been calculated from data verified by the Norwegian hyperscaler.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
