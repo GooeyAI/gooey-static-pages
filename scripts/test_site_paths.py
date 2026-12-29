@@ -30,6 +30,14 @@ class ServedTests(unittest.TestCase):
         self.assertIn("ecocost/index.html", pages)
         self.assertFalse([p for p in pages if "[" in p])
 
+    def test_page_component_and_stylesheet_give_that_page_alone(self):
+        for path in ("src/components/sovereignty/Hero.astro", "src/styles/pages/sovereignty.css"):
+            self.assertEqual(served(REPO / path), ["sovereignty/index.html"], path)
+
+    def test_folder_without_a_page_of_its_name_is_shared(self):
+        for path in ("src/components/language/Faq.astro", "src/styles/pages/no-such-page.css", "src/styles/global.css"):
+            self.assertIn("ecocost/index.html", served(REPO / path), path)
+
     def test_deleted_page_gives_nothing(self):
         self.assertEqual(served(REPO / "src/pages/no-such-page/index.astro"), [])
 

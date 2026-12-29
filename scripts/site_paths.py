@@ -40,7 +40,8 @@ def source(path: str) -> pathlib.Path:
 
 def served(file: pathlib.Path) -> list[str]:
     """The served paths a repo file ends up in (the inverse of source()): its own for a page or asset, its page for a
-    prepared data or Markdown file, every Astro page's for a file they share (a layout, component, style or
+    prepared data or Markdown file, a top-level page's own for its components (src/components/<page>/) and stylesheet
+    (src/styles/pages/<page>.css), every Astro page's for a file they share (any other layout, component or style, or
     src/data/seo.json), none if the site doesn't serve it."""
     file = file.resolve()
     if PUBLIC in file.parents:
@@ -52,12 +53,27 @@ def served(file: pathlib.Path) -> list[str]:
     if CONTENT in file.parents:
         return served((PREPARED / file.relative_to(CONTENT)).with_suffix(".json"))
     if SRC in file.parents:
+        if page := _owner(file):
+            return _built_by(page)
         return [page for route in _routes() for page in _built_by(route)]
     if REPO in file.parents and NOT_SERVED not in file.parents:
         rel = file.relative_to(REPO)
         if rel.parts[0] in AT_REPO_ROOT:
             return [rel.as_posix()]
     return []
+
+
+def _owner(file: pathlib.Path) -> pathlib.Path | None:
+    """The top-level page a component or stylesheet in src/ belongs to by its path, if there is one."""
+    parts = file.relative_to(SRC).parts
+    if parts[0] == "components" and len(parts) > 2:
+        name = parts[1]
+    elif parts[:2] == ("styles", "pages") and len(parts) == 3:
+        name = file.stem
+    else:
+        return None
+    page = ASTRO_PAGES / name / "index.astro"
+    return page if page.is_file() else None
 
 
 def _routes() -> list[pathlib.Path]:
