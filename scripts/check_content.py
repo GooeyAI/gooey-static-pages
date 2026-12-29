@@ -8,6 +8,9 @@
 For every page in dist/ it compares what is inside <main> (the menu and footer are shared by all pages) with
 testdata/content.json: each heading, and the numbers of words, links and images. It fails when a heading is gone, a
 count is more than 5% lower, or a page appeared or disappeared. New headings and higher counts pass.
+
+/research draws its lists in the browser from src/data/research.json, so their lengths are stored too, and any fall
+fails: each row is one paper, article or profile. Other content drawn in the browser isn't covered.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import site_paths  # noqa: E402
 
 STORED = pathlib.Path(__file__).resolve().parent / "testdata" / "content.json"
+RESEARCH = site_paths.SRC / "data" / "research.json"
 HEADINGS = {f"h{level}" for level in range(1, 7)}
 COUNTS = ("words", "links", "images")
 ALLOWED_FALL = 5  # percent: rewording, not a lost section
@@ -79,8 +83,12 @@ def read_page(text: str) -> dict:
 
 
 def read_site(site: pathlib.Path) -> dict[str, dict]:
-    return {page.parent.relative_to(site).as_posix(): read_page(page.read_text(encoding="utf-8"))
-            for page in site.rglob("index.html")}
+    pages = {page.parent.relative_to(site).as_posix(): read_page(page.read_text(encoding="utf-8"))
+             for page in site.rglob("index.html")}
+    if "research" in pages:
+        data = json.loads(RESEARCH.read_text(encoding="utf-8"))
+        pages["research"]["lists"] = {name: len(rows) for name, rows in data.items() if isinstance(rows, list)}
+    return pages
 
 
 def compare(stored: dict[str, dict], found: dict[str, dict]) -> list[str]:
@@ -92,7 +100,17 @@ def compare(stored: dict[str, dict], found: dict[str, dict]) -> list[str]:
         problems += [f'/{route}: lost heading "{heading}"' for heading in lost.elements()]
         problems += [f"/{route}: {count} fell from {old[count]} to {new[count]}" for count in COUNTS
                      if new[count] * 100 < old[count] * (100 - ALLOWED_FALL)]
+        for name, length in old.get("lists", {}).items():
+            now = new.get("lists", {}).get(name, 0)
+            if now < length:
+                problems.append(f"/{route}: the {name} list fell from {length} to {now}")
     return problems
+
+
+def unstored_headings(stored: dict[str, dict], found: dict[str, dict]) -> int:
+    """Headings on stored pages that aren't stored, so losing them again would pass."""
+    return sum((collections.Counter(found[route]["headings"]) - collections.Counter(stored[route]["headings"])).total()
+               for route in stored.keys() & found.keys())
 
 
 def main() -> int:
@@ -104,7 +122,10 @@ def main() -> int:
         STORED.write_text(json.dumps(found, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"ok: stored the content of {len(found)} page(s) in {STORED.relative_to(site_paths.REPO)}")
         return 0
-    problems = compare(json.loads(STORED.read_text(encoding="utf-8")), found)
+    stored = json.loads(STORED.read_text(encoding="utf-8"))
+    problems = compare(stored, found)
+    if new := unstored_headings(stored, found):
+        print(f"note: {new} new heading(s) aren't stored yet; --update stores them")
     if problems:
         print("\n".join(problems))
         print("If this is meant, accept it with: python3 scripts/check_content.py --update")

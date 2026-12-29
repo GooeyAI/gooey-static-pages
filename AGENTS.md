@@ -112,7 +112,8 @@ contain `>Login<`, and the button stays on one line (`<!-- prettier-ignore -->`)
 `src/pages/digital-public-good/index.astro`): it brings the MegaMenu, the footer, the tokens and the SEO tags. Put the
 page's assets in `public/<name>/`, including `assets/gooey-logo-horizontal.png`, which the footer loads relative to the
 page. Put each content column in `max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad-x)` (Bootstrap's `.container`
-steps, from `tokens.css`), and the text after "© 2026 Gooey.AI —" in the `footer-note` slot (it may hold links).
+steps, from `tokens.css`), and the text after "© 2026 Gooey.AI —" in the `footer-note` slot (it may hold links). After
+`npm run build`, run `python3 scripts/check_content.py --update` and commit `scripts/testdata/content.json`.
 
 **Changing the MegaMenu:** edit `src/data/mega-menu.ts` (links and copy) or `src/components/Header.astro` (layout and
 behaviour). Its icons are Figma's exports in `public/mega-menu/`, unedited; its photos are in
@@ -260,7 +261,8 @@ published for that date (`--rescore` recomputes them). It stops on a blank or no
 `scripts/test_import_evaluation.py` tests it.
 
 To add a new evaluation of a language that has pages: commit its CSV to `language-eval`, run step 1 below with it,
-then in the content file set `snapshot` and `updated`, and add the old evaluation to `archive`.
+then in the content file set `snapshot` and `updated`, and add the old evaluation to `archive`. Then run the commands
+above and `python3 scripts/check_content.py --update`, and commit `scripts/testdata/content.json` with the rest.
 
 To add a language:
 
@@ -271,7 +273,8 @@ To add a language:
    `picks`, `labs` and `agent` block. Ask the team for the language's bulk evaluation run URL and set it as
    `hero.bulk_url`, then run `python3 scripts/fetch_language_workflows.py <slug>`.
 3. Add the language's name to `language/_src/languages.json` if it isn't there (the footer's language list).
-4. Run the commands above (`prepare_pages.py`, `build_og_images.py`, `npm run build`) and commit what they write.
+4. Run the commands above (`prepare_pages.py`, `build_og_images.py`, `npm run build`), then
+   `python3 scripts/check_content.py --update`, and commit what they write, `scripts/testdata/content.json` included.
 
 ## 6. Every page's title, description and share image come from one place
 

@@ -45,6 +45,18 @@ class CompareTests(unittest.TestCase):
     def test_new_headings_and_rising_counts_pass(self):
         self.assertEqual(self.problems(page(), page(["h1: Title", "h2: New"], 200, 200, 200)), [])
 
+    def test_a_list_may_grow_but_not_shrink(self):
+        stored = page() | {"lists": {"papers": 100}}
+        self.assertEqual(self.problems(stored, page() | {"lists": {"papers": 101}}), [])
+        self.assertEqual(self.problems(stored, page() | {"lists": {"papers": 99}}),
+                         ["/a: the papers list fell from 100 to 99"])
+        self.assertEqual(self.problems(stored, page()), ["/a: the papers list fell from 100 to 0"])
+
+    def test_counts_the_headings_that_are_not_stored(self):
+        stored = {"a": page(["h1: Title"])}
+        found = {"a": page(["h1: Title", "h1: Title", "h2: New"])}
+        self.assertEqual(cc.unstored_headings(stored, found), 2)
+
     def test_removed_and_added_pages(self):
         self.assertEqual(cc.compare({"a": page(), "b": page()}, {"a": page()}), ["/b: the page is gone"])
         self.assertEqual(cc.compare({"a": page()}, {"a": page(), "b": page()}), ["/b: a new page"])

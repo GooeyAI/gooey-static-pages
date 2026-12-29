@@ -195,7 +195,8 @@ It fetches the three tabs and rewrites:
 
 Use `--dry-run` to see what would change without writing. If a row of the Papers tab changed, also run
 `prepare_pages.py`, `build_static_seo.py` and `build_og_images.py` (all in `scripts/`): the papers' search tags and share
-images name their venue and date. Then commit and push; Cloudflare
+images name their venue and date. If you removed a row, also run `npm run build` and
+`python3 scripts/check_content.py --update`, and commit `scripts/testdata/content.json`. Then commit and push; Cloudflare
 Pages deploys as usual. **Sheet edits are not live until this runs** — that is the
 intended trade: no page-load dependency on Google.
 
@@ -234,10 +235,12 @@ python3 scripts/build_static_seo.py    # the research page's list of papers
 python3 scripts/build_og_images.py     # the share image
 npm run build
 python3 scripts/build_sitemap.py
+python3 scripts/check_content.py --update   # commit scripts/testdata/content.json
 ```
 
 They fail if no row in the Sheet matches the paper, or if its PDF, a figure or a detail is missing. After changing only a
-paper's text, `npm run build` is enough.
+paper's text, run `npm run build` and `python3 scripts/check_content.py --update`, and commit
+`scripts/testdata/content.json`.
 
 `fig-N.jpg` files came out of the PDFs with `pdfimages -png`, de-duplicated (every
 PDF carries masks and repeated page furniture), then downscaled to 1600px wide.

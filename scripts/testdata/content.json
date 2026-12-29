@@ -833,6 +833,11 @@
     ],
     "images": 2,
     "links": 0,
+    "lists": {
+      "articles": 10,
+      "papers": 10,
+      "profiles": 4
+    },
     "words": 211
   },
   "research/papers/ai-across-cultures-shaping-ai": {
