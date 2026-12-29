@@ -3,10 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/pages/sovereignty.css";
 import Hero from "../../components/sovereignty/Hero.astro";
 import HardBenchmarks from "../../components/sovereignty/HardBenchmarks.astro";
-import DatasetAxes from "../../components/sovereignty/DatasetAxes.astro";
-import DatasetAreas from "../../components/sovereignty/DatasetAreas.astro";
+import DataGaps from "../../components/sovereignty/DataGaps.astro";
+import SharedDatasets from "../../components/sovereignty/SharedDatasets.astro";
 import DeployableModels from "../../components/sovereignty/DeployableModels.astro";
-import DeployableActors from "../../components/sovereignty/DeployableActors.astro";
+import ModelActors from "../../components/sovereignty/ModelActors.astro";
 import Recommendations from "../../components/sovereignty/Recommendations.astro";
 import ModelBias from "../../components/sovereignty/ModelBias.astro";
 import DistributedTraining from "../../components/sovereignty/DistributedTraining.astro";
@@ -596,13 +596,13 @@ import References from "../../components/sovereignty/References.astro";
 
     <div class="scrolly scrolly-text-wide" id="section-dataset-axes-wrap">
       <div class="col-text">
-        <DatasetAxes />
+        <DataGaps />
       </div>
     </div>
 
     <div class="scrolly scrolly-text-wide" id="section-dataset-areas-wrap">
       <div class="col-text">
-        <DatasetAreas />
+        <SharedDatasets />
       </div>
     </div>
 
@@ -614,7 +614,7 @@ import References from "../../components/sovereignty/References.astro";
 
     <div class="scrolly scrolly-text-wide" id="section-deployable-actors-wrap">
       <div class="col-text">
-        <DeployableActors />
+        <ModelActors />
       </div>
     </div>
 
