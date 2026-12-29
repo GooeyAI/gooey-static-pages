@@ -42,6 +42,7 @@ class FormatTests(unittest.TestCase):
 class EcoCostFormatTests(unittest.TestCase):
     def test_shared_cases(self):
         functions = {"amount": eco.amt, "span": eco.span, "duration": eco.duration, "duration_span": eco.duration_span}
+        self.assertTrue(CASES, "testdata/ecocost_format.json has no cases")
         for case in CASES:
             with self.subTest(fn=case["fn"], args=case["args"]):
                 self.assertEqual(functions[case["fn"]](*case["args"]), case["expected"])

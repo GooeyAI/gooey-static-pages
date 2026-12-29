@@ -332,9 +332,9 @@ function linkTarget(href: string) {
     var html = document.documentElement;
 
     // Desktop: rest on or click a trigger to open its panel; the logo, Pricing, the actions, and the pointer or focus
-    // leaving the header (for the page, or out of the window) close it. Hovering opens a panel only after HOVER_DELAY, so the pointer
-    // crossing the bar on its way to the browser's tabs opens nothing; with a panel open, another trigger switches
-    // at once.
+    // leaving the header (for the page, or out of the window) close it. Hovering opens a panel only after HOVER_DELAY,
+    // so the pointer crossing the bar on its way to the browser's tabs opens nothing; with a panel open, another
+    // trigger switches at once.
     var HOVER_DELAY = 120;
     var scrim = document.getElementById("megaScrim");
     var triggers = header.querySelectorAll("[data-panel]");
@@ -344,6 +344,8 @@ function linkTarget(href: string) {
     var openedByHover = false;
     var hoverTimer = 0;
     function setPanel(id, byHover) {
+      // a hover still waiting must not reopen what Escape or Tab has just closed
+      clearTimeout(hoverTimer);
       openedByHover = Boolean(byHover);
       header.toggleAttribute("data-switch", Boolean(openPanel && id));
       openPanel = id;
@@ -358,7 +360,6 @@ function linkTarget(href: string) {
       var id = t.getAttribute("data-panel");
       t.addEventListener("mouseenter", function () {
         if (!canHover.matches) return;
-        clearTimeout(hoverTimer);
         // coming back to the open panel's trigger changes nothing, so a clicked one stays clicked
         if (openPanel === id) return;
         if (openPanel) setPanel(id, true);
@@ -368,7 +369,6 @@ function linkTarget(href: string) {
         clearTimeout(hoverTimer);
       });
       t.addEventListener("click", function () {
-        clearTimeout(hoverTimer);
         if (openPanel === id && openedByHover) openedByHover = false;
         else setPanel(openPanel === id ? null : id);
       });
@@ -392,7 +392,6 @@ function linkTarget(href: string) {
       { once: true },
     );
     header.addEventListener("mouseleave", function () {
-      clearTimeout(hoverTimer);
       if (canHover.matches) setPanel(null);
     });
     // Focus moving to something outside the header closes the panel. A null relatedTarget is focus going nowhere (a

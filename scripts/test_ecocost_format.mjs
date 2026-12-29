@@ -17,9 +17,9 @@ const NAMES = {
 };
 
 test("shared cases", () => {
-  for (const { fn, args, expected } of JSON.parse(
-    read("testdata/ecocost_format.json"),
-  )) {
+  const cases = JSON.parse(read("testdata/ecocost_format.json"));
+  assert.ok(cases.length, "testdata/ecocost_format.json has no cases");
+  for (const { fn, args, expected } of cases) {
     const format = vm.runInContext(NAMES[fn], context);
     assert.equal(format(...args), expected, `${fn}(${args.join(", ")})`);
   }

@@ -95,6 +95,14 @@ class ImportTests(unittest.TestCase):
         rows[0][col(1, "Run Time")] = ""
         self.assert_stops(rows, col(1, "Run Time"), "question 1")
 
+    def test_score_or_run_time_that_is_no_number_stops(self):
+        for column in (score_col(2), col(1, "Run Time")):
+            for value in ("nan", "inf", "-Infinity", "N/A"):
+                with self.subTest(column=column, value=value):
+                    rows = made_up_rows()
+                    rows[1][column] = value
+                    self.assert_stops(rows, column, "question 2")
+
     def test_missing_column_stops(self):
         for column in (col(2, "Run Time"), col(2, "Output Text"), score_col(2)):
             with self.subTest(column=column):

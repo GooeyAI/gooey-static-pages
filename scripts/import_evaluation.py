@@ -22,6 +22,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import pathlib
 import re
 import statistics
@@ -71,6 +72,14 @@ def score_column(rows: list[dict], idx: int) -> str:
                      f" or 'Compare Semantics Similarity - Output Text - {idx} …'")
 
 
+def is_number(value: str) -> bool:
+    """A finite one: "nan" and "inf" would end up in an average."""
+    try:
+        return math.isfinite(float(value))
+    except ValueError:
+        return False
+
+
 def check_columns(rows: list[dict], wf: dict[int, str], lang: str) -> None:
     """Stop on a gap: a skipped score would make an average cover fewer questions than the page says."""
     for i, name in wf.items():
@@ -80,8 +89,9 @@ def check_columns(rows: list[dict], wf: dict[int, str], lang: str) -> None:
                 raise SystemExit(f"the CSV has no column {col!r}")
         for col in (score_column(rows, i), seconds):
             for question, row in enumerate(rows, 1):
-                if not (row[col] or "").strip():
-                    raise SystemExit(f"question {question} has nothing in column {col!r}")
+                value = (row[col] or "").strip()
+                if not is_number(value):
+                    raise SystemExit(f"question {question} has no number in column {col!r}: {value!r}")
 
 
 def first_filled(row: dict, *cols: str) -> str:

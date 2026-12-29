@@ -13,7 +13,7 @@
 // header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main")
 // leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro). With --check-only, also when
 // the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it; when, with reduced
-// motion, anything still scrolls smoothly, transitions or animates; or when the MegaMenu (MENU_ROUTES) closes on the
+// motion, the page's own scroll-behavior is still smooth or an element still transitions or animates; or when the MegaMenu (MENU_ROUTES) closes on the
 // click that follows a hover, or stays open once Tab has left the header.
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
