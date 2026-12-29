@@ -234,7 +234,8 @@ appears only when `models.json` lists the model it replaced (`replaces`) and an 
 content file's `archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
 `scripts/build_model_pages.py`. When a new evaluation no longer includes a model, move its prepared JSON to
 `src/data/archived/model/<model>/<language>.json` before running `prepare_pages.py`: the published URL keeps working,
-with the numbers and date it had, and nothing regenerates it.
+with the numbers and date it had, and nothing regenerates it. If a newer page replaces it instead,
+redirect the old URL in `public/_redirects`.
 
 Each model with an `ecocost` id in `models.json` also has an EcoCost page (`models/<model-slug>/ecocost/`), an Astro
 page too (`src/pages/models/[model]/ecocost/index.astro`, sections in `src/components/language/model-ecocost/`). It is
