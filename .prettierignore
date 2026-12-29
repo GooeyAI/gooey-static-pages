@@ -9,3 +9,7 @@
 
 # Written by scripts; formatting them would make the scripts' --check fail.
 /src/data/seo.json
+
+# Moved unchanged from under the page's <!-- prettier-ignore -->, which does not reach imported files: formatting adds
+# visible spaces.
+/src/components/sovereignty/
