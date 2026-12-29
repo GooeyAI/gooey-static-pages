@@ -152,6 +152,7 @@ const config = `window.MODEL_ECOCOST = ${scriptJson(p.config)};`;
   </Fragment>
   <Fragment slot="after-footer">
     <script is:inline set:html={config} />
+    <script is:inline src="../language/assets/ecocost-format.js"></script>
     <script is:inline src="../language/assets/model-ecocost.js"></script>
     <script is:inline src="../language/assets/language-links.js"></script>
   </Fragment>

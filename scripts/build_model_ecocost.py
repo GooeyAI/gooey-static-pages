@@ -69,7 +69,7 @@ REASONS = {
 
 
 # ---------------------------------------------------------------------------------------------------------
-# formatting (language/assets/model-ecocost.js formats the same way when the slider moves)
+# formatting (language/assets/ecocost-format.js formats the same way when the slider moves)
 
 UNITS = {"carbon": [(1e-3, "mg"), (1, "g"), (1e3, "kg"), (1e6, "t")],
          "energy": [(1e-3, "mWh"), (1, "Wh"), (1e3, "kWh"), (1e6, "MWh")],
@@ -106,7 +106,7 @@ def span(lo: float, hi: float, kind: str, sep: str = " – ") -> str:
 
 def duration(hours: float) -> str:
     if hours < 1:
-        return f"{max(1, round(hours * 60))} min"
+        return f"{max(1, math.floor(hours * 60 + 0.5))} min"
     if hours < 48:
         return f"{number(hours)} hours" if hours >= 1.05 else "1 hour"
     if hours < 24 * 365:
