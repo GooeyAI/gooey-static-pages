@@ -166,7 +166,7 @@ def main() -> int:
         problems.append(f"{page.relative_to(build.ROOT)}: this page is built by Astro now; delete this file")
 
     for path in sorted(LANG.rglob("*.csv")):
-        problems.append(f"{path.relative_to(build.ROOT)}: evaluation CSVs are private; move it to the evaluations repo and "
+        problems.append(f"{path.relative_to(build.ROOT)}: evaluation CSVs are private; move it to the language-eval repo and "
                         "run scripts/import_evaluation.py")
 
     if problems:

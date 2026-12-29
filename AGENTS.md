@@ -246,21 +246,21 @@ quotations and section numbers into HTML, `src/pages/research/papers/[slug]/inde
 `scripts/build_papers.py` computes its search tags for `prepare_pages.py`. README.md says how to write and add one.
 
 **Raw evaluation CSVs are private: never commit one here.** `language/` is served, and this repo is public. They live in
-a separate private repo, `language-evaluations`, as `<language>/<YYYY-MM-DD>.csv`, one file per evaluation, never
+a separate private repo, `GooeyAI/language-eval`, as `<language>/<YYYY-MM-DD>.csv`, one file per evaluation, never
 overwritten. A script run locally turns one into `language/data/<code>/evaluation-<date>.json`, which holds the scores
 and only the questions the pages show; everything here, CI included, reads that JSON. `check_language_pages.py` fails
 if a CSV is under `language/`, for example after merging a branch that still has them.
 
 After changing a language's sample questions or `hero.voice.question`, run
-`python3 scripts/import_evaluation.py ../language-evaluations/<language>/<date>.csv` again. It keeps the scores already
+`python3 scripts/import_evaluation.py ../language-eval/<language>/<date>.csv` again. It keeps the scores already
 published for that date (`--rescore` recomputes them).
 
-To add a new evaluation of a language that has pages: commit its CSV to `language-evaluations`, run step 1 below with it,
+To add a new evaluation of a language that has pages: commit its CSV to `language-eval`, run step 1 below with it,
 then in the content file set `snapshot` and `updated`, and add the old evaluation to `archive`.
 
 To add a language:
 
-1. `python3 scripts/build_language_data.py --csv ../language-evaluations/<language>/<YYYY-MM-DD>.csv --code <xxx> --lang <Name> --samples 3,9,14`
+1. `python3 scripts/build_language_data.py --csv ../language-eval/<language>/<YYYY-MM-DD>.csv --code <xxx> --lang <Name> --samples 3,9,14`
    writes `language/data/<xxx>/` (evaluation, pricing and EcoCost JSON, sample cards) from the evaluator CSV
    and the public run pages it links to.
 2. Copy an existing `language/_src/languages/<slug>.json` to `<new slug>.json` and edit its wording, chart settings,

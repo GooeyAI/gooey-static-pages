@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a raw evaluation CSV into the JSON the language and model pages are built from.
 
-    python3 scripts/import_evaluation.py ../language-evaluations/swahili/2026-12-21.csv
+    python3 scripts/import_evaluation.py ../language-eval/swahili/2026-12-21.csv
 
 Run this locally. The CSVs are private and live in their own repo, one <language>/<YYYY-MM-DD>.csv per evaluation; never
 commit one here, where language/ is served. Reads the language's content file (language/_src/languages/<language>.json)
@@ -127,7 +127,7 @@ def import_csv(path: pathlib.Path, code: str, lang: str, date: str, shown: set[i
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("csv", type=pathlib.Path, help="<language>/<YYYY-MM-DD>.csv in the evaluations repo")
+    ap.add_argument("csv", type=pathlib.Path, help="<language>/<YYYY-MM-DD>.csv in the language-eval repo")
     ap.add_argument("--rescore", action="store_true", help="recompute scores already published for this date")
     args = ap.parse_args()
     slug, date = args.csv.resolve().parent.name, args.csv.stem

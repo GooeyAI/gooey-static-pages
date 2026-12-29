@@ -2,7 +2,7 @@
 """Turn a Gooey.AI evaluator CSV into the data files a /language/<name> page reads.
 
     python3 scripts/build_language_data.py \\
-        --csv ../language-evaluations/hausa/2026-08-30.csv --code hau --lang Hausa \\
+        --csv ../language-eval/hausa/2026-08-30.csv --code hau --lang Hausa \\
         --samples 5,12,14 --sample-chain 0
 
 Run this locally: the CSVs are private and live in their own repo, one <language>/<YYYY-MM-DD>.csv per evaluation.
@@ -200,7 +200,7 @@ def write_samples(out, rows, wf, lang, args):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--csv", required=True, type=pathlib.Path, help="<language>/<YYYY-MM-DD>.csv in the evaluations repo")
+    ap.add_argument("--csv", required=True, type=pathlib.Path, help="<language>/<YYYY-MM-DD>.csv in the language-eval repo")
     ap.add_argument("--code", required=True, help="data folder name, e.g. hau")
     ap.add_argument("--lang", required=True, help="name used in the CSV columns, e.g. Hausa")
     ap.add_argument("--samples", help="comma-separated question IDs to show as sample cards")
