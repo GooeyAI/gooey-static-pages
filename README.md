@@ -4,9 +4,8 @@ Static pages hosted on **Cloudflare Pages** (project: `gooey-static-pages`) and 
 
 Cloudflare's deploys don't wait for GitHub Actions. Branches in the main repo get preview deploys; forks don't.
 
-Adding or editing a page? See [AGENTS.md](AGENTS.md) — it covers the two
-repo-wide checks (link validity, header/button consistency) that CI runs on
-every PR.
+Adding or editing a page? See [AGENTS.md](AGENTS.md) — it covers the checks
+CI runs on every PR.
 
 Each folder in `src/pages/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
 as it is, builds the pages (`src/pages/`), and adds `language/` and `models/` (the generated

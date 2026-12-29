@@ -63,7 +63,7 @@ def served(file: pathlib.Path) -> list[str]:
     return []
 
 
-def _owner(file: pathlib.Path) -> pathlib.Path | None:
+def _owner(file: pathlib.Path, pages: pathlib.Path = ASTRO_PAGES) -> pathlib.Path | None:
     """The top-level page a component or stylesheet in src/ belongs to by its path, if there is one."""
     parts = file.relative_to(SRC).parts
     if parts[0] == "components" and len(parts) > 2:
@@ -72,8 +72,11 @@ def _owner(file: pathlib.Path) -> pathlib.Path | None:
         name = file.stem
     else:
         return None
-    page = ASTRO_PAGES / name / "index.astro"
-    return page if page.is_file() else None
+    page = pages / name / "index.astro"
+    # beside a [param] route, as in pages/language/, the folder's files are that route's too
+    if not page.is_file() or any(child.name.startswith("[") for child in page.parent.iterdir()):
+        return None
+    return page
 
 
 def _routes() -> list[pathlib.Path]:
