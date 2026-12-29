@@ -4,7 +4,8 @@ This is a small set of static marketing/position pages (see README.md for
 the deploy model — Cloudflare Pages, served through gooey.ai via a proxy).
 Each top-level page (`sovereignty`, `rural-journalism`, `ecocost`, ...) is
 `src/pages/<name>/index.astro`, served at `/<name>`; its images, scripts and other
-assets are in `public/<name>/`. The generated routes under `/language/` are
+assets are in `public/<name>/`. A large page keeps its CSS in `src/styles/pages/<name>.css`, imported after
+`BaseLayout`, and its long sections in `src/components/<name>/`. The generated routes under `/language/` are
 described in section 5. Every page uses `src/layouts/BaseLayout.astro`.
 `npm run build` (Astro; Node version in `.nvmrc`) builds the pages into `dist/`,
 copies `public/` there, and copies the runtime assets, data and share images from
@@ -325,7 +326,7 @@ wrote its own hex values and pixel sizes, so whenever you write or change CSS:
 python3 scripts/check_tokens.py
 ```
 
-It checks every `<style>` block and `style=""` in `src/` (no build needed), and fails on a raw value or on a
+It checks every stylesheet, `<style>` block and `style=""` in `src/` (no build needed), and fails on a raw value or on a
 `var(--gooey-*)` that `tokens.css` doesn't define; that includes the MegaMenu (`Header.astro`). The
 generated pages' stylesheets in `language/assets/` aren't on tokens yet and aren't checked: when you edit one, use
 the tokens its own `:root` already defines and add no new raw values. Colours and SVG label sizes in a page's scripts

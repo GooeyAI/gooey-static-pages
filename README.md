@@ -45,8 +45,8 @@ This repo is connected to **Cloudflare Pages**, so **pushing to GitHub deploys t
 
 ### 1. Edit the files
 
-The text, markup and CSS are in `src/pages/sovereignty/index.astro`; its scripts and images are in
-`public/sovereignty/`. Check the page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in
+The text and markup are in `src/pages/sovereignty/index.astro` and, for its long sections, `src/components/sovereignty/`;
+the CSS is in `src/styles/pages/sovereignty.css`, and its scripts and images are in `public/sovereignty/`. Check the page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in
 mind so it works when served through gooey.ai:
 
 - Use **relative** asset paths (`assets/x.png`, `images/y.png`), never `/static/...` or `/sovereignty/...`: they resolve
