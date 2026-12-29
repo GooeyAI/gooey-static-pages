@@ -34,7 +34,7 @@ from html import escape
 from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from language_faq import PRICING_COMING_SOON, faq_items  # noqa: E402
+from language_faq import faq_items, pricing_pending  # noqa: E402
 import seo  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -52,8 +52,10 @@ def content(slug: str) -> dict:
 
 
 def agent_content(slug: str) -> dict:
-    """The language's fields with its "agent" block (models, knowledge files) on top, as the ai-agent page reads them."""
-    c = content(slug)
+    """The language's fields with its "agent" block (models, knowledge files) on top, as the ai-agent and model pages
+    read them. The sovereign overrides are left out: they only group the language page's leaderboard, and these pages
+    say a chain can run on your own servers, which needs every step to be self-hostable."""
+    c = {k: v for k, v in content(slug).items() if k not in ("sovereign_models", "sovereign_speech")}
     return {**c, **c["agent"]}
 
 
@@ -65,8 +67,8 @@ SHORT_MODEL = {m: v["short"] for m, v in REGISTRY["models"].items()}
 LABEL_BOX = {m: tuple(v["label_box"]) for m, v in REGISTRY["models"].items() if "label_box" in v}
 SPEECH_FILES = {s: v["logo"] for s, v in REGISTRY["speech"].items()}
 # A chain is sovereign-deployable when every step can run in the country: an open-weight language model
-# (models.json "open") plus a speech step that can be self-hosted (registry.json "self_host"). Override per page
-# with "sovereign_models" / "sovereign_speech" in the language's content file.
+# (models.json "open") plus a speech step that can be self-hosted (registry.json "self_host"). Override the
+# language page's grouping with "sovereign_models" / "sovereign_speech" in the language's content file.
 SOVEREIGN_MODELS = {m for m, v in json.loads((SRC / "models.json").read_text(encoding="utf-8")).items() if v["open"]}
 SOVEREIGN_SPEECH = {s for s, v in REGISTRY["speech"].items() if v.get("self_host")}
 DIRECT_AUDIO = "Built-in audio"
@@ -121,11 +123,13 @@ def chains_for(page: dict) -> tuple[list, list, list]:
 # A language's evaluation link must be its own bulk run, never the generic gooey.ai/bulk/ page:
 # ask the team for the specific run when adding or updating a language.
 BULK_RE = re.compile(r"^https://gooey\.ai/bulk/[a-z0-9-]+/$")
+# A language evaluated with the Gooey eval workflow (not the Bulk Runner) may link that eval's own run instead.
+EVAL_RUN_RE = re.compile(r"^https://gooey\.ai/eval/\?run_id=[a-z0-9]+&uid=[A-Za-z0-9]+$")
 
 
 def eval_url(page: dict) -> str:
     url = page["hero"]["bulk_url"]
-    if not BULK_RE.match(url):
+    if not (BULK_RE.match(url) or EVAL_RUN_RE.match(url)):
         raise SystemExit(f"{page['slug']}: hero.bulk_url must be this language's own evaluation run "
                          f"(https://gooey.ai/bulk/<run>/), not {url!r}. Ask the team for the specific run.")
     return url
@@ -288,7 +292,7 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> dict:
     return {"date": ordinal_date(page["snapshot"]), "model": model, "speech": None if direct else speech,
             "name": f"{model} (direct audio)" if direct else f"{model} + {speech}", "logos": logos, "sovereign": sov,
             "score": round(acc * 100 + 1e-9), "co2e": co2e, "time": f"{time:.1f}",
-            "cost": None if PRICING_COMING_SOON else money(pricing[i]),
+            "cost": None if pricing_pending(page) else money(pricing[i]),
             "buildUrl": new_url(page["lang"], {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)}),
             "evalUrl": page["hero"]["bulk_url"]}
 
@@ -354,7 +358,7 @@ def hub_parts(slug: str) -> dict:
     config = {
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
-        "pricingComingSoon": PRICING_COMING_SOON,
+        "pricingComingSoon": pricing_pending(page),
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -499,7 +503,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     for ch in charts:
         cols = sorted(chains, key=ch["order"])
         height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
-        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        pending = pricing_pending(page) and ch["key"] == "cost"
         # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
         tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
         limit = None

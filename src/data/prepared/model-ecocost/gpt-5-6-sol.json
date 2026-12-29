@@ -7,7 +7,7 @@
   "manyPlaces": true,
   "sameEnergy": true,
   "links": {
-    "agent": "https://gooey.ai/new/?text=Build+Swahili+WhatsApp+bot+with+GPT+and+Omnilingual",
+    "agent": "https://gooey.ai/new/?text=Build+Kinyarwanda+WhatsApp+bot+with+GPT+and+Omnilingual",
     "api": "https://gooey.ai/api/",
     "leaderboard": "../language-evaluation/"
   },
@@ -451,16 +451,6 @@
   },
   "languages": [
     {
-      "lang": "Swahili",
-      "href": "gpt-5-6-sol/swahili/",
-      "flag": "ke",
-      "score": 90,
-      "rank": 4,
-      "n": 6,
-      "chain": "GPT-5.6 Sol + Omnilingual",
-      "time": "7.0"
-    },
-    {
       "lang": "Kinyarwanda",
       "href": "gpt-5-6-sol/kinyarwanda/",
       "flag": "rw",
@@ -533,7 +523,7 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "gpt-5-6-sol/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",

@@ -7,7 +7,7 @@
   "manyPlaces": false,
   "sameEnergy": false,
   "links": {
-    "agent": "https://gooey.ai/new/?text=Build+Swahili+WhatsApp+bot+with+Gemini+Flash+and+GPT+Transcribe",
+    "agent": "https://gooey.ai/new/?text=Build+Kikuyu+WhatsApp+bot+with+Gemini+Flash+and+Kikuyu+Whisper+v2",
     "api": "https://gooey.ai/api/",
     "leaderboard": "../language-evaluation/"
   },
@@ -281,16 +281,6 @@
   },
   "languages": [
     {
-      "lang": "Swahili",
-      "href": "gemini-3-7-flash/swahili/",
-      "flag": "ke",
-      "score": 88,
-      "rank": 5,
-      "n": 6,
-      "chain": "Gemini 3.7 Flash + GPT Transcribe",
-      "time": "7.1"
-    },
-    {
       "lang": "Kikuyu",
       "href": "gemini-3-7-flash/kikuyu/",
       "flag": "ke",
@@ -348,7 +338,7 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "gemini-3-7-flash/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",

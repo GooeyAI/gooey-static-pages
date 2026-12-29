@@ -128,10 +128,17 @@ class LanguageFAQTests(unittest.TestCase):
                 self.assertEqual(section.count(CLINICAL_SAFETY_CAVEAT), 1)
                 page = build.content(slug)
                 self.assertIn(f"data/{page['code']}/ecocost-{page['snapshot']}.json", section)
-                self.assertNotIn(f"data/{page['code']}/pricing-{page['snapshot']}.json", section)
-                self.assertIn("Coming soon", section)
-                self.assertNotIn("$", section)
-                self.assertTrue(parts["config"]["pricingComingSoon"])
+                if page.get("show_pricing"):
+                    # a language whose pricing snapshot holds real run charges shows them (Swahili)
+                    self.assertIn(f"data/{page['code']}/pricing-{page['snapshot']}.json", section)
+                    self.assertNotIn("Coming soon", section)
+                    self.assertIn("$", section)
+                    self.assertFalse(parts["config"]["pricingComingSoon"])
+                else:
+                    self.assertNotIn(f"data/{page['code']}/pricing-{page['snapshot']}.json", section)
+                    self.assertIn("Coming soon", section)
+                    self.assertNotIn("$", section)
+                    self.assertTrue(parts["config"]["pricingComingSoon"])
                 if slug == "kinyarwanda":
                     self.assertIn("22 general-knowledge questions about Kenya and two medical questions", section)
                     self.assertNotIn("health and farming", section)

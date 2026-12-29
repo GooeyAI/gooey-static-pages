@@ -55,10 +55,9 @@ esc = html.escape
 
 ASSET = "../language/assets/"  # <base href="/models/"> makes paths relative to models/
 
-# Monetary pricing is not published yet: every evaluated chain was billed the same flat Gooey.AI run charge, so cost
-# slots show "Coming soon" (greyed out; the components write it) instead of a figure, as on the language pages.
-# EcoCost figures stay live.
-PRICING_COMING_SOON = True
+# Monetary pricing is not published yet for most languages: cost slots show "Coming soon" (greyed out; the components
+# write it) instead of a figure, as on the language pages, unless the language's content file sets "show_pricing"
+# (b.pricing_pending). EcoCost figures stay live.
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -78,7 +77,8 @@ def languages() -> dict[str, dict]:
         ranked = sorted(best.values(), key=lambda c: (-c["acc"], c["time"]))
         out[slug] = {"archive": archived_runs(a["code"], page), "slug": slug, "lang": a["lang"], "country": a["country"], "code": a["code"], "snapshot": a["snapshot"],
                      "updated": page["updated"], "questions": page["questions"], "bulk_url": page["hero"]["bulk_url"],
-                     "voice": page["hero"]["voice"], "flag": page["flag"], "facts": facts, "best": best, "ranked": ranked}
+                     "voice": page["hero"]["voice"], "flag": page["flag"], "facts": facts, "best": best, "ranked": ranked,
+                     "pricing_pending": b.pricing_pending(page)}
     return out
 
 
@@ -184,7 +184,9 @@ def samples_for(L: dict, chain: dict) -> dict:
     key = b.norm(chain["model"] + ("" if chain["speech"] == b.DIRECT_AUDIO else f" + {chain['speech']}"))
     i = index[key]
     col = lambda suffix: next(c for c in rows[0] if re.fullmatch(r"\(%d .+? - %s\) %s" % (i, re.escape(L["lang"]), suffix), c))
-    sem = next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
+    # a language whose Index is an overall score (Swahili) has "Overall Score" columns; the cards show that score
+    sem = next((c for c in rows[0] if c.startswith(f"Overall Score - Output Text - {i} ")), None) or \
+        next(c for c in rows[0] if c.startswith(f"Compare Semantics Similarity - Output Text - {i} "))
     out = []
     for s in base["samples"]:
         row = rows[s["questionNumber"] - 1]
@@ -210,6 +212,7 @@ def model_parts(model: str, lslug: str) -> dict:
     mslug = meta["slug"]
     best, ranked, facts = L["best"], L["ranked"], L["facts"]
     c = best[model]
+    pricing_pending = L["pricing_pending"]
     N = len(ranked)
     lang = L["lang"]
     scores = [x["score"] for x in ranked]
@@ -235,7 +238,7 @@ def model_parts(model: str, lslug: str) -> dict:
     # Each point is a verb phrase ("is …" / "can …"), so any mix reads as one sentence after "It".
     good, bad = [], []
     (good if c["time"] < 10 else bad).append("is fast enough for phone calls" if c["time"] < 10 else "is too slow for live phone calls")
-    if not same_cost and not PRICING_COMING_SOON:
+    if not same_cost and not pricing_pending:
         if c_rank == 1:
             good.append("is the cheapest of the " + str(N))
         elif c["cost"] >= max(costs) - 1e-9:
@@ -252,12 +255,12 @@ def model_parts(model: str, lslug: str) -> dict:
         "logo": logo(model), "maker": meta["maker"], "kind": meta["kind"], "month": month_year(L["updated"]), "verdict": verdict,
         "stats": {"score": str(c["score"]), "time": f"{c['time']:.1f} s",
                   "timeRank": rank_phrase(t_rank, [round(t, 1) for t in times], round(c["time"], 1)),
-                  "cost": None if PRICING_COMING_SOON else b.money(c["cost"]),
-                  "costRank": None if PRICING_COMING_SOON else rank_phrase(c_rank, [round(x, 2) for x in costs], round(c["cost"], 2))},
+                  "cost": None if pricing_pending else b.money(c["cost"]),
+                  "costRank": None if pricing_pending else rank_phrase(c_rank, [round(x, 2) for x in costs], round(c["cost"], 2))},
     }
 
     # ---- how it compares
-    if PRICING_COMING_SOON:
+    if pricing_pending:
         cost = None
     else:
         word = "expensive" if c["cost"] >= max(costs) - 1e-9 else "cheap" if c_rank == 1 else "mid-priced"
@@ -269,9 +272,9 @@ def model_parts(model: str, lslug: str) -> dict:
     if c["time"] < 10:
         chips.append("Phone-ready, under 10 s")
     chips.append("The most accurate of the " + str(N) if rank == 1 else f"{leader['score'] - c['score']} points below the leader")
-    if not PRICING_COMING_SOON and not same_cost and c["cost"] >= max(costs) - 1e-9:
+    if not pricing_pending and not same_cost and c["cost"] >= max(costs) - 1e-9:
         chips.append(f"Highest cost of the {N}")
-    elif not PRICING_COMING_SOON and not same_cost and c_rank == 1:
+    elif not pricing_pending and not same_cost and c_rank == 1:
         chips.append(f"Lowest cost of the {N}")
     if own_sov:
         chips.append("Open weights")
@@ -315,8 +318,8 @@ def model_parts(model: str, lslug: str) -> dict:
         "time": f"{x['time']:.1f} s",
         "timeSub": f"#{t_rank} of {N}" if i == 0 else delta(round(x["time"], 1), round(c["time"], 1), lambda v: f"{v:.1f}", " s"),
         "timeBest": best_time is not None and round(x["time"], 1) <= best_time,
-        "cost": None if PRICING_COMING_SOON else b.money(x["cost"]),
-        "costSub": None if PRICING_COMING_SOON else (
+        "cost": None if pricing_pending else b.money(x["cost"]),
+        "costSub": None if pricing_pending else (
             rank_phrase(c_rank, [round(v, 2) for v in costs], round(c["cost"], 2)) if i == 0
             else delta(round(x["cost"], 2), round(c["cost"], 2), b.money)),
         "costBest": best_cost is not None and round(x["cost"], 2) <= best_cost,
@@ -347,7 +350,7 @@ def model_parts(model: str, lslug: str) -> dict:
     # ---- where you can run it
     run = {"country": L["country"], "maker": meta["maker"], "hostedIn": meta.get("hosted_in") or [],
            "zdrIn": meta.get("zdr_in") or [], "inRegionNote": meta.get("in_region_note"),
-           "cost": None if PRICING_COMING_SOON else b.money(c["cost"]), "chain": label, "score": c["score"],
+           "cost": None if pricing_pending else b.money(c["cost"]), "chain": label, "score": c["score"],
            "host": ({"href": mlink(host["model"]), "logo": logo(host["model"]), "label": b.chain_label(host), "score": host["score"]}
                     if host and not own_sov else None)}
 
@@ -357,7 +360,7 @@ def model_parts(model: str, lslug: str) -> dict:
     ref = host if (host and not own_sov) else None
     ref_full = ref["eco_full"] if ref else None
     ref_cov = bool(ref_full and ref_full.get("coverage") == "text_model_only")
-    volume = {"subject": {} if PRICING_COMING_SOON else {"cost": c["cost"]}, "ref": None, "perMonth": 50000}
+    volume = {"subject": {} if pricing_pending else {"cost": c["cost"]}, "ref": None, "perMonth": 50000}
     planet = {"chain": label, "ref": b.chain_label(ref) if ref else None, "covered": None,
               "reason": ("Direct-audio inference is outside the current EcoCost scope." if c["speech"] == b.DIRECT_AUDIO
                          else "The public run records for this chain contain no EcoCost result.")}
@@ -376,7 +379,7 @@ def model_parts(model: str, lslug: str) -> dict:
                          if (b.LANG / "assets" / "models" / f"ecocost.{ext}").exists()), None),
         }
     if ref:
-        volume["ref"] = {"label": b.chain_label(ref), **({} if PRICING_COMING_SOON else {"cost": ref["cost"]})}
+        volume["ref"] = {"label": b.chain_label(ref), **({} if pricing_pending else {"cost": ref["cost"]})}
         if ref_cov and covered:
             volume["ref"].update({"co2e": ref_full["co2e_g_per_1000"]["value"], "waterL": ref_full["water_ml_per_1000"] / 1000,
                                   "energyKwh": ref_full["energy_wh_per_1000"] / 1000})
@@ -408,7 +411,7 @@ def model_parts(model: str, lslug: str) -> dict:
     eco_text = (f"Its estimated footprint is {full['co2e_g_per_1000']['value']:.1f} g CO₂e per 1,000 questions for the language-model step (confidence: {(full.get('confidence') or ['low'])[0]})." if covered
                 else "Its carbon footprint is not covered by our EcoCost estimate yet.")
     faq.append((f"What does {model} cost, and what is its carbon footprint?",
-                (f"Pricing is coming soon. {eco_text}" if PRICING_COMING_SOON else
+                (f"Pricing is coming soon. {eco_text}" if pricing_pending else
                  f"On Gooey.AI the observed charge for {label} was {b.money(c['cost'])} per 1,000 questions. {eco_text}")))
     faq.append(("How often are these results updated?",
                 f"The numbers on this page come from the {L['updated']} run of {L['questions']} questions. We update the page when we re-run the benchmark."))
@@ -422,9 +425,9 @@ def model_parts(model: str, lslug: str) -> dict:
     base = f"{model} in {lang}: Accuracy, Speed & Cost"
     title = seo.fit(base + seo.BRAND, base, f"{model} in {lang}{seo.BRAND}", hi=seo.TITLE_MAX, what=f"{model} in {lang} title")
     how = f"How {model} does on spoken {lang} questions: score {c['score']} out of 100 (#{rank} of {N} models), {c['time']:.1f} s response"
-    # While pricing is "Coming soon" the description leaves cost out (see PRICING_COMING_SOON).
+    # While pricing is "Coming soon" the description leaves cost out (see b.pricing_pending).
     hosting = "it can be self-hosted" if own_sov else "it cannot be self-hosted"
-    description = seo.fit(*([f"{how}, and {hosting}."] if PRICING_COMING_SOON else [f"{how}, {b.money(c['cost'])} per 1,000 questions."]),
+    description = seo.fit(*([f"{how}, and {hosting}."] if pricing_pending else [f"{how}, {b.money(c['cost'])} per 1,000 questions."]),
                           f"{how}.",
                           f"{model} on spoken {lang} questions: {c['score']}/100 (#{rank} of {N} models), {c['time']:.1f} s response.",
                           lo=seo.DESC_MIN, hi=seo.DESC_MAX, what=f"{model} in {lang} description")
@@ -448,7 +451,7 @@ def model_parts(model: str, lslug: str) -> dict:
     return {
         "model": model, "modelSlug": mslug, "slug": lslug, "lang": lang, "updated": L["updated"],
         "questions": L["questions"], "n": N, "rank": rank, "speech": speech, "directAudio": c["speech"] == b.DIRECT_AUDIO,
-        "open": own_sov, "pricingPending": PRICING_COMING_SOON,
+        "open": own_sov, "pricingPending": pricing_pending,
         "links": {"bulk": L["bulk_url"], "docsEval": DOCS_EVAL, "contact": CONTACT, "api": API},
         "seo": tags,
         "config": {"lang": lang, "model": model, "samples": samples_for(L, c), "who": b.answered_by(model, c["speech"]),
