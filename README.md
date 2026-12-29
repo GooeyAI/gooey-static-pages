@@ -33,6 +33,8 @@ gooey-static-pages/
 │   ├── pages/sovereignty/index.astro          ← /sovereignty (its images stay in public/)
 │   ├── layouts/, components/, styles/         ← the shared page shell, header, footer and the
 │   │                                             gooey-server design tokens (docs/design-tokens.md)
+│   ├── components/<page>/     ← a large page's long sections
+│   ├── styles/pages/          ← a large page's CSS, one file per page
 │   ├── content/papers/        ← the research papers' text, one Markdown file each
 │   └── data/seo.json          ← search tags, written by scripts/build_static_seo.py
 ├── language/, models/         ← the generated pages' assets and data, copied into dist/ by the build
@@ -46,8 +48,9 @@ This repo is connected to **Cloudflare Pages**, so **pushing to GitHub deploys t
 ### 1. Edit the files
 
 The text and markup are in `src/pages/sovereignty/index.astro` and, for its long sections, `src/components/sovereignty/`;
-the CSS is in `src/styles/pages/sovereignty.css`, and its scripts and images are in `public/sovereignty/`. Check the page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in
-mind so it works when served through gooey.ai:
+the CSS is in `src/styles/pages/sovereignty.css`, and its scripts and images are in `public/sovereignty/`. Check the
+page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in mind so it works when served
+through gooey.ai:
 
 - Use **relative** asset paths (`assets/x.png`, `images/y.png`), never `/static/...` or `/sovereignty/...`: they resolve
   against the `<base>` tag the proxy adds.
