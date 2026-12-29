@@ -67,7 +67,21 @@ def score_column(rows: list[dict], idx: int) -> str:
         for col in rows[0]:
             if col.startswith(f"{kind} - Output Text - {idx} "):
                 return col
-    raise SystemExit(f"chain {idx} has no score column")
+    raise SystemExit(f"chain {idx} has no score column: expected 'Overall Score - Output Text - {idx} …'"
+                     f" or 'Compare Semantics Similarity - Output Text - {idx} …'")
+
+
+def check_columns(rows: list[dict], wf: dict[int, str], lang: str) -> None:
+    """Stop on a gap: a skipped score would make an average cover fewer questions than the page says."""
+    for i, name in wf.items():
+        text, seconds = column(i, name, "Output Text", lang), column(i, name, "Run Time", lang)
+        for col in (text, seconds):
+            if col not in rows[0]:
+                raise SystemExit(f"the CSV has no column {col!r}")
+        for col in (score_column(rows, i), seconds):
+            for question, row in enumerate(rows, 1):
+                if not (row[col] or "").strip():
+                    raise SystemExit(f"question {question} has nothing in column {col!r}")
 
 
 def first_filled(row: dict, *cols: str) -> str:
@@ -93,10 +107,11 @@ def import_csv(path: pathlib.Path, code: str, lang: str, date: str, shown: set[i
     out = DATA / code / f"evaluation-{date}.json"
     if bad := [q for q in shown if not 1 <= q <= len(rows)]:
         raise SystemExit(f"questions {bad} are not in {path.name} (1-{len(rows)})")
+    check_columns(rows, wf, lang)
 
     chains = [{
         "name": pretty(name), "title": f"{i} {name} - {lang}", "first_run": rows[0][column(i, name, "Run URL", lang)].strip(),
-        "accuracy": round(statistics.mean(float(r[score_column(rows, i)]) for r in rows if r[score_column(rows, i)].strip()), 8),
+        "accuracy": round(statistics.mean(float(r[score_column(rows, i)]) for r in rows), 8),
         "latency": round(statistics.median(float(r[column(i, name, "Run Time", lang)]) for r in rows), 3),
     } for i, name in wf.items()]
     if out.exists() and not rescore:
