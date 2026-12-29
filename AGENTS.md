@@ -340,8 +340,8 @@ the tokens its own `:root` already defines and add no new raw values. Colours an
 `EXCEPTIONS`, with its reason, only after the team has decided it. This runs in CI on every PR.
 
 `scripts/check_css.py` fails when the same CSS rule body (3 or more declarations) is in two files, in `src/` or
-`language/assets/`. Shared rules go in `src/styles/global.css`. CI passes `--baseline <n>`, the repeats still left.
-The number only goes down: after removing one, lower it in `.github/workflows/checks.yml`.
+`language/assets/`. Shared rules go in `src/styles/global.css`. `BASELINE` in the script is the repeats still left:
+after removing one, lower it.
 
 ## Before opening a PR for a new or edited page
 
@@ -352,7 +352,7 @@ The number only goes down: after removing one, lower it in `.github/workflows/ch
 4. `python3 scripts/check_links.py --base origin/master`
 5. `python3 scripts/check_site_header.py` (every page has a header)
    `python3 scripts/check_tokens.py` (any change to CSS under `src/`)
-   `python3 scripts/check_css.py --baseline <CI's number>` (any change to CSS)
+   `python3 scripts/check_css.py` (any change to CSS)
    `python3 scripts/check_language_pages.py` and `python3 scripts/test_language_faq.py`
    (for `/language/<name>` pages, or any change to `language/_src/` or `scripts/language_faq.py`)
    `python3 scripts/check_content.py` and `python3 scripts/test_check_content.py` (every page): the first fails when

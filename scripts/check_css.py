@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """Fail when the same CSS rule body is written in two files.
 
-    python3 scripts/check_css.py                # no repeats allowed
-    python3 scripts/check_css.py --baseline 40  # exactly 40 repeated bodies allowed, while they are being removed
+    python3 scripts/check_css.py
 
 It reads every .css file and <style> block under src/, and language/assets/*.css. A body is a rule's set of
 declarations, whatever the selector, their order or their spacing; only bodies of 3 or more count. Rules inside an
 @media (or other at-rule) block only match rules under the same condition. Shared rules belong in
 src/styles/global.css.
 
-A count under the baseline fails too, so the number can only go down.
+BASELINE is the repeats still left. More fails. Fewer passes and says so, so a correct edit to one of two copies, or
+two branches that each remove a repeat, can't turn CI red; lower BASELINE then.
 """
 
 from __future__ import annotations
 
-import argparse
 import collections
 import pathlib
 import re
@@ -25,6 +24,7 @@ import site_paths  # noqa: E402
 from check_tokens import blank_comments  # noqa: E402
 
 MIN_DECLARATIONS = 3
+BASELINE = 57
 # A quoted string or url() is one token, so a brace or semicolon inside it doesn't split a rule.
 TOKEN = re.compile(r"""url\([^)]*\)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[{};]|[^{};"'u]+|.""", re.S)
 
@@ -84,24 +84,20 @@ def repeated_bodies() -> list[tuple[tuple[str, ...], frozenset[str], list[str]]]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--baseline", type=int, default=0, help="repeated bodies allowed (default 0)")
-    baseline = parser.parse_args().baseline
     repeated = repeated_bodies()
     count = len(repeated)
-    if count > baseline:
+    if count > BASELINE:
         for conditions, body, places in repeated:
             print(" ".join(conditions), "{ " + "; ".join(sorted(body)) + " }")
             print("".join(f"  {place}\n" for place in places), end="")
         print(
-            f"\n{count} rule bodies are repeated across files; {baseline} allowed. "
+            f"\n{count} rule bodies are repeated across files; {BASELINE} allowed. "
             "Keep one copy, in src/styles/global.css if pages share it."
         )
         return 1
-    if count < baseline:
-        print(f"{count} rule bodies are repeated across files, under the baseline of {baseline}: lower it to {count}.")
-        return 1
-    print(f"ok: {count} rule bodies repeated across files, as the baseline allows")
+    print(f"ok: {count} rule bodies repeated across files, {BASELINE} allowed")
+    if count < BASELINE:
+        print(f"BASELINE in scripts/check_css.py can be lowered to {count}.")
     return 0
 
 
