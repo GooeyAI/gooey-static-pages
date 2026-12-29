@@ -26,7 +26,6 @@ from __future__ import annotations
 # served path (dist/<path>; the repo keeps it in public/) -> the page's <span class="h-title"> text
 PAGES = {
     "sovereignty/index.html": "How Middle Powers Cooperate for AI Sovereignty",
-    "rural-journalism/index.html": "AI Journalism Fellowship",
 }
 
 HEADER_CSS = """      .site-header {

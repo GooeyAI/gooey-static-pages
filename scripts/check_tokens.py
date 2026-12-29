@@ -53,6 +53,7 @@ EXCEPTIONS: list[tuple[str, str, str]] = [
     ("pages/lokalibrary/index.astro", "padding: 80px var(--pad-x) var(--gooey-space-6)", HERO_TOP),
     ("pages/research/index.astro", "padding: 80px var(--pad-x) var(--gooey-space-6)", HERO_TOP),
     ("pages/language-evaluation/index.astro", "padding: 80px 0 var(--gooey-space-6)", HERO_TOP),
+    ("pages/rural-journalism/index.astro", "padding: 80px 0 var(--section-space)", HERO_TOP),
     ("pages/language-evaluation/index.astro", "padding-left: 64px", TIMELINE),
     ("pages/language-evaluation/index.astro", "left: 19px", TIMELINE),
     ("pages/language-evaluation/index.astro", "left: -64px", TIMELINE),
