@@ -7,14 +7,17 @@
 //   node scripts/compare_pages.mjs --phase phase-1 sovereignty language/kinyarwanda
 //
 // Every route (each index.html in dist/) is loaded through the proxy imitation with and without its trailing slash,
-// as a logged-in user. A load has a problem when the page throws an uncaught exception, or logs a console error or
-// makes a request that fails or answers 4xx/5xx on the site itself (the proxy or the CDN); when the proxy found no
-// <!-- GOOEY-BASE-HREF --> to replace; or when, in the HTML it served, the name it swapped in for >Login< is not in the
-// header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main")
-// leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro). With --check-only, also when
-// the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it; when, with reduced
-// motion, the page's own scroll-behavior is still smooth or an element still transitions or animates; or when the MegaMenu (MENU_ROUTES) closes on the
-// click that follows a hover, or stays open once Tab has left the header.
+// as a logged-in user; with --check-only, the trailing-slash load is on a phone and the other on a desktop. A load has
+// a problem when the page throws an uncaught exception, or logs a console error or makes a request that fails or
+// answers 4xx/5xx on the site itself (the proxy or the CDN); when the proxy found no <!-- GOOEY-BASE-HREF --> to
+// replace; or when, in the HTML it served, the name it swapped in for >Login< is not in the header: #siteHeader
+// (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main") leaves the page,
+// because it resolves against <base> (see src/layouts/BaseLayout.astro). With --check-only, also when an in-page link
+// has no target; an image of the site's own, lazy ones included, doesn't load; the page scrolls sideways at 375 or
+// 1440px, or at 768 or 992px (resized from the desktop load); the first Tab on a phone doesn't reach the skip link, or
+// something (the MegaMenu) covers it; when, with reduced motion, the page's own scroll-behavior is still smooth or an
+// element still transitions or animates; or when the MegaMenu (MENU_ROUTES) closes on the click that follows a hover,
+// or stays open once Tab has left the header.
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
 //
@@ -50,6 +53,8 @@ const VIEWPORTS = {
   phone: { width: 375, height: 812 },
 };
 const MAX_HEIGHT = 16000;
+// widths the desktop load is also resized to, where the pages' layouts change
+const BETWEEN = [768, 992];
 // The MegaMenu is one component, so one hand-written and one generated page stand for all.
 const MENU_ROUTES = ["digital-public-good", "language/kinyarwanda"];
 
@@ -125,14 +130,16 @@ function serve(folder) {
   });
 }
 
+const isOwn = (server, url) =>
+  !url || url.startsWith(server.proxy) || url.startsWith(server.cdn);
+
 // Open route through a server; returns the page, and the problems and notes seen while loading it.
 async function load(context, server, route, slash) {
   const page = await context.newPage();
   const problems = [];
   const notes = [];
-  const own = (url) =>
-    !url || url.startsWith(server.proxy) || url.startsWith(server.cdn);
-  const report = (url, message) => (own(url) ? problems : notes).push(message);
+  const report = (url, message) =>
+    (isOwn(server, url) ? problems : notes).push(message);
   page.on("console", (m) => {
     if (m.type() === "error")
       report(m.location().url, `console error: ${m.text()}`);
@@ -177,6 +184,100 @@ async function load(context, server, route, slash) {
   );
   problems.push(...leaving.map((l) => `in-page link ${l}`));
   return { page, problems, notes };
+}
+
+// A lazy image loads only once it is scrolled near, so one can still be empty when a page is looked at.
+async function eagerImages(page) {
+  await page.evaluate(() =>
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      img.loading = "eager";
+    }),
+  );
+}
+
+// Every image with a source, hidden ones such as other carousel slides included, has something to show.
+async function imageProblems(page, server) {
+  await eagerImages(page);
+  const broken = await page.evaluate(async () => {
+    const images = [...document.images].filter(
+      (img) => img.getAttribute("src") || img.getAttribute("srcset"),
+    );
+    const settled = images
+      .filter((img) => !img.complete)
+      .map(
+        (img) =>
+          new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          }),
+      );
+    await Promise.race([
+      Promise.all(settled),
+      new Promise((resolve) => setTimeout(resolve, 10_000)),
+    ]);
+    return images
+      .filter((img) => !img.complete || !img.naturalWidth)
+      .map((img) => img.currentSrc || img.src);
+  });
+  const problems = [];
+  const notes = [];
+  for (const url of broken) {
+    (isOwn(server, url) ? problems : notes).push(`broken image: ${url}`);
+  }
+  return { problems, notes };
+}
+
+// Every link to a part of this page has one to go to. BaseLayout rewrites "#id" to the page's full URL, so links are
+// matched by where they go as well as by how they are written.
+async function anchorProblems(page) {
+  const missing = await page.evaluate(() => {
+    const here = location.href.split("#")[0];
+    return [...document.querySelectorAll("a[href]")].flatMap((a) => {
+      const written = a.getAttribute("href");
+      const goes = written.startsWith("#")
+        ? here + written
+        : URL.parse(written, document.baseURI)?.href;
+      if (!goes?.startsWith(`${here}#`)) return [];
+      const id = decodeURIComponent(goes.slice(here.length + 1));
+      const found =
+        !id || document.getElementById(id) || document.getElementsByName(id)[0];
+      return found ? [] : [`#${id}`];
+    });
+  });
+  return [...new Set(missing)].map((hash) => `link to ${hash}: no such target`);
+}
+
+// The page doesn't scroll sideways at the given width. Returns the element that reaches furthest right.
+async function overflowProblem(page, width) {
+  if (width !== page.viewportSize().width) {
+    await page.setViewportSize({ width, height: VIEWPORTS.desktop.height });
+    // for the scripts that redraw charts after a resize
+    await page.waitForTimeout(250);
+  }
+  const found = await page.evaluate(() => {
+    const root = document.documentElement;
+    if (root.scrollWidth <= root.clientWidth) return null;
+    // what a scrolling or clipping box holds doesn't widen the page
+    const contained = (el) => {
+      for (let p = el.parentElement; p !== document.body; p = p.parentElement)
+        if (getComputedStyle(p).overflowX !== "visible") return true;
+      return false;
+    };
+    let widest = null;
+    let right = root.clientWidth;
+    for (const el of document.body.querySelectorAll("*")) {
+      const edge = el.getBoundingClientRect().right;
+      if (edge > right && !contained(el)) [widest, right] = [el, edge];
+    }
+    return {
+      extra: root.scrollWidth - root.clientWidth,
+      element: widest?.outerHTML.slice(0, 80) ?? "no element found",
+    };
+  });
+  return (
+    found &&
+    `scrolls sideways by ${found.extra}px at ${width}px wide: ${found.element}`
+  );
 }
 
 // The desktop MegaMenu: a click keeps a panel that hover opened, and Tabbing out of the header closes it.
@@ -280,12 +381,7 @@ async function skipLinkProblem(page) {
 
 // Scroll to the bottom and back so scroll-triggered reveals and lazy images run, then screenshot the whole page.
 async function screenshot(page) {
-  // A lazy image loads only once it is scrolled near, so one can still be empty when the screenshot is taken.
-  await page.evaluate(() =>
-    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
-      img.loading = "eager";
-    }),
-  );
+  await eagerImages(page);
   // Instant: pages with html { scroll-behavior: smooth } would otherwise animate each step, the next step would cancel
   // it, and the page would never get far enough down for its scroll reveals to run.
   await page.evaluate(async () => {
@@ -402,20 +498,35 @@ async function main() {
   let failed = 0;
   try {
     if (opts["check-only"]) {
-      const context = await browser.newContext({ viewport: VIEWPORTS.desktop });
+      const contexts = {
+        phone: await browser.newContext({ viewport: VIEWPORTS.phone }),
+        desktop: await browser.newContext({ viewport: VIEWPORTS.desktop }),
+      };
       const tasks = routes.flatMap((route) =>
         [false, true].map((slash) => ({ route, slash })),
       );
       await pool(tasks, Number(opts.jobs), async ({ route, slash }) => {
         const label = `/${route}${slash ? "/" : ""}`;
         try {
+          const viewport = slash ? "phone" : "desktop";
           const { page, problems, notes } = await load(
-            context,
+            contexts[viewport],
             branch,
             route,
             slash,
           );
-          if (!slash) problems.push(...(await motionProblems(page)));
+          const images = await imageProblems(page, branch);
+          problems.push(...images.problems, ...(await anchorProblems(page)));
+          notes.push(...images.notes);
+          const widths = [VIEWPORTS[viewport].width, ...(slash ? [] : BETWEEN)];
+          for (const width of widths) {
+            const overflow = await overflowProblem(page, width);
+            if (overflow) problems.push(overflow);
+          }
+          if (!slash) {
+            await page.setViewportSize(VIEWPORTS.desktop); // back from BETWEEN
+            problems.push(...(await motionProblems(page)));
+          }
           const skip = await skipLinkProblem(page);
           if (skip) problems.push(skip);
           // after the skip link check, which needs a page nothing has focused yet
@@ -434,7 +545,7 @@ async function main() {
         }
       });
       console.log(
-        `${tasks.length - failed} of ${tasks.length} loads ok (${routes.length} routes, with and without the trailing slash)`,
+        `${tasks.length - failed} of ${tasks.length} loads ok (${routes.length} routes: with the trailing slash on a phone, without it on a desktop)`,
       );
       return;
     }

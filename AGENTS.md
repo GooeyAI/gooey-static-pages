@@ -71,7 +71,7 @@ yourself first, it's faster than waiting on CI.
 
 Write an in-page link as `href="#id"`. It would resolve against the page's `<base>` and leave the page, so `BaseLayout`
 gives it the page's own URL.
-`scripts/compare_pages.mjs --check-only` fails if one still leaves the page.
+`scripts/compare_pages.mjs --check-only` fails if one still leaves the page, or has no target.
 
 ## 3. A new page's Gooey URL must not clash with an existing route
 
