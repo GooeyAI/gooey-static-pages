@@ -1,7 +1,7 @@
 ---
 // Every page's shell. Rules from README.md ("How gooey.ai serves a page") that this file keeps:
 //   * <!-- GOOEY-BASE-HREF --> comes before any stylesheet, script or asset reference: the gooey.ai proxy replaces it
-//     with <base href="<the page's pages.dev folder>/">, which every relative URL on the page depends on;
+//     with <base href="<the page's pages.dev folder>/">, which relative URLs depend on unless the page passes `base`;
 //   * the header's Login button is the first ">Login<" in the document (the proxy swaps in "Hi, <name>"), so nothing
 //     before <Header /> may contain one.
 import "../styles/tokens.css";

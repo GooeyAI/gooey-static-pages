@@ -2,6 +2,8 @@
 
 Static pages hosted on **Cloudflare Pages** (project: `gooey-static-pages`) and served through gooey.ai via a proxy (`serve_static_file`).
 
+Cloudflare's deploys don't wait for GitHub Actions. Branches in the main repo get preview deploys; forks don't.
+
 Adding or editing a page? See [AGENTS.md](AGENTS.md) — it covers the two
 repo-wide checks (link validity, header/button consistency) that CI runs on
 every PR.
@@ -65,10 +67,10 @@ So every built page must:
 
 - be `<route>/index.html` in `dist/` (Astro's `build.format: 'directory'`);
 - have `<!-- GOOEY-BASE-HREF -->` in its `<head>`, before any stylesheet, script or asset reference (`BaseLayout` does);
-- use relative or root-absolute (`/_astro/…`, `/fonts/…`) asset URLs. The browser uses the first `<base>` only. Most
-  pages have just the proxy's, so both kinds load from `pages.dev`, relative ones from the page's folder. Generated pages
-  (`/language`, `/models`, `/research/papers`) put their own (`/language/`, `/models/` or `/research/`) before the
-  placeholder, so their links stay on gooey.ai and their files load through the 308;
+- use relative or root-absolute (`/_astro/…`, `/fonts/…`) asset URLs. The browser uses the first `<base>` only.
+  Top-level pages have just the proxy's, so both kinds load from `pages.dev`, relative ones from the page's folder.
+  Generated pages (`/language`, `/models`, `/research/papers`) put their own (`/language/`, `/models/` or `/research/`)
+  before the placeholder, so their links stay on gooey.ai and their files load through the 308;
 - carry the MegaMenu, whose Login button is the first `>Login<` in the page (`scripts/check_site_header.py`);
 - keep in-page links on the page: `href="#id"` would resolve against `<base>`, so `BaseLayout` gives it the page's URL.
 
@@ -97,10 +99,13 @@ git commit -m "Update sovereignty page"
 git push
 ```
 
-That's it — Cloudflare Pages picks up the push and builds a new deployment. Watch it under **Workers & Pages → `gooey-static-pages` → Deployments** in the [Cloudflare dashboard](https://dash.cloudflare.com/). The repo root is published as the site root, so the `sovereignty/` folder is served at `/sovereignty`.
+That's it — Cloudflare Pages picks up the push and builds a new deployment. Watch it under **Workers & Pages → `gooey-static-pages` → Deployments** in the [Cloudflare dashboard](https://dash.cloudflare.com/). On `master`, which production deploys, the repo root is published as the site root, so its `sovereignty/` folder is served at `/sovereignty`.
 
 <details>
 <summary>Manual deploy (only if you can't push, or to test a one-off)</summary>
+
+**Until the cutover, deploy by hand only from `master`.** From a tree with the Astro build, these steps publish the
+source files and no built pages.
 
 ```bash
 wrangler login                                      # one time

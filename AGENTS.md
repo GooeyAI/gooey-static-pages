@@ -360,8 +360,8 @@ The number only goes down: after removing one, lower it in `.github/workflows/ch
    `node scripts/compare_pages.mjs --check-only` (also in CI), and `python3 scripts/compare_tree.py` to see which
    served files your change touched (not in CI)
    `npx prettier --write <files>` for each file you changed in `src/` or `scripts/*.mjs` that was already formatted
-   (`npx prettier --check` on the old version tells you). Don't format `src/data/`, which scripts write, and don't run
-   `npm run format`: much of `src/` isn't formatted yet, so it would reformat files you didn't touch.
+   (`npx prettier --check` on the old version tells you), and every new file. Don't format `src/data/`, which scripts
+   write, and don't run `npm run format`: much of `src/` isn't formatted yet, so it would reformat files you didn't touch.
 6. Actually load the page in a browser and check it — these scripts catch
    drift and dead links, not visual regressions. `python3 scripts/proxy_preview.py dist` serves the build the way
    gooey.ai does.
