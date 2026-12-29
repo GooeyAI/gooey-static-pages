@@ -53,15 +53,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       outline: 2px solid var(--gooey-teal-700);
       outline-offset: 3px;
     }
-    .progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0;
-      background: var(--gooey-teal-700);
-      z-index: 101;
-    }
     .wrap {
       max-width: var(--maxw);
       margin: 0 auto;
@@ -549,7 +540,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     }
   </style>
   <Fragment slot="before-header">
-    <div class="progress" id="progress"></div>
+    <div class="progress">
+      <i id="progbar"></i>
+    </div>
   </Fragment>
   <main id="main">
     <header class="hero">
@@ -1101,12 +1094,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <Fragment slot="after-footer">
     <script is:inline>
       // Reading progress bar.
-      const progress = document.getElementById("progress");
+      const bar = document.getElementById("progbar");
       addEventListener(
         "scroll",
         () => {
           const h = document.documentElement;
-          progress.style.width =
+          bar.style.width =
             (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
         },
         { passive: true },

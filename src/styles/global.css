@@ -26,7 +26,7 @@ body {
 img {
   max-width: 100%;
 }
-/* above the MegaMenu (z-index 100) */
+/* the skip link and reading progress bar sit above the MegaMenu (z-index 100) */
 .skip-link {
   position: absolute;
   left: var(--gooey-space-3);
@@ -42,4 +42,19 @@ img {
 }
 .skip-link:focus-visible {
   top: var(--gooey-space-2);
+}
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 101;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gooey-teal-700);
+  transition: width 90ms linear;
 }

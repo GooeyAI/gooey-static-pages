@@ -28,8 +28,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       a { color: inherit; text-underline-offset: 3px; }
       :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
       a, button, video { scroll-margin-block: calc(var(--site-header-h) + var(--gooey-space-6)); }
-      .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; }
-      .progress i { display: block; height: 100%; width: 0; background: var(--gooey-ink); }
+      .progress > i { background: var(--gooey-ink); }
       .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad-x); }
       .hero { padding: calc(var(--site-header-h) + var(--section-space)) 0 var(--section-space); border-bottom: 1px solid var(--line-soft); }
       .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--column-gap); align-items: center; }
