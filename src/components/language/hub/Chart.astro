@@ -2,6 +2,8 @@
 // One of the leaderboard's four bar charts (Index, response time, cost, CO2e). metric_charts() in
 // scripts/build_language_pages.py computes every position: the columns' left and width, the name labels' offsets, the
 // gridlines and zero line, the dashes of the 10 s line and the logo rows' labels. language-page.js adds the hover cards.
+import type { HTMLAttributes } from "astro/types";
+
 interface Run {
   href: string;
   label: string;
@@ -47,7 +49,9 @@ interface Props {
 }
 const c = Astro.props;
 const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
-const hidden = c.pending ? { inert: true, "aria-hidden": "true" } : {};
+const hidden: HTMLAttributes<"div"> = c.pending
+  ? { inert: true, "aria-hidden": "true" }
+  : {};
 ---
 
 <article

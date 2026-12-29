@@ -53,7 +53,7 @@ const logo = (name: string) => `assets/kinyarwanda/${name}.svg`;
                 class={c.selected ? "ag-chain selected" : "ag-chain"}
                 type="button"
                 data-model={c.model}
-                aria-pressed={String(c.selected)}
+                aria-pressed={c.selected ? "true" : "false"}
               >
                 <img src={logo(c.logo)} alt="" width="24" height="24" />
                 <span class="ag-chain-text">
@@ -109,7 +109,7 @@ const logo = (name: string) => `assets/kinyarwanda/${name}.svg`;
                   class={m.selected ? "ag-model selected" : "ag-model"}
                   type="button"
                   data-model={m.model}
-                  aria-pressed={String(m.selected)}
+                  aria-pressed={m.selected ? "true" : "false"}
                 >
                   <img src={logo(m.logo)} alt="" width="24" height="24" />
                   <span>

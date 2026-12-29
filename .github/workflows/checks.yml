@@ -21,6 +21,8 @@ jobs:
           python-version: "3.x"
       - name: Install dependencies
         run: npm ci
+      - name: Check types
+        run: npm run check
       # Checks of what the site serves (links, header, share images, sitemap, routes) read dist/.
       - name: Build the site
         run: npm run build
