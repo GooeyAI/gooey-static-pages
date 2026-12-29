@@ -8,9 +8,8 @@ every PR.
 
 Each folder in `src/pages/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
 as it is, builds the pages (`src/pages/`), and adds `language/` and `models/` (the generated
-pages' assets, data and share images, kept at the repo root). The move to Astro is planned in
-[docs/astro-migration.md](docs/astro-migration.md); until its cutover, production still deploys `master` as described
-below.
+pages' assets, data and share images, kept at the repo root). The Astro build is not live yet: until the cutover
+([steps and rollback](docs/astro-migration.md)), production still deploys the repo root of `master`, with no build step.
 
 ```
 gooey-static-pages/
@@ -41,6 +40,41 @@ gooey-static-pages/
 └── dist/                      ← the built site (npm run build; not committed)
 ```
 
+## How gooey.ai serves a page
+
+The site is hosted at `https://gooey-static-pages.pages.dev`, and visitors reach it as `gooey.ai/<route>` through
+`serve_static_file` in [`GooeyAI/GooeyAI` `routers/static_pages.py`](https://github.com/GooeyAI/GooeyAI/blob/master/routers/static_pages.py).
+`recipe_or_handle_or_static` (`routers/root.py`) calls it last, so a workflow page or profile handle wins over a page
+here. The server's `CLOUDFLARE_PAGES_URL` setting names the host it reads. For a path that no Gooey route matched:
+
+1. `pages-sitemap.xml` is fetched and returned by gooey.ai itself, since crawlers only accept a sitemap from the host
+   its URLs are on. It is a 503 if the fetch fails, the body is empty or the content type has no `xml`.
+2. Any other path with a file extension gets a 308 redirect to the same path on `pages.dev`.
+3. Any other path is a page (`/` is `index`). It is fetched from `pages.dev`, following redirects (`pages.dev` redirects
+   `/route` to `/route/`); a 4xx or 5xx becomes a 404. In the HTML:
+   - the first `<!-- GOOEY-BASE-HREF -->` becomes `<base href="<final pages.dev URL>" />`, followed by the app's Google
+     tag. `language/assets/language-links.js` records CTA clicks only where that tag defines `gtag`;
+   - for a logged-in user, the first `>Login<` becomes `>Hi, <name><` (their first name, or else email or phone number).
+
+   Nothing else changes, and the address bar keeps the gooey.ai URL.
+
+`python3 scripts/proxy_preview.py dist` imitates this locally. If `static_pages.py` changes, update that script and this
+section.
+
+So every built page must:
+
+- be `<route>/index.html` in `dist/` (Astro's `build.format: 'directory'`);
+- have `<!-- GOOEY-BASE-HREF -->` in its `<head>`, before any stylesheet, script or asset reference (`BaseLayout` does);
+- use relative or root-absolute (`/_astro/…`, `/fonts/…`) asset URLs. The browser uses the first `<base>` only. Most
+  pages have just the proxy's, so both kinds load from `pages.dev`, relative ones from the page's folder. Generated pages
+  (`/language`, `/models`, `/research/papers`) put their own (`/language/`, `/models/` or `/research/`) before the
+  placeholder, so their links stay on gooey.ai and their files load through the 308;
+- carry the MegaMenu, whose Login button is the first `>Login<` in the page (`scripts/check_site_header.py`);
+- keep in-page links on the page: `href="#id"` would resolve against `<base>`, so `BaseLayout` gives it the page's URL.
+
+`scripts/seo.py` puts `https://gooey-static-pages.pages.dev/` in every `og:image`. Posts already shared use those URLs,
+so that host must keep serving them.
+
 ## 📤 How to update the `/sovereignty` page
 
 This repo is connected to **Cloudflare Pages**, so **pushing to GitHub deploys the site automatically**. No manual upload and no gooey.ai server deploy needed.
@@ -52,8 +86,7 @@ the CSS is in `src/styles/pages/sovereignty.css`, and its scripts and images are
 page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in mind so it works when served
 through gooey.ai:
 
-- Use **relative** asset paths (`assets/x.png`, `images/y.png`), never `/static/...` or `/sovereignty/...`: they resolve
-  against the `<base>` tag the proxy adds.
+- Use **relative** asset paths (`assets/x.png`, `images/y.png`): see [How gooey.ai serves a page](#how-gooeyai-serves-a-page).
 - Leave the `<!-- prettier-ignore -->` comments: Prettier's line breaks would show as spaces in the text.
 
 ### 2. Commit and push

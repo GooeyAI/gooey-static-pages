@@ -1,6 +1,6 @@
 """Where the site's files are kept in this repo, and where the built site is.
 
-`npm run build` (Astro, see docs/astro-migration.md) writes the site to dist/:
+`npm run build` (Astro, see README.md) writes the site to dist/:
 
     src/pages/<route>/   the pages (index.astro)
     public/<route>/      their assets, copied as they are

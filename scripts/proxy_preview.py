@@ -10,7 +10,7 @@ Then open http://127.0.0.1:8787/<route>, as you would open gooey.ai/<route>. It 
   * the CDN (port 8788), imitating Cloudflare Pages (gooey-static-pages.pages.dev): it serves the folder, redirects
     /route to /route/ and /x.html to /x (308), and allows any origin, as pages.dev does;
   * the proxy (port 8787), imitating serve_static_file in GooeyAI's routers/static_pages.py
-    (docs/astro-migration.md, section 3), for a path that no Gooey route matched:
+    (README.md, "How gooey.ai serves a page"), for a path that no Gooey route matched:
       1. pages-sitemap.xml is fetched from the CDN and returned; 503 if the fetch fails, the body is empty, or its
          content type has no "xml";
       2. any other path with a file extension gets a 308 to the CDN;
