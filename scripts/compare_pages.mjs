@@ -17,7 +17,7 @@
 // 1440px, or at 768 or 992px (resized from the desktop load); the first Tab on a phone doesn't reach the skip link, or
 // something (the MegaMenu) covers it; when, with reduced motion, the page's own scroll-behavior is still smooth or an
 // element still transitions or animates; or when the MegaMenu (MENU_ROUTES) closes on the click that follows a hover,
-// or stays open once Tab has left the header.
+// or its panel or drawer stays open once Tab has left the header.
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
 //
@@ -240,7 +240,10 @@ async function anchorProblems(page) {
       if (!goes?.startsWith(`${here}#`)) return [];
       const id = decodeURIComponent(goes.slice(here.length + 1));
       const found =
-        !id || document.getElementById(id) || document.getElementsByName(id)[0];
+        !id ||
+        /^top$/i.test(id) || // HTML scrolls to the top for it, with no element
+        document.getElementById(id) ||
+        document.getElementsByName(id)[0];
       return found ? [] : [`#${id}`];
     });
   });
@@ -280,7 +283,8 @@ async function overflowProblem(page, width) {
   );
 }
 
-// The desktop MegaMenu: a click keeps a panel that hover opened, and Tabbing out of the header closes it.
+// The MegaMenu: on a desktop a click keeps a panel that hover opened, and Tabbing out of the header closes it; at
+// phone width, Tabbing out closes the drawer.
 async function menuProblems(page) {
   const problems = [];
   await page.setViewportSize(VIEWPORTS.desktop);
@@ -312,11 +316,22 @@ async function menuProblems(page) {
   await trigger.focus();
   const inHeader = () =>
     page.evaluate(() => Boolean(document.activeElement.closest("#megaHeader")));
-  for (let i = 0; i < 100 && (await inHeader()); i++)
-    await page.keyboard.press("Tab");
-  if (await inHeader()) problems.push("Tab never left the header");
+  const tabOut = async () => {
+    for (let i = 0; i < 100 && (await inHeader()); i++)
+      await page.keyboard.press("Tab");
+    return !(await inHeader());
+  };
+  if (!(await tabOut())) problems.push("Tab never left the header");
   else if (await isOpen())
     problems.push("the menu panel stayed open after Tab left the header");
+
+  await page.setViewportSize(VIEWPORTS.phone);
+  const menuButton = page.locator("#megaMenuBtn");
+  await menuButton.click();
+  await menuButton.focus();
+  if (!(await tabOut())) problems.push("Tab never left the open drawer");
+  else if (await page.locator("#megaDrawer").isVisible())
+    problems.push("the drawer stayed open after Tab left the header");
   return problems;
 }
 
@@ -499,7 +514,11 @@ async function main() {
   try {
     if (opts["check-only"]) {
       const contexts = {
-        phone: await browser.newContext({ viewport: VIEWPORTS.phone }),
+        phone: await browser.newContext({
+          viewport: VIEWPORTS.phone,
+          hasTouch: true,
+          isMobile: true,
+        }),
         desktop: await browser.newContext({ viewport: VIEWPORTS.desktop }),
       };
       const tasks = routes.flatMap((route) =>

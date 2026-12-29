@@ -331,10 +331,10 @@ function linkTarget(href: string) {
     var header = document.getElementById("megaHeader");
     var html = document.documentElement;
 
-    // Desktop: rest on or click a trigger to open its panel; the logo, Pricing, the actions, and the pointer or focus
-    // leaving the header (for the page, or out of the window) close it. Hovering opens a panel only after HOVER_DELAY,
-    // so the pointer crossing the bar on its way to the browser's tabs opens nothing; with a panel open, another
-    // trigger switches at once.
+    // Desktop: rest on or click a trigger to open its panel; the logo, Pricing, the actions, the pointer leaving the
+    // header (for the page, or out of the window) and focus moving to the page close it. Hovering opens a panel only
+    // after HOVER_DELAY, so the pointer crossing the bar on its way to the browser's tabs opens nothing; with a panel
+    // open, another trigger switches at once.
     var HOVER_DELAY = 120;
     var scrim = document.getElementById("megaScrim");
     var triggers = header.querySelectorAll("[data-panel]");
@@ -394,10 +394,10 @@ function linkTarget(href: string) {
     header.addEventListener("mouseleave", function () {
       if (canHover.matches) setPanel(null);
     });
-    // Focus moving to something outside the header closes the panel. A null relatedTarget is focus going nowhere (a
-    // click on the panel's background, the window losing focus), which keeps it open.
+    // Focus moving to something outside the header closes the panel or drawer. A null relatedTarget is focus going
+    // nowhere (a click on their background, the window losing focus), which keeps them open.
     header.addEventListener("focusout", function (e) {
-      if (e.relatedTarget && !header.contains(e.relatedTarget)) setPanel(null);
+      if (e.relatedTarget && !header.contains(e.relatedTarget)) closeAll();
     });
     scrim.addEventListener("click", function () {
       setPanel(null);
