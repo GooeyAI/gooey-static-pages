@@ -87,3 +87,19 @@ h2.sec-title {
   color: var(--gooey-ink-muted);
   background: var(--gooey-surface-50);
 }
+/* No motion for a visitor who asks for none; !important because page CSS comes later. Near zero, not none, so an
+   animation or transition that reveals something still ends with it shown. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

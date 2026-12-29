@@ -123,7 +123,9 @@ if (steps && shot && shot.querySelector(".mo-spot") && document.querySelector(".
   items.forEach((li, k) => li.addEventListener("click", () => {
     if (!narrow.matches) return;
     show(k);
-    steps.scrollTo({ left: li.offsetLeft - items[0].offsetLeft, behavior: "smooth" });
+    // CSS can't stop a script's smooth scroll
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    steps.scrollTo({ left: li.offsetLeft - items[0].offsetLeft, behavior });
   }));
   const reset = () => { spot.removeAttribute("style"); active = -1; sync(); };
   narrow.addEventListener("change", reset);

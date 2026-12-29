@@ -167,7 +167,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         .recognition > div { grid-template-columns: 1fr; gap: var(--gooey-space-1); }
         h1 { overflow-wrap: anywhere; }
       }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
   <Fragment slot="before-header">
     <div class="progress" aria-hidden="true"><i id="progbar"></i></div>

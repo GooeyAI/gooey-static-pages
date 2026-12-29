@@ -12,7 +12,8 @@
 // <!-- GOOEY-BASE-HREF --> to replace; or when, in the HTML it served, the name it swapped in for >Login< is not in the
 // header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main")
 // leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro). With --check-only, also when
-// the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it; or when the MegaMenu (MENU_ROUTES) closes on the
+// the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it; when, with reduced
+// motion, anything still scrolls smoothly, transitions or animates; or when the MegaMenu (MENU_ROUTES) closes on the
 // click that follows a hover, or stays open once Tab has left the header.
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
@@ -218,6 +219,43 @@ async function menuProblems(page) {
   return problems;
 }
 
+// With reduced motion, the page doesn't scroll smoothly and no transition or animation is long enough to see.
+async function motionProblems(page) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const problems = await page.evaluate(() => {
+    const found = [];
+    const behavior = getComputedStyle(document.documentElement).scrollBehavior;
+    if (behavior !== "auto")
+      found.push(`reduced motion: scroll-behavior is ${behavior}`);
+    const visible = (seconds) =>
+      seconds.split(",").some((s) => parseFloat(s) > 0.001);
+    const moving = [];
+    for (const el of document.querySelectorAll("*")) {
+      for (const pseudo of [null, "::before", "::after"]) {
+        const s = getComputedStyle(el, pseudo);
+        // an element that isn't rendered, such as a video's <source>, has no computed style
+        if (!s.animationName) continue;
+        const transition =
+          visible(s.transitionDuration) || visible(s.transitionDelay);
+        const animation =
+          s.animationName !== "none" &&
+          (visible(s.animationDuration) ||
+            visible(s.animationDelay) ||
+            s.animationIterationCount !== "1");
+        if (transition || animation)
+          moving.push(`${el.outerHTML.slice(0, 80)}${pseudo ?? ""}`);
+      }
+    }
+    if (moving.length)
+      found.push(
+        `reduced motion: ${moving.length} elements still move, such as ${moving[0]}`,
+      );
+    return found;
+  });
+  await page.emulateMedia({ reducedMotion: null });
+  return problems;
+}
+
 // On a phone, the first Tab reaches the skip link and nothing covers it. Resizes the page it is given.
 async function skipLinkProblem(page) {
   await page.setViewportSize(VIEWPORTS.phone);
@@ -377,6 +415,7 @@ async function main() {
             route,
             slash,
           );
+          if (!slash) problems.push(...(await motionProblems(page)));
           const skip = await skipLinkProblem(page);
           if (skip) problems.push(skip);
           // after the skip link check, which needs a page nothing has focused yet

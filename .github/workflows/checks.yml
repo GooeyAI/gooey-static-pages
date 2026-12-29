@@ -45,7 +45,7 @@ jobs:
       - name: Check Astro pages use the --gooey-* design tokens
         run: python3 scripts/check_tokens.py
       - name: Check CSS rules aren't copied between files
-        run: python3 scripts/check_css.py --baseline 58
+        run: python3 scripts/check_css.py --baseline 57
       - name: Check language pages match their template
         run: python3 scripts/check_language_pages.py
       - name: Check the Astro language pages' prepared data is current

@@ -1010,11 +1010,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       body.spotlight-on {
         overflow: hidden;
       }
-      @media (prefers-reduced-motion: reduce) {
-        .spotlight {
-          transition: none;
-        }
-      }
 
       /* ---------- scroll reveal ---------- */
       .reveal {
@@ -1029,13 +1024,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         transform: none;
       }
       @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
         .reveal {
           opacity: 1;
           transform: none;
-          transition: none;
         }
       }
 
