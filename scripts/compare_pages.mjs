@@ -12,7 +12,8 @@
 // <!-- GOOEY-BASE-HREF --> to replace; or when, in the HTML it served, the name it swapped in for >Login< is not in the
 // header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main")
 // leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro). With --check-only, also when
-// the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it.
+// the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it; or when the MegaMenu (MENU_ROUTES) closes on the
+// click that follows a hover, or stays open once Tab has left the header.
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
 //
@@ -48,6 +49,8 @@ const VIEWPORTS = {
   phone: { width: 375, height: 812 },
 };
 const MAX_HEIGHT = 16000;
+// The MegaMenu is one component, so one hand-written and one generated page stand for all.
+const MENU_ROUTES = ["digital-public-good", "language/kinyarwanda"];
 
 const { values: opts, positionals } = parseArgs({
   options: {
@@ -173,6 +176,46 @@ async function load(context, server, route, slash) {
   );
   problems.push(...leaving.map((l) => `in-page link ${l}`));
   return { page, problems, notes };
+}
+
+// The desktop MegaMenu: a click keeps a panel that hover opened, and Tabbing out of the header closes it.
+async function menuProblems(page) {
+  const problems = [];
+  await page.setViewportSize(VIEWPORTS.desktop);
+  const trigger = page.locator(".mega-trigger[data-panel]").first();
+  const isOpen = async () =>
+    (await trigger.getAttribute("aria-expanded")) === "true";
+
+  await trigger.hover();
+  await page
+    .locator('.mega-trigger[data-panel][aria-expanded="true"]')
+    .waitFor({ timeout: 5_000 });
+  await trigger.click();
+  if (!(await isOpen())) {
+    problems.push("a click closed the menu panel that hover had opened");
+  } else {
+    await trigger.click();
+    if (await isOpen()) problems.push("a second click left the panel open");
+  }
+
+  // leaving the header closes whatever is open
+  await page.mouse.move(0, VIEWPORTS.desktop.height - 1);
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  // focus lost to nowhere (a click on the panel's background, the window losing focus) keeps it open
+  await page.keyboard.press("Tab");
+  await page.evaluate(() => document.activeElement.blur());
+  if (!(await isOpen()))
+    problems.push("the menu panel closed when focus went nowhere");
+  await trigger.focus();
+  const inHeader = () =>
+    page.evaluate(() => Boolean(document.activeElement.closest("#megaHeader")));
+  for (let i = 0; i < 100 && (await inHeader()); i++)
+    await page.keyboard.press("Tab");
+  if (await inHeader()) problems.push("Tab never left the header");
+  else if (await isOpen())
+    problems.push("the menu panel stayed open after Tab left the header");
+  return problems;
 }
 
 // On a phone, the first Tab reaches the skip link and nothing covers it. Resizes the page it is given.
@@ -336,6 +379,9 @@ async function main() {
           );
           const skip = await skipLinkProblem(page);
           if (skip) problems.push(skip);
+          // after the skip link check, which needs a page nothing has focused yet
+          if (!slash && MENU_ROUTES.includes(route))
+            problems.push(...(await menuProblems(page)));
           await page.close();
           if (problems.length) failed++;
           console.log(
