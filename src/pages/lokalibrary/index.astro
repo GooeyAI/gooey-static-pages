@@ -29,24 +29,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         outline: 2px solid var(--gooey-teal-700);
         outline-offset: 2px;
       }
-      .skip-link {
-        position: absolute;
-        left: var(--gooey-space-3);
-        top: -100%;
-        z-index: 100;
-        padding: var(--gooey-space-2) var(--gooey-space-4);
-        background: var(--gooey-ink);
-        color: var(--gooey-white);
-        border-radius: var(--gooey-radius-xs);
-        font-size: var(--gooey-text-md);
-        text-decoration: none;
-        transition: top 0.15s ease;
-      }
-      .skip-link:focus-visible {
-        top: var(--gooey-space-2);
-        outline: 2px solid var(--gooey-teal-700);
-        outline-offset: 2px;
-      }
       .hero-lede a,
       .prose a {
         text-decoration: underline;
@@ -585,7 +567,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
   </style>
   <Fragment slot="before-header">
-    <a class="skip-link" href="#main">Skip to main content</a>
     <div class="progress"><i id="progbar"></i></div>
   </Fragment>
     <main id="main">

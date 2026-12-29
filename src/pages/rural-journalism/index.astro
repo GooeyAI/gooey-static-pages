@@ -53,22 +53,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       outline: 2px solid var(--gooey-teal-700);
       outline-offset: 3px;
     }
-    .skip-link {
-      position: fixed;
-      z-index: 101;
-      top: -100%;
-      left: var(--gooey-space-2);
-      padding: var(--gooey-space-2) var(--gooey-space-3);
-      background: var(--gooey-ink);
-      color: var(--gooey-white);
-      border-radius: var(--gooey-radius-xs);
-      font-size: var(--gooey-text-md);
-      font-weight: var(--gooey-weight-semibold);
-      text-decoration: none;
-    }
-    .skip-link:focus {
-      top: var(--gooey-space-2);
-    }
     .progress {
       position: fixed;
       top: 0;
@@ -565,12 +549,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     }
   </style>
   <Fragment slot="before-header">
-    <a class="skip-link" href="#main-content">
-      Skip to main content
-    </a>
     <div class="progress" id="progress"></div>
   </Fragment>
-  <main id="main-content">
+  <main id="main">
     <header class="hero">
       <div class="wrap hero-grid">
         <div>

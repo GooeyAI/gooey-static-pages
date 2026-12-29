@@ -28,8 +28,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       a { color: inherit; text-underline-offset: 3px; }
       :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
       a, button, video { scroll-margin-block: calc(var(--site-header-h) + var(--gooey-space-6)); }
-      .skip-link { position: fixed; top: -100%; left: var(--gooey-space-4); z-index: 100; background: var(--action-primary); color: var(--action-on-primary); padding: var(--gooey-space-3) var(--gooey-space-4); border-radius: var(--gooey-radius-xs); }
-      .skip-link:focus { top: var(--gooey-space-2); }
       .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; }
       .progress i { display: block; height: 100%; width: 0; background: var(--gooey-ink); }
       .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad-x); }
@@ -174,7 +172,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   </style>
   <Fragment slot="before-header">
-    <a class="skip-link" href="#main">Skip to main content</a>
     <div class="progress" aria-hidden="true"><i id="progbar"></i></div>
   </Fragment>
     <main id="main">

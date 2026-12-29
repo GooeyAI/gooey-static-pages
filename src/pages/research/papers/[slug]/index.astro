@@ -57,23 +57,6 @@ const contents = [
       margin: 0;
       background: var(--gooey-white);
     }
-    .skip-link {
-      position: absolute;
-      left: var(--gooey-space-3);
-      top: -100%;
-      z-index: 101;
-      padding: var(--gooey-space-2) var(--gooey-space-4);
-      background: var(--gooey-ink);
-      color: var(--gooey-white);
-      border-radius: var(--gooey-radius-xs);
-      font-size: var(--gooey-text-md);
-      text-decoration: none;
-    }
-    .skip-link:focus-visible {
-      top: var(--gooey-space-2);
-      outline: 2px solid var(--gooey-teal-700);
-      outline-offset: 2px;
-    }
     .paper a {
       color: var(--gooey-teal-700);
       text-decoration: none;
@@ -362,9 +345,6 @@ const contents = [
       }
     }
   </style>
-  <a slot="before-header" class="skip-link" href="#main">
-    Skip to main content
-  </a>
 
   <main id="main" class="paper">
     <div class="paper-toolbar">

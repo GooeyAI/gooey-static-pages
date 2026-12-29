@@ -13,21 +13,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         color: var(--gooey-ink);
         text-underline-offset: 2px;
       }
-      .skip-link {
-        position: absolute;
-        left: var(--gooey-space-3);
-        top: -100%;
-        z-index: 100;
-        padding: var(--gooey-space-2) var(--gooey-space-4);
-        background: var(--gooey-ink);
-        color: var(--gooey-white);
-        border-radius: var(--gooey-radius-xs);
-        font-size: var(--gooey-text-md);
-        text-decoration: none;
-      }
-      .skip-link:focus-visible {
-        top: var(--gooey-space-2);
-      }
 
       .wrap {
         max-width: var(--maxw);
@@ -592,9 +577,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         }
       }
   </style>
-  <Fragment slot="before-header">
-    <a class="skip-link" href="#main">Skip to main content</a>
-  </Fragment>
     <main id="main">
       <header class="hero" id="top">
         <div class="hero-inner">

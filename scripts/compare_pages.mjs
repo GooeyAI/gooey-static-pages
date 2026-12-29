@@ -11,7 +11,8 @@
 // makes a request that fails or answers 4xx/5xx on the site itself (the proxy or the CDN); when the proxy found no
 // <!-- GOOEY-BASE-HREF --> to replace; or when, in the HTML it served, the name it swapped in for >Login< is not in the
 // header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main")
-// leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro).
+// leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro). With --check-only, also when
+// the first Tab on a phone doesn't reach the skip link, or something (the MegaMenu) covers it.
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
 //
@@ -174,6 +175,28 @@ async function load(context, server, route, slash) {
   return { page, problems, notes };
 }
 
+// On a phone, the first Tab reaches the skip link and nothing covers it. Resizes the page it is given.
+async function skipLinkProblem(page) {
+  await page.setViewportSize(VIEWPORTS.phone);
+  await page.keyboard.press("Tab");
+  return page.evaluate(() => {
+    // The link slides in; other animations may never end.
+    document
+      .getAnimations()
+      .forEach((a) => a instanceof CSSTransition && a.finish());
+    const link = document.activeElement;
+    if (!link.matches(".skip-link"))
+      return `the first Tab focuses ${link.outerHTML.slice(0, 80)}, not the skip link`;
+    const box = link.getBoundingClientRect();
+    const top = document.elementFromPoint(
+      box.x + box.width / 2,
+      box.y + box.height / 2,
+    );
+    if (top === link) return null;
+    return `the focused skip link is ${top ? `under ${top.outerHTML.slice(0, 80)}` : "off screen"}`;
+  });
+}
+
 // Scroll to the bottom and back so scroll-triggered reveals and lazy images run, then screenshot the whole page.
 async function screenshot(page) {
   // A lazy image loads only once it is scrolled near, so one can still be empty when the screenshot is taken.
@@ -311,6 +334,8 @@ async function main() {
             route,
             slash,
           );
+          const skip = await skipLinkProblem(page);
+          if (skip) problems.push(skip);
           await page.close();
           if (problems.length) failed++;
           console.log(

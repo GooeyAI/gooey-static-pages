@@ -67,9 +67,6 @@ const config = `window.LANG_PAGE = ${scriptJson(p.config)};`;
   bodyClass={`layout-${p.layout} hub`}
 >
   <link slot="head" rel="stylesheet" href="assets/language-page.css" />
-  <a slot="before-header" class="skip-link" href="#main">
-    Skip to main content
-  </a>
   <main id="main">
     <Hero
       lang={p.lang}

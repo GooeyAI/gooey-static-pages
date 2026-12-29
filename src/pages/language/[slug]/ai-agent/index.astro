@@ -41,9 +41,6 @@ const config = `window.AGENT_PAGE = ${scriptJson(p.config)};`;
 <BaseLayout route={`language/${p.slug}/ai-agent`} base="/language/" seo={p.seo}>
   <link slot="head" rel="stylesheet" href="assets/language-page.css" />
   <link slot="head" rel="stylesheet" href="assets/language-agent.css" />
-  <a slot="before-header" class="skip-link" href="#main">
-    Skip to main content
-  </a>
   <main id="main" class="agent">
     <Hero slug={p.slug} lang={p.lang} {...p.hero} />
 

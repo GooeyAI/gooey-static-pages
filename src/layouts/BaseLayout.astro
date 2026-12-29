@@ -40,6 +40,9 @@ const { route, base, seo, bodyClass } = Astro.props;
     <slot name="head" />
   </head>
   <body class={bodyClass}>
+    <a class="skip-link" href="#main">
+      Skip to main content
+    </a>
     <slot name="before-header" />
     <Header />
     <slot />
