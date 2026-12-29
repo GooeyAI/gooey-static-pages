@@ -1,0 +1,126 @@
+<section class="block reveal" aria-labelledby="theory-of-change-title">
+  <div class="wrap">
+    <h2 class="sec-title" id="theory-of-change-title">Theory of Change</h2>
+    <div class="theory-phases">
+      <div class="theory-timeline" aria-hidden="true"><span class="theory-timeline-progress"></span></div>
+      <section class="theory-phase" aria-labelledby="theory-context-title">
+        <h3 class="theory-phase-heading" id="theory-context-title">
+          <img src="images/theory-of-change/context-icon.png" alt="" width="64" height="64" />
+          AI systems don’t understand local-language speech
+        </h3>
+        <div class="theory-grid">
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/context.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/context.png" alt="Illustration showing the context for low-resource African languages and AI" width="1376" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>The context</h4>
+              <p>Many of Africa’s most widely spoken languages—such as Swahili, Kikuyu and Kinyarwanda—have historically been “invisible” to AI due to limited multilingual datasets used to train LLMs. This results in unequal access to AI and underrepresentation of people in underserved areas.</p>
+            </figcaption>
+          </figure>
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/ground-reality.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/ground-reality.png" alt="Illustration of the ground reality for speech recognition in low-resource languages" width="1376" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>The ground reality</h4>
+              <p>Capturing the diversity of local-language speech is difficult for teams building speech-recognition and translation models. Systems trained predominantly on high-resource languages can therefore perform poorly for speakers of digitally underrepresented languages.</p>
+            </figcaption>
+          </figure>
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/ai-driven-support.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/ai-driven-support.png" alt="Illustration of the need for AI-driven support in the Global South" width="1376" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>The need for AI-driven support</h4>
+              <p>AI interventions such as small shareholder agriculture advisory show significant promise in aiding livelihood opportunities in the Global South. Everyone regardless of their language or location should be able to access digital services through voice, not text.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="theory-phase" aria-labelledby="theory-process-title">
+        <h3 class="theory-phase-heading" id="theory-process-title">
+          <img src="images/theory-of-change/process-icon.png" alt="" width="48" height="48" />
+          Interventions and Process
+        </h3>
+        <div class="theory-grid">
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/possibilities-2025.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/possibilities-2025.png" alt="Illustration of new language AI possibilities in 2025" width="1392" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>A rapidly improving model ecosystem</h4>
+              <p>Local NLP and AI teams such as Jacaranda Health and MBaza released better performing fine-tuned African speech recognition models. Additionally, Meta released Omnilingual ASR with support for 1600+ languages.</p>
+              <p>New generations of multilingual language models have substantially improved comprehension of local-language text.</p>
+            </figcaption>
+          </figure>
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/model-architecture.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/model-architecture.png" alt="Diagram of configurable ASR, LLM and TTS model chains" width="1392" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>Model chains and Architectures</h4>
+              <p>We use various Models &amp; Architectures to create the evaluation process. This is very easily configurable with the help of Gooey.AI's Orchestration tech that allows us to quickly chain ASR -&gt; LLM -&gt; TTS or more.</p>
+            </figcaption>
+          </figure>
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/methodology.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/methodology.png" alt="Diagram summarizing the language evaluation methodology" width="1392" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>Our methodology</h4>
+              <p><strong>Golden QnA</strong><br />Native speakers record audio questions in three African languages; human experts provide gold-standard English answers for consistent evaluation across systems.</p>
+              <p><strong>LLM-as-a-judge</strong><br />A separate language model scores each system response against an expert answer on a 0–1 scale. Publishing the judge, prompt, and settings makes this semantic-correctness measure reproducible as judge models evolve.</p>
+              <p><strong>Latency measurements</strong><br />Measures total time from audio question to audio answer, including ASR, translation, LLM inference, and TTS on A10 GPUs.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="theory-phase" aria-labelledby="theory-findings-title">
+        <h3 class="theory-phase-heading" id="theory-findings-title">
+          <img src="images/theory-of-change/findings-icon.png" alt="" width="48" height="48" />
+          Key Findings
+        </h3>
+        <div class="theory-grid">
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/fine-tuned-asr.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/fine-tuned-asr.png" alt="Illustration of fine-tuned African speech recognition models" width="1392" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>Breaking the audio barrier for African languages</h4>
+              <p>Fine-tuned African ASR models—Jacaranda, MBaza, and Sunbird—trained on high-quality, diverse audio datasets, now reliably convert speech into local-language text with significantly improved accuracy. By addressing dialectal variation and acquiring local and region-specific finetuned training data, these models remove the biggest historical bottleneck for low-resource African languages, enabling scalable speech-to-text for research, civic tech, education, and voice interfaces across the continent and supporting inclusive digital access everywhere today.</p>
+            </figcaption>
+          </figure>
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/native-understanding.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/native-understanding.png" alt="Illustration of native text understanding without machine translation" width="1392" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>Native text understanding without translation layers</h4>
+              <p>Recent multilingual language models can understand Swahili, Kikuyu, and Kinyarwanda text directly in many use cases, reducing reliance on an intermediate machine-translation step. This improves downstream tasks such as information retrieval, summarization, and question answering. Native comprehension can reduce latency, translation errors, and developer overhead, enabling more accurate and accessible applications for local services, education, and frontline work.</p>
+            </figcaption>
+          </figure>
+          <figure class="theory-card">
+            <a class="theory-card-image" href="images/theory-of-change/voice-ai-latency.png" target="_blank" rel="noopener noreferrer">
+              <img src="images/theory-of-change/voice-ai-latency.png" alt="Illustration of end-to-end voice AI latency for real-world services" width="1392" height="768" loading="lazy" />
+            </a>
+            <figcaption>
+              <h4>End-to-end voice AI ready for real-world use</h4>
+              <p>ASR→LLM→TTS pipelines now deliver acceptable latency and robustness for phone-based voice services on basic feature phones and low-bandwidth networks. SIP via Livekit and other telephony improvements for AI models reduce latency significantly. These end-to-end systems enable automated call handling, IVR, and conversational agents across several African languages, making scalable, affordable voice services for healthcare, banking, government, and small businesses with deployable latency and cost profiles today.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+    <div class="theory-links">
+      <h3>Create an evaluation with your own data</h3>
+      <p>
+        Follow our AI Evaluation Guide to design, run, and compare
+        evaluations using your own dataset.
+      </p>
+      <a class="btn primary" href="https://docs.gooey.ai/tools/evaluations" target="_blank" rel="noopener noreferrer">Learn More about AI Evaluation</a>
+    </div>
+  </div>
+</section>
