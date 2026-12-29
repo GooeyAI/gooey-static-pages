@@ -3,8 +3,8 @@
 //
 //   npm run build
 //   node scripts/compare_pages.mjs --check-only                    # dist/ only, no screenshots: the smoke test CI runs
-//   node scripts/compare_pages.mjs --phase phase-1                  # every route, master against dist/
-//   node scripts/compare_pages.mjs --phase phase-1 sovereignty language/kinyarwanda
+//   node scripts/compare_pages.mjs --phase my-change                # every route, master against dist/
+//   node scripts/compare_pages.mjs --phase my-change sovereignty language/kinyarwanda
 //
 // Every route (each index.html in dist/) is loaded through the proxy imitation with and without its trailing slash,
 // as a logged-in user; with --check-only, the trailing-slash load is on a phone and the other on a desktop. A load has
@@ -23,9 +23,9 @@
 //
 // Comparing (without --check-only), each load also happens on --base's version of the site (git archive of the ref,
 // origin/master by default): its tree as it is when it has no build step (master), or its Astro build when it has one
-// (a ref on the migration branch, such as the commit before a phase), at 1440x900 and 375x812. Each
+// (such as an earlier commit on your branch), at 1440x900 and 375x812. Each
 // pair is screenshotted with lazy images loaded eagerly, after scrolling through the page (so scroll-triggered reveals
-// have run) and waiting for its images to decode, with CSS animations stopped. review/<phase>/ gets a
+// have run) and waiting for its images to decode, with CSS animations stopped. review/<name>/ gets a
 // base | branch | difference image per pair, and report.md with the share of pixels that differ. Canvas and WebGL
 // animations (the sovereignty globe) keep running, so they can differ between two loads of the same page; pages
 // taller than 16000px are cut there.

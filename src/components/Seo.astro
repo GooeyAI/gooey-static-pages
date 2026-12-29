@@ -1,7 +1,7 @@
 ---
-// A page's search and sharing tags, exactly as scripts/build_static_seo.py computes them with scripts/seo.py (the
-// one place their rules live until Phase 4 of docs/astro-migration.md). Edit scripts/static_seo.json, then run that
-// script; it rewrites src/data/seo.json.
+// A top-level page's search and sharing tags, exactly as scripts/build_static_seo.py computes them with scripts/seo.py
+// (the one place their rules live). Edit scripts/static_seo.json, then run that script; it rewrites src/data/seo.json.
+// Generated pages pass their own tags to BaseLayout instead.
 import seo from "../data/seo.json";
 
 interface Props {

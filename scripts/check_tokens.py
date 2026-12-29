@@ -34,10 +34,10 @@ SKIP = {TOKENS}
 # Page layout values: column widths and fluid section spacing. The server's set has nothing for them.
 LAYOUT = {"--maxw", "--pad-x", "--pad-y", "--site-header-h", "--section-space", "--column-gap"}
 
-# Decided 2026-12-16: every Phase 3 page's hero starts 80px from the top of the page, under the fixed MegaMenu.
-HERO_TOP = "hero top, 80px from the page top on every Phase 3 page (decided 2026-12-16); past the 24px top of the scale"
-# Kept exact (decided 2026-12-16): the theory timeline's icons sit on its line, in the list's indent.
-TIMELINE = "theory timeline geometry: icon, line and indent line up (kept exact, decided 2026-12-16)"
+# A page's hero starts 80px from the top of the page, under the fixed MegaMenu.
+HERO_TOP = "hero top, deliberately 80px from the page top; past the 24px top of the scale"
+# Kept exact: the theory timeline's icons sit on its line, in the list's indent.
+TIMELINE = "theory timeline geometry: icon, line and indent line up (deliberately exact)"
 
 # (file relative to src/, declaration as written, why it isn't a token yet). Each waits on a decision listed in
 # docs/design-tokens.md; when one is decided, change the CSS and delete its line here.
@@ -61,9 +61,9 @@ EXCEPTIONS: list[tuple[str, str, str]] = [
     ("styles/pages/language-evaluation.css", "padding-left: 48px", TIMELINE),
     ("styles/pages/language-evaluation.css", "left: 15px", TIMELINE),
     ("styles/pages/language-evaluation.css", "left: -48px", TIMELINE),
-    ("styles/pages/language-evaluation.css", "top: -18px", "the lightbox close button straddles the image's corner (kept exact, decided 2026-12-16)"),
-    ("styles/pages/language-evaluation.css", "right: -18px", "the lightbox close button straddles the image's corner (kept exact, decided 2026-12-16)"),
-    ("styles/pages/language-evaluation.css", "top: -14px", "the lightbox close button straddles the image's corner (kept exact, decided 2026-12-16)"),
+    ("styles/pages/language-evaluation.css", "top: -18px", "the lightbox close button straddles the image's corner (deliberately exact)"),
+    ("styles/pages/language-evaluation.css", "right: -18px", "the lightbox close button straddles the image's corner (deliberately exact)"),
+    ("styles/pages/language-evaluation.css", "top: -14px", "the lightbox close button straddles the image's corner (deliberately exact)"),
 ]
 
 COLOUR_LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(")
