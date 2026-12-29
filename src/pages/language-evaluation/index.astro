@@ -15,9 +15,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
 
       .wrap {
-        max-width: var(--maxw);
-        margin: 0 auto;
-        padding: var(--gooey-space-6) var(--pad-x);
+        padding-block: var(--gooey-space-6);
       }
       section.block {
         border-top: 1px solid var(--gooey-line-soft);
@@ -42,14 +40,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       }
       .hero-copy {
         max-width: 900px;
-      }
-      .hero .tag {
-        font-size: var(--gooey-text-xs);
-        font-weight: var(--gooey-weight-semibold);
-        letter-spacing: var(--gooey-tracking-caps);
-        text-transform: uppercase;
-        color: var(--gooey-ink-muted);
-        margin-bottom: var(--gooey-space-6);
       }
       .hero h1 {
         font-family: var(--gooey-font-heading);
@@ -135,14 +125,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         text-decoration: none;
       }
       h2.sec-title {
-        font-family: var(--gooey-font-heading);
-        font-weight: var(--gooey-weight-regular);
-        font-size: var(--gooey-text-xl);
-        line-height: var(--gooey-leading-tight);
         margin: 0 0 var(--gooey-space-3);
-      }
-      @media (min-width: 992px) {
-        h2.sec-title { font-size: var(--gooey-text-2xl); }
       }
       .sec-sub {
         color: var(--gooey-ink-muted);

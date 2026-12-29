@@ -42,22 +42,13 @@ const paperPages = Object.fromEntries(
 
       /* ---------- layout ---------- */
       .wrap {
-        max-width: var(--maxw);
-        margin: 0 auto;
-        padding: var(--gooey-space-6) var(--pad-x);
+        padding-block: var(--gooey-space-6);
       }
       section {
         border-top: 1px solid var(--gooey-line-soft);
       }
       h2.sec-title {
-        font-family: var(--gooey-font-heading);
-        font-weight: var(--gooey-weight-regular);
-        font-size: var(--gooey-text-xl);
-        line-height: var(--gooey-leading-tight);
         margin: 0 0 var(--gooey-space-6);
-      }
-      @media (min-width: 992px) {
-        h2.sec-title { font-size: var(--gooey-text-2xl); }
       }
 
       /* ---------- hero ---------- */
