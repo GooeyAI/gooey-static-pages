@@ -54,6 +54,8 @@ jobs:
         run: python3 scripts/test_language_faq.py
       - name: Test which pages the link check treats as changed
         run: python3 scripts/test_site_paths.py
+      - name: Test the pages' calculations
+        run: python3 scripts/test_calculations.py
       - name: Check top-level pages' SEO tags are current
         run: python3 scripts/build_static_seo.py --check
       - name: Check share images (og:image) exist
