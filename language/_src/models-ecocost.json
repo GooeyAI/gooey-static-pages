@@ -116,8 +116,8 @@
      "value": "50% of H100 peak (30%–70%)",
      "tier": 3,
      "evidence": "Assumed · tier 3",
-     "source": "https://zeroentropy.dev/concepts/mfu/",
-     "source_label": "zeroentropy.dev",
+     "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev (archived)",
      "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
     },
     {
@@ -400,8 +400,8 @@
      "value": "50% of H100 peak (30%–70%)",
      "tier": 3,
      "evidence": "Assumed · tier 3",
-     "source": "https://zeroentropy.dev/concepts/mfu/",
-     "source_label": "zeroentropy.dev",
+     "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev (archived)",
      "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
     },
     {
@@ -554,8 +554,8 @@
      "value": "50% of H100 peak (30%–70%)",
      "tier": 3,
      "evidence": "Assumed · tier 3",
-     "source": "https://zeroentropy.dev/concepts/mfu/",
-     "source_label": "zeroentropy.dev",
+     "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev (archived)",
      "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
     },
     {
@@ -708,8 +708,8 @@
      "value": "50% of H100 peak (30%–70%)",
      "tier": 3,
      "evidence": "Assumed · tier 3",
-     "source": "https://zeroentropy.dev/concepts/mfu/",
-     "source_label": "zeroentropy.dev",
+     "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev (archived)",
      "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
     },
     {
@@ -862,8 +862,8 @@
      "value": "50% of H100 peak (30%–70%)",
      "tier": 3,
      "evidence": "Assumed · tier 3",
-     "source": "https://zeroentropy.dev/concepts/mfu/",
-     "source_label": "zeroentropy.dev",
+     "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev (archived)",
      "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
     },
     {
@@ -1018,8 +1018,8 @@
      "value": "50% of H100 peak (30%–70%)",
      "tier": 3,
      "evidence": "Assumed · tier 3",
-     "source": "https://zeroentropy.dev/concepts/mfu/",
-     "source_label": "zeroentropy.dev",
+     "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+     "source_label": "zeroentropy.dev (archived)",
      "note": "Prefill is compute-bound; typical H100 prefill MFU 30-50% vs decode 8-12% at batch 32."
     },
     {
