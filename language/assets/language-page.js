@@ -455,12 +455,6 @@ document.querySelectorAll("[data-sort]").forEach(button => button.addEventListen
   renderTable(button.dataset.sort);
 }));
 
-const header = document.getElementById("siteHeader");
-// Pages built with Astro carry the MegaMenu, which has no #siteHeader.
-const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 220);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
 // Hovering (or focusing) a legend item spotlights that group in the charts, scatter plot and table.
 document.querySelectorAll(".legend > [data-g]").forEach(item => {
   const spotlight = on => { if (on) document.body.dataset.hl = item.dataset.g; else delete document.body.dataset.hl; };

@@ -2,17 +2,14 @@
 
 This is a small set of static marketing/position pages (see README.md for
 the deploy model — Cloudflare Pages, served through gooey.ai via a proxy).
-Each hand-written page is a folder in `public/` (`public/sovereignty/`,
-`public/rural-journalism/`) holding a single self-contained
-`index.html`, edited directly and served at the folder's name (`/sovereignty`).
-`npm run build` (Astro; Node version in `.nvmrc`) copies `public/` into `dist/`,
-builds the Astro routes, and copies the runtime assets, data and share images from
+Each top-level page (`sovereignty`, `rural-journalism`, `ecocost`, ...) is
+`src/pages/<name>/index.astro`, served at `/<name>`; its images, scripts and other
+assets are in `public/<name>/`. The generated routes under `/language/` are
+described in section 5. Every page uses `src/layouts/BaseLayout.astro`.
+`npm run build` (Astro; Node version in `.nvmrc`) builds the pages into `dist/`,
+copies `public/` there, and copies the runtime assets, data and share images from
 `language/` and `models/`.
-The move to Astro is planned in `docs/astro-migration.md`. Pages already moved
-(`digital-public-good`, `lokalibrary`, `language-evaluation`, `ecocost` and the
-`research` index) are `src/pages/<name>/index.astro`; their images and other
-assets stay in `public/<name>/`. The generated Astro routes under `/language/`
-are described in section 5. All Astro pages use `src/layouts/BaseLayout.astro`.
+The move to Astro and what is left of it are in `docs/astro-migration.md`.
 
 Checks of what the site serves read `dist/`, so run `npm ci` once, then
 `npm run build` before running them.
@@ -73,12 +70,12 @@ This runs in CI on every PR (`.github/workflows/checks.yml`) — but run it
 yourself first, it's faster than waiting on CI.
 
 Write an in-page link as `href="#id"`. It would resolve against the page's `<base>` and leave the page, so `BaseLayout`
-gives it the page's own URL; a hand-written page needs the same script (see the end of `public/sovereignty/index.html`).
+gives it the page's own URL.
 `scripts/compare_pages.mjs --check-only` fails if one still leaves the page.
 
 ## 3. A new page's Gooey URL must not clash with an existing route
 
-Creating a page folder in `public/` does not guarantee that its matching Gooey URL is
+Creating a page folder in `src/pages/` does not guarantee that its matching Gooey URL is
 available. Gooey application routes — including profiles, workflows, and other
 pages — take precedence over the static-page proxy. For example, a new
 `lokalibrary/` folder cannot appear at `gooey.ai/lokalibrary` if that URL is
@@ -101,14 +98,10 @@ been chosen. Never infer that a route is free merely because its raw
 
 This runs in CI on every PR (`.github/workflows/checks.yml`).
 
-## 4. Every page carries one of two headers, each kept in one place
+## 4. Every page carries the MegaMenu, kept in one place
 
-Pages built with Astro carry the **MegaMenu** (the Figma file "MegaMenu"): `src/components/Header.astro`, through
-`BaseLayout`, with its content in `src/data/mega-menu.ts`. The remaining hand-written pages carry the older header:
-logo, page title and Login button. The older header's canonical HTML and CSS are in `scripts/site_header.py`, and each
-page that uses it embeds a byte-identical copy (aside from its own `<span class="h-title">` text). There's no shared
-include, because each page is served standalone through the gooey.ai proxy; the copies drifted apart before this rule
-existed. A page switches to the MegaMenu when it moves to Astro.
+The header is the **MegaMenu** (the Figma file "MegaMenu"): `src/components/Header.astro`, through `BaseLayout`, with its
+content in `src/data/mega-menu.ts`.
 
 The gooey.ai proxy replaces the first `>Login<` in a page with `>Hi, <first name><`. On the MegaMenu that is the Login
 button in the bar, shown at every width, so a signed-in visitor sees "Hi, <name>" there. Nothing before `<Header />` may
@@ -117,26 +110,21 @@ contain `>Login<`, and the button stays on one line (`<!-- prettier-ignore -->`)
 **Adding a new top-level page:** create `src/pages/<name>/index.astro` on `BaseLayout` (see
 `src/pages/digital-public-good/index.astro`): it brings the MegaMenu, the footer, the tokens and the SEO tags. Put the
 page's assets in `public/<name>/`, including `assets/gooey-logo-horizontal.png`, which the footer loads relative to the
-page. Don't add it to `PAGES` in `scripts/site_header.py`: that list is for pages with the older header. Put each
-content column in `max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad-x)` (Bootstrap's `.container`
+page. Put each content column in `max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad-x)` (Bootstrap's `.container`
 steps, from `tokens.css`), and the text after "© 2026 Gooey.AI —" in the `footer-note` slot (it may hold links).
 
 **Changing the MegaMenu:** edit `src/data/mega-menu.ts` (links and copy) or `src/components/Header.astro` (layout and
 behaviour). Its icons are Figma's exports in `public/mega-menu/`, unedited; its photos are in
 `src/assets/mega-menu/` and resized at build time. Every link must resolve (section 2).
 
-**Changing the older header on purpose:** edit `HEADER_CSS`/`HEADER_HTML` in `scripts/site_header.py`, then paste the
-result into the hand-written pages listed in `PAGES`.
-
-Either way, verify with:
+Verify with:
 
 ```bash
 npm run build
 python3 scripts/check_site_header.py
 ```
 
-It fails if an Astro page lacks the MegaMenu or its Login button isn't the first `>Login<`, or if another page's header
-drifted from `site_header.py`. This also runs in CI on every PR.
+It fails if a page lacks the MegaMenu or its Login button isn't the first `>Login<`. This also runs in CI on every PR.
 
 ## 5. `/language/<name>` pages are generated — don't edit their HTML
 
@@ -275,16 +263,14 @@ share card) are written by `scripts/seo.py` for every page, so they follow the s
 most 60 characters, descriptions of 120-155, and a share card rendered from the page's own content.
 
 - **Generated pages** (`/language`, `/models`, `/research/papers`) get them from their builders (see section 5).
-- **Hand-written pages** keep their HTML, but the block of tags at the top of `<head>`, between
-  `<!-- SEO: generated ... -->` and `<!-- /SEO -->`, is written from `scripts/static_seo.json`. Edit the JSON, not
-  the block. **A new top-level page must get an entry there**; the check fails until it has one. A page built with
-  Astro has no block to edit: `build_static_seo.py` writes its tags to `src/data/seo.json`, and
-  `src/components/Seo.astro` renders them.
+- **Top-level pages** get them from `scripts/static_seo.json`: `build_static_seo.py` writes the tags to
+  `src/data/seo.json`, and `src/components/Seo.astro` renders them. Edit the config, not `seo.json`. **A new top-level
+  page must get an entry there**; the check fails until it has one.
 
 After changing a page's entry, title, numbers or share picture:
 
 ```bash
-python3 scripts/build_static_seo.py         # rewrite the hand-written pages' tags
+python3 scripts/build_static_seo.py         # rewrite src/data/seo.json
 python3 scripts/build_og_images.py          # render any share card that changed
 python3 scripts/build_static_seo.py --check # fail if a page's tags are stale or missing
 npm run build
@@ -327,9 +313,10 @@ python3 scripts/check_tokens.py
 ```
 
 It checks every `<style>` block and `style=""` in `src/` (no build needed), and fails on a raw value or on a
-`var(--gooey-*)` that `tokens.css` doesn't define; that includes the MegaMenu (`Header.astro`). The hand-written and
-generated pages, and `site_header.py`'s older header, aren't on tokens yet and aren't checked: when you edit one, use
-the tokens its own `:root` already defines and add no new raw values. A value with no token goes in the script's
+`var(--gooey-*)` that `tokens.css` doesn't define; that includes the MegaMenu (`Header.astro`). The
+generated pages' stylesheets in `language/assets/` aren't on tokens yet and aren't checked: when you edit one, use
+the tokens its own `:root` already defines and add no new raw values. Colours and SVG label sizes in a page's scripts
+(sovereignty's charts) aren't checked either. A value with no token goes in the script's
 `EXCEPTIONS`, with its reason, only after the team has decided it. This runs in CI on every PR.
 
 ## Before opening a PR for a new or edited page

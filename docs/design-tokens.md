@@ -58,7 +58,7 @@ Add each to gooey-server's set, or replace it with one of the server's?
 | digital-public-good h1 | `font-size: 2.5rem` | the server's largest type step is `--gooey-text-2xl`, 2rem |
 | digital-public-good | `gap: 32px` (stacked columns on tablets) | past the 24px top of the space scale |
 | digital-public-good | `--control-height: 36px`, image viewer backdrop | see B |
-| lokalibrary, language-evaluation, ecocost, research | hero top padding `80px` | the hero starts 80px from the page top on every ported page (decided 2026-12-16); past the 24px top of the scale |
+| lokalibrary, language-evaluation, ecocost, research, sovereignty, rural-journalism | hero top padding `80px` | the hero starts 80px from the page top on every ported page (decided 2026-12-16); past the 24px top of the scale |
 | language-evaluation | theory timeline: indent 64/48px, line at 19/15px, icons at -64/-48px | icon, line and indent must line up, so they stay exact (decided 2026-12-16) |
 | language-evaluation | lightbox close button at `-18px`/`-14px` | it sits on the image's corner; kept exact |
 
@@ -73,12 +73,10 @@ pages adopt the shared values (docs/astro-migration.md, Phase 2 decision 3).
 
 ### F. Not on tokens yet
 
-- **The hand-written pages (sovereignty, rural-journalism) and the generated language and model pages** keep
-  their own `:root` copy of the tokens they use, and raw values beside them (sovereignty has about 70 raw colours, the language CSS about 100).
-  `check_tokens.py` covers them as each moves to Astro (Phases 3 to 5).
-- **The older header** (`scripts/site_header.py`): 26px padding, 14px and 15px text, a 12px radius, a translucent
-  background. It is pasted into pages that don't load `tokens.css`; each page leaves it for the MegaMenu, which is on
-  tokens, when it moves to Astro.
+- **The generated language and model pages' stylesheets** (`language/assets/`) keep their own `:root` copy of the
+  tokens they use, and about 100 raw colours beside them.
+- **Colours and SVG label sizes in page scripts** (sovereignty's charts, `art.js` and globe): chart colours are the
+  model makers' own, and label sizes are in each chart's viewBox units.
 
 ### G. Colours rounded to the nearest token (Phase 3, decided 2026-12-16)
 
@@ -98,6 +96,13 @@ The ported pages had colours with no token. Each now uses the nearest one:
 | `#171b1b` (behind LokaLibrary's roundtable photos, master's #88) | `--gooey-ink` |
 | ink, white or teal at an alpha; black at an alpha | `color-mix(in srgb, var(--gooey-*) N%, transparent)`, black as ink |
 | `0 0 16px 0 rgba(0, 0, 0, .12)` | `--gooey-shadow-md` |
+| `#e84a3a` (sovereignty's Wright quote, Phase 5) | `--gooey-danger` |
+| `#008b7d` (the same quote) | `--gooey-teal-700` |
+| `rgb(232, 240, 248)` (Hausa chart background) | `--gooey-blue-tint` |
+| `#b9c0d4`, `#9aa3bd` (chart tooltip), `#b7bfce`, `#aeb6c9` (rural-journalism borders) | `--gooey-line-strong` |
+| `#111a31`, `#050810` (rural-journalism's dark frames) | `--gooey-ink` |
+| `#33405e` (their border) | `--gooey-ink-muted` |
+| `#e3e6ed` (text on ink) | `--gooey-line-soft` |
 
 ## The MegaMenu (Figma "MegaMenu") against these tokens
 
@@ -131,7 +136,7 @@ listed so the designer can settle it. "Exact" means the token has Figma's value.
 Also different from the Figma frames, and why:
 
 - **Phone layout below 1080px**, not Figma's 992: the desktop bar needs about 1052px, and Figma draws only 1440 and 390.
-- **Signed in**, the Login button shows "Hi, <name>", as on the older header: the proxy swaps the button's exact text
+- **Signed in**, the Login button shows "Hi, <name>": the proxy swaps the button's exact text
   "Login" (so not Figma's "Log in"). Figma's account menu, phone account sheet and signed-in drawer card are left out
   (decided 2026-12-16). The button is in the phone bar too, since the proxy swaps only one "Login" per page, so the
   phone drawer ends with Book a demo alone. Book a demo stays visible when signed in.

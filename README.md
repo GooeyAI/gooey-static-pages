@@ -6,8 +6,8 @@ Adding or editing a page? See [AGENTS.md](AGENTS.md) — it covers the two
 repo-wide checks (link validity, header/button consistency) that CI runs on
 every PR.
 
-Each folder in `public/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
-as it is, builds the pages already moved to Astro (`src/pages/`), and adds `language/` and `models/` (the generated
+Each folder in `src/pages/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
+as it is, builds the pages (`src/pages/`), and adds `language/` and `models/` (the generated
 pages' assets, data and share images, kept at the repo root). The move to Astro is planned in
 [docs/astro-migration.md](docs/astro-migration.md); until its cutover, production still deploys `master` as described
 below.
@@ -15,15 +15,14 @@ below.
 ```
 gooey-static-pages/
 ├── public/
-│   ├── sovereignty/           ← this folder name = the URL /sovereignty
-│   │   ├── index.html         ← the html page for /sovereignty
+│   ├── sovereignty/           ← the assets of /sovereignty
+│   │   ├── sovereignty.js     ← its charts, slides and globe flight
 │   │   ├── globe.js
 │   │   ├── globe-grid.bin
 │   │   ├── art.js
 │   │   ├── assets/ ...
 │   │   └── images/ ...
-│   ├── research/              ← this folder name = the URL /research
-│   │   ├── index.html         ← the html page for /research
+│   ├── research/              ← the assets of /research
 │   │   ├── data/              ← content snapshot pulled from the Sheet
 │   │   ├── pdf/               ← the hosted paper PDFs
 │   │   ├── papers/<slug>/     ← each paper's figures (fig-N.jpg) and share image
@@ -31,7 +30,7 @@ gooey-static-pages/
 │   │   └── images/ ...
 │   └── pages-sitemap.xml
 ├── src/
-│   ├── pages/digital-public-good/index.astro  ← /digital-public-good (its images stay in public/)
+│   ├── pages/sovereignty/index.astro          ← /sovereignty (its images stay in public/)
 │   ├── layouts/, components/, styles/         ← the shared page shell, header, footer and the
 │   │                                             gooey-server design tokens (docs/design-tokens.md)
 │   ├── content/papers/        ← the research papers' text, one Markdown file each
@@ -46,11 +45,13 @@ This repo is connected to **Cloudflare Pages**, so **pushing to GitHub deploys t
 
 ### 1. Edit the files
 
-Edit the files under `public/sovereignty/`. Keep these in mind so the page keeps working when served through gooey.ai (the current page already does this — don't break it):
+The text, markup and CSS are in `src/pages/sovereignty/index.astro`; its scripts and images are in
+`public/sovereignty/`. Check the page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in
+mind so it works when served through gooey.ai:
 
-- **Required:** keep the `<!-- GOOEY-BASE-HREF -->` comment in `<head>`. The proxy swaps it for the right CDN `<base>` tag — remove it and images/fonts/the globe break on gooey.ai.
-- **Required:** use **relative** asset paths (`assets/x.png`, `images/y.png`) — never `/static/...` or `/sovereignty/...`. The proxy rewrites relative paths to the right CDN base.
-- **Optional:** add a `<...>Login</...>` button — it gets replaced with the user's name when they're logged in.
+- Use **relative** asset paths (`assets/x.png`, `images/y.png`), never `/static/...` or `/sovereignty/...`: they resolve
+  against the `<base>` tag the proxy adds.
+- Leave the `<!-- prettier-ignore -->` comments: Prettier's line breaks would show as spaces in the text.
 
 ### 2. Commit and push
 

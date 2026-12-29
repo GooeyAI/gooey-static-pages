@@ -2,13 +2,12 @@
 
 `npm run build` (Astro, see docs/astro-migration.md) writes the site to dist/:
 
-    public/<route>/      hand-written pages, copied as they are
-    src/pages/<route>/   pages built with Astro (index.astro); their assets stay in public/<route>/
+    src/pages/<route>/   the pages (index.astro)
+    public/<route>/      their assets, copied as they are
     language/, models/   the generated Astro pages' assets, data and share images, copied by astro.config.mjs, without
                          language/_src/
 
-So a served path such as research/index.html is kept at public/research/index.html (or src/pages/research/index.astro
-once it is built with Astro), but language/... and models/... are kept at the repo root. Builders write to
+So research/index.html is built from src/pages/research/index.astro, and research/pdf/... is kept in public/, but language/... and models/... are kept at the repo root. Builders write to
 source(path). Checks of what the site serves read built(), so run `npm run build` before them.
 """
 
