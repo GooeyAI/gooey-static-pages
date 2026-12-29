@@ -203,8 +203,9 @@ PDF carries masks and repeated page furniture), then downscaled to 1600px wide.
 
 ### Editing the page itself
 
-Edit `src/pages/research/index.astro` for anything that isn't sheet content — the hero, "Our vision",
-"Focus areas", the card "All" links (`COLUMN_LINKS`) and the chip icons (`TAG_ICONS`).
+Edit `src/pages/research/index.astro` for anything that isn't sheet content — the hero, "Focus areas", the card "All"
+links (`COLUMN_LINKS`) and the chip icons (`TAG_ICONS`). "Our vision" is in `src/components/research/Vision.astro`, and
+the CSS in `src/styles/pages/research.css`.
 Don't hand-edit `src/data/research.json`; `sync_research.py` overwrites it.
 
 `BaseLayout` supplies the `<!-- GOOEY-BASE-HREF -->` comment, the MegaMenu (with its Login button)
