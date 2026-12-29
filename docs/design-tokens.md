@@ -44,7 +44,7 @@ Add each to gooey-server's set, or replace it with one of the server's?
 | `--gooey-surface-150` | `rgb(244, 241, 238)` | nowhere |
 | `--gooey-surface-300` | `rgb(235, 231, 226)` | research (1) |
 | `--gooey-teal-700`, `--gooey-teal-800` | see B | |
-| `--gooey-blue` | `rgb(120, 158, 214)` here; `#3430b8` / `#3531bc` on the language pages | language CSS (5). Already open for the designer (docs/astro-migration.md, Phase 2 decision 2) |
+| `--gooey-blue` | `rgb(120, 158, 214)` here; `#3430b8` / `#3531bc` on the language pages | language CSS (5). Already open for the designer |
 | `--gooey-blue-soft`, `--gooey-blue-tint` | `rgb(184, 212, 238)`, `rgb(235, 242, 251)` | sovereignty (1 each) |
 | `--gooey-green` | `rgb(34, 167, 93)` | nowhere |
 | `--gooey-shadow-sm`, `--gooey-shadow-md` | `0 0 16px 0` at 10% and 12% black | sovereignty (1, md) |
@@ -68,8 +68,8 @@ Extending the scale on the server's own rule (4px a step: `--gooey-space-8` 32px
 ### E. Pages that override the shared values
 
 `language/assets/language-page.css` redefines ink, ink-muted, ink-soft, line-default, line-soft, surface-50/100/200,
-blue and blue-soft with its own Figma frame's values (`#111522`, `#646a76`, ...). Already decided: in Phase 4 those
-pages adopt the shared values (docs/astro-migration.md, Phase 2 decision 3).
+blue and blue-soft with its own Figma frame's values (`#111522`, `#646a76`, ...). Already decided: those pages adopt
+the shared values.
 
 ### F. Not on tokens yet
 
