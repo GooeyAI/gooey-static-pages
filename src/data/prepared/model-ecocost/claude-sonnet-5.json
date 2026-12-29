@@ -249,8 +249,8 @@
         "value": "50% of H100 peak (30%–70%)",
         "tier": 3,
         "evidence": "Assumed · tier 3",
-        "source": "https://zeroentropy.dev/concepts/mfu/",
-        "sourceLabel": "zeroentropy.dev"
+        "source": "https://web.archive.org/web/20260819140334/https://zeroentropy.dev/concepts/mfu/",
+        "sourceLabel": "zeroentropy.dev (archived)"
       },
       {
         "name": "Serving overhead",

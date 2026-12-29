@@ -580,8 +580,9 @@ page the proxy serves. `BaseLayout` now gives each one the page's own URL, `sove
 Phase 5, and `compare_pages.mjs` fails when one leaves the page.
 
 **For the maintainer:** `zeroentropy.dev`, cited as the source of the "Prefill" figure on all 6 pages, no longer exists
-(DNS says NXDOMAIN), so `check_links.py` fails on them. The URL is in `language/_src/models-ecocost.json`, which
-`scripts/fetch_model_ecocost.py` copies from the `ecocost` package, so the lasting fix is a new source there.
+(DNS says NXDOMAIN). `language/_src/models-ecocost.json` links its Wayback Machine copy instead (2026-12-29).
+`scripts/fetch_model_ecocost.py` copies the URL from the `ecocost` package, so the next fetch brings the dead link back
+until the source is changed there.
 
 ## 14. Step B, research paper pages (done 2026-12-28)
 
