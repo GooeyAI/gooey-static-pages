@@ -10,7 +10,7 @@ described in section 5. Every page uses `src/layouts/BaseLayout.astro`.
 `npm run build` (Astro; Node version in `.nvmrc`) builds the pages into `dist/`,
 copies `public/` there, and copies the runtime assets, data and share images from
 `language/` and `models/`.
-The move to Astro and what is left of it are in `docs/astro-migration.md`.
+The Astro build is not live yet: the cutover and rollback steps are in `docs/astro-migration.md`.
 
 Checks of what the site serves read `dist/`, so run `npm ci` once, then
 `npm run build` before running them.
@@ -211,8 +211,10 @@ Each model with an `ecocost` id in `models.json` also has an EcoCost page (`mode
 page too (`src/pages/models/[model]/ecocost/index.astro`, sections in `src/components/language/model-ecocost/`). It is
 filled from `models.json` and `language/_src/models-ecocost.json` (written by `scripts/fetch_model_ecocost.py`) through
 `ecocost_parts` in `scripts/build_model_ecocost.py` and `prepare_pages.py`
-(`src/data/prepared/model-ecocost/<model>.json`), with `language/assets/model-ecocost.{css,js}`. The script formats
-figures the same way as the Python, so change both together.
+(`src/data/prepared/model-ecocost/<model>.json`), with `language/assets/model-ecocost.{css,js}`. Its slider formats
+figures (`language/assets/ecocost-format.js`) as the Python does, so change both together. Both pass
+`scripts/testdata/ecocost_format.json`, through `scripts/test_ecocost_format.mjs` (`node --test`) and
+`scripts/test_calculations.py`, which also tests the pages' other figures.
 
 Links between the page kinds are relative paths, so `check_links.py` can verify them.
 `language/assets/language-links.js` rewrites them to `gooey.ai` URLs when a page is served through the proxy.
@@ -254,7 +256,8 @@ if a CSV is under `language/`, for example after merging a branch that still has
 
 After changing a language's sample questions or `hero.voice.question`, run
 `python3 scripts/import_evaluation.py ../language-eval/<language>/<date>.csv` again. It keeps the scores already
-published for that date (`--rescore` recomputes them).
+published for that date (`--rescore` recomputes them). It stops on a blank or non-numeric score or run time.
+`scripts/test_import_evaluation.py` tests it.
 
 To add a new evaluation of a language that has pages: commit its CSV to `language-eval`, run step 1 below with it,
 then in the content file set `snapshot` and `updated`, and add the old evaluation to `archive`.
@@ -326,22 +329,27 @@ wrote its own hex values and pixel sizes, so whenever you write or change CSS:
 python3 scripts/check_tokens.py
 ```
 
-It checks every stylesheet, `<style>` block and `style=""` in `src/` (no build needed), and fails on a raw value or on a
-`var(--gooey-*)` that `tokens.css` doesn't define; that includes the MegaMenu (`Header.astro`). The
+It checks every stylesheet (`src/styles/pages/` included), `<style>` block and `style=""` in `src/` (no build needed),
+and fails on a raw value or on a `var(--gooey-*)` that `tokens.css` doesn't define, the MegaMenu's included. The
 generated pages' stylesheets in `language/assets/` aren't on tokens yet and aren't checked: when you edit one, use
 the tokens its own `:root` already defines and add no new raw values. Colours and SVG label sizes in a page's scripts
 (sovereignty's charts) aren't checked either. A value with no token goes in the script's
 `EXCEPTIONS`, with its reason, only after the team has decided it. This runs in CI on every PR.
 
+`scripts/check_css.py` fails when the same CSS rule body (3 or more declarations) is in two files, in `src/` or
+`language/assets/`. Shared rules go in `src/styles/global.css`. CI passes `--baseline <n>`, the repeats still left.
+The number only goes down: after removing one, lower it in `.github/workflows/checks.yml`.
+
 ## Before opening a PR for a new or edited page
 
 1. Before making any change, run `git status` and `git pull --ff-only` as
    described above.
-2. `npm ci` (once) and `npm run build`: the checks below that read pages read `dist/`
+2. `npm ci` (once), `npm run check` (types) and `npm run build`: the checks below that read pages read `dist/`
 3. `python3 scripts/check_route_clashes.py`
 4. `python3 scripts/check_links.py --base origin/master`
 5. `python3 scripts/check_site_header.py` (every page has a header)
    `python3 scripts/check_tokens.py` (any change to CSS under `src/`)
+   `python3 scripts/check_css.py --baseline <CI's number>` (any change to CSS)
    `python3 scripts/check_language_pages.py` and `python3 scripts/test_language_faq.py`
    (for `/language/<name>` pages, or any change to `language/_src/` or `scripts/language_faq.py`)
    `python3 scripts/check_content.py` and `python3 scripts/test_check_content.py` (every page): the first fails when
@@ -349,12 +357,11 @@ the tokens its own `:root` already defines and add no new raw values. Colours an
    is what you meant, run it with `--update` and commit `scripts/testdata/content.json`, whose diff shows what went.
    `python3 scripts/build_static_seo.py --check`, `python3 scripts/check_og_images.py` and
    `python3 scripts/build_sitemap.py --check` (every page)
-   `node scripts/compare_pages.mjs --check-only` (CI runs it during the migration; see `docs/astro-migration.md`,
-   section 5), and `python3 scripts/compare_tree.py` to see which served files your change touched (not in CI)
-   `npx prettier --write <files>` for each file you changed in `src/` or `scripts/*.mjs`: Prettier's defaults, as
-   `.prettierrc.json` and `.prettierignore` set them up (the rest of the repo isn't formatted). Not
-   `npm run format` yet: it would also reformat files you didn't touch, until the one-off reformat of `src/` after
-   Phase 3 of `docs/astro-migration.md` merges. After that, CI can run `npm run format:check`.
+   `node scripts/compare_pages.mjs --check-only` (also in CI), and `python3 scripts/compare_tree.py` to see which
+   served files your change touched (not in CI)
+   `npx prettier --write <files>` for each file you changed in `src/` or `scripts/*.mjs` that was already formatted
+   (`npx prettier --check` on the old version tells you). Don't format `src/data/`, which scripts write, and don't run
+   `npm run format`: much of `src/` isn't formatted yet, so it would reformat files you didn't touch.
 6. Actually load the page in a browser and check it — these scripts catch
    drift and dead links, not visual regressions. `python3 scripts/proxy_preview.py dist` serves the build the way
    gooey.ai does.
