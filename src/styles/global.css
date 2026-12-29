@@ -1,4 +1,5 @@
-/* Base rules for every page built with BaseLayout. A page's own CSS comes after, so it holds only where it differs.
+/* Base rules for every page built with BaseLayout. A page's own <style> comes after and wins ties;
+   on /language and /models, language/assets/*.css comes before, so this file wins them.
    Elements (html, body, img) get only what all hand-written pages set the same way.
    /fonts/ is root-absolute: through gooey.ai it resolves against the pages.dev origin of the injected <base>. */
 @font-face {
