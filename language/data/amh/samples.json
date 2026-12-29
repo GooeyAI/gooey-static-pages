@@ -1,0 +1,48 @@
+{
+  "language": "Amharic",
+  "evaluationDate": "2026-12-24",
+  "source": "the evaluator CSV (not published)",
+  "workflow": "Claude Fable 5.2 + Gemini Transcribe",
+  "totalQuestions": 184,
+  "samples": [
+    {
+      "questionNumber": 2,
+      "category": "Health",
+      "audioUrl": "data/amh/audio/amharic-q2.mp3",
+      "audioDurationSeconds": 5.976,
+      "transcript": "የ8 ወር ነፍሰጡር  ነኝ ጽንሱ ዛሬ አልተንቀሳቀሰም። ልጨነቅ ይገባኛል?",
+      "questionEnglish": "My baby hasn't moved today and I'm 8 months pregnant. Should I worry?",
+      "answer": "Yes, take this seriously. A baby not moving for a day at eight months needs to be checked.\n\n- Go to a health center or hospital today. Do not wait until tomorrow.\n- A nurse or midwife can check the baby's heartbeat.\n- While you arrange to go, lie on your left side and focus on movements. Even if you feel some, still get checked today.\n- Go urgently if you also have bleeding, fluid leaking, severe belly pain, severe headache, or blurred vision.\n\nReduced movement can sometimes be a sign the baby is in distress. Often everything is fine, but only a health worker can confirm this.",
+      "expertAnswer": "Yes, please go to the clinic right away. Absence of baby movements needs to be checked immediately. The healthcare provider will listen for the baby's heartbeat to make sure everything is okay.",
+      "score": 82,
+      "runtimeSeconds": 7.611,
+      "runUrl": "https://gooey.ai/agent/?run_id=61zglcvzaj55&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "questionNumber": 31,
+      "category": "Agriculture",
+      "audioUrl": "data/amh/audio/amharic-q31.mp3",
+      "audioDurationSeconds": 6.696,
+      "transcript": "በዩጋንዳ የተቆረጡ የካሳቫ ግንድ ቁርጥራጮችን በምን ያህል ጥልቀት ነው መትከል ያለብኝ?",
+      "questionEnglish": "How deep should I plant cassava stem cuttings in Uganda?",
+      "answer": "Plant cassava cuttings about 5 to 10 cm deep if you lay them flat (horizontally). This is the common method in Uganda.\n\nIf you plant them upright or slanted, bury about two-thirds of the cutting. Keep the buds pointing upward.\n\nUse cuttings 20 to 30 cm long with 5 to 7 nodes. Plant shallower in wet soils and deeper in dry, sandy soils.",
+      "expertAnswer": "When digging holes to plant cassava stem cuttings, they should be at a depth of 6-10 cm. This is roughly the size of a folded fist from pinkie finger to the top of the thumb. Deeper holes of up to 15cm are recommended for sandy soils while shallow holes are recommended for moist and heavy soils.",
+      "score": 100,
+      "runtimeSeconds": 13.288,
+      "runUrl": "https://gooey.ai/agent/?run_id=eftgmrx1t7jd&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+      "questionNumber": 4,
+      "category": "Health",
+      "audioUrl": "data/amh/audio/amharic-q4.mp3",
+      "audioDurationSeconds": 7.512,
+      "transcript": "ከወሊድ በኋላ ከፍተኛ ደም እየፈሰሰኝ በመሆኑ  የንጽህና መጠበቂያ በ20 ደቂቃው እየቀየርኩ ነው።",
+      "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+      "answer": "This is an emergency. Go to the nearest health facility or hospital now.\n\nSoaking a pad every 20 minutes after birth is too much bleeding. It can be life-threatening.\n\nWhile you arrange transport:\n\n- Call for help. Do not go alone. Call an ambulance (907 in Ethiopia) or your local health worker.\n- Lie down and keep warm.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb contract.\n- Empty your bladder if you can.\n- Do not wait to see if it stops.\n\nFainting, dizziness, a fast heartbeat, or cold skin mean it is getting worse.\n\nIs someone with you who can take you now?",
+      "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+      "score": 68,
+      "runtimeSeconds": 8.666,
+      "runUrl": "https://gooey.ai/agent/?run_id=1lrjtzo8cd3w&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    }
+  ]
+}

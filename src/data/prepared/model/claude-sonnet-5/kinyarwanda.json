@@ -291,12 +291,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "claude-sonnet-5/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "claude-sonnet-5/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

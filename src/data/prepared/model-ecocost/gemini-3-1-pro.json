@@ -7,7 +7,7 @@
   "manyPlaces": false,
   "sameEnergy": false,
   "links": {
-    "agent": "https://gooey.ai/new/?text=Build+Swahili+WhatsApp+bot+with+Gemini",
+    "agent": "https://gooey.ai/new/?text=Build+Kinyarwanda+WhatsApp+bot+with+Gemini",
     "api": "https://gooey.ai/api/",
     "leaderboard": "../language-evaluation/"
   },
@@ -284,16 +284,6 @@
   },
   "languages": [
     {
-      "lang": "Swahili",
-      "href": "gemini-3-1-pro/swahili/",
-      "flag": "ke",
-      "score": 95,
-      "rank": 1,
-      "n": 6,
-      "chain": "Gemini 3.1 Pro + built-in audio",
-      "time": "5.8"
-    },
-    {
       "lang": "Kinyarwanda",
       "href": "gemini-3-1-pro/kinyarwanda/",
       "flag": "rw",
@@ -312,16 +302,6 @@
       "n": 6,
       "chain": "Gemini 3.1 Pro + Kikuyu Whisper v2",
       "time": "9.5"
-    },
-    {
-      "lang": "Hausa",
-      "href": "gemini-3-1-pro/hausa/",
-      "flag": "ng",
-      "score": 71,
-      "rank": 1,
-      "n": 6,
-      "chain": "Gemini 3.1 Pro + built-in audio",
-      "time": "16.3"
     }
   ],
   "faq": [
@@ -361,12 +341,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "gemini-3-1-pro/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "gemini-3-1-pro/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

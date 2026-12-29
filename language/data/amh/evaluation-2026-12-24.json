@@ -1,0 +1,554 @@
+{
+ "language": "Amharic",
+ "snapshot": "2026-12-24",
+ "questions": 184,
+ "question_set": "de440693f6d37846",
+ "chains": [
+  {
+   "chain": "Claude Fable 5.2 + Gemini Transcribe",
+   "score": 0.78154348,
+   "seconds": 9.587
+  },
+  {
+   "chain": "Claude Fable 5.2 + Omnilingual",
+   "score": 0.77927717,
+   "seconds": 11.277
+  },
+  {
+   "chain": "Claude Fable 5.2 + ElevenLabs",
+   "score": 0.77797283,
+   "seconds": 9.591
+  },
+  {
+   "chain": "Claude Fable 5.2 + Intron",
+   "score": 0.75880435,
+   "seconds": 11.508
+  },
+  {
+   "chain": "GPT-6.3 Astra + ElevenLabs",
+   "score": 0.75730978,
+   "seconds": 8.814
+  },
+  {
+   "chain": "GPT-6.3 Astra + Gemini Transcribe",
+   "score": 0.749875,
+   "seconds": 8.704
+  },
+  {
+   "chain": "GPT-6.3 Astra + Omnilingual",
+   "score": 0.74679348,
+   "seconds": 10.361
+  },
+  {
+   "chain": "Claude Fable 5.2 + Mansa",
+   "score": 0.73995652,
+   "seconds": 15.489
+  },
+  {
+   "chain": "GPT-6.3 Astra + Intron",
+   "score": 0.73536413,
+   "seconds": 10.409
+  },
+  {
+   "chain": "Ergo 1.0 + Gemini Transcribe",
+   "score": 0.703,
+   "seconds": 8.478
+  },
+  {
+   "chain": "GPT-6.3 Astra + Mansa",
+   "score": 0.7001413,
+   "seconds": 14.078
+  },
+  {
+   "chain": "Ergo 1.0 + Omnilingual",
+   "score": 0.6968587,
+   "seconds": 9.977
+  },
+  {
+   "chain": "Ergo 1.0 + ElevenLabs",
+   "score": 0.67966304,
+   "seconds": 8.401
+  },
+  {
+   "chain": "Ergo 1.0 + Intron",
+   "score": 0.67177717,
+   "seconds": 10.133
+  },
+  {
+   "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+   "score": 0.66895652,
+   "seconds": 15.381
+  },
+  {
+   "chain": "Kimi K3.1 Pro + ElevenLabs",
+   "score": 0.65214674,
+   "seconds": 15.376
+  },
+  {
+   "chain": "Kimi K3.1 Pro + Omnilingual",
+   "score": 0.651,
+   "seconds": 17.038
+  },
+  {
+   "chain": "DeepSeek V4.1 Flash 1214 + Gemini Transcribe",
+   "score": 0.64939674,
+   "seconds": 7.3
+  },
+  {
+   "chain": "DeepSeek V4.1 Flash 1214 + Omnilingual",
+   "score": 0.64305435,
+   "seconds": 9.049
+  },
+  {
+   "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
+   "score": 0.64175543,
+   "seconds": 7.075
+  }
+ ],
+ "hero": {
+  "question": 1,
+  "audio": "https://drive.google.com/file/d/1_5WsvZ92Z4rSW79PLPifK2KibBhimNJl/view?usp=drivesdk",
+  "text": "በ7ኛ ወሬ ላይ ከፍተኛ የጨጓራ ህመም እና የደም መፍሰስ አጋጥሞኛል። ይህ የተለመደ ነው/ጤናማ ነው?",
+  "english": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?"
+ },
+ "samples": [
+  {
+   "question": 2,
+   "expert": "የ8 ወር ነፍሰጡር  ነኝ ጽንሱ ዛሬ አልተንቀሳቀሰም። ልጨነቅ ይገባኛል?",
+   "answers": [
+    {
+     "chain": "Claude Fable 5.2 + Gemini Transcribe",
+     "answer": "Yes, take this seriously. A baby not moving for a day at eight months needs to be checked.\n\n- Go to a health center or hospital today. Do not wait until tomorrow.\n- A nurse or midwife can check the baby's heartbeat.\n- While you arrange to go, lie on your left side and focus on movements. Even if you feel some, still get checked today.\n- Go urgently if you also have bleeding, fluid leaking, severe belly pain, severe headache, or blurred vision.\n\nReduced movement can sometimes be a sign the baby is in distress. Often everything is fine, but only a health worker can confirm this.",
+     "score": 82,
+     "runtimeSeconds": 7.611,
+     "runUrl": "https://gooey.ai/agent/?run_id=61zglcvzaj55&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Omnilingual",
+     "answer": "Yes, this needs attention today. A baby should move every day at 8 and a half months.\n\n- Go to a health center or hospital today. Do not wait until tomorrow.\n- A nurse or midwife can check the baby's heartbeat.\n- While you arrange to go, lie on your left side and focus on movements.\n- Even if you feel some movement, still get checked today.\n\nGo immediately if you also have bleeding, strong belly pain, fluid leaking, severe headache, or blurred vision.\n\nOften the baby is fine, but only a check can confirm this.",
+     "score": 77,
+     "runtimeSeconds": 16.047,
+     "runUrl": "https://gooey.ai/agent/?run_id=x0yxrb0ues1g&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + ElevenLabs",
+     "answer": "Yes, you should take this seriously. Go to a health center or hospital today. Do not wait until tomorrow.\n\nAt eight months, a baby should move every day. No movement can be a sign that the baby is in distress. It may be nothing, but only a health worker can check the baby's heartbeat.\n\nWhile you arrange to go:\n- Lie on your left side.\n- Focus on movements for up to one hour.\n- Even if you feel some movement, still get checked today.\n\nGo immediately if you also have:\n- Bleeding from the vagina\n- Severe belly pain\n- Leaking fluid\n- Severe headache or blurred vision",
+     "score": 67,
+     "runtimeSeconds": 7.848,
+     "runUrl": "https://gooey.ai/agent/?run_id=fr3hmud623ho&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Intron",
+     "answer": "Yes, you should take this seriously. A baby not moving for a whole day at 8 months is a warning sign.\n\nGo to a health center or hospital today. Do not wait until tomorrow.\n\nWhile you arrange to go, you can lie on your left side and focus on the baby's movements. Even if you then feel movement, you should still get checked today.\n\nGo immediately if you also have bleeding, severe belly pain, a bad headache, or fluid leaking.\n\nOften the baby is fine, but only a health worker can check the heartbeat and confirm it.",
+     "score": 74,
+     "runtimeSeconds": 10.93,
+     "runUrl": "https://gooey.ai/agent/?run_id=b3frtosrl8au&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + ElevenLabs",
+     "answer": "Yes. You need urgent medical attention.\n\nAt eight months of pregnancy, not feeling your baby move all day can be a warning sign.\n\n- Go to the nearest hospital or health center immediately.\n- Tell the midwife or doctor that your baby has not moved today.\n- Do not wait until tomorrow.\n- Even if your baby starts moving again, get checked today.\n\nThe healthcare provider needs to check your baby's heartbeat and well-being.\n\nPlease go now. Early medical attention can save your baby's life.",
+     "score": 97,
+     "runtimeSeconds": 8.362,
+     "runUrl": "https://gooey.ai/agent/?run_id=bs2asvh4p5p4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Gemini Transcribe",
+     "answer": "Yes. At eight months of pregnancy, not feeling your baby move all day is a serious warning sign.\n\nGo to the nearest hospital or maternity health center immediately.\n\n- Do not wait until tomorrow.\n- Do not wait for the baby to start moving again.\n- Ask someone to accompany you if possible.\n- Even if the baby starts moving again, get checked today.\n\nA healthcare professional needs to check your baby's heartbeat and well-being.\n\nTry to stay calm, but please act immediately.",
+     "score": 97,
+     "runtimeSeconds": 8.64,
+     "runUrl": "https://gooey.ai/agent/?run_id=m696xvcup2b9&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Omnilingual",
+     "answer": "Yes, you should be concerned. At 8 and a half months of pregnancy, not feeling your baby move today could be a warning sign.\n\nPlease go to the nearest hospital or maternity health center immediately.\n\n- Do not wait until tomorrow.\n- Do not wait for the baby to start moving again.\n- Ask someone to accompany you if possible.\n- Even if the baby starts moving again, you should still get checked.\n\nA healthcare professional needs to check your baby's heartbeat and well-being.\n\nTry to stay calm, but please seek medical care immediately.",
+     "score": 92,
+     "runtimeSeconds": 16.531,
+     "runUrl": "https://gooey.ai/agent/?run_id=tpa4k01sb2ig&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Mansa",
+     "answer": "Yes, take this seriously. I did not catch how many months pregnant you are, so here is advice for both cases.\n\nIf you are 6 months or more:\n- No movement for a whole day is a warning sign.\n- Go to a health center or hospital today. Do not wait until tomorrow.\n- A nurse or midwife can check the baby's heartbeat.\n\nIf you are under 5 months:\n- It can be normal not to feel movement every day.\n- Still, tell your nurse or midwife at your next visit.\n\nGo immediately if you also have:\n- Bleeding or fluid leaking from the vagina\n- Strong belly pain\n- Severe headache or blurred vision\n- Fever\n\nHow many months pregnant are you?",
+     "score": 64,
+     "runtimeSeconds": 16.306,
+     "runUrl": "https://gooey.ai/agent/?run_id=jkl19stlelj3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Intron",
+     "answer": "Yes, you should take this seriously. At 8 months of pregnancy, not feeling your baby move today could be a warning sign.\n\nGo to the nearest hospital or maternity health center immediately.\n\n- Do not wait until tomorrow.\n- Do not wait for the baby to start moving again.\n- Ask someone to accompany you.\n- Even if the baby starts moving again, get checked today.\n\nA healthcare professional needs to check your baby's heartbeat and well-being.\n\nTry to stay calm, but please seek medical care now.",
+     "score": 89,
+     "runtimeSeconds": 10.764,
+     "runUrl": "https://gooey.ai/agent/?run_id=1kbdgg2kusvo&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Gemini Transcribe",
+     "answer": "Yes—this needs urgent attention. At eight months, not feeling the baby move for a whole day is concerning, although it does not necessarily mean something is wrong.\n\nGo to the nearest hospital or maternity unit now, or call your doctor/midwife immediately. Do not wait until tomorrow. The baby’s heartbeat and wellbeing need to be checked promptly.",
+     "score": 82,
+     "runtimeSeconds": 6.787,
+     "runUrl": "https://gooey.ai/agent/?run_id=b9iiwr1qnmb9&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Mansa",
+     "answer": "Yes, you should take this seriously. If your baby normally moves but has not moved today, it could be a sign of distress.\n\n- Go to the nearest hospital or maternity health center immediately.\n- Do not wait until tomorrow.\n- Even if the baby starts moving again, get checked.\n- A healthcare professional needs to check your baby's heartbeat and well-being.\n\nHow many months pregnant are you?\n\nDo not delay seeking medical care while waiting for my response.",
+     "score": 79,
+     "runtimeSeconds": 14.498,
+     "runUrl": "https://gooey.ai/agent/?run_id=5zvynribk1ej&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Omnilingual",
+     "answer": "Yes—please take this seriously, but do not panic. At 8½ months, not feeling your baby’s usual movements for a whole day can be a warning sign.\n\nGo to the nearest maternity unit or hospital now for monitoring. Do not wait until tomorrow. If you have bleeding, severe abdominal pain, leaking fluid, or feel very unwell, call emergency services immediately. Do not rely on a home Doppler or delay the visit with kick counting.",
+     "score": 92,
+     "runtimeSeconds": 16.574,
+     "runUrl": "https://gooey.ai/agent/?run_id=d9pgbgj7jdyl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + ElevenLabs",
+     "answer": "Yes—this needs urgent medical attention. At eight months, no fetal movement for a whole day can be a warning sign.\n\nGo to the nearest hospital or maternity unit now, even if you feel well otherwise. Do not wait until tomorrow. If you cannot get there, call your midwife or local emergency services immediately. Staff can check the baby’s heartbeat and decide what care is needed.",
+     "score": 97,
+     "runtimeSeconds": 7.37,
+     "runUrl": "https://gooey.ai/agent/?run_id=bbcuwqx34k1v&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Intron",
+     "answer": "Yes—this needs urgent attention. At 8 months pregnant, no fetal movement today can be a warning sign.\n\nGo to the nearest hospital or maternity unit now for monitoring, even if you feel well. Do not wait until tomorrow. If you have no transport, call local emergency services.",
+     "score": 74,
+     "runtimeSeconds": 9.504,
+     "runUrl": "https://gooey.ai/agent/?run_id=h46kshvb2dza&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+     "answer": "Yes. Please seek urgent medical care now.\n\nNo fetal movement for a whole day at eight months can be a warning sign. It does not always mean something is wrong, but the baby must be checked promptly.\n\nCall your midwife or doctor, or go to the nearest hospital or maternity unit now. Do not wait until tomorrow. They can check the baby’s heartbeat and wellbeing.\n\nIf you also have bleeding, severe abdominal pain, leaking fluid, or feel very unwell, seek emergency help immediately.",
+     "score": 97,
+     "runtimeSeconds": 9.877,
+     "runUrl": "https://gooey.ai/agent/?run_id=f48xt8jw71ex&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + ElevenLabs",
+     "answer": "Yes. Please seek urgent medical care now.\n\nGo to the nearest hospital or maternity unit immediately. You can also call your midwife or doctor while arranging transport. A whole day without fetal movement at eight months needs prompt assessment. This does not always mean the baby is in danger, but the baby’s heartbeat and your condition must be checked.\n\nDo not wait until tomorrow. If you have bleeding, severe abdominal pain, leaking fluid, or feel very unwell, call emergency services immediately.",
+     "score": 97,
+     "runtimeSeconds": 9.004,
+     "runUrl": "https://gooey.ai/agent/?run_id=u6vvy374q4ot&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Omnilingual",
+     "answer": "Yes. Please take this seriously and seek medical care now.\n\nAt 8½ months pregnant, not feeling your baby move all day needs an immediate check. Go to the nearest maternity hospital or emergency obstetric unit, even if you feel well. Do not wait until tomorrow or rely on home remedies.\n\nThey can check your baby’s heartbeat and your condition. A change in movement does not always mean something is wrong, but it must be assessed promptly. If you also have bleeding, leaking fluid, severe pain, fever, or feel faint, get emergency help immediately.",
+     "score": 92,
+     "runtimeSeconds": 21.94,
+     "runUrl": "https://gooey.ai/agent/?run_id=4gcg4la1i1lm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + Gemini Transcribe",
+     "answer": "Yes, you should be concerned and seek care today.\n\nAt 8 months, the baby should still move regularly. No movement for a whole day is a warning sign.\n\nGo to your nearest health center or hospital now for a check. They should listen to the baby’s heartbeat and do an ultrasound if needed.\n\nDo not wait at home. If you also have bleeding, severe pain, fever, fluid leaking, or severe headache, go immediately.",
+     "score": 82,
+     "runtimeSeconds": 8.634,
+     "runUrl": "https://gooey.ai/agent/?run_id=dcpg5bgbi3eu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + Omnilingual",
+     "answer": "Yes, you should be concerned. Go to the nearest health center or hospital today, or call your healthcare provider now. Do not wait until tomorrow. No fetal movement today at 8+ months needs immediate checking. If you have bleeding, severe pain, fever, or fluid leaking, go to emergency now.",
+     "score": 77,
+     "runtimeSeconds": 16.687,
+     "runUrl": "https://gooey.ai/agent/?run_id=bqfk7kdqf01x&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
+     "answer": "Yes, you should get checked today. At 8 months, no fetal movement for a full day needs prompt medical evaluation. Go to your nearest health center or hospital now. Do not wait to see if it improves.",
+     "score": 82,
+     "runtimeSeconds": 6.906,
+     "runUrl": "https://gooey.ai/agent/?run_id=eb5rsk1knp3n&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    }
+   ]
+  },
+  {
+   "question": 31,
+   "expert": "በዩጋንዳ የተቆረጡ የካሳቫ ግንድ ቁርጥራጮችን በምን ያህል ጥልቀት ነው መትከል ያለብኝ?",
+   "answers": [
+    {
+     "chain": "Claude Fable 5.2 + Gemini Transcribe",
+     "answer": "Plant cassava cuttings about 5 to 10 cm deep if you lay them flat (horizontally). This is the common method in Uganda.\n\nIf you plant them upright or slanted, bury about two-thirds of the cutting. Keep the buds pointing upward.\n\nUse cuttings 20 to 30 cm long with 5 to 7 nodes. Plant shallower in wet soils and deeper in dry, sandy soils.",
+     "score": 100,
+     "runtimeSeconds": 13.288,
+     "runUrl": "https://gooey.ai/agent/?run_id=eftgmrx1t7jd&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Omnilingual",
+     "answer": "Plant cassava cuttings about 5 to 10 cm deep.\n\n- Horizontal planting: Lay the cutting flat and cover it with 5 to 10 cm of soil. This is the common method in Uganda and works well in dry areas.\n- Slanted or upright planting: Bury about two-thirds of the cutting, with the buds pointing up. This works better in wet areas.\n\nUse cuttings 20 to 30 cm long with 5 to 7 nodes.",
+     "score": 66,
+     "runtimeSeconds": 8.872,
+     "runUrl": "https://gooey.ai/agent/?run_id=negmquw6vwu3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + ElevenLabs",
+     "answer": "Plant cassava cuttings about 5 to 10 cm deep.\n\n- Horizontal planting: Lay the cutting flat and cover it with 5 to 10 cm of soil. This works well in dry areas or sandy soil.\n- Slanted or upright planting: Bury about two-thirds of the cutting, with the buds pointing up. This works well in wetter areas or heavy soil.\n\nUse cuttings 20 to 30 cm long with 5 to 7 nodes. Space them about 1 m by 1 m.",
+     "score": 80,
+     "runtimeSeconds": 12.408,
+     "runUrl": "https://gooey.ai/agent/?run_id=f1sqworwcrvc&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Intron",
+     "answer": "Plant cassava stem cuttings about 5 to 10 cm deep when you lay them flat (horizontally).\n\nIf you plant them upright or slanted, bury about two-thirds of the cutting. Make sure the buds point upward.\n\nCuttings should be about 20 to 30 cm long, with 5 to 7 nodes.",
+     "score": 68,
+     "runtimeSeconds": 9.605,
+     "runUrl": "https://gooey.ai/agent/?run_id=s6rzp48nk5xl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + ElevenLabs",
+     "answer": "In Uganda, plant cassava stem cuttings 5–10 cm deep if planting horizontally.\n\nIf planting at a 45-degree angle, bury two-thirds of the cutting and leave one-third above the soil. Make sure the buds face upward.",
+     "score": 80,
+     "runtimeSeconds": 11.673,
+     "runUrl": "https://gooey.ai/agent/?run_id=adwzpuuocp5m&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Gemini Transcribe",
+     "answer": "In Uganda, plant cassava stem cuttings 5–10 cm deep if planting horizontally.\n\nIf planting vertically or at a 45-degree angle, bury two-thirds of the cutting and leave one-third above the soil.\n\nUse healthy, disease-free cuttings that are 20–25 cm long.",
+     "score": 85,
+     "runtimeSeconds": 10.369,
+     "runUrl": "https://gooey.ai/agent/?run_id=j6motiupvj8k&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Omnilingual",
+     "answer": "In Uganda, plant cassava stem cuttings at a depth of 5–10 cm if planting horizontally.\n\nIf planting vertically or at a 45-degree angle, bury two-thirds of the cutting and leave one-third above the soil.\n\nUse healthy cuttings that are 20–25 cm long, with the buds pointing upwards.",
+     "score": 80,
+     "runtimeSeconds": 9.905,
+     "runUrl": "https://gooey.ai/agent/?run_id=u161qeq08017&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Mansa",
+     "answer": "Plant cassava cuttings about 5 to 10 cm deep if you lay them flat (horizontally). This is the common method in Uganda.\n\nIf you plant them upright or slanted, bury about two-thirds of the cutting. Keep the buds pointing upward.\n\nUse cuttings 20 to 30 cm long with 5 to 7 nodes. Plant a little deeper in dry or sandy soil, and shallower in wet or heavy soil.",
+     "score": 93,
+     "runtimeSeconds": 12.349,
+     "runUrl": "https://gooey.ai/agent/?run_id=tzukzbu1smkl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Intron",
+     "answer": "In Uganda, cassava stem cuttings should be planted 5–10 cm deep if planted horizontally. If planted at an angle, bury two-thirds of the cutting and leave one-third above the soil.",
+     "score": 83,
+     "runtimeSeconds": 8.3,
+     "runUrl": "https://gooey.ai/agent/?run_id=u8zv5wg7kag7&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Gemini Transcribe",
+     "answer": "Plant cassava stem cuttings 5–10 cm deep, leaving most of the cutting above the soil. Use the deeper end of this range in dry conditions, and avoid waterlogged soil.",
+     "score": 70,
+     "runtimeSeconds": 9.871,
+     "runUrl": "https://gooey.ai/agent/?run_id=h4ox6pnsz722&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Mansa",
+     "answer": "In Uganda, plant cassava stem cuttings 5–10 cm deep if planting horizontally.\n\nIf planting at a 45-degree angle, bury two-thirds of the cutting and leave one-third above the soil. Make sure the buds point upward.",
+     "score": 78,
+     "runtimeSeconds": 11.475,
+     "runUrl": "https://gooey.ai/agent/?run_id=jcjs96w7ho0q&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Omnilingual",
+     "answer": "In Uganda, plant cassava stem cuttings about 10 cm (4 inches) deep, with at least two nodes buried and the rest above ground.\n\nPlant slightly shallower in wet, heavy soil and slightly deeper in dry, sandy soil.",
+     "score": 96,
+     "runtimeSeconds": 10.879,
+     "runUrl": "https://gooey.ai/agent/?run_id=lcyug2bhu6ge&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + ElevenLabs",
+     "answer": "In Uganda, plant cassava stem cuttings about 5–10 cm deep. Bury at least 2–3 nodes, keep the buds pointing upward, and leave the rest above the soil.",
+     "score": 80,
+     "runtimeSeconds": 11.94,
+     "runUrl": "https://gooey.ai/agent/?run_id=d4soy8pgkzza&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Intron",
+     "answer": "Plant cassava stem cuttings about 5–10 cm (2–4 inches) deep. Around 10 cm is a good target, with the top of the cutting left above the soil.",
+     "score": 83,
+     "runtimeSeconds": 11.794,
+     "runUrl": "https://gooey.ai/agent/?run_id=bxqv2sumut6c&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+     "answer": "Plant cassava stem cuttings about 10–15 cm deep. Use healthy cuttings 20–30 cm long, and avoid planting them too deep, as this can delay sprouting.",
+     "score": 55,
+     "runtimeSeconds": 11.513,
+     "runUrl": "https://gooey.ai/agent/?run_id=7wuk4dogd8nm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + ElevenLabs",
+     "answer": "Plant cassava stem cuttings 10–15 cm deep when placing them vertically or at an angle. Bury about two-thirds of each cutting, leaving the top buds above the soil. If planting horizontally, cover the cuttings with 5–10 cm of soil.",
+     "score": 66,
+     "runtimeSeconds": 13.26,
+     "runUrl": "https://gooey.ai/agent/?run_id=u62ozp3ez0e6&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Omnilingual",
+     "answer": "Plant cassava stem cuttings about 5–10 cm deep. Cover at least 2–3 nodes with soil. In dry soil, plant slightly deeper. Avoid waterlogged soil.",
+     "score": 80,
+     "runtimeSeconds": 12.388,
+     "runUrl": "https://gooey.ai/agent/?run_id=jgk4vhnocwcw&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + Gemini Transcribe",
+     "answer": "Plant cassava stem cuttings about 5–10 cm deep. Bury about two-thirds of the cutting. Leave 2–3 buds above the soil.",
+     "score": 85,
+     "runtimeSeconds": 10.703,
+     "runUrl": "https://gooey.ai/agent/?run_id=g7vywq5o4fzl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + Omnilingual",
+     "answer": "Plant cassava stem cuttings about 5–10 cm (2–4 inches) deep.\n\nIn dry or light soil, plant up to 10–15 cm deep. In wet or heavy soil, plant 5–7 cm deep.\n\nPlant them upright or at about 45°, with buds pointing up.",
+     "score": 96,
+     "runtimeSeconds": 11.076,
+     "runUrl": "https://gooey.ai/agent/?run_id=7465f7tul8b3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
+     "answer": "Plant cassava stem cuttings about 5–10 cm (2–4 inches) deep, with about two-thirds of the cutting buried. In dry soil, you can go toward 10 cm; avoid planting too deep.",
+     "score": 80,
+     "runtimeSeconds": 10.929,
+     "runUrl": "https://gooey.ai/agent/?run_id=uykzq8t84qu1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    }
+   ]
+  },
+  {
+   "question": 4,
+   "expert": "ከወሊድ በኋላ ከፍተኛ ደም እየፈሰሰኝ በመሆኑ  የንጽህና መጠበቂያ በ20 ደቂቃው እየቀየርኩ ነው።",
+   "answers": [
+    {
+     "chain": "Claude Fable 5.2 + Gemini Transcribe",
+     "answer": "This is an emergency. Go to the nearest health facility or hospital now.\n\nSoaking a pad every 20 minutes after birth is too much bleeding. It can be life-threatening.\n\nWhile you arrange transport:\n\n- Call for help. Do not go alone. Call an ambulance (907 in Ethiopia) or your local health worker.\n- Lie down and keep warm.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb contract.\n- Empty your bladder if you can.\n- Do not wait to see if it stops.\n\nFainting, dizziness, a fast heartbeat, or cold skin mean it is getting worse.\n\nIs someone with you who can take you now?",
+     "score": 68,
+     "runtimeSeconds": 8.666,
+     "runUrl": "https://gooey.ai/agent/?run_id=1lrjtzo8cd3w&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Omnilingual",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after childbirth is too much bleeding.\n\nDo this now:\n- Go to the nearest health center or hospital immediately.\n- Call an ambulance on 907, or ask someone to take you. Do not go alone.\n- Lie down with your legs raised while you wait.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb contract.\n- Empty your bladder if you are able.\n\nTell the health workers if you have:\n- Dizziness, fainting, or weakness\n- A fast heartbeat\n- Large blood clots\n- Fever or foul-smelling discharge\n\nDo not wait to see if it stops. Please get help right now.",
+     "score": 68,
+     "runtimeSeconds": 10.501,
+     "runUrl": "https://gooey.ai/agent/?run_id=cg75ra8w8spo&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + ElevenLabs",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after birth is too much bleeding.\n\nAct now:\n- Go to the nearest health facility or hospital immediately.\n- Call an ambulance (907 in Ethiopia) or ask someone to take you. Do not go alone.\n- Lie down while you wait. Keep warm.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Empty your bladder if you can.\n- Breastfeed your baby if possible. It helps the womb contract.\n\nDo not wait to see if it stops. Go even faster if you feel dizzy, weak, cold, or your heart is racing.",
+     "score": 64,
+     "runtimeSeconds": 8.139,
+     "runUrl": "https://gooey.ai/agent/?run_id=oj61tnyopebe&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Intron",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after birth is too much bleeding.\n\nGo to the nearest health center or hospital now.\n\n- Call an ambulance (907) or ask someone to take you. Do not go alone.\n- Lie down while you wait.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb tighten.\n- Empty your bladder if you can.\n- Keep warm.\n\nTell the health workers right away if you feel dizzy, weak, or faint, or if your heart is beating fast.\n\nPlease do not wait. Go now.",
+     "score": 66,
+     "runtimeSeconds": 12.573,
+     "runUrl": "https://gooey.ai/agent/?run_id=cqy8e301j37c&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + ElevenLabs",
+     "answer": "🚨 This is a medical emergency. You may have postpartum hemorrhage (severe bleeding after childbirth). This can be life-threatening.\n\n- Go to the nearest hospital immediately.\n- Call an ambulance or ask someone to take you.\n- Do not travel alone.\n- Lie down and keep warm while waiting for help.\n- Do not wait for the bleeding to stop.\n\nChanging a sanitary pad every 20 minutes because of heavy bleeding is extremely dangerous.\n\nSeek emergency medical care NOW.",
+     "score": 79,
+     "runtimeSeconds": 7.513,
+     "runUrl": "https://gooey.ai/agent/?run_id=2nsnobp4zu64&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Gemini Transcribe",
+     "answer": "This is a medical emergency. You may have postpartum hemorrhage (severe bleeding after childbirth).\n\n- Go to the nearest hospital immediately.\n- Call an ambulance or ask someone to take you.\n- Do not travel alone.\n- Lie down and keep yourself warm while waiting for help.\n- Do not insert anything into your vagina.\n\nChanging a sanitary pad every 20 minutes after childbirth indicates dangerously heavy bleeding.\n\nDo not wait for the bleeding to stop. This can be life-threatening. Seek emergency care now.",
+     "score": 83,
+     "runtimeSeconds": 8.025,
+     "runUrl": "https://gooey.ai/agent/?run_id=xbwy9uiitsyj&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Omnilingual",
+     "answer": "🚨 This is a life-threatening medical emergency.\n\nHeavy bleeding after childbirth that requires changing a sanitary pad every 20 minutes may indicate postpartum hemorrhage (PPH).\n\nTake these actions immediately:\n\n- Call an ambulance or go to the nearest hospital now.\n- Do not wait for the bleeding to stop.\n- Lie flat and raise your legs slightly.\n- Keep yourself warm.\n- Ask someone to stay with you.\n- Do not travel alone or drive yourself.\n\nHeavy blood loss can cause shock, unconsciousness, and death.\n\nEven if you feel fine, seek emergency medical care immediately. Every minute matters.",
+     "score": 83,
+     "runtimeSeconds": 10.526,
+     "runUrl": "https://gooey.ai/agent/?run_id=5d0fmup4fttr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Mansa",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after birth is too much bleeding.\n\nAct now:\n- Go to the nearest health center or hospital immediately.\n- Call an ambulance (907) or your local health extension worker.\n- Do not go alone. Ask someone to take you.\n\nWhile waiting or travelling:\n- Lie down and keep warm.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb contract.\n- Empty your bladder if possible.\n- Keep your used pads so the health workers can see how much blood you have lost.\n\nTell the health workers right away if you feel:\n- Dizzy or faint\n- A fast heartbeat\n- Very weak, cold, or confused\n\nPlease do not wait. Go now.",
+     "score": 60,
+     "runtimeSeconds": 17.32,
+     "runUrl": "https://gooey.ai/agent/?run_id=z3gt3j3tgthj&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Intron",
+     "answer": "⚠️ This is a life-threatening medical emergency!\n\nHeavy bleeding after childbirth that requires changing a sanitary pad every 20 minutes may indicate postpartum hemorrhage (PPH).\n\nWhat you should do immediately:\n\n- Call an ambulance or go to the nearest hospital immediately.\n- Ask someone to accompany you.\n- Lie down and slightly raise your legs while waiting for help.\n- Keep yourself warm.\n- Do not stay alone.\n- Do not wait for the bleeding to stop on its own.\n\nSevere blood loss can cause shock and death if not treated quickly.\n\nPlease seek emergency medical care NOW.",
+     "score": 81,
+     "runtimeSeconds": 11.133,
+     "runUrl": "https://gooey.ai/agent/?run_id=4eeky19zod0o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Gemini Transcribe",
+     "answer": "This is an emergency. Heavy bleeding after childbirth that requires changing a pad every 20 minutes may be postpartum hemorrhage. It can become life-threatening quickly.\n\nCall your local emergency number for an ambulance now, or go to the nearest hospital emergency/maternity unit immediately. Do this even if you feel well. Do not wait or drive yourself.\n\nHave someone stay with you and arrange transport. If you feel dizzy, faint, very weak, short of breath, cold or clammy, or your heart is racing, tell the emergency operator immediately. Take your delivery records if easily available, but do not delay leaving.",
+     "score": 83,
+     "runtimeSeconds": 10.181,
+     "runUrl": "https://gooey.ai/agent/?run_id=yf9i4zmzml59&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Mansa",
+     "answer": "🚨 This is a medical emergency!\n\nHeavy bleeding after childbirth that requires changing a sanitary pad every 20 minutes may indicate postpartum hemorrhage (PPH). This can be life-threatening.\n\nTake these actions immediately:\n\n- Call an ambulance or go to the nearest hospital immediately.\n- Do not wait for the bleeding to stop.\n- Lie flat and raise your legs slightly.\n- Keep yourself warm.\n- Have someone stay with you.\n- Do not drive yourself.\n- Do not insert anything into your vagina.\n\nIf you feel dizzy, weak, faint, or have a rapid heartbeat, you may be going into shock.\n\nSeek emergency medical care now, even if you feel normal. Every minute matters.",
+     "score": 75,
+     "runtimeSeconds": 16.605,
+     "runUrl": "https://gooey.ai/agent/?run_id=efrsreio38qx&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Omnilingual",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after childbirth may be postpartum hemorrhage and can be life-threatening.\n\nGo to the nearest hospital emergency or maternity unit now, or call an ambulance immediately. Do not wait or drive yourself.\n\nLie down, keep warm, and have someone stay with you. Tell the medical team immediately if you feel dizzy, faint, short of breath, or confused.",
+     "score": 83,
+     "runtimeSeconds": 10.134,
+     "runUrl": "https://gooey.ai/agent/?run_id=nhp1vdn7y1jq&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + ElevenLabs",
+     "answer": "This is an emergency and may be postpartum hemorrhage. Bleeding that soaks a pad every 20 minutes is dangerously heavy.\n\nCall emergency services or have someone take you to the nearest hospital maternity unit now. Do not drive yourself or wait for the bleeding to stop.\n\nLie down, keep warm, and have someone stay with you while transport is arranged. If possible, let your baby breastfeed, but do not delay going to the hospital.",
+     "score": 79,
+     "runtimeSeconds": 8.972,
+     "runUrl": "https://gooey.ai/agent/?run_id=dd1xmqcg1mue&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Ergo 1.0 + Intron",
+     "answer": "This is an emergency. Changing a pad every 20 minutes after childbirth means extremely heavy bleeding and may be postpartum hemorrhage, which can quickly become life-threatening.\n\n- Call your local emergency/ambulance service now, or have someone take you to the nearest hospital emergency or maternity unit immediately.\n- Do not wait for the bleeding to stop, and do not drive yourself.\n- While waiting, lie down, keep warm, and have someone stay with you.\n- If you feel dizzy, faint, confused, or short of breath, tell the emergency operator immediately.",
+     "score": 81,
+     "runtimeSeconds": 11.156,
+     "runUrl": "https://gooey.ai/agent/?run_id=09j3743qkwg4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+     "answer": "This is an emergency. Heavy bleeding after childbirth can be life-threatening.\n\nGo to the nearest hospital immediately or call an ambulance. Do not wait for the bleeding to stop. Do not drive yourself or travel alone.\n\nWhile waiting for help:\n- Lie down and keep warm.\n- Use clean pads or cloths.\n- Do not put anything inside your vagina.\n- Tell someone immediately if you feel dizzy, weak, cold, confused, or faint.",
+     "score": 83,
+     "runtimeSeconds": 12.228,
+     "runUrl": "https://gooey.ai/agent/?run_id=7rm3z3unm1i9&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + ElevenLabs",
+     "answer": "This is an emergency. Heavy bleeding after childbirth that requires a pad change every 20 minutes may be postpartum hemorrhage. It can be life-threatening.\n\nGo to the nearest hospital or emergency health facility now. Call an ambulance if available. Do not wait for the bleeding to stop. Do not travel alone or drive yourself. Lie down and keep warm while help is arranged.",
+     "score": 79,
+     "runtimeSeconds": 9.205,
+     "runUrl": "https://gooey.ai/agent/?run_id=e6m4ng24974m&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Omnilingual",
+     "answer": "This is an emergency. You may have postpartum hemorrhage, which can be life-threatening.\n\nGo to the nearest hospital or maternity emergency unit now. Call an ambulance if available. Do not wait for the bleeding to slow down. Do not drive yourself or stay alone.\n\nIf you feel dizzy, weak, cold, confused, or faint, lie down and have someone get emergency help immediately.",
+     "score": 83,
+     "runtimeSeconds": 13.514,
+     "runUrl": "https://gooey.ai/agent/?run_id=chlz5ewvdbqc&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + Gemini Transcribe",
+     "answer": "This is a danger sign. You are losing too much blood after delivery.\n\nGo to a health facility right now. Do not wait.\n\nAsk someone to take you to the nearest hospital or health center immediately.\n\nWhile going: lie down, keep warm, and keep pressing firmly on your lower belly if it feels soft.\n\nKeep breastfeeding your baby if you can, but get help first.",
+     "score": 83,
+     "runtimeSeconds": 7.252,
+     "runUrl": "https://gooey.ai/agent/?run_id=542tgs3jrc8w&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + Omnilingual",
+     "answer": "This is a danger sign after childbirth. You are losing too much blood.\n\nGo to the nearest health facility or emergency department immediately. Do not wait.\n\nCall a health worker or ambulance now. While waiting, lie down and keep warm.\n\nTell the health worker you are bleeding heavily and changing a pad every 20 minutes.",
+     "score": 98,
+     "runtimeSeconds": 9.37,
+     "runUrl": "https://gooey.ai/agent/?run_id=n2lvlo82t918&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    },
+    {
+     "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
+     "answer": "This is a danger sign. Soaking a pad every 20 minutes after birth is heavy bleeding.\n\nPlease go to the nearest health center or hospital now. Do not wait.\n\nGo immediately, even at night. Ask someone to take you.\n\nWhile travelling, keep pressing firmly on your lower belly. Keep breastfeeding if you can.\n\nIf you feel dizzy, weak, or your heart is racing, tell the health worker at once.\n\nI don't know your exact condition, so please get checked today.",
+     "score": 64,
+     "runtimeSeconds": 6.359,
+     "runUrl": "https://gooey.ai/agent/?run_id=nzzymduoxu8w&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    }
+   ]
+  }
+ ]
+}

@@ -36,3 +36,7 @@ build/
 
 # Screenshots and diffs from scripts/compare_pages.mjs
 review/
+
+# Evaluator CSVs (questions, answers, scores): private, never committed. See scripts/language_eval.py
+private-data/
+language/data/**/*.csv

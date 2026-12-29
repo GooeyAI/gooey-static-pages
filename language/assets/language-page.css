@@ -2419,7 +2419,7 @@ main {
 .page-footer {
   padding: 48px 72px;
   border-top: 1px solid var(--line-soft);
-  background: #fbfaf8;
+  background: var(--bg-panel);
 }
 .page-footer h2 {
   margin: 0 0 20px;
@@ -2429,7 +2429,7 @@ main {
   letter-spacing: 0;
   line-height: 19px;
 }
-/* Footer languages: GAIDS chips (32px radius, hairline border, Inter 14 medium) with a round flag. */
+/* Footer languages: chips from the Figma "Site footer (languages)" component (8px radius, Inter 14 medium, round flag). */
 .language-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -2445,10 +2445,10 @@ main {
   align-items: center;
   gap: 12px;
   height: 44px;
-  padding: 0 16px 0 10px;
-  border: 1px solid var(--gooey-line-default);
-  border-radius: 32px;
-  background: var(--gooey-white);
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--line-default);
+  border-radius: 8px;
+  background: var(--bg-page);
   color: var(--gooey-ink);
   font-weight: 500;
   text-decoration: none;
@@ -2458,19 +2458,20 @@ main {
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  line-height: 1.5; /* keeps g, p and y inside the clipped box */
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 a.lang-pill:hover {
-  border-color: var(--gooey-line-strong);
+  border-color: var(--line-strong);
 }
 a.lang-pill:focus-visible {
   outline: 2px solid var(--gooey-ink);
   outline-offset: 2px;
 }
 span.lang-pill {
-  border-color: var(--gooey-line-soft);
-  background: var(--gooey-surface-50);
+  border-color: var(--line-soft);
+  background: transparent;
   color: var(--gooey-ink-muted);
 }
 .lang-flag {
@@ -2482,10 +2483,11 @@ span.lang-pill {
 }
 .lang-arrow {
   flex: none;
-  opacity: 0.7;
+  width: 10px;
+  height: 10px;
 }
 a.lang-pill.lang-pill-new {
-  border-style: dashed;
+  border: 1px dashed var(--line-strong);
 }
 .lang-pill > .lang-plus {
   flex: none;
@@ -2494,7 +2496,7 @@ a.lang-pill.lang-pill-new {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--gooey-surface-50);
+  background: var(--bg-panel);
   font-weight: 600;
 }
 .lang-all {
@@ -2502,7 +2504,7 @@ a.lang-pill.lang-pill-new {
   align-items: center;
   height: 44px;
   padding-left: 4px;
-  color: var(--gooey-ink-muted);
+  color: var(--text-primary);
   font-weight: 600;
 }
 .legal {
@@ -2546,9 +2548,6 @@ a.lang-pill.lang-pill-new {
   }
   .ct-row {
     min-width: 1032px;
-  }
-  .language-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .page-footer {
     padding-inline: var(--pad-x);
@@ -3149,8 +3148,8 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 /* Selected-chain panel */
 .hub .panel { gap: 16px; }
 .hub .panel .p-head { display: flex; flex-direction: column; gap: 4px; }
-.hub .panel .p-name { margin: 0; font-weight: 600; }
-.hub .panel .p-sub { margin: 0; }
+.hub .panel .p-name { margin: 0; flex-wrap: wrap; font-weight: 600; }
+.hub .panel .p-sub { margin: 0; white-space: normal; }
 .hub .panel .p-stats { grid-template-columns: 1fr 1fr; margin: 0; padding: 16px 0; border-block: 1px solid var(--line-soft); }
 .hub .panel .p-stat span, .hub .panel .p-stat small { color: var(--text-secondary); font-weight: 500; }
 .hub .panel .p-desc { margin: 0; }
@@ -3373,7 +3372,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
    and offset as the dots in the map image, so the two grids line up. The map is centred, at (box - 273px) / 2;
    background-position 50% puts a tile at (box - tile) / 2, and the px offsets below move that onto the map's grid. */
 .hub .top-art { background-image: radial-gradient(circle, rgba(209, 211, 217, 0.5) 0.8px, transparent 1.2px); background-position: calc(50% - 5.25px) 40px; background-size: 10.5px 10.5px; }
-.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: calc(50% - 9.5px) 40.5px; background-size: 11px 11px; }
+.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led, .hub .top-art.map-ethiopia-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: calc(50% - 9.5px) 40.5px; background-size: 11px 11px; }
 @media (max-width: 1100px) { .hub .top-art { background-image: none; } }
 
 /* Leaderboard column of the lab card: no panel fill, just the Africa map's fine dot grid, faded in the middle so

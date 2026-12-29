@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects, for published pages that moved. pages.dev answers with the redirect; gooey.ai's proxy
+# follows it, so it serves the new page at the old URL (the page's canonical link names the new one).
+/models/deepseek-v4-1-flash/swahili /models/deepseek-v4-1-flash-1214/swahili/ 301
+/models/deepseek-v4-1-flash/swahili/ /models/deepseek-v4-1-flash-1214/swahili/ 301

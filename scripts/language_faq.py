@@ -5,8 +5,17 @@ from __future__ import annotations
 import math
 from html import escape
 
+import language_eval
+
 
 PRICING_COMING_SOON = True
+
+
+def pricing_pending(page: dict) -> bool:
+    """Whether this language shows cost as "Coming soon": yes while PRICING_COMING_SOON is on, unless its content
+    file sets "show_pricing": true (a language whose pricing snapshot holds real run charges)."""
+    return PRICING_COMING_SOON and not page.get("show_pricing")
+
 
 CLINICAL_SAFETY_CAVEAT = (
     "These benchmark results are not a clinical safety assessment. "
@@ -16,6 +25,11 @@ CLINICAL_SAFETY_CAVEAT = (
 
 def join_names(names: list[str]) -> str:
     return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
+
+
+def article(lang: str) -> str:
+    """"an Amharic", "a Swahili". The components' copy is src/lib/article.ts."""
+    return f"an {lang}" if lang[0] in "AEIOU" else f"a {lang}"
 
 
 def score(accuracy: float) -> int:
@@ -30,20 +44,24 @@ def dollars(value: float, *, per_run: bool = False) -> str:
 
 
 def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict, models: dict,
-              *, pricing_coming_soon: bool = PRICING_COMING_SOON) -> list[tuple[str, str]]:
+              *, pricing_coming_soon: bool | None = None) -> list[tuple[str, str]]:
     """Ordered question/HTML-answer pairs; omit topics whose supporting facts are absent.
 
     Scores/timings come from the same summary rows as the charts. Editorial metadata contains
     verified dataset context only, never copied scores, winners, prices or hosting flags.
     In particular, chart sovereignty flags are not evidence of a fully local voice deployment.
     """
+    if pricing_coming_soon is None:
+        pricing_coming_soon = pricing_pending(page)
     if not rows:
         return []
     lang = escape(page["lang"])
     slug, code, snapshot = page["slug"], page["code"], page["snapshot"]
     link = lambda href, text: f'<a href="{escape(href, quote=True)}">{escape(text)}</a>'
     results = link(f"{slug}/#all-chains", "benchmark results")
-    source = "evaluation CSV"  # Named in the answers but not linked: the raw CSV is not offered for download here.
+    # Named in the answers but not linked: the raw CSV is not offered for download here, and since December 2026 it is
+    # not published at all (scripts/language_eval.py).
+    source = "evaluation" if language_eval.is_private(page) else "evaluation CSV"
     top = min(rows, key=lambda r: (-r[2], r[3]))
     label = lambda r: escape(r[0].replace("GPT 5.6 Sol", "GPT-5.6 Sol") +
                              (" (direct audio)" if r[1] == "Built-in audio" else f" + {r[1]}"))
@@ -51,7 +69,7 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
     high = score(top[2])
     items = [(f"What is the best AI for {lang}?",
               f"{label(top)} was the highest-scoring chain in our {snapshot} {lang} benchmark. "
-              f"It achieved a {lang} Index of {high}/100 with a median response time of {top[3]:.1f} seconds "
+              f"It achieved {article(lang)} Index of {high}/100 with a median response time of {top[3]:.1f} seconds "
               f"across {page['questions']} questions; see the {results}. "
               "This result applies to the tested questions and workflows, not every use case.")]
 
@@ -87,27 +105,35 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
 
     observed = pricing.get("workflows", [])
     if pricing_coming_soon:
-        items.append((f"How much does a {lang} AI workflow cost?",
+        items.append((f"How much does {article(lang)} AI workflow cost?",
                       '<span class="pricing-pending">Coming soon. '
                       f'Pricing comparisons for {lang} AI workflows will be available here.</span>'))
-    elif observed and len(observed) == len(rows) and all(w.get("observed_run_cost_usd") and w.get("sample_size") for w in observed):
-        means = [w["observed_run_cost_usd"]["mean"] for w in observed]
+    elif observed and len(observed) == len(rows) and any(w.get("observed_run_cost_usd") for w in observed) and all(
+            (w.get("observed_run_cost_usd") and w.get("sample_size")) or w.get("cost_source") == "estimate" for w in observed):
+        # a chain marked cost_source "estimate" has no recorded charges yet: the range covers the recorded ones
+        estimated = [w["workflow"] for w in observed if not w.get("observed_run_cost_usd")]
+        means = [w["observed_run_cost_usd"]["mean"] for w in observed if w.get("observed_run_cost_usd")]
         minimum, maximum = min(means), max(means)
         per_run = (dollars(minimum, per_run=True) if minimum == maximum else
                    f"{dollars(minimum, per_run=True)}–{dollars(maximum, per_run=True)}")
         per_thousand = (dollars(minimum * 1000) if minimum == maximum else
                         f"{dollars(minimum * 1000)}–{dollars(maximum * 1000)}")
         price_source = link(f"data/{code}/pricing-{snapshot}.json", "pricing snapshot")
-        items.append((f"How much does a {lang} AI workflow cost?",
+        items.append((f"How much does {article(lang)} AI workflow cost?",
                       f"In our {snapshot} benchmark, the observed average whole-workflow Gooey.AI charge was "
                       f"{per_run} per question, or {per_thousand} per 1,000 questions, depending on the chain. "
                       f"The {price_source} calculates each chain’s average independently from its own recorded runs, "
                       "including the speech-recognition or direct-audio step used by that workflow. "
-                      "These historical charges are not current provider list prices or a guarantee of future costs."))
+                      "These historical charges are not current provider list prices or a guarantee of future costs."
+                      + (f" {escape(join_names(estimated))} {'is' if len(estimated) == 1 else 'are'} estimated until "
+                         f"{'its' if len(estimated) == 1 else 'their'} recorded charges are added." if estimated else "")))
 
+    # The content file's "index_method" and "scoring" describe an Index that is not plain semantic similarity
+    # (Amharic: 75% semantic similarity + 25% transcript accuracy).
+    index_method = page.get("index_method") or (
+        "is the mean semantic-similarity score between a workflow’s answers and the reference answers, scaled from 0 to 100")
     items.append((f"What does the {lang} Index measure?",
-                  f"The {lang} Index is the mean semantic-similarity score between a workflow’s answers and the reference "
-                  f"answers, scaled from 0 to 100. The {source} records scores for the {page['questions']} benchmark questions, "
+                  f"The {lang} Index {escape(index_method)}. The {source} records scores for the {page['questions']} benchmark questions, "
                   "with a higher Index indicating closer agreement in meaning. "
                   "It is not the percentage of questions answered correctly, a standalone transcription score or a safety certification."))
 
@@ -118,7 +144,7 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
         items.append((f"How were the {lang} AI models evaluated?",
                       f"On {snapshot}, we evaluated {len(rows)} chains using {page['questions']} spoken {lang} questions: {dataset}. "
                       f"The workflows used direct audio or speech recognition with a language model, and their answers were "
-                      f"scored by semantic similarity against {references}; the {source} contains the questions, references, scores and run links. "
+                      f"scored by {escape(page.get('scoring', 'semantic similarity'))} against {references}; the {source} contains the questions, references, scores and run links. "
                       f"Scores are averaged and response times are medians; {limitation} "
                       f"{CLINICAL_SAFETY_CAVEAT}"))
 
@@ -128,12 +154,14 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
         if covered:
             confidence = sorted({c for w in covered for c in w.get("confidence", [])})
             confidence_note = (f" with {escape(join_names(confidence))} confidence" if confidence else "")
-            eco_answer = (f"Our EcoCost estimates cover text-model inference for {len(covered)} of the {len(rows)} tested {lang} chains, "
+            share = f"all {len(rows)}" if len(covered) == len(rows) else f"{len(covered)} of the {len(rows)}"
+            eco_answer = (f"Our EcoCost estimates cover text-model inference for {share} tested {lang} chains, "
                           f"not their full environmental impact. The {eco_source} reports estimated CO₂e per 1,000 questions "
                           f"and uncertainty ranges{confidence_note}. ")
         else:
             eco_answer = f"The {eco_source} contains no covered text-model estimates for the tested {lang} chains. "
         items.append((f"What is the environmental impact of {lang} AI models?",
-                      eco_answer + "Speech recognition and direct-audio inference are excluded, and missing estimates are not zero; "
+                      eco_answer + "Speech recognition and direct-audio inference are excluded"
+                      f"{'' if len(covered) == len(rows) else ', and missing estimates are not zero'}; "
                       "these data cannot establish the lowest-impact complete voice workflow."))
     return items

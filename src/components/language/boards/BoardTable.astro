@@ -1,0 +1,59 @@
+---
+// One leaderboard's table: a model per row with its bar and one or two values. `cut` is how many rows go into the
+// chains further down the page; a line after them says so.
+export interface Row {
+  logo: string;
+  name: string;
+  share: string;
+  sov: boolean;
+  values: string[];
+}
+interface Props {
+  label: string;
+  heads: string[];
+  rows: Row[];
+  cut?: number | null;
+}
+const { label, heads, rows, cut = null } = Astro.props;
+const value = (i: number) => (i === 0 ? "bd-v" : "bd-v2");
+---
+
+<div class="bd-table" role="table" aria-label={label}>
+  <div class="bd-head" role="row">
+    <span role="columnheader">Model</span>
+    {heads.map((head, i) => (
+      <span class={value(i)} role="columnheader">
+        {head}
+      </span>
+    ))}
+  </div>
+  <slot />
+  {rows.map((r, n) => (
+    <>
+      {n === cut && (
+        <div class="bd-cut">
+          <span>Top {cut} go into the chains below</span>
+        </div>
+      )}
+      <div class="bd-row" role="row">
+        <span class="bd-name" role="cell">
+          <img
+            src={`assets/kinyarwanda/${r.logo}.svg`}
+            alt=""
+            width="20"
+            height="20"
+          />
+          <span>{r.name}</span>
+        </span>
+        <span class="bd-bar" aria-hidden="true">
+          <i class={r.sov ? "sov" : undefined} style={`width:${r.share}%`} />
+        </span>
+        {r.values.map((v, i) => (
+          <span class={value(i)} role="cell">
+            {v}
+          </span>
+        ))}
+      </div>
+    </>
+  ))}
+</div>

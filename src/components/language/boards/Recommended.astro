@@ -1,0 +1,138 @@
+---
+// The leaderboard layout's hero: the result in a sentence, then two tabs, the best chain overall and the best one on
+// an open-weight model (language-page.js switches them). hero() in scripts/language_boards.py picks the chains.
+interface Card {
+  key: "overall" | "sovereign";
+  model: string;
+  speech: string;
+  logos: string[];
+  sovereign: boolean;
+  score: number;
+  time: string;
+  co2e: string | null;
+  cost: string | null;
+  host: string;
+  buildUrl: string;
+  evalUrl: string;
+}
+interface Props {
+  lang: string;
+  date: string;
+  sovereignIsTop: boolean;
+  cards: [Card, Card];
+}
+const { lang, date, sovereignIsTop, cards } = Astro.props;
+const [top, sov] = cards;
+const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
+const line = (c: Card) =>
+  c.key === "sovereign"
+    ? `Highest ${lang} Index on an open-weight model`
+    : `Highest ${lang} Index · ${c.sovereign ? "Sovereign-deployable" : "Private API"}`;
+---
+
+<!-- prettier-ignore -->
+<p class="lead">
+  Our latest {lang} Index eval, conducted on <strong>{date}</strong>, found that <strong>{top.model}</strong> paired with <strong>{top.speech}</strong> scored the <strong>highest Index</strong> on answers to questions asked by native speakers.{!sovereignIsTop && <Fragment> <strong>{sov.model}</strong> with <strong>{sov.speech}</strong> is the best chain on an open-weight model.</Fragment>}
+</p>
+<div class="rec-group">
+  <div class="segment rec-tabs" role="tablist" aria-label="Recommended chain">
+    <button
+      class="active"
+      type="button"
+      role="tab"
+      id="tab-overall"
+      aria-selected="true"
+      aria-controls="rec-overall"
+    >
+      Best overall
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tab-sovereign"
+      aria-selected="false"
+      aria-controls="rec-sovereign"
+      tabindex="-1"
+    >
+      Best sovereign
+    </button>
+  </div>
+  {cards.map((c, i) => (
+    <div
+      class="rec-card"
+      id={`rec-${c.key}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${c.key}`}
+      hidden={i > 0}
+    >
+      <div class="rec-chain">
+        <span class="rec-logos">
+          {c.logos.map((logo) => (
+            <img src={icon(logo)} alt="" width="24" height="24" />
+          ))}
+        </span>
+        <div class="rec-name">
+          <strong>
+            {c.model} + {c.speech}
+          </strong>
+          <span>{line(c)}</span>
+        </div>
+      </div>
+      <div class="rec-metrics">
+        <div class="rec-metric">
+          <img src={icon("icon-bullseye")} alt="" width="16" height="16" />
+          <b>{c.score}</b>
+          <span>/ 100</span>
+          <small>{lang} Index</small>
+        </div>
+        {c.co2e && (
+          <div class="rec-metric">
+            <img src={icon("icon-leaf")} alt="" width="16" height="16" />
+            <b>{c.co2e} g</b>
+            <span>CO₂e</span>
+            <small>per 1,000 questions</small>
+          </div>
+        )}
+        <i class="rec-divider" aria-hidden="true" />
+        <div class="rec-more">
+          <span>
+            <img src={icon("icon-stopwatch")} alt="" width="14" height="14" />
+            <b>{c.time} s</b> median reply
+          </span>
+          {c.cost && (
+            <span>
+              <img src={icon("icon-dollar")} alt="" width="14" height="14" />
+              <b>{c.cost}</b> / 1,000 questions
+            </span>
+          )}
+        </div>
+      </div>
+      <p class="rec-host">{c.host}</p>
+      <div class="top-actions">
+        <a
+          class="hero-btn primary"
+          href={c.buildUrl}
+          data-cta={
+            i === 0 ? "language-top-card" : `language-top-card-${c.key}`
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <!-- prettier-ignore -->
+          <span>Build <span class="cta-long">{lang} </span>agent</span>
+        </a>
+        <a
+          class="hero-btn secondary"
+          href={c.evalUrl}
+          data-cta="language-top-eval"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <!-- prettier-ignore -->
+          <span>View <span class="cta-long">{lang} AI </span>evaluation</span>
+          <img src={icon("icon-arrow-ur")} alt="" width="12" height="12" />
+        </a>
+      </div>
+    </div>
+  ))}
+</div>

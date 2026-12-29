@@ -1,5 +1,6 @@
 ---
 // "Build a <language> voice agent", starting from the chain with the highest Index.
+import { article } from "../../../lib/article";
 interface Props {
   lang: string;
   chain: string;
@@ -11,7 +12,7 @@ const { lang, chain, buildUrl } = Astro.props;
 <section class="st-cta" aria-labelledby="cta-title">
   <div class="container">
     <div class="st-cta-box">
-      <h2 id="cta-title">Build a {lang} voice agent</h2>
+      <h2 id="cta-title">Build {article(lang)} voice agent</h2>
       <p>
         Start from {chain}, the chain with the highest {lang} Index.
       </p>

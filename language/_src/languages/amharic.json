@@ -1,0 +1,161 @@
+{
+  "lang": "Amharic",
+  "endonym": "አማርኛ",
+  "country": "Ethiopia",
+  "flag": "et",
+  "code": "amh",
+  "snapshot": "2026-12-24",
+  "show_pricing": true,
+  "updated": "Dec 24, 2026",
+  "questions": 184,
+  "layout": "wide",
+  "hero": {
+    "bulk_url": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+    "map": {
+      "file": "map-ethiopia-led.svg",
+      "alt": "Dotted LED map of Ethiopia",
+      "pin": false
+    },
+    "voice": {
+      "time": "0:06",
+      "text": "የ8 ወር ነፍሰጡር ነኝ ጽንሱ<br />ዛሬ አልተንቀሳቀሰም…",
+      "sub": "My baby hasn't moved today<br />and I'm 8 months pregnant…"
+    }
+  },
+  "scatter": {
+    "aria": "Claude Fable 5.2 with Gemini Transcribe has the highest Amharic Index, just ahead of Claude Fable 5.2 with Omnilingual and with ElevenLabs; DeepSeek V4.1 Flash 1214 with ElevenLabs is the fastest.",
+    "x": [
+      58,
+      6.5,
+      55
+    ],
+    "xTicks": [
+      8,
+      10,
+      12,
+      14,
+      16
+    ],
+    "labelBestSovereign": true,
+    "metrics": {
+      "score": {
+        "min": 60,
+        "max": 85,
+        "ticks": [
+          60,
+          65,
+          70,
+          75,
+          80,
+          85
+        ],
+        "front": "Best trade-offs: none is both faster and higher",
+        "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI. The transcripts of 20 of the 46 questions are still being checked."
+      },
+      "cost": {
+        "min": 45,
+        "max": 75,
+        "ticks": [
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75
+        ],
+        "front": "Best trade-offs: none is both faster and lower",
+        "note": "Arithmetic mean of 184 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions. Historical benchmark pricing, not a future-price guarantee. Source: Gooey.AI run records, Dec 24, 2026."
+      },
+      "carbon": {
+        "min": 0,
+        "max": 450,
+        "ticks": [
+          0,
+          100,
+          200,
+          300,
+          400
+        ],
+        "front": "Best trade-offs: none is both faster and lower",
+        "note": "EcoCost estimate from 184 runs per chain; low confidence. Speech recognition is excluded. Source: Gooey.AI run records, Dec 24, 2026."
+      }
+    }
+  },
+  "samples_intro": "Three of the 184 voice notes, sent over WhatsApp. The best chain answers in English, graded against a reference answer.",
+  "boards": {
+    "intro": [
+      "46 health and farming questions, recorded by four speakers each: 184 voice notes.",
+      "Every model and chain below answered the same set."
+    ],
+    "note": "The Amharic transcripts of 20 of the 46 questions are still being checked, so these scores may change.",
+    "review_pending": true,
+    "wer_example": {
+      "lang": "am",
+      "says": "ከወለድኩ ከ6 ሰዓታት በኋላ የማዞር ስሜት እየተሰማኝ ሲሆን የልብ ምቴም በጣም ጨምሯል።",
+      "english": "I'm feeling dizzy and my heart is racing 6 hours after delivery.",
+      "hears": "ከወለድኩ ከስድስት ሰዓታት በኋላ የማዙር ስሜት እየተሰማኝ ሲሆን የልብ ምቴም በጣም ጨምሯል።",
+      "differences": [
+        {
+          "from": "ከ6",
+          "to": "ከስድስት",
+          "note": "Same number, written as a word",
+          "forgiven": true
+        },
+        {
+          "from": "የማዞር",
+          "to": "የማዙር",
+          "note": "One vowel off in “dizziness”"
+        }
+      ]
+    }
+  },
+  "labSpeech": "Intron",
+  "index_method": "is an overall score from 0 to 100 for each answer: 75% semantic similarity between the workflow’s answer and the reference answer, judged by GPT-6 Luna, and 25% transcript accuracy, 100 minus the speech recognizer’s LLM-WER against the expert Amharic transcript",
+  "scoring": "semantic similarity (75%) and transcript accuracy (25%)",
+  "sovereign_models": [
+    "DeepSeek V4.1 Flash 1214",
+    "Kimi K3.1 Pro",
+    "Ergo 1.0",
+    "MiniMax M4"
+  ],
+  "sovereign_speech": [
+    "Omnilingual",
+    "Intron",
+    "Gemini Transcribe",
+    "ElevenLabs",
+    "Mansa"
+  ],
+  "labs": [
+    "intron"
+  ],
+  "lab_points": {
+    "intron": {
+      "Language switching": "Handles several languages in one model"
+    }
+  },
+  "agent": {
+    "models": [
+      "Claude Fable 5.2",
+      "GPT-6.3 Astra",
+      "Ergo 1.0",
+      "Kimi K3.1 Pro"
+    ],
+    "knowledge": [
+      [
+        "farmer-health-guide.pdf",
+        "PDF · 2.4 MB · Amharic"
+      ],
+      [
+        "crop-calendar.pdf",
+        "PDF · 1.1 MB · English"
+      ]
+    ]
+  },
+  "faq": {
+    "output_language": "English",
+    "dataset_description": "46 health and agriculture questions (maternal and newborn health, crops and farming), each recorded by 4 speakers (2 men, 2 women), 184 recordings in all; the farming questions are about Uganda and Rwanda, not Ethiopia",
+    "reference_description": "the reference answers supplied in the dataset",
+    "limitations": "46 questions from 4 speakers do not establish performance across all topics, accents or real-world conditions, and the written Amharic transcripts of 20 questions are still being checked."
+  }
+}

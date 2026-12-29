@@ -2,6 +2,10 @@
 // /models/<model>/<language>/ on the shared chrome ("<model> in <language>: Accuracy, Speed & Cost"). Its data is
 // src/data/prepared/model/<model>/<language>.json, written by scripts/prepare_pages.py from model_parts() in
 // scripts/build_model_pages.py. Each section is a component in src/components/language/model/.
+//
+// src/data/archived/model/ holds the pages of models a language's newest evaluation no longer includes, as they were
+// last prepared, so their published URLs keep working. Nothing regenerates them; when a model leaves an evaluation,
+// move its prepared file there.
 import type { ComponentProps } from "astro/types";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { scriptJson } from "../../../../lib/script-json";
@@ -51,7 +55,10 @@ interface Prepared {
 
 export function getStaticPaths() {
   const files = import.meta.glob<Prepared>(
-    "../../../../data/prepared/model/*/*.json",
+    [
+      "../../../../data/prepared/model/*/*.json",
+      "../../../../data/archived/model/*/*.json",
+    ],
     { eager: true, import: "default" },
   );
   return Object.values(files).map((p) => ({

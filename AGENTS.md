@@ -170,8 +170,24 @@ section components. Each language is **one content file** plus its data; no page
   `language/_src/labs.json`), and the `faq`, `agent` and `stt` blocks. `scripts/language_faq.py` generates the
   standard questions and answers from benchmark data and the verified dataset context in `faq` (not manually
   maintained answers or hosting claims). The shared evaluation-method answer includes a clinical-safety caveat on
-  every language page. Numbers come from `language/data/<code>/` (summary CSV, pricing and EcoCost JSON), so counts
+  every language page. Numbers come from `language/data/<code>/` (evaluation, pricing and EcoCost JSON), so counts
   and charts can't disagree with the data.
+- **Evaluator CSVs are private: never commit one.** `scripts/build_language_data.py` keeps the CSV in
+  `private-data/language/<code>/evaluation-<date>.csv` (gitignored) and writes only what the pages show to
+  `language/data/<code>/evaluation-<date>.json`: each chain's score and median response time, and the few sample
+  questions with every chain's answer. `scripts/language_eval.py` reads it for every builder, so building the site and
+  CI need no CSV. Everything in `language/data/` is served publicly. The CSVs published before December 2026 are
+  listed in `LEGACY_CSVS` there; `check_language_pages.py` fails on any other, so don't add to that list.
+- **Leaderboard layout: the format for every new or re-evaluated language** (Hausa, Swahili and Amharic have it;
+  Kinyarwanda and Kikuyu keep the older one until their next evaluation). A language gets it when
+  `language/data/<code>/boards-<snapshot>.json` exists: best speech recognition (WER and LLM-WER), best text models and
+  best native audio, then the chains. `scripts/build_language_boards.py` writes that file from the evaluation run;
+  `scripts/language_boards.py` computes the sections, which are components in `src/components/language/boards/` with
+  `language/assets/language-boards.css`. The content file needs a `boards` block (`intro`, optional `note`, and
+  `wer_example`, which a speaker of the language must check) and no `board`, `geometry` or `picks`.
+- A cost that isn't recorded yet is marked `"cost_source": "estimate"` in the pricing JSON: pages say it is an estimate
+  and never rank it. A model tested on the same questions but outside the language's chains gets its own model page
+  through the `agent` block's `also_tested` and `language/data/<code>/also-tested.json`.
 - Footer language list: `language/_src/languages.json`.
 - A model or speech engine the pages don't know yet (logo, maker, short name, label size, ring colour) is added once
   to `language/_src/registry.json`; the check tells you what is missing. A model is sovereign-deployable when
@@ -195,7 +211,7 @@ language's data. Its hero reuses the language page's voice note (`VoiceNote.astr
 audio player (`renderTranscriptPlayer` in `language/assets/language-samples.js`): pick a voice note and a
 recognizer, and its transcript appears as the clip plays. What each recognizer heard is saved by
 `python3 scripts/fetch_language_transcripts.py [slug]` to `language/data/<code>/transcripts-<snapshot>.json`; the
-expert transcript is `Prompt_Target` in `evaluation-latest.csv`, and the build compares the two word by word. Its step-1 illustration is
+expert transcript comes from the evaluation (`Prompt_Target` in the evaluator CSV), and the build compares the two word by word. Its step-1 illustration is
 `language/assets/speech-to-text/step1.*` (webp, jpg or png); a labelled placeholder shows until it exists. The
 language page's "Speech to text" card links to it once the `stt` block exists, and shows "Results coming soon" until then.
 
@@ -216,7 +232,10 @@ optional previous version) and the language's data, through `model_parts` in `sc
 gooey.ai must proxy it like `language`. A model page's "What changed since <previous model>" section (`Changed.astro`)
 appears only when `models.json` lists the model it replaced (`replaces`) and an archived snapshot of the language (the
 content file's `archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
-`scripts/build_model_pages.py`.
+`scripts/build_model_pages.py`. When a new evaluation no longer includes a model, move its prepared JSON to
+`src/data/archived/model/<model>/<language>.json` before running `prepare_pages.py`: the published URL keeps working,
+with the numbers and date it had, and nothing regenerates it. If a newer page replaces it instead,
+redirect the old URL in `public/_redirects`.
 
 Each model with an `ecocost` id in `models.json` also has an EcoCost page (`models/<model-slug>/ecocost/`), an Astro
 page too (`src/pages/models/[model]/ecocost/index.astro`, sections in `src/components/language/model-ecocost/`). It is
@@ -259,14 +278,17 @@ quotations and section numbers into HTML, `src/pages/research/papers/[slug]/inde
 
 To add a language:
 
-1. `python3 scripts/build_language_data.py --csv <evaluator.csv> --code <xxx> --lang <Name> --country <ISO> --date <YYYY-MM-DD> --samples 3,9,14`
-   writes `language/data/<xxx>/` (summary, pricing, EcoCost, sample cards) from the evaluator CSV
-   and the public run pages it links to.
-2. Copy an existing `language/_src/languages/<slug>.json` to `<new slug>.json` and edit its wording, chart settings,
-   `picks`, `labs` and `agent` block. Ask the team for the language's bulk evaluation run URL and set it as
+1. `python3 scripts/build_language_data.py --csv <evaluator.csv> --code <xxx> --lang <Name> --date <YYYY-MM-DD> --samples 3,9,14`
+   writes `language/data/<xxx>/` (evaluation, pricing, EcoCost, sample cards) from the evaluator CSV
+   and the public run pages it links to. The CSV itself stays in `private-data/`; commit only the JSON.
+2. Copy `language/_src/languages/hausa.json` to `<new slug>.json` and edit its wording, chart settings,
+   `boards`, `labs` and `agent` block. Ask the team for the language's bulk evaluation run URL and set it as
    `hero.bulk_url`, then run `python3 scripts/fetch_language_workflows.py <slug>`.
-3. Add the language's name to `language/_src/languages.json` if it isn't there (the footer's language list).
-4. Run the commands above (`prepare_pages.py`, `build_og_images.py`, `npm run build`) and commit what they write.
+3. `python3 scripts/build_language_boards.py <evaluation run folder> <slug>` writes the leaderboards.
+4. After changing the sample questions or `hero.voice.question`, run
+   `python3 scripts/build_language_data.py --refresh <xxx>`.
+5. Add the language's name to `language/_src/languages.json` if it isn't there (the footer's language list).
+6. Run the commands above (`prepare_pages.py`, `build_og_images.py`, `npm run build`) and commit what they write.
 
 ## 6. Every page's title, description and share image come from one place
 

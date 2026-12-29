@@ -23,7 +23,6 @@ scripts/build_model_ecocost.py.
 
 from __future__ import annotations
 
-import csv
 import json
 import math
 import pathlib
@@ -34,7 +33,8 @@ from html import escape
 from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from language_faq import PRICING_COMING_SOON, faq_items  # noqa: E402
+import language_eval  # noqa: E402
+from language_faq import article, faq_items, pricing_pending  # noqa: E402
 import seo  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -80,18 +80,15 @@ def norm(name: str) -> str:
 
 
 def chains_for(page: dict) -> tuple[list, list, list]:
-    """Aggregate summary CSV + pricing + EcoCost into the arrays the shared script reads."""
+    """The evaluation's scores (language_eval.summary) + pricing + EcoCost, as the arrays the shared script reads."""
     d = DATA / page["code"]
     snap = page["snapshot"]
     rows = []
-    with open(d / f"summary-{snap}.csv", encoding="utf-8", newline="") as f:
-        lines = [l for l in f if not l.startswith("#") and l.strip()]
-    for r in csv.DictReader(lines):
-        wf = r["Workflow"].strip()
+    for wf, acc, time in language_eval.summary(page["code"], snap):
         model, _, speech = wf.partition(" + ")
         speech = SPEECH_ALIASES.get(speech, speech)
         wf = f"{model} + {speech}" if speech else model
-        rows.append((wf, model, speech or DIRECT_AUDIO, float(r["Accuracy (mean)"]), float(r["Latency (median)"])))
+        rows.append((wf, model, speech or DIRECT_AUDIO, acc, time))
 
     price = {norm(w["workflow"]): w for w in json.loads((d / f"pricing-{snap}.json").read_text())["workflows"]}
     eco = {norm(w["workflow"]): w for w in json.loads((d / f"ecocost-{snap}.json").read_text())["workflows"]}
@@ -102,7 +99,7 @@ def chains_for(page: dict) -> tuple[list, list, list]:
     for wf, model, speech, acc, time in rows:
         key = norm(wf)
         if key not in price or key not in eco:
-            raise SystemExit(f"{page['slug']}: '{wf}' is in the summary CSV but missing from the pricing or EcoCost JSON")
+            raise SystemExit(f"{page['slug']}: '{wf}' is in the evaluation but missing from the pricing or EcoCost JSON")
         csv_rows.append([model, speech, acc, time, model in models and speech in speech_ok])
         pricing.append(round(price[key]["cost_usd_per_1000"], 4))
         e = eco[key]
@@ -121,11 +118,13 @@ def chains_for(page: dict) -> tuple[list, list, list]:
 # A language's evaluation link must be its own bulk run, never the generic gooey.ai/bulk/ page:
 # ask the team for the specific run when adding or updating a language.
 BULK_RE = re.compile(r"^https://gooey\.ai/bulk/[a-z0-9-]+/$")
+# A language evaluated with the Gooey eval workflow (not the Bulk Runner) may link that eval's own run instead.
+EVAL_RUN_RE = re.compile(r"^https://gooey\.ai/eval/\?run_id=[a-z0-9]+&uid=[A-Za-z0-9]+$")
 
 
 def eval_url(page: dict) -> str:
     url = page["hero"]["bulk_url"]
-    if not BULK_RE.match(url):
+    if not (BULK_RE.match(url) or EVAL_RUN_RE.match(url)):
         raise SystemExit(f"{page['slug']}: hero.bulk_url must be this language's own evaluation run "
                          f"(https://gooey.ai/bulk/<run>/), not {url!r}. Ask the team for the specific run.")
     return url
@@ -181,7 +180,10 @@ def lab_slides(page: dict, csv_rows: list) -> dict:
         else:
             button = {"text": f"Build agent with {lab['name']}", "cta": f"language-{lab_id}-card", "external": True,
                       "href": "https://gooey.ai/new/?text=" + quote_plus(f"Build {lang} WhatsApp bot with {lab['name']}")}
-        slides.append({**{k: v for k, v in lab.items() if k != "button"}, "button": button})
+        # the content file's "lab_points" rewords a point that doesn't fit this language: {lab id: {title: text}}
+        reworded = page.get("lab_points", {}).get(lab_id, {})
+        points = [[icon, title, reworded.get(title, text)] for icon, title, text in lab["points"]]
+        slides.append({**{k: v for k, v in lab.items() if k != "button"}, "points": points, "button": button})
     using = sum(1 for r in csv_rows if r[1] == page.get("labSpeech"))
     return {"title": "Featured lab" if len(slides) == 1 else "Featured labs", "slides": slides,
             "rank": f"{using} of {len(csv_rows)} chains"}
@@ -239,12 +241,10 @@ def archive_for(page: dict) -> list:
     """Older evaluations for the date menu: the Index and response time only (cost and CO2e were not recorded)."""
     out = []
     for a in page.get("archive", []):
-        with open(DATA / page["code"] / f"summary-{a['snapshot']}.csv", encoding="utf-8", newline="") as f:
-            lines = [l for l in f if not l.startswith("#") and l.strip()]
         rows = []
-        for r in csv.DictReader(lines):
-            model, _, speech = r["Workflow"].strip().partition(" + ")
-            rows.append([model, speech or DIRECT_AUDIO, float(r["Accuracy (mean)"]), float(r["Latency (median)"]), False])
+        for wf, acc, time in language_eval.summary(page["code"], a["snapshot"]):
+            model, _, speech = wf.partition(" + ")
+            rows.append([model, speech or DIRECT_AUDIO, acc, time, False])
         out.append({"id": a["snapshot"], "label": a["label"], "csv": rows, "x": a["x"], "xTicks": a["xTicks"],
                     "score": a["score"], "note": a["note"]})
     return out
@@ -288,7 +288,7 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> dict:
     return {"date": ordinal_date(page["snapshot"]), "model": model, "speech": None if direct else speech,
             "name": f"{model} (direct audio)" if direct else f"{model} + {speech}", "logos": logos, "sovereign": sov,
             "score": round(acc * 100 + 1e-9), "co2e": co2e, "time": f"{time:.1f}",
-            "cost": None if PRICING_COMING_SOON else money(pricing[i]),
+            "cost": None if pricing_pending(page) else money(pricing[i]),
             "buildUrl": new_url(page["lang"], {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)}),
             "evalUrl": page["hero"]["bulk_url"]}
 
@@ -296,25 +296,18 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> dict:
 AUDIO_RE = re.compile(r"\.(wav|mp3|m4a|opus|ogg)(\?|$)", re.I)
 
 
-def hero_row(page: dict) -> tuple[int, dict]:
-    """The evaluation row the hero voice note is built from: `hero.voice.question` in the content file when set (pick a
-    question that is not about one country), otherwise row 1."""
-    n = page["hero"].get("voice", {}).get("question", 1)
-    with (DATA / page["code"] / "evaluation-latest.csv").open(encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
-    if not 1 <= n <= len(rows):
-        raise SystemExit(f"{page['slug']}: hero.voice.question {n} is not an evaluation row (1-{len(rows)})")
-    return n, rows[n - 1]
+def hero_recording(page: dict) -> dict | None:
+    """The evaluation recording the hero voice note plays: `hero.voice.question` in the content file when set (pick a
+    question that is not about one country), otherwise question 1. None when it isn't a direct audio file with its
+    text; the voice note then plays the first sample card."""
+    hero = language_eval.evaluation(page)["hero"]
+    return hero if AUDIO_RE.search(hero["audio"]) and hero["text"] and hero["english"] else None
 
 
 def hero_question(page: dict) -> int:
-    """The question the hero voice note plays: the hero row (see hero_row) when its recording is a direct audio
-    file and it has its text, otherwise the first sample card."""
-    n, row = hero_row(page)
-    target = row.get("Prompt_Target") or row.get("Question_Target") or ""
-    source = row.get("question") or row.get("Prompt_Source") or row.get("Question_Source") or ""
-    if AUDIO_RE.search(row.get("input_audio", "")) and target and source:
-        return n
+    """The question the hero voice note plays (see hero_recording)."""
+    if hero := hero_recording(page):
+        return hero["question"]
     return json.loads((DATA / page["code"] / "samples.json").read_text())["samples"][0]["questionNumber"]
 
 
@@ -326,14 +319,10 @@ WAVE_PLAYED = 9
 
 def voice_note(page: dict) -> dict:
     """The hero voice note (src/components/language/VoiceNote.astro, on the language and speech-to-text pages). It plays
-    a real question from the evaluation: the hero row (see hero_row) when its recording is a direct audio file,
-    otherwise the first sample card (whose audio is stored with the data)."""
-    _, row = hero_row(page)
-    audio = row.get("input_audio", "")
-    target = row.get("Prompt_Target") or row.get("Question_Target") or ""
-    source = row.get("question") or row.get("Prompt_Source") or row.get("Question_Source") or ""
-    if AUDIO_RE.search(audio) and target and source:
-        return {"audio": audio, "text": target.strip(), "sub": source.strip(), "time": "", "wave": WAVE, "played": WAVE_PLAYED}
+    a real question from the evaluation (see hero_recording), or the first sample card (whose audio is stored with the
+    data)."""
+    if hero := hero_recording(page):
+        return {"audio": hero["audio"], "text": hero["text"], "sub": hero["english"], "time": "", "wave": WAVE, "played": WAVE_PLAYED}
     first = json.loads((DATA / page["code"] / "samples.json").read_text())["samples"][0]
     secs = round(first["audioDurationSeconds"])
     return {"audio": first["audioUrl"], "text": first["transcript"], "sub": first["questionEnglish"],
@@ -354,7 +343,7 @@ def hub_parts(slug: str) -> dict:
     config = {
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
-        "pricingComingSoon": PRICING_COMING_SOON,
+        "pricingComingSoon": pricing_pending(page),
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -362,6 +351,14 @@ def hub_parts(slug: str) -> dict:
         "registry": {"logos": LOGO_FILES, "speechLogos": SPEECH_FILES, "makers": MAKERS, "short": SHORT_MODEL,
                      "ring": {m: v["ring"] for m, v in REGISTRY["models"].items()}},
     }
+
+    # A language with leaderboard data (boards-<snapshot>.json) gets the leaderboard layout: scripts/language_boards.py
+    import language_boards  # imported here: it imports this module
+    boards = language_boards.load(page)
+    if boards:
+        config["boards"] = language_boards.config(boards, csv_rows)
+        config["registry"]["speechNames"] = language_boards.SPEECH_NAMES
+        config["sample"] = language_boards.named(config["sample"])
 
     hero = page["hero"]
     models_meta = json.loads((SRC / "models.json").read_text())
@@ -373,11 +370,14 @@ def hub_parts(slug: str) -> dict:
     faq_context = page.get("faq", {})
     data_dir = DATA / page["code"]
     faq = faq_items(
-        page, csv_rows,
+        page, language_boards.faq_rows(csv_rows) if boards else csv_rows,
         json.loads((data_dir / f"pricing-{page['snapshot']}.json").read_text()),
         json.loads((data_dir / f"ecocost-{page['snapshot']}.json").read_text()),
         faq_context, models_meta,
     ) + [contact_faq(page["lang"]), new_language_faq(page["lang"])]
+    if boards:
+        after = next((i for i, (q, _) in enumerate(faq) if q.endswith("cost?")), 0) + 1
+        faq.insert(after, language_boards.wer_faq(page, boards))
 
     lang = page["lang"]
     return {
@@ -391,17 +391,20 @@ def hub_parts(slug: str) -> dict:
                  "map": {"file": hero["map"]["file"], "alt": hero["map"]["alt"], "pin": bool(hero["map"].get("pin")),
                          "key": hero["map"]["file"].rsplit(".", 1)[0].removeprefix("map-")},
                  "voice": voice_note(page), "top": hero_top(page, csv_rows, pricing, ecocost)},
-        "leaderboard": {"nSov": n_sov, "nPriv": n - n_sov,
-                        "charts": metric_charts(page, csv_rows, pricing, ecocost, config["workflows"]),
-                        "speechKey": page["board"]["speech_key"]},  # [name, icon]
-        "picks": pick_columns(page, csv_rows),
+        **({"boards": {"nSov": n_sov, "nPriv": n - n_sov, "samplesIntro": page["samples_intro"],
+                       **language_boards.board_parts(page, boards, csv_rows, pricing, ecocost, config["workflows"])}} if boards else
+           {"leaderboard": {"nSov": n_sov, "nPriv": n - n_sov,
+                            "charts": metric_charts(page, csv_rows, pricing, ecocost, config["workflows"]),
+                            "speechKey": page["board"]["speech_key"]}}),  # [name, icon]
+        "picks": language_boards.picks(page, csv_rows) if boards else pick_columns(page, csv_rows),
         "tradeoff": {"aria": page["scatter"]["aria"], "front": metrics["score"]["front"],
                      "note": metrics["score"]["note"]},
-        # the chains table's links to each model's page, best model first
-        "chains": {"models": [{"name": m, "href": f"../models/{models_meta[m]['slug']}/{slug}/"} for m in ranked_models]},
+        # the chains table's links to each model's page, best model first, then the models outside the top chains
+        "chains": {"models": [{"name": m, "href": f"../models/{models_meta[m]['slug']}/{slug}/"}
+                              for m in [*ranked_models, *page.get("agent", {}).get("also_tested", [])]]},
         "labs": lab_slides(page, csv_rows),
         "more": {"speechToText": f"{slug}/speech-to-text/" if "stt" in page else None},
-        "faq": faq_list(faq),
+        "faq": faq_list(faq, open_first=1 if boards else None),
         "footer": language_list(lang, lambda s: f"{s}/"),
     }
 
@@ -499,7 +502,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     for ch in charts:
         cols = sorted(chains, key=ch["order"])
         height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
-        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        pending = pricing_pending(page) and ch["key"] == "cost"
         # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
         tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
         limit = None
@@ -570,15 +573,18 @@ def hub_seo(page: dict, csv_rows: list, faq: list[tuple[str, str]]) -> str:
                  + ([eco_stat] if eco_stat else []),
         "visual": {"kind": "bars", "bars": (bars := index_bars(csv_rows)), "label": f"{lang} Index, top {len(bars)}"},
     }, f"{title}: {top} scored {score} out of 100, the highest of {n} AI chains tested on {q} spoken {lang} questions.")
+    # A private evaluation (language_eval.py) offers the scores the page is built from, not the evaluator CSV.
+    private = language_eval.is_private(page)
     dataset = {
         "@type": "Dataset", "@id": seo.url(path) + "#dataset", "name": f"{lang} AI evaluation, {page['updated']}",
-        "description": (f"Questions, reference answers, scores and run links for {n} AI chains answering {q} spoken {lang} "
-                        f"questions, from the Gooey.AI {lang} evaluation."),
+        "description": (f"{'Scores and median response times' if private else 'Questions, reference answers, scores and run links'} "
+                        f"for {n} AI chains answering {q} spoken {lang} questions, from the Gooey.AI {lang} evaluation."),
         "url": seo.url(path), "creator": {"@id": seo.ORG["@id"]}, "publisher": {"@id": seo.ORG["@id"]},
         "dateModified": page["snapshot"], "isAccessibleForFree": True,
         "variableMeasured": [f"{lang} Index", "Median response time (seconds)"],
-        "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
-                          "contentUrl": f"{seo.ASSETS}language/data/{page['code']}/evaluation-latest.csv"}],
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json" if private else "text/csv",
+                          "contentUrl": f"{seo.ASSETS}language/data/{page['code']}/"
+                                        f"{'evaluation-' + page['snapshot'] + '.json' if private else 'evaluation-latest.csv'}"}],
     }
     seo_title = seo.fit(f"{title}: {page['snapshot'][:4]} Voice AI Benchmark{seo.BRAND}",
                         f"{title}: Voice AI Benchmark{seo.BRAND}", f"{title}{seo.BRAND}", hi=seo.TITLE_MAX, what="title")
@@ -615,9 +621,9 @@ def slugs() -> list[str]:
 # ---------------------------------------------------------------------------------------------------------
 # /language/<name>/ai-agent
 
-ART = {  # slot -> (file stem, alt text, height); an image is used when language/assets/ai-agent/<stem>.<ext> exists
-    "hero": ("hero", "Hands holding a phone that shows a confirmation tick, in front of a shop counter", 485),
-    "channel": ("channel", "Hands holding a phone with a voice note and a text message", 380),
+ART = {  # slot -> (file stem, alt text, (width, height)); an image is used when language/assets/ai-agent/<stem>.<ext> exists
+    "hero": ("hero", "Hands holding a phone that shows a confirmation tick, in front of a shop counter", (1640, 800)),
+    "channel": ("channel", "Hands holding a phone with a voice note and a text message", (1280, 960)),
 }
 NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"]
 
@@ -649,8 +655,14 @@ def art_file(folder: str, stem: str, alt: str, size: tuple[int, int]) -> dict:
 
 
 def art(slot: str) -> dict:
-    stem, alt, height = ART[slot]
-    return art_file("ai-agent", stem, alt, (984, height))
+    stem, alt, size = ART[slot]
+    return art_file("ai-agent", stem, alt, size)
+
+
+def fully_hosted(c: dict) -> bool:
+    """Whether both steps of a chain can run on your own servers. "sov" alone is about the language model when the
+    content file lists cloud-only recognizers under "sovereign_speech" (Amharic)."""
+    return c["sov"] and (c["speech"] == DIRECT_AUDIO or c["speech"] in SOVEREIGN_SPEECH)
 
 
 def chain_label(c: dict) -> str:
@@ -673,7 +685,7 @@ def new_url(lang: str, c: dict | None = None, kind: str = "WhatsApp bot") -> str
 def eval_new_url(lang: str) -> str:
     """The "Build your own eval" buttons (chains table, CTA band and FAQ): gooey.ai/new/ asked to build this
     language's evaluation from the visitor's own dataset."""
-    return "https://gooey.ai/new/?text=" + quote_plus(f"Build a {lang} Evaluation with my dataset")
+    return "https://gooey.ai/new/?text=" + quote_plus(f"Build {article(lang)} Evaluation with my dataset")
 
 
 # The CTA band's "Propose language" card: an email to the research team with the details we need already asked.
@@ -708,7 +720,7 @@ def agent_facts(a: dict) -> dict:
     # Best trade-off: the most accurate of the faster half of the chains (the top chain aside).
     median_time = sorted(c["time"] for c in chains)[len(chains) // 2]
     trade = max((c for c in chains if c["time"] <= median_time and c is not top), key=lambda c: (c["acc"], -c["time"]))
-    picks = [(top, "Most accurate"), (trade, "Best trade-off")]
+    picks = [(top, "Highest Index"), (trade, "Best trade-off")]
     taken = lambda c: any(c is p for p, _ in picks)
     # Third pick: the best self-hostable chain when the top one isn't (and it isn't already picked); otherwise the best
     # direct-audio chain, otherwise the best chain from a model not yet picked.
@@ -747,13 +759,14 @@ def agent_faq(a: dict, f: dict) -> list[tuple[str, str]]:
     else:
         price = (f"On Gooey.AI the observed charge was {money(min(costs))} to {money(max(costs))} per 1,000 {lang} runs, "
                  "depending on the chain. The calculator above scales it to your volume.")
-    sov = [chain_label(c) for c in f["order"] if c["sov"]]
+    sov = [chain_label(c) for c in f["order"] if fully_hosted(c)]
     joined = ", ".join(sov[:-1]) + " and " + sov[-1] if len(sov) > 1 else (sov[0] if sov else "")
     data = (f"Yes, with a sovereign-deployable chain: {joined} can run in {a['country']} or on your own servers. "
-            "Other chains use a private API, which sends audio to its maker’s cloud. Hosting types are still being confirmed."
+            f"Other chains use {'at least one' if any(c['sov'] and not fully_hosted(c) for c in chains) else 'a'} private API, "
+            "which sends audio to its maker’s cloud. Hosting types are still being confirmed."
             if sov else f"Not with the chains we tested: all of them use a private API that sends audio to its maker’s cloud.")
     qa = [(f"Which AI should my {lang} agent use?",
-           f"Start with {chain_label(top)}: it scored highest on real {lang} questions ({top['score']} out of 100) and answers in a "
+           f"Start with {chain_label(top)}: it has the highest {lang} Index ({top['score']} out of 100) and answers in a "
            f"median {top['time']:.1f} s. You can switch chains later without rebuilding."),
           ("Can it work on a phone line?", phone), ("What does it cost to run?", price),
           (f"Can I keep data in {a['country']}?", data)]
@@ -808,12 +821,12 @@ def agent_parts(slug: str) -> dict:
             "water": "Not covered" if not per else amount(per["waterL"], "L"),
             "energy": "Not covered" if not per else amount(per["energyKwh"], "kWh")}
     faq = agent_faq(a, f)
-    launch = f"Launch a {lang} AI agent on WhatsApp, phone calls or the web, built on the most accurate AI in our tests"
+    launch = f"Launch {article(lang)} AI agent on WhatsApp, phone calls or the web, built on the most accurate AI in our tests"
     descriptions = [f"{launch}: {chain_label(top)} ({top['score']}/100).", f"{launch} ({top['score']}/100).",
-                    f"Launch a {lang} AI agent on WhatsApp, phone calls or the web with {chain_label(top)}, "
+                    f"Launch {article(lang)} AI agent on WhatsApp, phone calls or the web with {chain_label(top)}, "
                     f"the most accurate AI in our tests."]
     page = content(slug)
-    title = f"Build a {lang} AI agent"
+    title = f"Build {article(lang)} AI agent"
     card = {"eyebrow": f"AI agent · {a['country']}", "title": title, "date": page["updated"],
             "lead": ["Recommended chain", chain_label(top)],
             "stats": [[f"{lang} Index", str(top["score"]), "/ 100", "most accurate tested"],
@@ -822,7 +835,7 @@ def agent_parts(slug: str) -> dict:
             "visual": {"kind": "art", "src": "language/assets/more/ai-agent.png"}}
     alt = (f"{title}: {chain_label(top)}, the most accurate chain tested, scored {top['score']} out of 100 "
            f"with a {top['time']:.1f} s median reply.")
-    titles = [f"Build a {lang} AI Agent for WhatsApp & Phone{seo.BRAND}", f"Build a {lang} AI Agent{seo.BRAND}"]
+    titles = [f"Build {article(lang)} AI Agent for WhatsApp & Phone{seo.BRAND}", f"Build {article(lang)} AI Agent{seo.BRAND}"]
     seo_tags = sub_seo(page, f"language/{slug}/ai-agent", titles, descriptions, card, alt, faq, "AI agent")
     return {"lang": lang, "seo": seo_tags, "config": config, "hero": hero, "steps": steps, "cost": cost,
             "faq": faq_list(faq, open_first=2), "footer": language_list(lang, lambda s: f"{s}/ai-agent/")}
@@ -939,9 +952,7 @@ def stt_parts(slug: str) -> dict:
 
     samples = json.loads((DATA / page["code"] / "samples.json").read_text())
     sample = samples["samples"][0]
-    with (DATA / page["code"] / "evaluation-latest.csv").open(encoding="utf-8-sig", newline="") as f:
-        eval_rows = list(csv.DictReader(f))
-    expert_of = lambda q: (eval_rows[q - 1].get("Prompt_Target") or eval_rows[q - 1].get("Question_Target") or "").strip()
+    expert_of = lambda q: language_eval.sample(page, q)["expert"]
     tpath = DATA / page["code"] / f"transcripts-{page['snapshot']}.json"
     if not tpath.exists():
         raise SystemExit(f"{slug} speech-to-text: {tpath.relative_to(ROOT)} is missing; "

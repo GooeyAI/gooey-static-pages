@@ -304,26 +304,6 @@
       "time": "6.7"
     },
     {
-      "lang": "Swahili",
-      "href": "kimi-k3/swahili/",
-      "flag": "ke",
-      "score": 70,
-      "rank": 6,
-      "n": 6,
-      "chain": "Kimi K3 + GPT Transcribe",
-      "time": "6.7"
-    },
-    {
-      "lang": "Hausa",
-      "href": "kimi-k3/hausa/",
-      "flag": "ng",
-      "score": 63,
-      "rank": 2,
-      "n": 6,
-      "chain": "Kimi K3 + Omnilingual",
-      "time": "20.8"
-    },
-    {
       "lang": "Kikuyu",
       "href": "kimi-k3/kikuyu/",
       "flag": "ke",
@@ -371,12 +351,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "kimi-k3/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "kimi-k3/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

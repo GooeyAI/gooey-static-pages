@@ -297,12 +297,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "gemini-3-7-flash/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "gemini-3-7-flash/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

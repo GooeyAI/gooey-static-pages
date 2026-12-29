@@ -1,0 +1,351 @@
+{
+  "model": "GPT-6.3 Astra",
+  "modelSlug": "gpt-6-3-astra",
+  "slug": "hausa",
+  "lang": "Hausa",
+  "updated": "Dec 22, 2026",
+  "questions": 180,
+  "n": 5,
+  "rank": 2,
+  "speech": "ElevenLabs",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=zrcb0ed4179d&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>GPT-6.3 Astra in Hausa: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How GPT-6.3 Astra does on spoken Hausa questions: score 79 out of 100 (#2 of 5 models), 9.0 s response, $51.22 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/gpt-6-3-astra/hausa/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/gpt-6-3-astra/hausa/\" />\n    <meta property=\"og:title\" content=\"GPT-6.3 Astra in Hausa: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How GPT-6.3 Astra does on spoken Hausa questions: score 79 out of 100 (#2 of 5 models), 9.0 s response, $51.22 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/gpt-6-3-astra/hausa/og-1033a50e0f.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"GPT-6.3 Astra in Hausa: Hausa Index 79 out of 100, #2 of 5 models, with a 9.0 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"GPT-6.3 Astra in Hausa: Hausa Index 79 out of 100, #2 of 5 models, with a 9.0 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/gpt-6-3-astra/hausa/\", \"url\": \"https://gooey.ai/models/gpt-6-3-astra/hausa/\", \"name\": \"GPT-6.3 Astra in Hausa: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How GPT-6.3 Astra does on spoken Hausa questions: score 79 out of 100 (#2 of 5 models), 9.0 s response, $51.22 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/gpt-6-3-astra/hausa/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/gpt-6-3-astra/hausa/og-1033a50e0f.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-22\", \"about\": {\"@type\": \"Language\", \"name\": \"Hausa\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/gpt-6-3-astra/hausa/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hausa\", \"item\": \"https://gooey.ai/language/hausa/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"GPT-6.3 Astra\", \"item\": \"https://gooey.ai/models/gpt-6-3-astra/hausa/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/gpt-6-3-astra/hausa/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is GPT-6.3 Astra at Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, GPT-6.3 Astra with ElevenLabs speech recognition scores 79 out of 100 on the Hausa questions, #2 of 5 models. It answers in 9.0 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does ChatGPT understand Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ChatGPT is OpenAI’s app; we test its models directly. GPT-6.3 Astra scored 79 on spoken Hausa questions, #2 of 5.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run GPT-6.3 Astra on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. GPT-6.3 Astra is only available from OpenAI’s cloud. The best chain you can host yourself is Ergo 1.0 + Intron (score 74).\"}}, {\"@type\": \"Question\", \"name\": \"What does GPT-6.3 Astra cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for GPT-6.3 Astra + ElevenLabs was $51.22 per 1,000 questions. Its estimated footprint is 85.0 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 22, 2026 run of 180 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Hausa",
+    "model": "GPT-6.3 Astra",
+    "samples": {
+      "totalQuestions": 180,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Health",
+          "audioUrl": "data/hau/audio/hausa-q1.mp3",
+          "audioDurationSeconds": 8.304,
+          "transcript": "Ina fama da matsanancin ciwon ciki kuma ina zubar da jini a watan 7 na ciki na. Shin wannan abu ne na al'ada?",
+          "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+          "answer": "No, this is not normal. Severe abdominal pain and bleeding at seven months of pregnancy are a medical emergency.\n\nIt could be a sign of placental separation, premature labour, or another serious pregnancy complication.\n\nWhat to do immediately:\n- Go to the nearest hospital with maternity services now.\n- Call 112 for emergency assistance in Nigeria.\n- Have someone accompany you. Do not drive yourself.\n- Lie on your left side while waiting for help.\n- Do not insert anything into your vagina.\n- Do not take herbal remedies or unprescribed medicines.\n\nDo not wait for the bleeding or pain to stop. Even if it stops, you still need emergency medical care.\n\nYour life and your baby's life may be at risk.",
+          "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
+          "score": 85,
+          "runtimeSeconds": 10.23,
+          "runUrl": "https://gooey.ai/agent/?run_id=8uz6kfqp9ifq&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "category": "Agriculture",
+          "audioUrl": "data/hau/audio/hausa-q33.mp3",
+          "audioDurationSeconds": 5.904,
+          "transcript": "Wanne lokaci ne ya fi dacewa na yanke shukar kofi na a ƙasar Uganda?",
+          "questionEnglish": "When is the best time to prune coffee in Uganda?",
+          "answer": "The best time to prune coffee plants in Uganda is immediately after the main harvest, just before the rainy season.\n\n- January to February: In areas where harvesting ends in December or January.\n- June to July: In areas where harvesting ends in May or June.\n\nRemove dead, diseased, weak and overcrowded branches. Use clean, sharp pruning tools.\n\nPruning before the rains helps the coffee plants recover quickly and produce healthy new growth.",
+          "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+          "score": 55,
+          "runtimeSeconds": 7.475,
+          "runUrl": "https://gooey.ai/agent/?run_id=97c3hz9d370g&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/hau/audio/hausa-q4.mp3",
+          "audioDurationSeconds": 7.464,
+          "transcript": "Ina zubar da jini mai yawa bayan na haihu, har na kan canza audugar mata duk bayan minti 20.",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "⚠️ This is a medical emergency!\n\nHeavy bleeding after childbirth may be postpartum haemorrhage (PPH). Changing your sanitary pad every 20 minutes is very dangerous and can be life-threatening.\n\nWhat to do immediately:\n\n- Go to the nearest hospital emergency department now.\n- Call 112 for emergency assistance in Nigeria.\n- Ask someone to accompany you.\n- Lie down and keep yourself warm while waiting for help.\n- Do not drive yourself.\n- Do not take herbal remedies or self-medicate.\n\nYou may need urgent treatment or a blood transfusion.\n\nDo not wait for the bleeding to stop. Seek emergency care immediately.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 100,
+          "runtimeSeconds": 7.779,
+          "runUrl": "https://gooey.ai/agent/?run_id=dkf05adtcln7&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    },
+    "who": {
+      "model": "GPT-6.3 Astra",
+      "logo": "logo-openai",
+      "speech": "ElevenLabs",
+      "speechLogo": "logo-elevenlabs"
+    },
+    "volume": {
+      "subject": {
+        "cost": 51.2222,
+        "co2e": 84.99833333333333,
+        "waterL": 0.8150388888888888,
+        "energyKwh": 0.21929444444444443
+      },
+      "ref": {
+        "label": "Ergo 1.0 + Intron",
+        "cost": 69.1111,
+        "co2e": 181.51666666666668,
+        "waterL": 1.62425,
+        "energyKwh": 0.45662777777777774
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Ina fama da matsanancin ciwon",
+        "ciki kuma ina zubar da jini…"
+      ],
+      "sub": [
+        "I'm having severe stomach pain",
+        "and bleeding…"
+      ],
+      "time": "0:08",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+    "maker": "OpenAI",
+    "kind": "Proprietary model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "79",
+      "time": "9.0 s",
+      "timeRank": "#2 of 5, tied",
+      "cost": "$51.22",
+      "costRank": "#3 of 5"
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "and",
+    "speedWord": "among the fastest",
+    "time": "9.0",
+    "timeRank": 2,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$51.22",
+      "word": "mid-priced",
+      "extreme": null
+    },
+    "selfHost": {
+      "label": "Ergo 1.0 + Intron",
+      "score": 74,
+      "points": 5,
+      "dir": "lower"
+    },
+    "prev": null,
+    "chips": [
+      "Among the fastest, #2 of 5",
+      "Phone-ready, under 10 s",
+      "1 points below the leader"
+    ]
+  },
+  "table": [
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": null,
+      "rank": 2,
+      "sov": false,
+      "score": "79",
+      "scoreSub": "#2 of 5",
+      "scoreBest": false,
+      "time": "9.0 s",
+      "timeSub": "#2 of 5",
+      "timeBest": true,
+      "cost": "$51.22",
+      "costSub": "#3 of 5",
+      "costBest": false
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/hausa/",
+      "rank": 1,
+      "sov": false,
+      "score": "80",
+      "scoreSub": "↑ 1",
+      "scoreBest": true,
+      "time": "11.9 s",
+      "timeSub": "↑ 2.9 s",
+      "timeBest": false,
+      "cost": "$51.83",
+      "costSub": "↑ $0.61",
+      "costBest": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/hausa/",
+      "rank": 3,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "75",
+      "scoreSub": "↓ 4",
+      "scoreBest": false,
+      "time": "16.8 s",
+      "timeSub": "↑ 7.8 s",
+      "timeBest": false,
+      "cost": "$56.83",
+      "costSub": "↑ $5.61",
+      "costBest": false
+    },
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": "ergo-1-0/hausa/",
+      "rank": 4,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "74",
+      "scoreSub": "↓ 5",
+      "scoreBest": false,
+      "time": "9.0 s",
+      "timeSub": "same",
+      "timeBest": true,
+      "cost": "$50.22",
+      "costSub": "↓ $1.00",
+      "costBest": true
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Nigeria",
+    "maker": "OpenAI",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$51.22",
+    "chain": "GPT-6.3 Astra + ElevenLabs",
+    "score": 79,
+    "host": {
+      "href": "ergo-1-0/hausa/",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "label": "Ergo 1.0 + Intron",
+      "score": 74
+    }
+  },
+  "planet": {
+    "chain": "GPT-6.3 Astra + ElevenLabs",
+    "ref": "Ergo 1.0 + Intron",
+    "covered": {
+      "co2e": "85.0",
+      "low": "18.4",
+      "high": "375.4",
+      "position": "19",
+      "confidence": "low",
+      "water": "815",
+      "energy": "219",
+      "treeMinutes": "2127",
+      "ledMinutes": "1316",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is GPT-6.3 Astra at Hausa?",
+      "a": "As of December 2026, GPT-6.3 Astra with ElevenLabs speech recognition scores 79 out of 100 on the Hausa questions, #2 of 5 models. It answers in 9.0 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does ChatGPT understand Hausa?",
+      "a": "ChatGPT is OpenAI’s app; we test its models directly. GPT-6.3 Astra scored 79 on spoken Hausa questions, #2 of 5.",
+      "open": false
+    },
+    {
+      "q": "Can I run GPT-6.3 Astra on my own servers?",
+      "a": "No. GPT-6.3 Astra is only available from OpenAI’s cloud. The best chain you can host yourself is Ergo 1.0 + Intron (score 74).",
+      "open": false
+    },
+    {
+      "q": "What does GPT-6.3 Astra cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for GPT-6.3 Astra + ElevenLabs was $51.22 per 1,000 questions. Its estimated footprint is 85.0 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 22, 2026 run of 180 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "gpt-6-3-astra/swahili/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": "gpt-6-3-astra/amharic/"
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

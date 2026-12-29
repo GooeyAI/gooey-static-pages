@@ -7,7 +7,7 @@
   "manyPlaces": false,
   "sameEnergy": false,
   "links": {
-    "agent": "https://gooey.ai/new/?text=Build+Swahili+WhatsApp+bot+with+DeepSeek+and+Omnilingual",
+    "agent": "https://gooey.ai/new/?text=Build+Kinyarwanda+WhatsApp+bot+with+DeepSeek+and+Omnilingual",
     "api": "https://gooey.ai/api/",
     "leaderboard": "../language-evaluation/"
   },
@@ -294,16 +294,6 @@
   },
   "languages": [
     {
-      "lang": "Swahili",
-      "href": "deepseek-v4/swahili/",
-      "flag": "ke",
-      "score": 93,
-      "rank": 2,
-      "n": 6,
-      "chain": "DeepSeek V4 + Omnilingual",
-      "time": "7.5"
-    },
-    {
       "lang": "Kinyarwanda",
       "href": "deepseek-v4/kinyarwanda/",
       "flag": "rw",
@@ -322,16 +312,6 @@
       "n": 6,
       "chain": "DeepSeek V4 + Kikuyu Whisper v2",
       "time": "7.8"
-    },
-    {
-      "lang": "Hausa",
-      "href": "deepseek-v4/hausa/",
-      "flag": "ng",
-      "score": 47,
-      "rank": 6,
-      "n": 6,
-      "chain": "DeepSeek V4 + Omnilingual",
-      "time": "29.6"
     }
   ],
   "faq": [
@@ -371,12 +351,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "deepseek-v4/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "deepseek-v4/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

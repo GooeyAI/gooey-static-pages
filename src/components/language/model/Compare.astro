@@ -18,6 +18,7 @@ interface Props {
   timeRank: number;
   phone: string;
   cost: {
+    estimated?: boolean;
     same: boolean;
     money: string;
     word: string;
@@ -64,7 +65,7 @@ const {
       How {model} compares in {lang}
     </h2>
     <!-- prettier-ignore -->
-    <p class="md-p"><strong>{model}</strong> is <strong>{level}</strong> in {lang} accuracy (score {score}, #{rank} of {n} models) {contrast} <strong>{speedWord}</strong>: it answers in <strong>{time} seconds</strong>, #{timeRank} of {n} and {phone} the 10-second limit for phone calls. {cost && (cost.same ? <>Every model was charged the same, about <strong>{cost.money}</strong> per 1,000 questions. </> : <>It is <strong>{cost.word}</strong> at about <strong>{cost.money}</strong> per 1,000 questions{cost.extreme && `, the ${cost.extreme} of the ${n}`}. </>)}{open ? <>It <strong>can be self-hosted</strong>: its weights are open.</> : selfHost ? <>It <strong>cannot be self-hosted</strong>. The best self-hostable chain, <strong>{selfHost.label}</strong>, scores {selfHost.score}, {selfHost.points} points {selfHost.dir}.</> : <>It <strong>cannot be self-hosted</strong>, and no chain we tested can.</>}</p>
+    <p class="md-p"><strong>{model}</strong> is <strong>{level}</strong> in {lang} accuracy (score {score}, #{rank} of {n} models) {contrast} <strong>{speedWord}</strong>: it answers in <strong>{time} seconds</strong>, #{timeRank} of {n} and {phone} the 10-second limit for phone calls. {cost && (cost.estimated ? <>It costs an estimated <strong>{cost.money}</strong> per 1,000 questions. </> : cost.same ? <>Every model was charged the same, about <strong>{cost.money}</strong> per 1,000 questions. </> : <>It is <strong>{cost.word}</strong> at about <strong>{cost.money}</strong> per 1,000 questions{cost.extreme && `, the ${cost.extreme} of the ${n}`}. </>)}{open ? <>It <strong>can be self-hosted</strong>: its weights are open.</> : selfHost ? <>It <strong>cannot be self-hosted</strong>. The best self-hostable chain, <strong>{selfHost.label}</strong>, scores {selfHost.score}, {selfHost.points} points {selfHost.dir}.</> : <>It <strong>cannot be self-hosted</strong>, and no chain we tested can.</>}</p>
     <!-- prettier-ignore -->
     {prev && <p class="md-p2">Compared with <strong>{prev.name}</strong>, which it replaced, {model} is <strong>{prev.change}</strong> on the same {questions} questions and answers <strong>{prev.seconds} seconds {prev.speed}</strong>.</p>}
     <div class="md-chips">

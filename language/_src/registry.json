@@ -1,5 +1,5 @@
 {
-  "_note": "Display names, logos and colours of every model and speech engine the language pages show. A language model is sovereign-deployable when language/_src/models.json marks it open; a speech engine when it has self_host. Logos are language/assets/kinyarwanda/<logo>.svg.",
+  "_note": "Display names, logos and colours of every model and speech engine the language pages show. A language model is sovereign-deployable when language/_src/models.json marks it open; a speech engine when it has self_host. Logos are language/assets/kinyarwanda/<logo>.svg. On a leaderboard page (scripts/language_boards.py) a speech engine shows its \"name\", the model it ran (Intron's API doesn't report its version, so none is given), and \"maker\" says whose cloud runs it when the engine isn't named after its maker; a model name too long to sit under a chart column has a \"chart_label\".",
   "models": {
     "DeepSeek V4": {
       "logo": "logo-deepseek",
@@ -84,6 +84,69 @@
       "maker": "Google",
       "short": "Gemini Flash",
       "ring": "#4285f4"
+    },
+    "Claude Fable 5.2": {
+      "logo": "logo-claude",
+      "maker": "Anthropic",
+      "short": "Claude",
+      "ring": "#d97757",
+      "label_box": [
+        76.42,
+        4.56
+      ]
+    },
+    "GPT-6.3 Astra": {
+      "logo": "logo-openai",
+      "maker": "OpenAI",
+      "short": "GPT",
+      "ring": "#10131c",
+      "label_box": [
+        65.529,
+        4.76
+      ]
+    },
+    "DeepSeek V4.1 Flash 1214": {
+      "logo": "logo-deepseek",
+      "maker": "DeepSeek",
+      "short": "DeepSeek",
+      "ring": "#4d6bfe",
+      "label_box": [
+        70.4,
+        4.6
+      ],
+      "chart_label": "DeepSeek 1214"
+    },
+    "Kimi K3.1 Pro": {
+      "logo": "logo-kimi",
+      "maker": "Moonshot AI",
+      "short": "Kimi",
+      "ring": "#1783ff",
+      "label_box": [
+        67.451,
+        4.72
+      ]
+    },
+    "Ergo 1.0": {
+      "logo": "logo-ergo",
+      "maker": "Amazon",
+      "short": "Ergo",
+      "ring": "#6b7280",
+      "label_box": [
+        41.825,
+        5.2
+      ]
+    },
+    "Gemini 4 Neon": {
+      "logo": "logo-gemini",
+      "maker": "Google",
+      "short": "Gemini Neon",
+      "ring": "#4285f4"
+    },
+    "MiniMax M4": {
+      "logo": "logo-minimax",
+      "maker": "MiniMax",
+      "short": "MiniMax",
+      "ring": "#6b7280"
     }
   },
   "speech": {
@@ -92,14 +155,18 @@
       "self_host": true,
       "aliases": [
         "Omni"
-      ]
+      ],
+      "name": "Omnilingual ASR 7B"
     },
     "Intron": {
       "logo": "logo-intron",
-      "self_host": true
+      "self_host": true,
+      "name": "Intron Sahara"
     },
     "GPT Transcribe": {
-      "logo": "logo-openai"
+      "logo": "logo-openai",
+      "name": "GPT Transcribe",
+      "maker": "OpenAI"
     },
     "Kikuyu Whisper v2": {
       "logo": "icon-mic-legend",
@@ -113,6 +180,24 @@
     },
     "Mbaza + Translate": {
       "logo": "icon-mic-legend"
+    },
+    "Gemini Transcribe": {
+      "logo": "logo-gemini",
+      "name": "Gemini Transcribe 1",
+      "maker": "Google"
+    },
+    "MAI Transcribe": {
+      "logo": "logo-microsoft",
+      "name": "MAI-Transcribe 2.5",
+      "maker": "Microsoft"
+    },
+    "ElevenLabs": {
+      "logo": "logo-elevenlabs",
+      "name": "ElevenLabs Scribe v3"
+    },
+    "Mansa": {
+      "logo": "icon-mic-legend",
+      "name": "Mansa Transcribe"
     },
     "Built-in audio": {
       "logo": "icon-mic"

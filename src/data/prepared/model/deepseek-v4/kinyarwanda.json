@@ -277,12 +277,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "deepseek-v4/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "deepseek-v4/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

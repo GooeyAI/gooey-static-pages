@@ -1,0 +1,350 @@
+{
+  "model": "GPT-6.3 Astra",
+  "modelSlug": "gpt-6-3-astra",
+  "slug": "amharic",
+  "lang": "Amharic",
+  "updated": "Dec 24, 2026",
+  "questions": 184,
+  "n": 5,
+  "rank": 2,
+  "speech": "ElevenLabs",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>GPT-6.3 Astra in Amharic: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How GPT-6.3 Astra does on spoken Amharic questions: score 76 out of 100 (#2 of 5 models), 8.8 s response, $52.34 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/gpt-6-3-astra/amharic/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/gpt-6-3-astra/amharic/\" />\n    <meta property=\"og:title\" content=\"GPT-6.3 Astra in Amharic: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How GPT-6.3 Astra does on spoken Amharic questions: score 76 out of 100 (#2 of 5 models), 8.8 s response, $52.34 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/gpt-6-3-astra/amharic/og-2c067476d2.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"GPT-6.3 Astra in Amharic: Amharic Index 76 out of 100, #2 of 5 models, with a 8.8 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"GPT-6.3 Astra in Amharic: Amharic Index 76 out of 100, #2 of 5 models, with a 8.8 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/gpt-6-3-astra/amharic/\", \"url\": \"https://gooey.ai/models/gpt-6-3-astra/amharic/\", \"name\": \"GPT-6.3 Astra in Amharic: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How GPT-6.3 Astra does on spoken Amharic questions: score 76 out of 100 (#2 of 5 models), 8.8 s response, $52.34 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/gpt-6-3-astra/amharic/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/gpt-6-3-astra/amharic/og-2c067476d2.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-24\", \"about\": {\"@type\": \"Language\", \"name\": \"Amharic\", \"alternateName\": \"አማርኛ\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/gpt-6-3-astra/amharic/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Amharic\", \"item\": \"https://gooey.ai/language/amharic/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"GPT-6.3 Astra\", \"item\": \"https://gooey.ai/models/gpt-6-3-astra/amharic/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/gpt-6-3-astra/amharic/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is GPT-6.3 Astra at Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, GPT-6.3 Astra with ElevenLabs speech recognition scores 76 out of 100 on the Amharic questions, #2 of 5 models. It answers in 8.8 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does ChatGPT understand Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ChatGPT is OpenAI’s app; we test its models directly. GPT-6.3 Astra scored 76 on spoken Amharic questions, #2 of 5.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run GPT-6.3 Astra on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. GPT-6.3 Astra is only available from OpenAI’s cloud. The best chain you can host yourself is Ergo 1.0 + Omnilingual (score 70).\"}}, {\"@type\": \"Question\", \"name\": \"What does GPT-6.3 Astra cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for GPT-6.3 Astra + ElevenLabs was $52.34 per 1,000 questions. Its estimated footprint is 99.4 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 24, 2026 run of 184 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Amharic",
+    "model": "GPT-6.3 Astra",
+    "samples": {
+      "totalQuestions": 184,
+      "samples": [
+        {
+          "questionNumber": 2,
+          "category": "Health",
+          "audioUrl": "data/amh/audio/amharic-q2.mp3",
+          "audioDurationSeconds": 5.976,
+          "transcript": "የ8 ወር ነፍሰጡር  ነኝ ጽንሱ ዛሬ አልተንቀሳቀሰም። ልጨነቅ ይገባኛል?",
+          "questionEnglish": "My baby hasn't moved today and I'm 8 months pregnant. Should I worry?",
+          "answer": "Yes. You need urgent medical attention.\n\nAt eight months of pregnancy, not feeling your baby move all day can be a warning sign.\n\n- Go to the nearest hospital or health center immediately.\n- Tell the midwife or doctor that your baby has not moved today.\n- Do not wait until tomorrow.\n- Even if your baby starts moving again, get checked today.\n\nThe healthcare provider needs to check your baby's heartbeat and well-being.\n\nPlease go now. Early medical attention can save your baby's life.",
+          "expertAnswer": "Yes, please go to the clinic right away. Absence of baby movements needs to be checked immediately. The healthcare provider will listen for the baby's heartbeat to make sure everything is okay.",
+          "score": 97,
+          "runtimeSeconds": 8.362,
+          "runUrl": "https://gooey.ai/agent/?run_id=bs2asvh4p5p4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 31,
+          "category": "Agriculture",
+          "audioUrl": "data/amh/audio/amharic-q31.mp3",
+          "audioDurationSeconds": 6.696,
+          "transcript": "በዩጋንዳ የተቆረጡ የካሳቫ ግንድ ቁርጥራጮችን በምን ያህል ጥልቀት ነው መትከል ያለብኝ?",
+          "questionEnglish": "How deep should I plant cassava stem cuttings in Uganda?",
+          "answer": "In Uganda, plant cassava stem cuttings 5–10 cm deep if planting horizontally.\n\nIf planting at a 45-degree angle, bury two-thirds of the cutting and leave one-third above the soil. Make sure the buds face upward.",
+          "expertAnswer": "When digging holes to plant cassava stem cuttings, they should be at a depth of 6-10 cm. This is roughly the size of a folded fist from pinkie finger to the top of the thumb. Deeper holes of up to 15cm are recommended for sandy soils while shallow holes are recommended for moist and heavy soils.",
+          "score": 80,
+          "runtimeSeconds": 11.673,
+          "runUrl": "https://gooey.ai/agent/?run_id=adwzpuuocp5m&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/amh/audio/amharic-q4.mp3",
+          "audioDurationSeconds": 7.512,
+          "transcript": "ከወሊድ በኋላ ከፍተኛ ደም እየፈሰሰኝ በመሆኑ  የንጽህና መጠበቂያ በ20 ደቂቃው እየቀየርኩ ነው።",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "🚨 This is a medical emergency. You may have postpartum hemorrhage (severe bleeding after childbirth). This can be life-threatening.\n\n- Go to the nearest hospital immediately.\n- Call an ambulance or ask someone to take you.\n- Do not travel alone.\n- Lie down and keep warm while waiting for help.\n- Do not wait for the bleeding to stop.\n\nChanging a sanitary pad every 20 minutes because of heavy bleeding is extremely dangerous.\n\nSeek emergency medical care NOW.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 79,
+          "runtimeSeconds": 7.513,
+          "runUrl": "https://gooey.ai/agent/?run_id=2nsnobp4zu64&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "GPT-6.3 Astra",
+      "logo": "logo-openai",
+      "speech": "ElevenLabs",
+      "speechLogo": "logo-elevenlabs"
+    },
+    "volume": {
+      "subject": {
+        "cost": 52.337,
+        "co2e": 99.43152173913045,
+        "waterL": 0.9530978260869566,
+        "energyKwh": 0.25654347826086954
+      },
+      "ref": {
+        "label": "Ergo 1.0 + Omnilingual",
+        "cost": 50.4348,
+        "co2e": 185.2005434782609,
+        "waterL": 1.6573478260869565,
+        "energyKwh": 0.4658858695652174
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "የ8 ወር ነፍሰጡር ነኝ ጽንሱ",
+        "ዛሬ አልተንቀሳቀሰም…"
+      ],
+      "sub": [
+        "My baby hasn't moved today",
+        "and I'm 8 months pregnant…"
+      ],
+      "time": "0:06",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+    "maker": "OpenAI",
+    "kind": "Proprietary model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "76",
+      "time": "8.8 s",
+      "timeRank": "#3 of 5",
+      "cost": "$52.34",
+      "costRank": "#3 of 5"
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "but",
+    "speedWord": "mid-table on speed",
+    "time": "8.8",
+    "timeRank": 3,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$52.34",
+      "word": "mid-priced",
+      "extreme": null
+    },
+    "selfHost": {
+      "label": "Ergo 1.0 + Omnilingual",
+      "score": 70,
+      "points": 6,
+      "dir": "lower"
+    },
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "2 points below the leader"
+    ]
+  },
+  "table": [
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": null,
+      "rank": 2,
+      "sov": false,
+      "score": "76",
+      "scoreSub": "#2 of 5",
+      "scoreBest": false,
+      "time": "8.8 s",
+      "timeSub": "#3 of 5",
+      "timeBest": false,
+      "cost": "$52.34",
+      "costSub": "#3 of 5",
+      "costBest": false
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/amharic/",
+      "rank": 1,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "↑ 2",
+      "scoreBest": true,
+      "time": "9.6 s",
+      "timeSub": "↑ 0.8 s",
+      "timeBest": false,
+      "cost": "$52.77",
+      "costSub": "↑ $0.43",
+      "costBest": false
+    },
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": "ergo-1-0/amharic/",
+      "rank": 3,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "70",
+      "scoreSub": "↓ 6",
+      "scoreBest": false,
+      "time": "8.5 s",
+      "timeSub": "↓ 0.3 s",
+      "timeBest": true,
+      "cost": "$50.60",
+      "costSub": "↓ $1.74",
+      "costBest": true
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/amharic/",
+      "rank": 4,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "67",
+      "scoreSub": "↓ 9",
+      "scoreBest": false,
+      "time": "15.4 s",
+      "timeSub": "↑ 6.6 s",
+      "timeBest": false,
+      "cost": "$61.41",
+      "costSub": "↑ $9.07",
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Ethiopia",
+    "maker": "OpenAI",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$52.34",
+    "chain": "GPT-6.3 Astra + ElevenLabs",
+    "score": 76,
+    "host": {
+      "href": "ergo-1-0/amharic/",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "label": "Ergo 1.0 + Omnilingual",
+      "score": 70
+    }
+  },
+  "planet": {
+    "chain": "GPT-6.3 Astra + ElevenLabs",
+    "ref": "Ergo 1.0 + Omnilingual",
+    "covered": {
+      "co2e": "99.4",
+      "low": "22.1",
+      "high": "434.3",
+      "position": "19",
+      "confidence": "low",
+      "water": "953",
+      "energy": "257",
+      "treeMinutes": "2489",
+      "ledMinutes": "1539",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is GPT-6.3 Astra at Amharic?",
+      "a": "As of December 2026, GPT-6.3 Astra with ElevenLabs speech recognition scores 76 out of 100 on the Amharic questions, #2 of 5 models. It answers in 8.8 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does ChatGPT understand Amharic?",
+      "a": "ChatGPT is OpenAI’s app; we test its models directly. GPT-6.3 Astra scored 76 on spoken Amharic questions, #2 of 5.",
+      "open": false
+    },
+    {
+      "q": "Can I run GPT-6.3 Astra on my own servers?",
+      "a": "No. GPT-6.3 Astra is only available from OpenAI’s cloud. The best chain you can host yourself is Ergo 1.0 + Omnilingual (score 70).",
+      "open": false
+    },
+    {
+      "q": "What does GPT-6.3 Astra cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for GPT-6.3 Astra + ElevenLabs was $52.34 per 1,000 questions. Its estimated footprint is 99.4 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 24, 2026 run of 184 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "gpt-6-3-astra/swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "gpt-6-3-astra/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

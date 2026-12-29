@@ -1,0 +1,95 @@
+---
+// "How WER and LLM-WER work": what a speaker said, what one recognizer heard, and how each score counts the
+// differences. wer_card() in scripts/language_boards.py compares the two texts.
+interface Props {
+  lang: string;
+  questions: number;
+  reviewed: boolean;
+  example: {
+    lang: string;
+    says: [string, string][];
+    hears: [string, string][];
+    english: string;
+    words: number;
+    differences: {
+      from: string;
+      to: string;
+      note: string;
+      forgiven: boolean;
+    }[];
+    wer: string;
+    llmWer: string;
+  };
+}
+const { lang, questions, reviewed, example } = Astro.props;
+---
+
+<article class="bd-card" id="board-wer">
+  <div class="bd-top">
+    <h3>
+      <img
+        src="assets/kinyarwanda/icon-bullseye.svg"
+        alt=""
+        width="16"
+        height="16"
+      />
+      How WER and LLM-WER work
+    </h3>
+    <p>
+      We test speech recognition (ASR) models against{" "}
+      {reviewed && "human-reviewed "}golden transcripts of each voice note.{" "}
+      <strong>Word error rate (WER)</strong> checks them word for word, so every
+      difference is an error. <strong>LLM-WER</strong> uses an AI judge to
+      forgive differences that don’t change the meaning, such as spelling
+      variants or a number written as a word.
+    </p>
+  </div>
+  <div class="wer-ex">
+    <div>
+      <span>The speaker says</span>
+      <!-- prettier-ignore -->
+      <b lang={example.lang}>{example.says.map(([marked, rest], i) => <Fragment>{i > 0 && " "}{marked && <u>{marked}</u>}{rest}</Fragment>)}</b>
+      <em>“{example.english}”</em>
+    </div>
+    <div>
+      <span>The model hears</span>
+      <!-- prettier-ignore -->
+      <b lang={example.lang}>{example.hears.map(([marked, rest], i) => <Fragment>{i > 0 && " "}{marked && <u>{marked}</u>}{rest}</Fragment>)}</b>
+    </div>
+  </div>
+  <table class="wer-table">
+    <thead>
+      <tr>
+        <th scope="col">Difference</th>
+        <th scope="col">WER</th>
+        <th scope="col">LLM-WER</th>
+      </tr>
+    </thead>
+    <tbody>
+      {example.differences.map((d) => (
+        <tr>
+          <td>
+            <strong>
+              {d.from} → {d.to}
+            </strong>
+            <span>{d.note}</span>
+          </td>
+          <td>Error</td>
+          <td>{d.forgiven ? "Forgiven" : "Error"}</td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Errors in {example.words} words</td>
+        <td>{example.wer}</td>
+        <td>{example.llmWer}</td>
+      </tr>
+    </tfoot>
+  </table>
+  <p class="bd-foot">
+    Each model’s scores are averages over all {questions} voice notes. We rank
+    the speech models by WER. The {lang} Index uses LLM-WER, so spelling
+    variants don’t lower a chain’s score.
+  </p>
+</article>

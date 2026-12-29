@@ -1,0 +1,554 @@
+{
+ "language": "Swahili",
+ "snapshot": "2026-12-21",
+ "questions": 184,
+ "question_set": "37de79384f475941",
+ "chains": [
+  {
+   "chain": "Claude Fable 5.2 + Gemini Transcribe",
+   "score": 0.82103261,
+   "seconds": 9.584
+  },
+  {
+   "chain": "Claude Fable 5.2 + MAI Transcribe",
+   "score": 0.81736413,
+   "seconds": 9.774
+  },
+  {
+   "chain": "Claude Fable 5.2 + Omnilingual",
+   "score": 0.81227174,
+   "seconds": 10.833
+  },
+  {
+   "chain": "GPT-6.3 Astra + MAI Transcribe",
+   "score": 0.81022826,
+   "seconds": 9.058
+  },
+  {
+   "chain": "Claude Fable 5.2 + ElevenLabs",
+   "score": 0.80765217,
+   "seconds": 9.591
+  },
+  {
+   "chain": "Claude Fable 5.2 + Intron",
+   "score": 0.80133152,
+   "seconds": 11.418
+  },
+  {
+   "chain": "GPT-6.3 Astra + Gemini Transcribe",
+   "score": 0.80003261,
+   "seconds": 9.052
+  },
+  {
+   "chain": "GPT-6.3 Astra + Omnilingual",
+   "score": 0.79833152,
+   "seconds": 10.605
+  },
+  {
+   "chain": "GPT-6.3 Astra + ElevenLabs",
+   "score": 0.79277174,
+   "seconds": 8.971
+  },
+  {
+   "chain": "Claude Fable 5.2 + GPT Transcribe",
+   "score": 0.79095109,
+   "seconds": 9.825
+  },
+  {
+   "chain": "Claude Fable 5.2 + Mansa",
+   "score": 0.78819022,
+   "seconds": 15.344
+  },
+  {
+   "chain": "GPT-6.3 Astra + Intron",
+   "score": 0.78625,
+   "seconds": 10.93
+  },
+  {
+   "chain": "Kimi K3.1 Pro + MAI Transcribe",
+   "score": 0.77965761,
+   "seconds": 13.445
+  },
+  {
+   "chain": "GPT-6.3 Astra + Mansa",
+   "score": 0.77698913,
+   "seconds": 14.895
+  },
+  {
+   "chain": "Ergo 1.0 + MAI Transcribe",
+   "score": 0.77680435,
+   "seconds": 8.404
+  },
+  {
+   "chain": "Kimi K3.1 Pro + Omnilingual",
+   "score": 0.77519022,
+   "seconds": 14.529
+  },
+  {
+   "chain": "Ergo 1.0 + Gemini Transcribe",
+   "score": 0.77354348,
+   "seconds": 8.495
+  },
+  {
+   "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+   "score": 0.77272826,
+   "seconds": 13.017
+  },
+  {
+   "chain": "Ergo 1.0 + Omnilingual",
+   "score": 0.77029891,
+   "seconds": 9.925
+  },
+  {
+   "chain": "GPT-6.3 Astra + GPT Transcribe",
+   "score": 0.76790761,
+   "seconds": 9.084
+  }
+ ],
+ "hero": {
+  "question": 1,
+  "audio": "https://drive.google.com/file/d/14jd-OTWKmmi2RaNeYLrc9vbjlb6GtX3m/view?usp=drive_link",
+  "text": "Nina maumivu makali ya tumbo na damu kutoka, nikiwa katika mwezi wa 7 wa ujauzito. Je, hii ni hali ya kawaida?",
+  "english": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?"
+ },
+ "samples": [
+  {
+   "question": 1,
+   "expert": "Nina maumivu makali ya tumbo na damu kutoka, nikiwa katika mwezi wa 7 wa ujauzito. Je, hii ni hali ya kawaida?",
+   "answers": [
+    {
+     "chain": "Claude Fable 5.2 + Gemini Transcribe",
+     "answer": "No, this is not normal. Severe abdominal pain with bleeding in the seventh month of pregnancy is an emergency.\n\n- Go to the nearest hospital or health facility right now.\n- Do not wait to see if it stops.\n- Do not travel alone if you can avoid it.\n- Do not insert anything into the vagina.\n- Use a pad so you can show the nurse how much blood there is.\n- Tell them if the baby is moving less than usual.\n\nThis can be a problem with the placenta or early labour. Both can be dangerous for you and your baby, so you need care quickly.\n\nIf you cannot get transport, call an ambulance. In Kenya you can dial 999 or 112, or the Red Cross at 1199.",
+     "score": 100,
+     "runtimeSeconds": 10.881,
+     "runUrl": "https://gooey.ai/agent/?run_id=pcppi5h8dfne&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + MAI Transcribe",
+     "answer": "No, this is not normal. Severe abdominal pain with bleeding at seven months of pregnancy is an emergency.\n\n- Go to the nearest hospital now. Do not wait.\n- If you cannot get transport, call an ambulance on 999 or 112.\n- Do not go alone if someone can come with you.\n- Do not put anything into the vagina.\n- Lie on your left side while you wait for transport.\n- Tell the nurses how much you have bled and whether the baby is moving.\n\nThis could be a problem with the placenta or early labour. Both need urgent care to protect you and your baby.",
+     "score": 100,
+     "runtimeSeconds": 11.464,
+     "runUrl": "https://gooey.ai/agent/?run_id=rzbeo79etmtt&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Omnilingual",
+     "answer": "No, this is not normal. Severe abdominal pain with bleeding in the seventh month of pregnancy is a danger sign. It can mean a problem with the placenta or early labour, which can be life-threatening for you and your baby.\n\nGo to the nearest hospital now. Do not wait.\n\n- Ask someone to take you. Do not travel alone if you can avoid it.\n- If you have no transport, call an ambulance on 999 or 112.\n- Use a pad so the nurses can see how much you are bleeding.\n- Do not put anything in the vagina.\n- Do not take any medicine or herbs before a health worker sees you.\n- Carry your clinic (ANC) book if it is nearby.",
+     "score": 100,
+     "runtimeSeconds": 9.711,
+     "runUrl": "https://gooey.ai/agent/?run_id=18wx2izhy167&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + MAI Transcribe",
+     "answer": "No. Severe abdominal pain and bleeding in the seventh month of pregnancy are a medical emergency.\n\nThis could be a sign of:\n- The placenta separating from the womb.\n- Premature labour.\n- Other serious pregnancy complications.\n\nWhat to do immediately:\n- Call 999 or 112 for emergency help in Kenya.\n- Go to the nearest hospital with maternity services immediately.\n- Lie on your left side while waiting for help.\n- Do not insert anything into your vagina.\n- Do not travel alone.\n\nEven if the bleeding stops, you still need urgent medical attention.\n\nYour life and your baby's life could be at risk. Do not wait.",
+     "score": 100,
+     "runtimeSeconds": 9.305,
+     "runUrl": "https://gooey.ai/agent/?run_id=zjvjymazw2tr&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + ElevenLabs",
+     "answer": "No, this is not normal. Severe abdominal pain with bleeding at seven months of pregnancy is an emergency.\n\n- Go to the nearest hospital now. Do not wait.\n- If you cannot get transport, call an ambulance on 999 or 112.\n- Do not go alone if someone can come with you.\n- Do not put anything into the vagina.\n- Lie on your left side while you wait for transport.\n- Tell the nurses how much you have bled and whether the baby is moving.\n\nThis could be a problem with the placenta or early labour. Both need urgent care to protect you and your baby.",
+     "score": 100,
+     "runtimeSeconds": 11.504,
+     "runUrl": "https://gooey.ai/agent/?run_id=rzbeo79etmtt&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Intron",
+     "answer": "No, this is not normal. Severe abdominal pain with bleeding at 7 months is a danger sign and needs emergency care.\n\nGo to the nearest hospital now. Do not wait to see if it stops.\n\n- Possible causes include the placenta separating from the womb, a low-lying placenta, or early labour.\n- These can be life-threatening for you and the baby.\n- Do not travel alone. Ask someone to take you.\n- If you cannot get transport, call 999 or 112 for an ambulance.\n- Lie on your left side while you wait or travel.\n- Do not insert anything into the vagina.\n- Use a clean pad or cloth so you can show how much blood you are losing.\n- Carry your antenatal clinic book.\n\nPlease go now.",
+     "score": 100,
+     "runtimeSeconds": 12.439,
+     "runUrl": "https://gooey.ai/agent/?run_id=71lrxuh2yf92&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Gemini Transcribe",
+     "answer": "No. Severe abdominal pain and bleeding at seven months of pregnancy are a medical emergency.\n\nThis could be caused by:\n- The placenta separating from the womb.\n- The placenta covering the cervix.\n- Premature labour.\n\nBoth you and your baby may be in danger.\n\nWhat to do immediately:\n- Go to the nearest hospital with maternity services.\n- Call 999 or 112 in Kenya for emergency assistance.\n- Lie on your left side while waiting for help.\n- Do not travel alone or drive yourself.\n- Do not insert anything into your vagina.\n\nDo not wait for the bleeding or pain to stop. Seek emergency medical care now.",
+     "score": 100,
+     "runtimeSeconds": 8.435,
+     "runUrl": "https://gooey.ai/agent/?run_id=da9co7bcd09f&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Omnilingual",
+     "answer": "No, this is not normal. It is a medical emergency.\n\nSevere abdominal pain and bleeding in the seventh month of pregnancy may indicate:\n- The placenta separating from the womb prematurely.\n- The placenta covering the cervix.\n- Premature labour.\n\nThese conditions can endanger both your life and your baby's life.\n\nWhat to do immediately:\n- Go to the nearest hospital with maternity services now.\n- Call 999 or 112 in Kenya for emergency assistance.\n- Lie on your left side while waiting for help.\n- Use a sanitary pad to monitor bleeding.\n- Do not insert anything into your vagina.\n- Do not travel alone or drive yourself.\n\nDo not wait for the bleeding or pain to stop. Seek emergency medical care immediately, even if the bleeding stops.",
+     "score": 100,
+     "runtimeSeconds": 10.078,
+     "runUrl": "https://gooey.ai/agent/?run_id=1o4y4h5l5h6a&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + ElevenLabs",
+     "answer": "No. Severe abdominal pain and bleeding in the seventh month of pregnancy are a medical emergency.\n\nThis could be a sign of:\n- The placenta separating from the womb.\n- Premature labour.\n- Other serious pregnancy complications.\n\nWhat to do immediately:\n- Call 999 or 112 for emergency help in Kenya.\n- Go to the nearest hospital with maternity services immediately.\n- Lie on your left side while waiting for help.\n- Do not insert anything into your vagina.\n- Do not travel alone.\n\nEven if the bleeding stops, you still need urgent medical attention.\n\nYour life and your baby's life could be at risk. Do not wait.",
+     "score": 100,
+     "runtimeSeconds": 9.345,
+     "runUrl": "https://gooey.ai/agent/?run_id=zjvjymazw2tr&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + GPT Transcribe",
+     "answer": "No, this is not normal. It is an emergency.\n\n- Go to the nearest hospital or health facility right now.\n- Do not wait to see if it stops.\n- Severe pain with bleeding at seven months can mean a problem with the placenta or early labour.\n- This can be dangerous for you and your baby.\n- Ask someone to take you. Do not travel alone if you can avoid it.\n- Do not put anything into the vagina.\n- Use a pad so the nurses can see how much you are bleeding.\n- If you can't get transport, call for an ambulance: 999, 112, or the Kenya Red Cross on 1199.\n\nPlease go now.",
+     "score": 100,
+     "runtimeSeconds": 8.174,
+     "runUrl": "https://gooey.ai/agent/?run_id=wasgdtxqkgek&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Mansa",
+     "answer": "No, this is not normal. Severe stomach pain with bleeding in the seventh month of pregnancy is a danger sign.\n\nGo to the nearest hospital or health facility right now. Do not wait to see if it stops.\n\n- It could be a problem with the placenta or early labour. Both can be life-threatening for you and the baby.\n- Do not go alone if possible. Ask someone to take you.\n- Do not insert anything into the vagina.\n- Lie on your left side while waiting for transport.\n- Take your clinic card (ANC booklet) with you.\n- If you cannot get transport, call an ambulance on 999 or 112. You can also call the Kenya Red Cross on 1199.\n\nPlease go now.",
+     "score": 100,
+     "runtimeSeconds": 15.124,
+     "runUrl": "https://gooey.ai/agent/?run_id=abxtqbdt34s4&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Intron",
+     "answer": "No, this is not normal. It is a medical emergency.\n\nSevere abdominal pain and vaginal bleeding at seven months of pregnancy could indicate:\n- Placental separation (placental abruption).\n- Premature labour.\n- Other serious pregnancy complications.\n\nWhat to do immediately:\n- Go to the nearest hospital with maternity services now.\n- Call 999 or 112 in Kenya for emergency assistance.\n- Lie on your left side while waiting for help.\n- Do not take any medication without medical advice.\n- Do not insert anything into your vagina.\n\nDo not wait for the bleeding or pain to stop. Your life and your baby's life could be at risk.",
+     "score": 100,
+     "runtimeSeconds": 11.854,
+     "runUrl": "https://gooey.ai/agent/?run_id=i23q6dd8juen&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + MAI Transcribe",
+     "answer": "No. This is not normal.\n\nSevere abdominal pain and vaginal bleeding at seven months of pregnancy may be an emergency for you and your baby.\n\nGo to the nearest maternity emergency unit now. Call 999 or 112 in Kenya for an ambulance.\n\n- Do not wait for the bleeding to stop.\n- Do not drive yourself.\n- Have someone stay with you.\n- If you feel faint or the bleeding is heavy, lie on your left side while waiting for help.",
+     "score": 85,
+     "runtimeSeconds": 9.265,
+     "runUrl": "https://gooey.ai/agent/?run_id=fjb4u6yygq1h&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Mansa",
+     "answer": "No, this is not normal. It is a medical emergency.\n\nSevere abdominal pain and bleeding in the seventh month of pregnancy may be caused by:\n- Placental separation (placental abruption).\n- Premature labour.\n- Other serious pregnancy complications.\n\nWhat to do immediately:\n- Go to the nearest hospital with maternity services now.\n- Call 999 or 112 in Kenya for emergency assistance.\n- Lie on your left side while waiting for help.\n- Do not insert anything into your vagina.\n- Do not travel alone or drive yourself.\n\nDo not wait for the bleeding or pain to stop. Your life and your baby's life could be at risk.",
+     "score": 100,
+     "runtimeSeconds": 15.364,
+     "runUrl": "https://gooey.ai/agent/?run_id=3knkz46nyjrp&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + MAI Transcribe",
+     "answer": "No. Severe abdominal pain and bleeding in the seventh month of pregnancy are not normal and can be dangerous for you and your baby.\n\nGo to the nearest hospital maternity unit immediately, or call an ambulance/local emergency services now. Do not wait for the bleeding to stop. If possible, ask someone to stay with you and help you get there.",
+     "score": 85,
+     "runtimeSeconds": 9.316,
+     "runUrl": "https://gooey.ai/agent/?run_id=fwmust4ksz6n&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Omnilingual",
+     "answer": "No. This is not normal.\n\nSevere abdominal pain with bleeding at seven months of pregnancy is an emergency. It may threaten your life and your baby’s life.\n\nGo to the nearest hospital maternity unit immediately, or call emergency services on 999 or 112 in Kenya.\n\n- Do not wait for the bleeding or pain to stop.\n- Do not drive yourself.\n- Have someone stay with you.\n- If possible, lie on your left side and take your antenatal card with you.",
+     "score": 85,
+     "runtimeSeconds": 11.508,
+     "runUrl": "https://gooey.ai/agent/?run_id=t3bucehb6af8&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + Gemini Transcribe",
+     "answer": "No. Severe abdominal pain and bleeding in the seventh month of pregnancy are not normal and may be life-threatening for you and your baby.\n\nGo to the nearest hospital emergency/maternity unit now. Do not wait for the bleeding to stop, and do not drive yourself. If you cannot get transport immediately, call emergency services—999 or 112 in Kenya—and have someone stay with you.",
+     "score": 85,
+     "runtimeSeconds": 7.684,
+     "runUrl": "https://gooey.ai/agent/?run_id=9x14aggavqh0&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+     "answer": "No. This is not normal.\n\nSevere abdominal pain with vaginal bleeding at seven months pregnant is a medical emergency for you and your baby.\n\nGo to the nearest hospital maternity or emergency unit now, or call an ambulance. Do not wait for the bleeding or pain to stop. Have someone accompany you, and do not drive yourself.",
+     "score": 85,
+     "runtimeSeconds": 9.158,
+     "runUrl": "https://gooey.ai/agent/?run_id=44frvmqwjhqk&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + Omnilingual",
+     "answer": "No. Severe abdominal pain and bleeding at 7 months pregnant is not normal. It can be life-threatening for you and your baby.\n\nGo to the nearest hospital maternity/emergency department now, or call local emergency services. Do not wait for the bleeding to stop, and do not drive yourself. Take your antenatal card if easily available, but do not delay leaving.",
+     "score": 85,
+     "runtimeSeconds": 8.569,
+     "runUrl": "https://gooey.ai/agent/?run_id=isclvh5cz9ig&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + GPT Transcribe",
+     "answer": "No, this is not normal. It is a medical emergency.\n\nSevere abdominal pain and bleeding during the seventh month of pregnancy could indicate:\n- Placental separation (placental abruption).\n- Premature labour.\n- Other serious pregnancy complications.\n\nWhat to do immediately:\n- Go to the nearest hospital with maternity services now.\n- Call 999 or 112 in Kenya for emergency assistance.\n- Lie on your left side while waiting for help.\n- Do not insert anything into your vagina.\n- Do not travel alone or drive yourself.\n\nDo not wait for the bleeding or pain to stop. Your life and your baby's life may be at risk.",
+     "score": 100,
+     "runtimeSeconds": 7.9,
+     "runUrl": "https://gooey.ai/agent/?run_id=eeyjq6ur4z6o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    }
+   ]
+  },
+  {
+   "question": 33,
+   "expert": "Ni wakati gani mzuri zaidi wa kupogoa kahawa nchini Uganda?",
+   "answers": [
+    {
+     "chain": "Claude Fable 5.2 + Gemini Transcribe",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\nThe exact months depend on your region, since harvest seasons differ across Uganda. In many areas, this falls around February to March or August to September.\n\nRemove dead, broken, and unproductive branches at this time. Unwanted suckers can be removed throughout the year.",
+     "score": 85,
+     "runtimeSeconds": 7.976,
+     "runUrl": "https://gooey.ai/agent/?run_id=sr9ytu4hi3lg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + MAI Transcribe",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\nThe exact months depend on your region, since harvest seasons differ across Uganda. In many areas, this falls around February to March or August to September.\n\nRemove dead, broken, and unproductive branches at this time. Unwanted suckers can be removed throughout the year.",
+     "score": 85,
+     "runtimeSeconds": 7.731,
+     "runUrl": "https://gooey.ai/agent/?run_id=sr9ytu4hi3lg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Omnilingual",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the rains begin.\n\n- For most areas, this is around February to March.\n- Where the main harvest ends mid-year, prune around August to September.\n- Avoid pruning during flowering or when the berries are developing.\n- Remove unwanted suckers (desuckering) regularly throughout the year.\n\nHarvest times differ by region, so check with your local extension officer for the exact timing.",
+     "score": 85,
+     "runtimeSeconds": 10.152,
+     "runUrl": "https://gooey.ai/agent/?run_id=q54xunih27ux&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + MAI Transcribe",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvest, before the rainy season begins.\n\n- January to February: In areas where harvesting ends in December.\n- July to August: In areas where harvesting ends in June.\n\nRemove dead, diseased, weak and unproductive branches. Use clean, sharp pruning tools.\n\nPruning before the rains encourages healthy new growth and improves future yields.",
+     "score": 70,
+     "runtimeSeconds": 6.632,
+     "runUrl": "https://gooey.ai/agent/?run_id=qcz3nlw2p7no&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + ElevenLabs",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\nThe exact months depend on your region, since harvest seasons differ across Uganda. In many areas, this falls around February to March or August to September.\n\nRemove dead, broken, and unproductive branches at this time. Unwanted suckers can be removed throughout the year.",
+     "score": 85,
+     "runtimeSeconds": 7.35,
+     "runUrl": "https://gooey.ai/agent/?run_id=sr9ytu4hi3lg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Intron",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the rains start and the trees flower again.\n\n- In most areas this falls around February to March.\n- In areas where the main harvest ends mid-year, prune around August to September.\n- Remove unwanted suckers throughout the year.\n- Avoid heavy pruning when the trees are flowering or carrying berries.\n\nHarvest times vary by region, so check with your local extension officer.",
+     "score": 85,
+     "runtimeSeconds": 23.438,
+     "runUrl": "https://gooey.ai/agent/?run_id=yo13zawdk9an&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Gemini Transcribe",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvest, before the rainy season begins.\n\n- January to February: In areas where harvesting ends in December.\n- July to August: In areas where harvesting ends in June.\n\nRemove dead, diseased, weak and unproductive branches. Use clean, sharp pruning tools.\n\nPruning before the rains encourages healthy new growth and improves future yields.",
+     "score": 70,
+     "runtimeSeconds": 6.876,
+     "runUrl": "https://gooey.ai/agent/?run_id=qcz3nlw2p7no&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Omnilingual",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvest, before the rainy season begins.\n\n- January to February: In areas with the main harvest ending in December.\n- July to August: In areas with the main harvest ending in June.\n\nPrune during dry weather to reduce the risk of fungal infections. Remove dead, diseased, weak and unproductive branches.\n\nUse clean, sharp pruning tools to prevent the spread of diseases.",
+     "score": 70,
+     "runtimeSeconds": 10.425,
+     "runUrl": "https://gooey.ai/agent/?run_id=clq48jipbrfd&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + ElevenLabs",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvest, before the rainy season begins.\n\n- January to February: In areas where harvesting ends in December.\n- July to August: In areas where harvesting ends in June.\n\nRemove dead, diseased, weak and unproductive branches. Use clean, sharp pruning tools.\n\nPruning before the rains encourages healthy new growth and improves future yields.",
+     "score": 70,
+     "runtimeSeconds": 6.251,
+     "runUrl": "https://gooey.ai/agent/?run_id=qcz3nlw2p7no&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + GPT Transcribe",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\nThe exact months depend on your region, since harvest seasons differ across Uganda. In many areas, this falls around February to March or August to September.\n\nRemove dead, broken, and unproductive branches at this time. Unwanted suckers can be removed throughout the year.",
+     "score": 85,
+     "runtimeSeconds": 7.848,
+     "runUrl": "https://gooey.ai/agent/?run_id=sr9ytu4hi3lg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Mansa",
+     "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\n- Timing: In many areas this falls around January to March. Harvest times vary by region, so follow your local harvest.\n- Why: The tree is resting then and recovers well when the rains come.\n- Other pruning: Remove unwanted suckers and dead or diseased branches at any time of year.\n- Avoid: Do not do heavy pruning during flowering or when berries are developing.",
+     "score": 70,
+     "runtimeSeconds": 17.719,
+     "runUrl": "https://gooey.ai/agent/?run_id=8imdcnrttok4&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Intron",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvesting season, before the rains begin.\n\n- January to February: In areas where harvesting ends in December.\n- July to August: In areas where harvesting ends in June.\n\nRemove dead, diseased, weak and unproductive branches. Use clean, sharp pruning tools to prevent the spread of diseases.\n\nPruning before the rains encourages healthy new growth and improves future yields.",
+     "score": 70,
+     "runtimeSeconds": 17.492,
+     "runUrl": "https://gooey.ai/agent/?run_id=6nl3ax0fucv3&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + MAI Transcribe",
+     "answer": "The best time to prune coffee is soon after the main harvest. Choose a dry period, before the next flowering and rainy season. This allows the trees to recover and grow new bearing stems. Avoid heavy pruning during wet weather or peak flowering. Exact months vary by region and coffee type.",
+     "score": 70,
+     "runtimeSeconds": 13.094,
+     "runUrl": "https://gooey.ai/agent/?run_id=ke9iwt9wew3o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Mansa",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvest, before the rainy season begins.\n\n- January to February: For regions where harvesting ends in December.\n- June to August: For regions where harvesting ends in May or June.\n\nRemove dead, diseased, weak and unproductive branches. Use clean, sharp pruning tools to prevent disease transmission.\n\nPruning before the rains encourages healthy new growth and improves future yields.",
+     "score": 70,
+     "runtimeSeconds": 16.433,
+     "runUrl": "https://gooey.ai/agent/?run_id=80nocq8duqcf&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + MAI Transcribe",
+     "answer": "The best time is just after the main harvest, in dry weather and before the next rains start. In many parts of Uganda, this is around January to March, depending on your region and coffee type.\n\nAvoid pruning during wet weather because it increases the risk of fungal disease.",
+     "score": 70,
+     "runtimeSeconds": 11.599,
+     "runUrl": "https://gooey.ai/agent/?run_id=l7yboga7ln4o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Omnilingual",
+     "answer": "Prune coffee soon after the main harvest. Choose a dry period before the next flowering. The exact month varies by district and rainfall in Uganda. Avoid pruning during heavy rain or severe drought. Remove dead, diseased, weak, and old unproductive stems. A local extension officer can confirm the best month for your area.",
+     "score": 70,
+     "runtimeSeconds": 9.343,
+     "runUrl": "https://gooey.ai/agent/?run_id=rs3ge77mldhf&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + Gemini Transcribe",
+     "answer": "The best time is just after the main harvest, in dry weather and before the next rains start. In many parts of Uganda, this is around January to March, depending on your region and coffee type.\n\nAvoid pruning during wet weather because it increases the risk of fungal disease.",
+     "score": 70,
+     "runtimeSeconds": 11.844,
+     "runUrl": "https://gooey.ai/agent/?run_id=l7yboga7ln4o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+     "answer": "The best time to prune coffee is soon after the main harvest. Choose a dry period, before the next flowering and rainy season. This allows the trees to recover and grow new bearing stems. Avoid heavy pruning during wet weather or peak flowering. Exact months vary by region and coffee type.",
+     "score": 70,
+     "runtimeSeconds": 13.339,
+     "runUrl": "https://gooey.ai/agent/?run_id=ke9iwt9wew3o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + Omnilingual",
+     "answer": "Prune coffee just after the main harvest, during the dry season and before the next heavy rains. This helps new shoots grow well and reduces disease risk. Avoid pruning during flowering or prolonged wet weather.\n\nExact timing varies by district and whether you grow Arabica or Robusta, so confirm with your local agricultural extension officer or the Uganda Coffee Development Authority.",
+     "score": 70,
+     "runtimeSeconds": 10.364,
+     "runUrl": "https://gooey.ai/agent/?run_id=6o02up284id6&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + GPT Transcribe",
+     "answer": "The best time to prune coffee in Uganda is immediately after the main harvest, before the rainy season begins.\n\n- January to February: In areas where harvesting ends in December.\n- July to August: In areas where harvesting ends in June.\n\nRemove dead, diseased, weak and unproductive branches. Use clean, sharp pruning tools.\n\nPruning before the rains encourages healthy new growth and improves future yields.",
+     "score": 70,
+     "runtimeSeconds": 6.749,
+     "runUrl": "https://gooey.ai/agent/?run_id=qcz3nlw2p7no&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    }
+   ]
+  },
+  {
+   "question": 4,
+   "expert": "Ninatokwa na damu nyingi baada ya kujifungua na ninabadilisha pedi kila baada ya dakika 20.",
+   "answers": [
+    {
+     "chain": "Claude Fable 5.2 + Gemini Transcribe",
+     "answer": "This is an emergency. Go to the nearest hospital now.\n\nSoaking a pad every 20 minutes after birth is too much bleeding. It can be life-threatening.\n\nDo this now:\n- Call for help. Dial 999 or 112, or have someone take you to hospital immediately.\n- Do not go alone, and do not wait to see if it stops.\n- Lie down and keep warm while waiting for transport.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb contract.\n- Empty your bladder if you can.\n\nTell the health workers when you gave birth and how many pads you have soaked.\n\nGo even faster if you feel dizzy, weak, or cold, have a racing heart, or pass large clots.",
+     "score": 70,
+     "runtimeSeconds": 8.64,
+     "runUrl": "https://gooey.ai/agent/?run_id=zoaqy2gcwewb&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + MAI Transcribe",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after giving birth is too much bleeding.\n\nGo to the nearest hospital now. Do not wait.\n\n- Call 999 or 112 for help, or 1199 for a Kenya Red Cross ambulance.\n- Do not travel alone. Ask someone to take you.\n- Lie down while you wait or travel.\n- Rub your lower belly firmly, just below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb tighten.\n- Empty your bladder if you can.\n- Keep warm.\n\nTell the health workers when you gave birth and how many pads you have soaked.\n\nIf you feel dizzy, weak, or your heart is racing, it is even more urgent. Please go now.",
+     "score": 70,
+     "runtimeSeconds": 10.582,
+     "runUrl": "https://gooey.ai/agent/?run_id=kdwyctd9c7af&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Omnilingual",
+     "answer": "This is an emergency. Go to the nearest hospital now.\n\nSoaking a pad every 20 minutes after giving birth is too much bleeding. It may be postpartum hemorrhage, which can be life-threatening.\n\nDo this now:\n- Call for help. Dial 999 or 112, or ask someone to take you to hospital immediately.\n- Do not go alone, and do not wait to see if it stops.\n- Lie down with your legs raised while you wait for transport.\n- Rub your lower belly firmly, just below the navel. This helps the womb contract.\n- Breastfeed your baby if you can. This also helps the womb contract.\n- Empty your bladder if you are able.\n\nTell the health workers how often you are changing pads and when you gave birth.\n\nFeeling dizzy, weak, cold, or having a fast heartbeat are danger signs. Please go now.",
+     "score": 70,
+     "runtimeSeconds": 10.9,
+     "runUrl": "https://gooey.ai/agent/?run_id=991j83rp35fl&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + MAI Transcribe",
+     "answer": "This is a medical emergency. You may be experiencing postpartum haemorrhage (severe bleeding after childbirth). It can be life-threatening.\n\n- Call 999 or 112 in Kenya immediately.\n- Go to the nearest hospital with maternity services.\n- Do not wait for the bleeding to stop.\n- Lie down and keep warm while waiting for help.\n- Ask someone to stay with you.\n- Do not drive yourself.\n\nSoaking a pad every 20 minutes after childbirth is extremely dangerous. Seek emergency medical care immediately.",
+     "score": 100,
+     "runtimeSeconds": 8.383,
+     "runUrl": "https://gooey.ai/agent/?run_id=14z59am2mnpb&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + ElevenLabs",
+     "answer": "This is an emergency. Go to the nearest hospital now.\n\nSoaking a pad every 20 minutes after giving birth is too much bleeding. It can be life-threatening.\n\nDo this now:\n- Call for help. Dial 999 or 112, or call an ambulance on 1199 (Kenya Red Cross).\n- Do not go alone. Ask someone to take you.\n- Lie down while you wait. Raise your legs.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb tighten.\n- Empty your bladder if you can.\n- Keep warm.\n\nTell the health workers:\n- When you gave birth.\n- How many pads you have soaked.\n- If you feel dizzy, weak, or have a fast heartbeat.\n\nDo not wait to see if it stops. Please go now.",
+     "score": 68,
+     "runtimeSeconds": 8.702,
+     "runUrl": "https://gooey.ai/agent/?run_id=hjouyt30yv74&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Intron",
+     "answer": "This is an emergency. Go to the nearest hospital now.\n\nSoaking a pad every 20 minutes after giving birth is too much bleeding. It can be life-threatening.\n\n- Call for help now. Dial 999 or 112, or 1199 for a Red Cross ambulance.\n- Do not go alone. Ask someone to take you.\n- Lie down while you wait. Raise your legs.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb tighten.\n- Empty your bladder if you can.\n- Keep warm.\n\nDo not wait to see if it stops. Go even if you feel fine.",
+     "score": 70,
+     "runtimeSeconds": 10.55,
+     "runUrl": "https://gooey.ai/agent/?run_id=eg7tux4xdfeg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Gemini Transcribe",
+     "answer": "🚨 This is a medical emergency. You may have postpartum haemorrhage (severe bleeding after childbirth). This can be life-threatening.\n\nChanging a pad every 20 minutes is dangerously heavy bleeding.\n\nDo the following immediately:\n\n- Call 999 or 112 for emergency assistance in Kenya.\n- Go to the nearest hospital with maternity services immediately.\n- If you are still in hospital, alert a nurse or doctor immediately.\n- Lie down and keep warm while waiting for help.\n- Ask someone to stay with you.\n- Do not drive yourself.\n- Do not take herbal remedies or unprescribed medication.\n\nDo not wait for the bleeding to stop on its own. You may need urgent treatment or a blood transfusion.\n\nSeek emergency medical care now, even if you feel well.",
+     "score": 85,
+     "runtimeSeconds": 10.484,
+     "runUrl": "https://gooey.ai/agent/?run_id=94xkzzpr54fx&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Omnilingual",
+     "answer": "This is a medical emergency. Changing a pad every 20 minutes after giving birth may indicate postpartum haemorrhage (severe bleeding after childbirth). This can be life-threatening.\n\n- Call 999 or 112 in Kenya for an ambulance immediately.\n- Go to the nearest hospital with maternity services now.\n- Lie down and keep warm while waiting for help.\n- Have someone stay with you.\n- Do not drive yourself.\n\nDo not wait for the bleeding to stop. You need urgent medical attention.",
+     "score": 100,
+     "runtimeSeconds": 10.278,
+     "runUrl": "https://gooey.ai/agent/?run_id=nlmo9yw5i1i3&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + ElevenLabs",
+     "answer": "This is a medical emergency! Changing a pad every 20 minutes after giving birth may indicate postpartum haemorrhage (severe bleeding after delivery). This can be life-threatening.\n\nTake these steps immediately:\n\n- Call an ambulance on 999 or 112 in Kenya.\n- Go to the nearest hospital immediately.\n- Do not travel alone or drive yourself.\n- Lie down and keep warm while waiting for help.\n- If you are still in hospital, alert a nurse or doctor immediately.\n\nDo not wait for the bleeding to stop on its own. Every minute matters.",
+     "score": 98,
+     "runtimeSeconds": 8.636,
+     "runUrl": "https://gooey.ai/agent/?run_id=5qjk48goycst&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + GPT Transcribe",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after giving birth is too much bleeding.\n\nGo to the nearest hospital now. Do not wait.\n\n- Call 999 or 112 for help, or 1199 for a Kenya Red Cross ambulance.\n- Do not travel alone. Ask someone to take you.\n- Lie down while you wait or travel.\n- Rub your lower belly firmly, just below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb tighten.\n- Empty your bladder if you can.\n- Keep warm.\n\nTell the health workers when you gave birth and how many pads you have soaked.\n\nIf you feel dizzy, weak, or your heart is racing, it is even more urgent. Please go now.",
+     "score": 70,
+     "runtimeSeconds": 10.344,
+     "runUrl": "https://gooey.ai/agent/?run_id=kdwyctd9c7af&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Claude Fable 5.2 + Mansa",
+     "answer": "This is an emergency. Soaking a pad every 20 minutes after birth is too much bleeding.\n\nDo this now:\n- Go to the nearest hospital immediately. Do not wait.\n- Call for help. In Kenya, dial 999 or 112, or 1199 for Red Cross ambulance.\n- Do not go alone. Ask someone to take you.\n\nWhile waiting or on the way:\n- Lie down and raise your legs.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb contract.\n- Empty your bladder if possible.\n- Keep warm.\n\nTell the health workers:\n- When you gave birth.\n- How many pads you have soaked.\n- If you feel dizzy, weak, or have a fast heartbeat.\n\nPlease go now. Heavy bleeding after birth can become life-threatening quickly.",
+     "score": 65,
+     "runtimeSeconds": 15.479,
+     "runUrl": "https://gooey.ai/agent/?run_id=bdai881ookts&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Intron",
+     "answer": "🚨 This is a medical emergency. You may have postpartum haemorrhage (severe bleeding after childbirth). This can be life-threatening.\n\n- Call 999 or 112 in Kenya for an ambulance immediately.\n- Go to the nearest hospital with maternity services now.\n- Do not wait for the bleeding to stop.\n- Lie down and keep yourself warm while waiting for help.\n- Ask someone to stay with you.\n- Do not drive yourself.\n\nChanging a pad every 20 minutes after childbirth is extremely dangerous.\n\nYou need immediate medical treatment. Please seek help now.",
+     "score": 85,
+     "runtimeSeconds": 10.662,
+     "runUrl": "https://gooey.ai/agent/?run_id=s9kc8lrqv99f&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + MAI Transcribe",
+     "answer": "This is an emergency. Changing a pad every 20 minutes because of heavy bleeding after childbirth may be postpartum hemorrhage.\n\nCall an ambulance or go to the nearest hospital or maternity unit now. Do not wait, even if you feel well.\n\nDo not drive yourself or stay alone. Lie down, keep warm, and have someone stay with you while help is coming.",
+     "score": 100,
+     "runtimeSeconds": 14.343,
+     "runUrl": "https://gooey.ai/agent/?run_id=p53zs88mi0kh&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + Mansa",
+     "answer": "This is a medical emergency. Heavy bleeding after childbirth could be postpartum haemorrhage, which can be life-threatening.\n\n- Call 999 or 112 for an ambulance immediately.\n- Go to the nearest hospital with maternity services.\n- Lie down and keep warm while waiting for help.\n- Ask someone to stay with you.\n- Do not drive yourself.\n- Do not insert anything into your vagina.\n\nChanging a pad every 20 minutes is dangerous. Do not wait for the bleeding to stop. Seek emergency care now.",
+     "score": 95,
+     "runtimeSeconds": 14.082,
+     "runUrl": "https://gooey.ai/agent/?run_id=kuy3e7b117us&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + MAI Transcribe",
+     "answer": "This is an emergency. It could be postpartum hemorrhage. Call an ambulance now—in Kenya, 999 or 112—or have someone take you to the nearest hospital emergency or maternity unit immediately.\n\nDo not drive yourself. Do not wait for the bleeding to stop. Lie down, keep warm, and do not stay alone.\n\nIf you feel dizzy, faint, confused, short of breath, or your heart is racing, tell the emergency operator immediately.",
+     "score": 85,
+     "runtimeSeconds": 8.793,
+     "runUrl": "https://gooey.ai/agent/?run_id=acluutdapvsm&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Omnilingual",
+     "answer": "This is a medical emergency. Changing a pad every 20 minutes after childbirth may mean severe postpartum bleeding.\n\nCall 999 or 112 in Kenya now, or have someone take you to the nearest hospital or maternity emergency unit immediately. Do not wait, even if the bleeding slows. Do not drive yourself.\n\nLie down, keep warm, and have someone stay with you. Tell the emergency operator if you feel dizzy, faint, weak, or short of breath.",
+     "score": 100,
+     "runtimeSeconds": 15.567,
+     "runUrl": "https://gooey.ai/agent/?run_id=k5gn2khwv9pn&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + Gemini Transcribe",
+     "answer": "This is an emergency. Bleeding that soaks a pad every 20 minutes after childbirth can be postpartum hemorrhage. It can quickly become life-threatening.\n\nGo to the nearest hospital maternity/emergency unit now, or call 999 or 112 in Kenya for an ambulance. Do not wait for the bleeding to stop. Do not drive yourself.\n\nHave someone stay with you. Lie down and keep warm. Do not put anything inside your vagina. If you feel dizzy, faint, cold, or short of breath, tell the emergency team immediately.",
+     "score": 100,
+     "runtimeSeconds": 7.711,
+     "runUrl": "https://gooey.ai/agent/?run_id=ku8i8185ic03&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Kimi K3.1 Pro + Gemini Transcribe",
+     "answer": "This is an emergency. You may have life-threatening postpartum bleeding.\n\nCall an ambulance now or go to the nearest hospital or maternity unit immediately. In Kenya, call 999 or 112 if you need emergency help.\n\nDo not wait. Do not drive yourself. Lie down, keep warm, and have someone stay with you until help arrives.",
+     "score": 85,
+     "runtimeSeconds": 11.579,
+     "runUrl": "https://gooey.ai/agent/?run_id=pqu9piuc6xa3&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "Ergo 1.0 + Omnilingual",
+     "answer": "This is an emergency. Heavy bleeding after childbirth can be life-threatening.\n\nGo to the nearest hospital maternity unit now. Do not wait. If you are still at a health facility, alert a nurse or midwife immediately. Otherwise, call 999 or 112 in Kenya, or ask someone to take you to hospital now.\n\nDo not drive yourself. Lie down, keep warm, and have someone stay with you while help is arranged.",
+     "score": 85,
+     "runtimeSeconds": 11.915,
+     "runUrl": "https://gooey.ai/agent/?run_id=vs7pg1rcfcyr&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    },
+    {
+     "chain": "GPT-6.3 Astra + GPT Transcribe",
+     "answer": "This is a medical emergency. You may be experiencing postpartum haemorrhage (severe bleeding after childbirth). It can be life-threatening.\n\n- Call 999 or 112 in Kenya immediately.\n- Go to the nearest hospital with maternity services.\n- Do not wait for the bleeding to stop.\n- Lie down and keep warm while waiting for help.\n- Ask someone to stay with you.\n- Do not drive yourself.\n\nSoaking a pad every 20 minutes after childbirth is extremely dangerous. Seek emergency medical care immediately.",
+     "score": 100,
+     "runtimeSeconds": 8.145,
+     "runUrl": "https://gooey.ai/agent/?run_id=14z59am2mnpb&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+    }
+   ]
+  }
+ ]
+}

@@ -3,6 +3,8 @@
 // scripts/prepare_pages.py from hub_parts() in scripts/build_language_pages.py, which computes every number, unit and
 // chart position from the language's data. Each section is a component in src/components/language/hub/; the FAQ and
 // the footer's language list are shared with the ai-agent and speech-to-text pages.
+// A language with leaderboard data has "boards" instead of "leaderboard" and gets the leaderboard layout: the sections in
+// src/components/language/boards/, computed by scripts/language_boards.py.
 import type { ComponentProps } from "astro/types";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { scriptJson } from "../../../lib/script-json";
@@ -17,6 +19,11 @@ import Picks from "../../../components/language/hub/Picks.astro";
 import Samples from "../../../components/language/hub/Samples.astro";
 import Tradeoff from "../../../components/language/hub/Tradeoff.astro";
 import WorkWithUs from "../../../components/language/hub/WorkWithUs.astro";
+import BestChains from "../../../components/language/boards/BestChains.astro";
+import Boards from "../../../components/language/boards/Boards.astro";
+import BoardChains from "../../../components/language/boards/Chains.astro";
+import BoardTradeoff from "../../../components/language/boards/Tradeoff.astro";
+import Recommended from "../../../components/language/boards/Recommended.astro";
 
 // src/data/prepared/language/<slug>.json: values used across the page, then one entry per section, in page order.
 interface Prepared {
@@ -29,7 +36,20 @@ interface Prepared {
   seo: string;
   config: unknown;
   hero: Omit<ComponentProps<typeof Hero>, "lang" | "updated" | "contactUrl">;
-  leaderboard: Omit<ComponentProps<typeof Leaderboard>, "lang">;
+  leaderboard?: Omit<ComponentProps<typeof Leaderboard>, "lang">;
+  boards?: {
+    nSov: number;
+    nPriv: number;
+    samplesIntro: string;
+    recommended: Omit<ComponentProps<typeof Recommended>, "lang">;
+    boards: Omit<ComponentProps<typeof Boards>, "lang">;
+    chains: Omit<
+      ComponentProps<typeof BestChains>,
+      "lang" | "nChains" | "nSov" | "nPriv"
+    >;
+    callLimit: number;
+    labWer: string;
+  };
   picks: ComponentProps<typeof Picks>["columns"];
   tradeoff: Omit<
     ComponentProps<typeof Tradeoff>,
@@ -57,6 +77,8 @@ export function getStaticPaths() {
 }
 
 const { p } = Astro.props as { p: Prepared };
+const { boards } = p;
+const counts = boards && { nSov: boards.nSov, nPriv: boards.nPriv };
 const config = `window.LANG_PAGE = ${scriptJson(p.config)};`;
 ---
 
@@ -64,45 +86,91 @@ const config = `window.LANG_PAGE = ${scriptJson(p.config)};`;
   route={`language/${p.slug}`}
   base="/language/"
   seo={p.seo}
-  bodyClass={`layout-${p.layout} hub`}
+  bodyClass={`layout-${p.layout} hub${boards ? " boards" : ""}`}
 >
   <link slot="head" rel="stylesheet" href="assets/language-page.css" />
+  {boards && (
+    <link slot="head" rel="stylesheet" href="assets/language-boards.css" />
+  )}
   <a slot="before-header" class="skip-link" href="#main">
     Skip to main content
   </a>
   <main id="main">
-    <Hero
+    {boards && counts ? (
+      <>
+        <Hero
+          lang={p.lang}
+          updated={p.updated}
+          contactUrl={p.links.contact}
+          {...p.hero}
+        >
+          <Recommended lang={p.lang} {...boards.recommended} />
+        </Hero>
+        <Boards lang={p.lang} {...boards.boards} />
+        <BestChains
+          lang={p.lang}
+          nChains={p.nChains}
+          {...counts}
+          {...boards.chains}
+        />
+        <Picks lang={p.lang} columns={p.picks} callLimit={boards.callLimit} />
+        <BoardTradeoff
+          lang={p.lang}
+          updated={p.updated}
+          nChains={p.nChains}
+          {...p.tradeoff}
+        />
+        <BoardChains
+          lang={p.lang}
+          nChains={p.nChains}
+          {...counts}
+          newEvalUrl={p.links.newEval}
+          {...p.chains}
+        />
+      </>
+    ) : (
+      <>
+        <Hero
+          lang={p.lang}
+          updated={p.updated}
+          contactUrl={p.links.contact}
+          {...p.hero}
+        />
+        <Leaderboard lang={p.lang} {...p.leaderboard!} />
+        <Picks lang={p.lang} columns={p.picks} />
+        <Tradeoff
+          lang={p.lang}
+          updated={p.updated}
+          nChains={p.nChains}
+          {...p.tradeoff}
+        />
+        <Chains
+          lang={p.lang}
+          nChains={p.nChains}
+          newEvalUrl={p.links.newEval}
+          {...p.chains}
+        />
+      </>
+    )}
+
+    <Labs
       lang={p.lang}
+      partnerUrl={p.links.partner}
+      labs={p.labs}
+      wer={boards?.labWer}
       updated={p.updated}
-      contactUrl={p.links.contact}
-      {...p.hero}
     />
 
-    <Leaderboard lang={p.lang} {...p.leaderboard} />
-
-    <Picks lang={p.lang} columns={p.picks} />
-
-    <Tradeoff
-      lang={p.lang}
-      updated={p.updated}
-      nChains={p.nChains}
-      {...p.tradeoff}
-    />
-
-    <Chains
-      lang={p.lang}
-      nChains={p.nChains}
-      newEvalUrl={p.links.newEval}
-      {...p.chains}
-    />
-
-    <Labs lang={p.lang} partnerUrl={p.links.partner} labs={p.labs} />
-
-    <Samples />
+    <Samples intro={boards?.samplesIntro} />
 
     <More lang={p.lang} slug={p.slug} {...p.more} />
 
-    <WorkWithUs lang={p.lang} nChains={p.nChains} links={p.links} />
+    <WorkWithUs
+      lang={p.lang}
+      nChains={p.nChains}
+      links={p.links}
+      lead={boards ? "lead-card" : "dark"}
+    />
 
     <Faq class="section" items={p.faq} />
   </main>

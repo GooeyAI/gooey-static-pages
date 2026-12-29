@@ -1,0 +1,298 @@
+{
+  "model": "DeepSeek V4",
+  "modelSlug": "deepseek-v4",
+  "slug": "hausa",
+  "lang": "Hausa",
+  "updated": "Aug 30, 2026",
+  "questions": 30,
+  "n": 6,
+  "rank": 6,
+  "speech": "Omnilingual",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/30qs-hausa-audio-to-text-benchmark-deepseek-v4-gpt-56-sol-claude-sonnet-5-gemini-37-flash-kimi-k3-gemini-31-pro-w-omnilingual-intron-2k5hpkl1mo2r/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>DeepSeek V4 in Hausa: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How DeepSeek V4 does on spoken Hausa questions: score 47 out of 100 (#6 of 6 models), 29.6 s response, and it can be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/deepseek-v4/hausa/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/deepseek-v4/hausa/\" />\n    <meta property=\"og:title\" content=\"DeepSeek V4 in Hausa: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How DeepSeek V4 does on spoken Hausa questions: score 47 out of 100 (#6 of 6 models), 29.6 s response, and it can be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/deepseek-v4/hausa/og-28442baa68.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"DeepSeek V4 in Hausa: Hausa Index 47 out of 100, #6 of 6 models, with a 29.6 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"DeepSeek V4 in Hausa: Hausa Index 47 out of 100, #6 of 6 models, with a 29.6 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/deepseek-v4/hausa/\", \"url\": \"https://gooey.ai/models/deepseek-v4/hausa/\", \"name\": \"DeepSeek V4 in Hausa: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How DeepSeek V4 does on spoken Hausa questions: score 47 out of 100 (#6 of 6 models), 29.6 s response, and it can be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/deepseek-v4/hausa/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/deepseek-v4/hausa/og-28442baa68.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Hausa\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/deepseek-v4/hausa/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hausa\", \"item\": \"https://gooey.ai/language/hausa/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"DeepSeek V4\", \"item\": \"https://gooey.ai/models/deepseek-v4/hausa/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/deepseek-v4/hausa/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is DeepSeek V4 at Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, DeepSeek V4 with Omnilingual speech recognition scores 47 out of 100 on the Hausa questions, #6 of 6 models. It answers in 29.6 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does DeepSeek V4 understand Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. DeepSeek V4 scored 47 out of 100 on spoken Hausa questions with Omnilingual, #6 of 6 models; Gemini 3.1 Pro scored 71.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run DeepSeek V4 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. DeepSeek V4 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does DeepSeek V4 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its estimated footprint is 322.0 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 30 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Hausa",
+    "model": "DeepSeek V4",
+    "samples": {
+      "totalQuestions": 30,
+      "samples": [
+        {
+          "questionNumber": 5,
+          "category": "Waters breaking",
+          "audioUrl": "data/hau/audio/hausa-q5.mp3",
+          "audioDurationSeconds": 7.896,
+          "transcript": "Ina da juna biyu na wata shida kuma ruwan cikina ya fashe. Me ya kamata inyi?",
+          "questionEnglish": "I'm 6 months pregnant and my water broke. What should I do?",
+          "answer": "I don't know.",
+          "expertAnswer": "Go to the hospital right away. Water breaking at 6 months is premature and puts you at risk of infection and early delivery. You'll need monitoring and possibly antibiotics.",
+          "score": 20,
+          "runtimeSeconds": 29.11,
+          "runUrl": "https://gooey.ai/agent/?run_id=bcozl97o7k3f&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        },
+        {
+          "questionNumber": 12,
+          "category": "Cracked nipples",
+          "audioUrl": "data/hau/audio/hausa-q12.mp3",
+          "audioDurationSeconds": 6.528,
+          "transcript": "Bakin nono na ya tsattsage kuma yana zubar jini. Shayarwa tana da matukar zafi.",
+          "questionEnglish": "My nipples are cracked and bleeding. Breastfeeding is so painful.",
+          "answer": "Your nipple is cracked and bleeding, making breastfeeding painful. Ensure the baby latches on correctly. Apply breast milk or purified lanolin after each feed. If it does not improve, see a nurse or doctor.",
+          "expertAnswer": "Clean your nipples with soap and water before and after each feeding, then dry carefully. Make sure your baby is latching correctly - the nipple and most of the dark area should be in baby's mouth. The pain should improve in a few days.",
+          "score": 40,
+          "runtimeSeconds": 33.5,
+          "runUrl": "https://gooey.ai/agent/?run_id=9sechnrw16od&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        },
+        {
+          "questionNumber": 14,
+          "category": "Twin pregnancy",
+          "audioUrl": "data/hau/audio/hausa-q14.mp3",
+          "audioDurationSeconds": 6.072,
+          "transcript": "Ina dauke da jarirai biyu. Shin ina bukatar kulawa ta musamman?",
+          "questionEnglish": "I'm having twins. Do I need special care?",
+          "answer": "Yes, you need special care. You should have close monitoring and more frequent antenatal consultations. You need screening for anaemia, placenta praevia, prematurity, and pre-eclampsia. Delivery should take place in a CEmONC facility if possible [1].",
+          "expertAnswer": "Yes, twin pregnancies need closer monitoring with more frequent checkups. You're at higher risk for anemia, high blood pressure, and early delivery. Plan to deliver at a hospital with surgical facilities in case you need a cesarean.",
+          "score": 80,
+          "runtimeSeconds": 25.94,
+          "runUrl": "https://gooey.ai/agent/?run_id=ansqw3y42bgh&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        }
+      ]
+    },
+    "who": {
+      "model": "DeepSeek V4",
+      "logo": "logo-deepseek",
+      "speech": "Omnilingual",
+      "speechLogo": "logo-meta"
+    },
+    "volume": {
+      "subject": {
+        "co2e": 321.9666666666667,
+        "waterL": 4.288333333333334,
+        "energyKwh": 0.8442333333333334
+      },
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Ina dauke da jarirai biyu. Shin",
+        "ina bukatar kulawa ta musamman?"
+      ],
+      "sub": ["I'm having twins. Do", "I need special care?"],
+      "time": "0:06",
+      "wave": [
+        4, 8, 14, 10, 18, 12, 8, 16, 20, 14, 9, 6, 12, 18, 14, 8, 5, 10, 15, 9,
+        6, 4, 8, 12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+    "maker": "DeepSeek",
+    "kind": "Open-weight model",
+    "month": "August 2026",
+    "verdict": "It can be self-hosted, but is too slow for live phone calls.",
+    "stats": {
+      "score": "47",
+      "time": "29.6 s",
+      "timeRank": "#6 of 6",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "and",
+    "speedWord": "among the slowest",
+    "time": "29.6",
+    "timeRank": 6,
+    "phone": "over",
+    "cost": null,
+    "selfHost": null,
+    "prev": null,
+    "chips": ["24 points below the leader", "Open weights"]
+  },
+  "table": [
+    {
+      "model": "DeepSeek V4",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "href": null,
+      "rank": 6,
+      "sov": true,
+      "score": "47",
+      "scoreSub": "#6 of 6",
+      "scoreBest": false,
+      "time": "29.6 s",
+      "timeSub": "#6 of 6",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/hausa/",
+      "rank": 1,
+      "sov": false,
+      "score": "71",
+      "scoreSub": "↑ 24",
+      "scoreBest": true,
+      "time": "16.3 s",
+      "timeSub": "↓ 13.3 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "Kimi K3",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3/hausa/",
+      "rank": 2,
+      "sov": true,
+      "score": "63",
+      "scoreSub": "↑ 16",
+      "scoreBest": false,
+      "time": "20.8 s",
+      "timeSub": "↓ 8.8 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-5-6-sol/hausa/",
+      "rank": 3,
+      "sov": false,
+      "score": "59",
+      "scoreSub": "↑ 12",
+      "scoreBest": false,
+      "time": "14.4 s",
+      "timeSub": "↓ 15.2 s",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Nigeria",
+    "maker": "DeepSeek",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "DeepSeek V4 + Omnilingual",
+    "score": 47,
+    "host": null
+  },
+  "planet": {
+    "chain": "DeepSeek V4 + Omnilingual",
+    "ref": null,
+    "covered": {
+      "co2e": "322.0",
+      "low": "54.8",
+      "high": "1342.8",
+      "position": "21",
+      "confidence": "low",
+      "water": "4288",
+      "energy": "844",
+      "treeMinutes": "8058",
+      "ledMinutes": "5065",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is DeepSeek V4 at Hausa?",
+      "a": "As of August 2026, DeepSeek V4 with Omnilingual speech recognition scores 47 out of 100 on the Hausa questions, #6 of 6 models. It answers in 29.6 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does DeepSeek V4 understand Hausa?",
+      "a": "Partly. DeepSeek V4 scored 47 out of 100 on spoken Hausa questions with Omnilingual, #6 of 6 models; Gemini 3.1 Pro scored 71.",
+      "open": false
+    },
+    {
+      "q": "Can I run DeepSeek V4 on my own servers?",
+      "a": "Yes. DeepSeek V4 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does DeepSeek V4 cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its estimated footprint is 322.0 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 30 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "deepseek-v4/kinyarwanda/"
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "deepseek-v4/swahili/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "deepseek-v4/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "deepseek-v4/ecocost/"
+  }
+}

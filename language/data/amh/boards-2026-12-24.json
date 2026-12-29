@@ -1,0 +1,93 @@
+{
+ "snapshot": "2026-12-24",
+ "questions": 184,
+ "pairs_tested": 30,
+ "note": "speech: mean word error rate per recording, in percent (llm_wer forgives spelling and number variants and is the one the Index uses). text: mean answer score (semantic similarity, 0-100) over every speech engine. native_audio: the model answers the recording itself; answer score only.",
+ "speech": [
+  {
+   "name": "Gemini Transcribe",
+   "wer": 18.92,
+   "llm_wer": 11.91,
+   "recordings": 184
+  },
+  {
+   "name": "ElevenLabs",
+   "wer": 21.11,
+   "llm_wer": 11.95,
+   "recordings": 184
+  },
+  {
+   "name": "Omnilingual",
+   "wer": 23.77,
+   "llm_wer": 11.85,
+   "recordings": 184
+  },
+  {
+   "name": "Intron",
+   "wer": 24.87,
+   "llm_wer": 19.37,
+   "recordings": 184
+  },
+  {
+   "name": "Mansa",
+   "wer": 34.24,
+   "llm_wer": 26.27,
+   "recordings": 184
+  }
+ ],
+ "text": [
+  {
+   "name": "Claude Fable 5.2",
+   "answers": 74.43,
+   "recordings": 920
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "answers": 70.48,
+   "recordings": 920
+  },
+  {
+   "name": "Ergo 1.0",
+   "answers": 61.95,
+   "recordings": 920
+  },
+  {
+   "name": "Kimi K3.1 Pro",
+   "answers": 57.72,
+   "recordings": 920
+  },
+  {
+   "name": "DeepSeek V4.1 Flash 1214",
+   "answers": 54.96,
+   "recordings": 920
+  },
+  {
+   "name": "MiniMax M4",
+   "answers": 50.82,
+   "recordings": 920
+  }
+ ],
+ "native_audio": [
+  {
+   "name": "GPT-6.3 Astra",
+   "answers": 71.63,
+   "recordings": 184,
+   "time": 7.813,
+   "cost_usd_per_1000": 41.36,
+   "run": "https://gooey.ai/agent/?run_id=3p5bpdscx9a4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+  },
+  {
+   "name": "Gemini 4 Neon",
+   "answers": 71.59,
+   "recordings": 184,
+   "time": 10.334,
+   "cost_usd_per_1000": 43.04,
+   "run": "https://gooey.ai/agent/?run_id=qeowel3p53ys&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+  }
+ ],
+ "strongest_left_out": {
+  "name": "Kimi K3.1 Pro + Intron",
+  "index": 63.98,
+  "rank": 21
+ }
+}
