@@ -273,12 +273,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "gemini-3-1-pro/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "gemini-3-1-pro/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

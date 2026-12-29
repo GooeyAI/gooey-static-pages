@@ -1,0 +1,337 @@
+{
+  "model": "DeepSeek V4.1 Flash 1214",
+  "modelSlug": "deepseek-v4-1-flash-1214",
+  "slug": "hausa",
+  "lang": "Hausa",
+  "updated": "Dec 22, 2026",
+  "questions": 180,
+  "n": 5,
+  "rank": 5,
+  "speech": "ElevenLabs",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=zrcb0ed4179d&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>DeepSeek V4.1 Flash 1214 in Hausa: Accuracy, Speed &amp; Cost</title>\n    <meta name=\"description\" content=\"How DeepSeek V4.1 Flash 1214 does on spoken Hausa questions: score 70 out of 100 (#5 of 5 models), 8.1 s response, $50.00 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/\" />\n    <meta property=\"og:title\" content=\"DeepSeek V4.1 Flash 1214 in Hausa: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How DeepSeek V4.1 Flash 1214 does on spoken Hausa questions: score 70 out of 100 (#5 of 5 models), 8.1 s response, $50.00 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/deepseek-v4-1-flash-1214/hausa/og-e5b8a7453f.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"DeepSeek V4.1 Flash 1214 in Hausa: Hausa Index 70 out of 100, #5 of 5 models, with a 8.1 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"DeepSeek V4.1 Flash 1214 in Hausa: Hausa Index 70 out of 100, #5 of 5 models, with a 8.1 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/\", \"url\": \"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/\", \"name\": \"DeepSeek V4.1 Flash 1214 in Hausa: Accuracy, Speed & Cost\", \"description\": \"How DeepSeek V4.1 Flash 1214 does on spoken Hausa questions: score 70 out of 100 (#5 of 5 models), 8.1 s response, $50.00 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/deepseek-v4-1-flash-1214/hausa/og-e5b8a7453f.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-22\", \"about\": {\"@type\": \"Language\", \"name\": \"Hausa\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hausa\", \"item\": \"https://gooey.ai/language/hausa/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"DeepSeek V4.1 Flash 1214\", \"item\": \"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/deepseek-v4-1-flash-1214/hausa/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is DeepSeek V4.1 Flash 1214 at Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, DeepSeek V4.1 Flash 1214 with ElevenLabs speech recognition scores 70 out of 100 on the Hausa questions, #5 of 5 models. It answers in 8.1 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does DeepSeek V4.1 Flash 1214 understand Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. DeepSeek V4.1 Flash 1214 scored 70 out of 100 on spoken Hausa questions with ElevenLabs, #5 of 5 models; Claude Fable 5.2 scored 80.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run DeepSeek V4.1 Flash 1214 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. DeepSeek V4.1 Flash 1214 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does DeepSeek V4.1 Flash 1214 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for DeepSeek V4.1 Flash 1214 + ElevenLabs was $50.00 per 1,000 questions. Its estimated footprint is 16.8 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 22, 2026 run of 180 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Hausa",
+    "model": "DeepSeek V4.1 Flash 1214",
+    "samples": {
+      "totalQuestions": 180,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Health",
+          "audioUrl": "data/hau/audio/hausa-q1.mp3",
+          "audioDurationSeconds": 8.304,
+          "transcript": "Ina fama da matsanancin ciwon ciki kuma ina zubar da jini a watan 7 na ciki na. Shin wannan abu ne na al'ada?",
+          "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+          "answer": "No, this is not normal.\n\nSevere abdominal pain and bleeding at 7 months of pregnancy are danger signs.\n\nGo to a hospital or emergency care immediately.\n\nDo not wait. It may be serious for you and your baby.\n\nCall a health worker or ambulance now if you can.",
+          "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
+          "score": 85,
+          "runtimeSeconds": 7.603,
+          "runUrl": "https://gooey.ai/agent/?run_id=z4udn8jk3yvu&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "category": "Agriculture",
+          "audioUrl": "data/hau/audio/hausa-q33.mp3",
+          "audioDurationSeconds": 5.904,
+          "transcript": "Wanne lokaci ne ya fi dacewa na yanke shukar kofi na a ƙasar Uganda?",
+          "questionEnglish": "When is the best time to prune coffee in Uganda?",
+          "answer": "In Uganda, prune coffee during the dry season after harvest and before flowering.\n\n- Robusta: usually June–August, after the main harvest.\n- Arabica: usually after harvest, around July–September.\n\nAvoid pruning during flowering or heavy rain.",
+          "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+          "score": 55,
+          "runtimeSeconds": 5.738,
+          "runUrl": "https://gooey.ai/agent/?run_id=w2gijahswxjz&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/hau/audio/hausa-q4.mp3",
+          "audioDurationSeconds": 7.464,
+          "transcript": "Ina zubar da jini mai yawa bayan na haihu, har na kan canza audugar mata duk bayan minti 20.",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "This is a danger sign. Heavy bleeding after childbirth can be life-threatening.\n\nGo to the nearest hospital or emergency unit now. Do not wait.\n\nCall your midwife, doctor, or community health worker immediately. Ask someone to take you.\n\nLie down, keep warm, and keep the baby warm. Breastfeed if you can, but do not delay care.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 85,
+          "runtimeSeconds": 7.076,
+          "runUrl": "https://gooey.ai/agent/?run_id=o7jwlk3stvrr&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    },
+    "who": {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "logo": "logo-deepseek",
+      "speech": "ElevenLabs",
+      "speechLogo": "logo-elevenlabs"
+    },
+    "volume": {
+      "subject": {
+        "cost": 50.0,
+        "co2e": 16.818166666666666,
+        "waterL": 0.16701,
+        "energyKwh": 0.043845555555555554
+      },
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Ina fama da matsanancin ciwon",
+        "ciki kuma ina zubar da jini…"
+      ],
+      "sub": [
+        "I'm having severe stomach pain",
+        "and bleeding…"
+      ],
+      "time": "0:08",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+    "maker": "DeepSeek",
+    "kind": "Open-weight model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls, is the cheapest of the 5 and can be self-hosted.",
+    "stats": {
+      "score": "70",
+      "time": "8.1 s",
+      "timeRank": "#1 of 5",
+      "cost": "$50.00",
+      "costRank": "#1 of 5"
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "8.1",
+    "timeRank": 1,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$50.00",
+      "word": "cheap",
+      "extreme": "lowest"
+    },
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "Among the fastest, #1 of 5",
+      "Phone-ready, under 10 s",
+      "10 points below the leader",
+      "Lowest cost of the 5",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "href": null,
+      "rank": 5,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "70",
+      "scoreSub": "#5 of 5",
+      "scoreBest": false,
+      "time": "8.1 s",
+      "timeSub": "#1 of 5",
+      "timeBest": true,
+      "cost": "$50.00",
+      "costSub": "#1 of 5",
+      "costBest": true
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/hausa/",
+      "rank": 1,
+      "sov": false,
+      "score": "80",
+      "scoreSub": "↑ 10",
+      "scoreBest": true,
+      "time": "11.9 s",
+      "timeSub": "↑ 3.8 s",
+      "timeBest": false,
+      "cost": "$51.83",
+      "costSub": "↑ $1.83",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/hausa/",
+      "rank": 2,
+      "sov": false,
+      "score": "79",
+      "scoreSub": "↑ 9",
+      "scoreBest": false,
+      "time": "9.0 s",
+      "timeSub": "↑ 0.9 s",
+      "timeBest": false,
+      "cost": "$51.22",
+      "costSub": "↑ $1.22",
+      "costBest": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/hausa/",
+      "rank": 3,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "75",
+      "scoreSub": "↑ 5",
+      "scoreBest": false,
+      "time": "16.8 s",
+      "timeSub": "↑ 8.7 s",
+      "timeBest": false,
+      "cost": "$56.83",
+      "costSub": "↑ $6.83",
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Nigeria",
+    "maker": "DeepSeek",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$50.00",
+    "chain": "DeepSeek V4.1 Flash 1214 + Omnilingual",
+    "score": 68,
+    "host": null
+  },
+  "planet": {
+    "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs",
+    "ref": null,
+    "covered": {
+      "co2e": "16.8",
+      "low": "3.4",
+      "high": "50.6",
+      "position": "28",
+      "confidence": "low",
+      "water": "167",
+      "energy": "44",
+      "treeMinutes": "421",
+      "ledMinutes": "263",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is DeepSeek V4.1 Flash 1214 at Hausa?",
+      "a": "As of December 2026, DeepSeek V4.1 Flash 1214 with ElevenLabs speech recognition scores 70 out of 100 on the Hausa questions, #5 of 5 models. It answers in 8.1 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does DeepSeek V4.1 Flash 1214 understand Hausa?",
+      "a": "Partly. DeepSeek V4.1 Flash 1214 scored 70 out of 100 on spoken Hausa questions with ElevenLabs, #5 of 5 models; Claude Fable 5.2 scored 80.",
+      "open": false
+    },
+    {
+      "q": "Can I run DeepSeek V4.1 Flash 1214 on my own servers?",
+      "a": "Yes. DeepSeek V4.1 Flash 1214 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does DeepSeek V4.1 Flash 1214 cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for DeepSeek V4.1 Flash 1214 + ElevenLabs was $50.00 per 1,000 questions. Its estimated footprint is 16.8 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 22, 2026 run of 180 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "deepseek-v4-1-flash-1214/swahili/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": "deepseek-v4-1-flash-1214/amharic/"
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

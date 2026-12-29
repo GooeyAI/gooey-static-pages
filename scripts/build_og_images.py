@@ -78,6 +78,7 @@ def render(card: dict, out: pathlib.Path, exe: str, scratch: pathlib.Path, site:
     im = Image.open(png).convert("RGB")
     if im.size != (1200, 630):
         raise SystemExit(f"{out}: browser returned a {im.size} screenshot, not 1200x630")
+    out.parent.mkdir(parents=True, exist_ok=True)  # a new page's folder holds nothing but its share image
     im.save(out, "JPEG", quality=85, optimize=True, progressive=True)
 
 

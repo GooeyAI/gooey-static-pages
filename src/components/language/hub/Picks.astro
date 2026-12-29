@@ -21,8 +21,10 @@ interface Column {
 interface Props {
   lang: string;
   columns: Column[];
+  /** Leaderboard pages: the reply time a phone call needs, in seconds. */
+  callLimit?: number;
 }
-const { lang, columns } = Astro.props;
+const { lang, columns, callLimit } = Astro.props;
 const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
 ---
 
@@ -31,8 +33,9 @@ const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
     <div class="pick-head">
       <h2 id="pick-title">Which chain should you pick?</h2>
       <p>
-        Compare {lang} AI models for voice calls and WhatsApp by accuracy,
-        response time, cost, and sovereign deployment options.
+        {callLimit
+          ? "Two choices change the answer: where the models run, and whether people reach them by phone call or by message."
+          : `Compare ${lang} AI models for voice calls and WhatsApp by accuracy, response time, cost, and sovereign deployment options.`}
       </p>
     </div>
     <div class="matrix">
@@ -44,6 +47,7 @@ const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
             <img src={icon("icon-phone")} alt="" width="16" height="16" />
             Voice calls
           </div>
+          {callLimit && <p>Median reply under {callLimit} s</p>}
         </div>
         <div class="row-head">
           <span class="best-for">Best for</span>

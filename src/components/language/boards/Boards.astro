@@ -1,0 +1,182 @@
+---
+// "<language> leaderboards": links to each board, then the boards: speech recognition, how word error rate works, text
+// models and native audio. boards() in scripts/language_boards.py computes every value.
+import type { ComponentProps } from "astro/types";
+import BoardTable from "./BoardTable.astro";
+import WerCard from "./WerCard.astro";
+
+type Rows = ComponentProps<typeof BoardTable>["rows"];
+interface Props {
+  lang: string;
+  slug: string;
+  intro: string[];
+  questions: number;
+  nChains: number;
+  reviewed: boolean;
+  speech: { rows: Rows; cut: number | null; llmWerLeader: string | null };
+  wer: ComponentProps<typeof WerCard>["example"];
+  text: { rows: Rows; cut: number | null };
+  native: { rows: Rows };
+}
+const {
+  lang,
+  slug,
+  intro,
+  questions,
+  nChains,
+  reviewed,
+  speech,
+  wer,
+  text,
+  native,
+} = Astro.props;
+const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
+const jumps = [
+  {
+    to: "board-speech",
+    icon: "icon-microphone",
+    title: "Speech recognition",
+    sub: `${speech.rows.length} models, ranked by word error rate`,
+    cta: "speech",
+  },
+  {
+    to: "board-text",
+    icon: "icon-language",
+    title: "Text models",
+    sub: `${text.rows.length} language models, spoken questions`,
+    cta: "text",
+  },
+  {
+    to: "board-native",
+    icon: "icon-bolt",
+    title: "Native audio",
+    sub: `${native.rows.length} models that listen without a transcript`,
+    cta: "native",
+  },
+  {
+    to: "whatsapp",
+    icon: "icon-message",
+    title: `Best ${nChains} AI chains`,
+    sub: "Speech and text models paired, best answers first",
+    cta: "whatsapp",
+  },
+];
+---
+
+<section class="section" id="leaderboard" aria-labelledby="leaderboard-title">
+  <div class="container board">
+    <div class="bd-intro">
+      <h2 id="leaderboard-title">{lang} leaderboards</h2>
+      <p>
+        {intro.map((line, i) => (
+          <>
+            {i > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </p>
+    </div>
+    <nav class="jumps" aria-label={`${lang} leaderboards`}>
+      {jumps.map((j) => (
+        <a
+          class="jump"
+          href={`${slug}/#${j.to}`}
+          data-cta={`language-jump-${j.cta}`}
+        >
+          <span>
+            <img src={icon(j.icon)} alt="" width="16" height="16" />
+            <img
+              src={icon("icon-arrow")}
+              alt=""
+              width="12"
+              height="12"
+              class="down"
+            />
+          </span>
+          <strong>{j.title}</strong>
+          <small>{j.sub}</small>
+        </a>
+      ))}
+    </nav>
+    <div class="bd-grid">
+      <article class="bd-card" id="board-speech">
+        <div class="bd-top">
+          <h3>
+            <img src={icon("icon-microphone")} alt="" width="16" height="16" />
+            Best speech recognition
+          </h3>
+          <p>
+            Word error rate (WER) is the share of words a model gets wrong.
+            LLM-WER ignores differences that don’t change the meaning, so the{" "}
+            {lang} Index uses it to score transcripts. Lower is better.
+          </p>
+        </div>
+        <BoardTable
+          label="Best speech recognition"
+          heads={["WER", "LLM-WER"]}
+          rows={speech.rows}
+          cut={speech.cut}
+        />
+        <p class="bd-foot">
+          Bars show WER. Blue can run on your own servers. Case and punctuation
+          don’t count as errors.
+          {speech.llmWerLeader &&
+            ` ${speech.llmWerLeader} has the lowest LLM-WER.`}
+        </p>
+      </article>
+      <WerCard
+        lang={lang}
+        questions={questions}
+        reviewed={reviewed}
+        example={wer}
+      />
+      <article class="bd-card" id="board-text">
+        <div class="bd-top">
+          <h3>
+            <img src={icon("icon-language")} alt="" width="16" height="16" />
+            Best text models
+          </h3>
+          <p>
+            How well each model answers our{" "}
+            {reviewed ? "expert-vetted, linguist-reviewed" : "expert-vetted"}
+            {lang} golden questions, out of 100. Higher is better.
+          </p>
+        </div>
+        <BoardTable
+          label="Best text models"
+          heads={["Answers"]}
+          rows={text.rows}
+          cut={text.cut}
+        />
+        <p class="bd-foot">
+          Averaged over {questions} voice notes and all {speech.rows.length}{" "}
+          speech models. Blue models are open-weight and can run on your own
+          servers.
+        </p>
+      </article>
+      <article class="bd-card" id="board-native">
+        <div class="bd-top">
+          <h3>
+            <img src={icon("icon-bolt")} alt="" width="16" height="16" />
+            Best native audio
+          </h3>
+          <p>
+            One model listens and answers directly, with no separate speech
+            recognition. Answer quality out of 100. Higher is better.
+          </p>
+        </div>
+        <BoardTable
+          label="Best native audio"
+          heads={["Answers", "Reply"]}
+          rows={native.rows}
+        >
+          <div class="bd-group">Audio input · WhatsApp voice notes</div>
+        </BoardTable>
+        <p class="bd-foot">
+          Scored on answers alone, because there is no transcript to check.
+          Don’t compare these with the {lang} Index.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

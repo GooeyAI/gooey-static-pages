@@ -23,6 +23,7 @@ PUBLIC = REPO / "public"
 SRC = REPO / "src"
 ASTRO_PAGES = SRC / "pages"
 PREPARED = SRC / "data" / "prepared"  # scripts/prepare_pages.py's output, one file per generated page
+ARCHIVED = SRC / "data" / "archived"  # prepared files kept for pages nothing regenerates (AGENTS.md, section 5)
 CONTENT = SRC / "content"  # Markdown, one file per page, at the same path as the page's prepared file
 DIST = REPO / "dist"
 AT_REPO_ROOT = ("language", "models")  # served folders kept at the repo root, not in public/
@@ -50,6 +51,8 @@ def served(file: pathlib.Path) -> list[str]:
         return _built_by(file) if file.suffix == ".astro" and file.is_file() else []  # a deleted page builds nothing
     if PREPARED in file.parents:
         return [_fill(route, file) for route in _routes() if _prepared_kind(route) == _kind(file)]
+    if ARCHIVED in file.parents:
+        return served(PREPARED / file.relative_to(ARCHIVED))
     if CONTENT in file.parents:
         return served((PREPARED / file.relative_to(CONTENT)).with_suffix(".json"))
     if SRC in file.parents:
@@ -88,11 +91,13 @@ def _fill(route: pathlib.Path, data: pathlib.Path) -> str:
 
 
 def _built_by(route: pathlib.Path) -> list[str]:
-    """The served paths an Astro page file builds: one for a static page, one per prepared file for a dynamic route."""
+    """The served paths an Astro page file builds: one for a static page, one per prepared (or archived) file for a
+    dynamic route."""
     kind = _prepared_kind(route)
     if kind is None:
         return [route.relative_to(ASTRO_PAGES).with_suffix(".html").as_posix()]
-    return [_fill(route, data) for data in sorted((PREPARED / kind).rglob("*.json"))]
+    archived = [PREPARED / data.relative_to(ARCHIVED) for data in (ARCHIVED / kind).rglob("*.json")]
+    return [_fill(route, data) for data in sorted([*(PREPARED / kind).rglob("*.json"), *archived])]
 
 
 def built() -> pathlib.Path:

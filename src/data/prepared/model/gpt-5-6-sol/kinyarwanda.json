@@ -298,12 +298,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "gpt-5-6-sol/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "gpt-5-6-sol/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

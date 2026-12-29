@@ -1,0 +1,126 @@
+---
+// One full-width bar chart of the chains, best first, with the native-audio models after a divider. charts() in
+// scripts/language_boards.py computes the positions; language-page.js adds the chains' hover cards (data-i).
+interface Run {
+  href: string;
+  label: string;
+}
+interface Column {
+  group: "sov" | "priv";
+  i: number | null;
+  left: string;
+  height: number;
+  value: string | null;
+  clear: boolean;
+  asr: string;
+  llm: { logo: string; alt: string };
+  run: Run;
+  label: string;
+  speech: string | null;
+}
+interface Props {
+  metric: string;
+  icon: string;
+  title: string;
+  sub: string;
+  base: number;
+  limit: { seconds: number; y: number } | null;
+  lines: number[];
+  native: { divide: string; label: string } | null;
+  columns: Column[];
+  best: { sov: boolean; chain: string; run: Run; shown: string }[];
+}
+const { metric, icon, title, sub, base, limit, lines, native, columns, best } =
+  Astro.props;
+const src = (name: string) => `assets/kinyarwanda/${name}.svg`;
+---
+
+<article class="chart-card" data-metric={metric}>
+  <div class="chart-head">
+    <h3 class="chart-title">
+      <img src={src(icon)} alt="" width="16" height="16" />
+      {title}
+      {limit && (
+        <span class="wc-key">
+          <i />
+          {limit.seconds} s limit for calls
+        </span>
+      )}
+    </h3>
+    <p class="chart-sub">{sub}</p>
+  </div>
+  <div
+    class="wc-scroll"
+    tabindex="0"
+    role="group"
+    aria-label={`${title} chart`}
+  >
+    <div class="wc-plot">
+      {limit && (
+        <>
+          <div class="wc-zone" style={`height:${limit.y}px`} />
+          <i class="wc-limit" style={`top:${limit.y}px`} />
+        </>
+      )}
+      {lines.map((y) => (
+        <i class="wc-line" style={`top:${y}px`} />
+      ))}
+      <i class="wc-line base" style={`top:${base}px`}></i>
+      {native && (
+        <>
+          <i class="wc-divide" style={`left:${native.divide}`} />
+          <span class="wc-native" style={`left:${native.label}`}>
+            Native audio
+          </span>
+        </>
+      )}
+      <span class="wc-tag asr">ASR</span>
+      <span class="wc-tag llm">LLM</span>
+      <ol class="wc-bars" aria-label={`${title}, best first`}>
+        {columns.map((c) => (
+          <li class={c.group} style={`left:${c.left}`}>
+            {c.value !== null && (
+              <i
+                class="col"
+                data-g={c.group}
+                data-i={c.i ?? undefined}
+                style={`height:${c.height}px`}
+                aria-hidden="true"
+              />
+            )}
+            <span
+              class:list={["val", { na: c.value === null, clear: c.clear }]}
+              data-g={c.group}
+              style={`bottom:${c.height + 4}px`}
+            >
+              {c.value ?? "N/A"}
+            </span>
+            <img src={src(c.asr)} alt="" width="16" height="16" class="asr" />
+            <img
+              src={src(c.llm.logo)}
+              alt={c.llm.alt}
+              width="20"
+              height="20"
+              class="llm"
+            />
+            <!-- prettier-ignore -->
+            <span class="name"><a href={c.run.href} target="_blank" rel="noopener noreferrer" aria-label={c.run.label}>{c.label}<span class="sr-only">{c.speech === null ? " (native audio)" : ` + ${c.speech}`}</span></a></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <div class="chart-foot">
+    <hr />
+    <div class="best">
+      {best.map((b) => (
+        <div>
+          <i class={b.sov ? "sov" : undefined} />
+          <!-- prettier-ignore -->
+          <span>Best {b.sov ? "sovereign" : "private"} · <a href={b.run.href} target="_blank" rel="noopener noreferrer" aria-label={b.run.label}>{b.chain}</a></span>
+          <b>{b.shown}</b>
+        </div>
+      ))}
+    </div>
+  </div>
+</article>

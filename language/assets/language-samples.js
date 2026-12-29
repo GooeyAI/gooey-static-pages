@@ -71,26 +71,38 @@ function initSamplePlayers(cards) {
 }
 
 // who: the chain that answered, { model, logo, speech, speechLogo }; speech is null for direct audio.
+// voiceNotes: the leaderboard layout's wording ("Voice note 3 of 180"), with long answers folded behind a button.
 // tag: show the question's category as a chip in the card head. runLink: link to the model's public run.
-function renderSampleCards(cards, data, who, { assetBase = "assets/", dataBase = "", tag = false, runLink = true } = {}) {
+function renderSampleCards(cards, data, who, { assetBase = "assets/", dataBase = "", tag = false, runLink = true, voiceNotes = false } = {}) {
   const audio = url => (/^https?:/.test(url) ? url : dataBase + url);
   const logo = file => `<img src="${assetBase}kinyarwanda/${file}.svg" alt="" width="16" height="16" />`;
   const named = (file, text) => `<span class="a-who">${logo(file)}<span class="a-label">${text}</span></span>`;
-  const answeredBy = who.speech
+  const answeredBy = voiceNotes
+    ? `<span class="a-who">${logo(who.logo)}${who.speech ? logo(who.speechLogo) : ""}<span class="a-label">${escapeHtml(who.model)}${who.speech ? " + " + escapeHtml(who.speech) : ""}</span></span>`
+    : who.speech
     ? `${named(who.logo, escapeHtml(who.model))}<span class="a-label">+</span>${named(who.speechLogo, `${escapeHtml(who.speech)}’s answer`)}`
     : named(who.logo, `${escapeHtml(who.model)} (direct audio)’s answer`);
   cards.innerHTML = data.samples.map(sample => `<article class="sample">
-    <div class="sample-head">${tag && sample.category ? `<span class="tag">${escapeHtml(sample.category)}</span>` : ""}<span>Question ${sample.questionNumber} of ${data.totalQuestions}</span></div>
+    <div class="sample-head">${tag && sample.category ? `<span class="tag">${escapeHtml(sample.category)}</span>` : ""}<span>${voiceNotes ? "Voice note" : "Question"} ${sample.questionNumber} of ${data.totalQuestions}</span></div>
     ${voiceHtml({ ...sample, audioUrl: audio(sample.audioUrl) })}
     <p class="q"><span class="q-label">Question, as transcribed</span><strong>${escapeHtml(sample.transcript)}</strong><em>“${escapeHtml(sample.questionEnglish)}”</em></p>
     <hr />
     <div class="a-head">${answeredBy}</div>
-    <p class="a-text">${escapeHtml(sample.answer)}</p>
+    <p class="a-text">${escapeHtml(sample.answer)}</p>${voiceNotes ? '<button class="a-more" type="button" aria-expanded="false" hidden>Read the full answer</button>' : ""}
     ${runLink ? `<a class="hear" href="${escapeHtml(sample.runUrl)}" target="_blank" rel="noopener noreferrer">View model run · ${sample.runtimeSeconds.toFixed(2)} s</a>` : ""}
     <p class="expert"><b>Expert answer:</b> ${escapeHtml(sample.expertAnswer)}</p>
     <div class="score"><span class="a-label">Matches the expert’s answer</span><div class="score-row"><span class="score-bar"><i style="width:${sample.score}%"></i></span><b>${sample.score}</b></div></div>
   </article>`).join("");
   initSamplePlayers(cards);
+  cards.querySelectorAll(".a-more").forEach(button => {
+    const text = button.previousElementSibling;
+    button.hidden = text.scrollHeight <= text.clientHeight + 1;
+    button.addEventListener("click", () => {
+      const open = text.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Show less" : "Read the full answer";
+    });
+  });
 }
 
 // Hero voice note (language/_src/voice-note.frag): plays a real recorded question. Shared by the language and

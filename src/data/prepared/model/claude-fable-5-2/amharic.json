@@ -1,0 +1,350 @@
+{
+  "model": "Claude Fable 5.2",
+  "modelSlug": "claude-fable-5-2",
+  "slug": "amharic",
+  "lang": "Amharic",
+  "updated": "Dec 24, 2026",
+  "questions": 184,
+  "n": 5,
+  "rank": 1,
+  "speech": "Gemini Transcribe",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Claude Fable 5.2 in Amharic: Accuracy, Speed &amp; Cost</title>\n    <meta name=\"description\" content=\"How Claude Fable 5.2 does on spoken Amharic questions: score 78 out of 100 (#1 of 5 models), 9.6 s response, $52.77 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/claude-fable-5-2/amharic/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/claude-fable-5-2/amharic/\" />\n    <meta property=\"og:title\" content=\"Claude Fable 5.2 in Amharic: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Claude Fable 5.2 does on spoken Amharic questions: score 78 out of 100 (#1 of 5 models), 9.6 s response, $52.77 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/claude-fable-5-2/amharic/og-8f859a228c.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Claude Fable 5.2 in Amharic: Amharic Index 78 out of 100, #1 of 5 models, with a 9.6 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Claude Fable 5.2 in Amharic: Amharic Index 78 out of 100, #1 of 5 models, with a 9.6 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/claude-fable-5-2/amharic/\", \"url\": \"https://gooey.ai/models/claude-fable-5-2/amharic/\", \"name\": \"Claude Fable 5.2 in Amharic: Accuracy, Speed & Cost\", \"description\": \"How Claude Fable 5.2 does on spoken Amharic questions: score 78 out of 100 (#1 of 5 models), 9.6 s response, $52.77 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/claude-fable-5-2/amharic/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/claude-fable-5-2/amharic/og-8f859a228c.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-24\", \"about\": {\"@type\": \"Language\", \"name\": \"Amharic\", \"alternateName\": \"አማርኛ\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/claude-fable-5-2/amharic/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Amharic\", \"item\": \"https://gooey.ai/language/amharic/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Claude Fable 5.2\", \"item\": \"https://gooey.ai/models/claude-fable-5-2/amharic/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/claude-fable-5-2/amharic/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Claude Fable 5.2 at Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, Claude Fable 5.2 with Gemini Transcribe speech recognition scores 78 out of 100 on the Amharic questions, #1 of 5 models. It answers in 9.6 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Claude Fable 5.2 understand Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Claude Fable 5.2 scored highest of the 5 models we tested: 78 out of 100 on spoken Amharic questions with Gemini Transcribe.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Claude Fable 5.2 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Claude Fable 5.2 is only available from Anthropic’s cloud. The best chain you can host yourself is Ergo 1.0 + Omnilingual (score 70).\"}}, {\"@type\": \"Question\", \"name\": \"What does Claude Fable 5.2 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for Claude Fable 5.2 + Gemini Transcribe was $52.77 per 1,000 questions. Its estimated footprint is 87.2 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 24, 2026 run of 184 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Amharic",
+    "model": "Claude Fable 5.2",
+    "samples": {
+      "totalQuestions": 184,
+      "samples": [
+        {
+          "questionNumber": 2,
+          "category": "Health",
+          "audioUrl": "data/amh/audio/amharic-q2.mp3",
+          "audioDurationSeconds": 5.976,
+          "transcript": "የ8 ወር ነፍሰጡር  ነኝ ጽንሱ ዛሬ አልተንቀሳቀሰም። ልጨነቅ ይገባኛል?",
+          "questionEnglish": "My baby hasn't moved today and I'm 8 months pregnant. Should I worry?",
+          "answer": "Yes, take this seriously. A baby not moving for a day at eight months needs to be checked.\n\n- Go to a health center or hospital today. Do not wait until tomorrow.\n- A nurse or midwife can check the baby's heartbeat.\n- While you arrange to go, lie on your left side and focus on movements. Even if you feel some, still get checked today.\n- Go urgently if you also have bleeding, fluid leaking, severe belly pain, severe headache, or blurred vision.\n\nReduced movement can sometimes be a sign the baby is in distress. Often everything is fine, but only a health worker can confirm this.",
+          "expertAnswer": "Yes, please go to the clinic right away. Absence of baby movements needs to be checked immediately. The healthcare provider will listen for the baby's heartbeat to make sure everything is okay.",
+          "score": 82,
+          "runtimeSeconds": 7.611,
+          "runUrl": "https://gooey.ai/agent/?run_id=61zglcvzaj55&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 31,
+          "category": "Agriculture",
+          "audioUrl": "data/amh/audio/amharic-q31.mp3",
+          "audioDurationSeconds": 6.696,
+          "transcript": "በዩጋንዳ የተቆረጡ የካሳቫ ግንድ ቁርጥራጮችን በምን ያህል ጥልቀት ነው መትከል ያለብኝ?",
+          "questionEnglish": "How deep should I plant cassava stem cuttings in Uganda?",
+          "answer": "Plant cassava cuttings about 5 to 10 cm deep if you lay them flat (horizontally). This is the common method in Uganda.\n\nIf you plant them upright or slanted, bury about two-thirds of the cutting. Keep the buds pointing upward.\n\nUse cuttings 20 to 30 cm long with 5 to 7 nodes. Plant shallower in wet soils and deeper in dry, sandy soils.",
+          "expertAnswer": "When digging holes to plant cassava stem cuttings, they should be at a depth of 6-10 cm. This is roughly the size of a folded fist from pinkie finger to the top of the thumb. Deeper holes of up to 15cm are recommended for sandy soils while shallow holes are recommended for moist and heavy soils.",
+          "score": 100,
+          "runtimeSeconds": 13.288,
+          "runUrl": "https://gooey.ai/agent/?run_id=eftgmrx1t7jd&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/amh/audio/amharic-q4.mp3",
+          "audioDurationSeconds": 7.512,
+          "transcript": "ከወሊድ በኋላ ከፍተኛ ደም እየፈሰሰኝ በመሆኑ  የንጽህና መጠበቂያ በ20 ደቂቃው እየቀየርኩ ነው።",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "This is an emergency. Go to the nearest health facility or hospital now.\n\nSoaking a pad every 20 minutes after birth is too much bleeding. It can be life-threatening.\n\nWhile you arrange transport:\n\n- Call for help. Do not go alone. Call an ambulance (907 in Ethiopia) or your local health worker.\n- Lie down and keep warm.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed your baby if you can. This also helps the womb contract.\n- Empty your bladder if you can.\n- Do not wait to see if it stops.\n\nFainting, dizziness, a fast heartbeat, or cold skin mean it is getting worse.\n\nIs someone with you who can take you now?",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 68,
+          "runtimeSeconds": 8.666,
+          "runUrl": "https://gooey.ai/agent/?run_id=1lrjtzo8cd3w&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "Claude Fable 5.2",
+      "logo": "logo-claude",
+      "speech": "Gemini Transcribe",
+      "speechLogo": "logo-gemini"
+    },
+    "volume": {
+      "subject": {
+        "cost": 52.7717,
+        "co2e": 87.19510869565218,
+        "waterL": 1.1586902173913045,
+        "energyKwh": 0.23780597826086958
+      },
+      "ref": {
+        "label": "Ergo 1.0 + Omnilingual",
+        "cost": 50.4348,
+        "co2e": 185.2005434782609,
+        "waterL": 1.6573478260869565,
+        "energyKwh": 0.4658858695652174
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "የ8 ወር ነፍሰጡር ነኝ ጽንሱ",
+        "ዛሬ አልተንቀሳቀሰም…"
+      ],
+      "sub": [
+        "My baby hasn't moved today",
+        "and I'm 8 months pregnant…"
+      ],
+      "time": "0:06",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+    "maker": "Anthropic",
+    "kind": "Proprietary model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "78",
+      "time": "9.6 s",
+      "timeRank": "#4 of 5",
+      "cost": "$52.77",
+      "costRank": "#4 of 5"
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "but",
+    "speedWord": "among the slowest",
+    "time": "9.6",
+    "timeRank": 4,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$52.77",
+      "word": "mid-priced",
+      "extreme": null
+    },
+    "selfHost": {
+      "label": "Ergo 1.0 + Omnilingual",
+      "score": 70,
+      "points": 8,
+      "dir": "lower"
+    },
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "The most accurate of the 5"
+    ]
+  },
+  "table": [
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": null,
+      "rank": 1,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "#1 of 5",
+      "scoreBest": true,
+      "time": "9.6 s",
+      "timeSub": "#4 of 5",
+      "timeBest": false,
+      "cost": "$52.77",
+      "costSub": "#4 of 5",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/amharic/",
+      "rank": 2,
+      "sov": false,
+      "score": "76",
+      "scoreSub": "↓ 2",
+      "scoreBest": false,
+      "time": "8.8 s",
+      "timeSub": "↓ 0.8 s",
+      "timeBest": false,
+      "cost": "$52.34",
+      "costSub": "↓ $0.43",
+      "costBest": false
+    },
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": "ergo-1-0/amharic/",
+      "rank": 3,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "70",
+      "scoreSub": "↓ 8",
+      "scoreBest": false,
+      "time": "8.5 s",
+      "timeSub": "↓ 1.1 s",
+      "timeBest": true,
+      "cost": "$50.60",
+      "costSub": "↓ $2.17",
+      "costBest": true
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/amharic/",
+      "rank": 4,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "67",
+      "scoreSub": "↓ 11",
+      "scoreBest": false,
+      "time": "15.4 s",
+      "timeSub": "↑ 5.8 s",
+      "timeBest": false,
+      "cost": "$61.41",
+      "costSub": "↑ $8.64",
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Ethiopia",
+    "maker": "Anthropic",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$52.77",
+    "chain": "Claude Fable 5.2 + Gemini Transcribe",
+    "score": 78,
+    "host": {
+      "href": "ergo-1-0/amharic/",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "label": "Ergo 1.0 + Omnilingual",
+      "score": 70
+    }
+  },
+  "planet": {
+    "chain": "Claude Fable 5.2 + Gemini Transcribe",
+    "ref": "Ergo 1.0 + Omnilingual",
+    "covered": {
+      "co2e": "87.2",
+      "low": "25.3",
+      "high": "269.4",
+      "position": "25",
+      "confidence": "low",
+      "water": "1159",
+      "energy": "238",
+      "treeMinutes": "2182",
+      "ledMinutes": "1427",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Claude Fable 5.2 at Amharic?",
+      "a": "As of December 2026, Claude Fable 5.2 with Gemini Transcribe speech recognition scores 78 out of 100 on the Amharic questions, #1 of 5 models. It answers in 9.6 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Claude Fable 5.2 understand Amharic?",
+      "a": "Claude Fable 5.2 scored highest of the 5 models we tested: 78 out of 100 on spoken Amharic questions with Gemini Transcribe.",
+      "open": false
+    },
+    {
+      "q": "Can I run Claude Fable 5.2 on my own servers?",
+      "a": "No. Claude Fable 5.2 is only available from Anthropic’s cloud. The best chain you can host yourself is Ergo 1.0 + Omnilingual (score 70).",
+      "open": false
+    },
+    {
+      "q": "What does Claude Fable 5.2 cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for Claude Fable 5.2 + Gemini Transcribe was $52.77 per 1,000 questions. Its estimated footprint is 87.2 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 24, 2026 run of 184 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "claude-fable-5-2/swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "claude-fable-5-2/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

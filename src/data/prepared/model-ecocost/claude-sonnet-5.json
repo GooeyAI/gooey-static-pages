@@ -7,7 +7,7 @@
   "manyPlaces": false,
   "sameEnergy": false,
   "links": {
-    "agent": "https://gooey.ai/new/?text=Build+Swahili+WhatsApp+bot+with+Claude+and+Omnilingual",
+    "agent": "https://gooey.ai/new/?text=Build+Kinyarwanda+WhatsApp+bot+with+Claude+and+Intron",
     "api": "https://gooey.ai/api/",
     "leaderboard": "../language-evaluation/"
   },
@@ -294,16 +294,6 @@
   },
   "languages": [
     {
-      "lang": "Swahili",
-      "href": "claude-sonnet-5/swahili/",
-      "flag": "ke",
-      "score": 91,
-      "rank": 3,
-      "n": 6,
-      "chain": "Claude Sonnet 5 + Omnilingual",
-      "time": "6.7"
-    },
-    {
       "lang": "Kinyarwanda",
       "href": "claude-sonnet-5/kinyarwanda/",
       "flag": "rw",
@@ -322,16 +312,6 @@
       "n": 6,
       "chain": "Claude Sonnet 5 + Kikuyu Whisper v2",
       "time": "6.3"
-    },
-    {
-      "lang": "Hausa",
-      "href": "claude-sonnet-5/hausa/",
-      "flag": "ng",
-      "score": 50,
-      "rank": 5,
-      "n": 6,
-      "chain": "Claude Sonnet 5 + Omnilingual",
-      "time": "13.6"
     }
   ],
   "faq": [
@@ -371,12 +351,12 @@
       {
         "name": "Swahili",
         "flag": "ke",
-        "href": "claude-sonnet-5/swahili/"
+        "href": null
       },
       {
         "name": "Hausa",
         "flag": "ng",
-        "href": "claude-sonnet-5/hausa/"
+        "href": null
       },
       {
         "name": "Yoruba",

@@ -10,15 +10,17 @@ interface Props {
   lang: string;
   nChains: number;
   links: Links;
+  /** The first card's style: solid dark, or outlined on leaderboard pages. */
+  lead?: "dark" | "lead-card";
 }
-const { lang, nChains, links } = Astro.props;
+const { lang, nChains, links, lead = "dark" } = Astro.props;
 ---
 
 <section class="section cta-band" id="work-with-us" aria-labelledby="cta-title">
   <div class="container">
     <h2 id="cta-title">Work with Gooey.AI</h2>
     <div class="cta-grid cta-grid-3">
-      <div class="cta-card dark">
+      <div class={`cta-card ${lead}`}>
         <span class="cta-eyebrow">Deploy</span>
         <h3>Launch {lang} AI</h3>
         <p>

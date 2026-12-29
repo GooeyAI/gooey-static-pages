@@ -1,0 +1,336 @@
+{
+  "model": "Ergo 1.0",
+  "modelSlug": "ergo-1-0",
+  "slug": "amharic",
+  "lang": "Amharic",
+  "updated": "Dec 24, 2026",
+  "questions": 184,
+  "n": 5,
+  "rank": 3,
+  "speech": "Gemini Transcribe",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Ergo 1.0 in Amharic: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Ergo 1.0 does on spoken Amharic questions: score 70 out of 100 (#3 of 5 models), 8.5 s response, $50.60 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/ergo-1-0/amharic/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/ergo-1-0/amharic/\" />\n    <meta property=\"og:title\" content=\"Ergo 1.0 in Amharic: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Ergo 1.0 does on spoken Amharic questions: score 70 out of 100 (#3 of 5 models), 8.5 s response, $50.60 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/ergo-1-0/amharic/og-c0577b2f0e.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Ergo 1.0 in Amharic: Amharic Index 70 out of 100, #3 of 5 models, with a 8.5 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Ergo 1.0 in Amharic: Amharic Index 70 out of 100, #3 of 5 models, with a 8.5 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/ergo-1-0/amharic/\", \"url\": \"https://gooey.ai/models/ergo-1-0/amharic/\", \"name\": \"Ergo 1.0 in Amharic: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Ergo 1.0 does on spoken Amharic questions: score 70 out of 100 (#3 of 5 models), 8.5 s response, $50.60 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/ergo-1-0/amharic/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/ergo-1-0/amharic/og-c0577b2f0e.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-24\", \"about\": {\"@type\": \"Language\", \"name\": \"Amharic\", \"alternateName\": \"አማርኛ\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/ergo-1-0/amharic/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Amharic\", \"item\": \"https://gooey.ai/language/amharic/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ergo 1.0\", \"item\": \"https://gooey.ai/models/ergo-1-0/amharic/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/ergo-1-0/amharic/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Ergo 1.0 at Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, Ergo 1.0 with Gemini Transcribe speech recognition scores 70 out of 100 on the Amharic questions, #3 of 5 models. It answers in 8.5 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Ergo 1.0 understand Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Ergo 1.0 scored 70 out of 100 on spoken Amharic questions with Gemini Transcribe, #3 of 5 models; Claude Fable 5.2 scored 78.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Ergo 1.0 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Ergo 1.0 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Ergo 1.0 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for Ergo 1.0 + Gemini Transcribe was $50.60 per 1,000 questions. Its estimated footprint is 194.2 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 24, 2026 run of 184 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Amharic",
+    "model": "Ergo 1.0",
+    "samples": {
+      "totalQuestions": 184,
+      "samples": [
+        {
+          "questionNumber": 2,
+          "category": "Health",
+          "audioUrl": "data/amh/audio/amharic-q2.mp3",
+          "audioDurationSeconds": 5.976,
+          "transcript": "የ8 ወር ነፍሰጡር  ነኝ ጽንሱ ዛሬ አልተንቀሳቀሰም። ልጨነቅ ይገባኛል?",
+          "questionEnglish": "My baby hasn't moved today and I'm 8 months pregnant. Should I worry?",
+          "answer": "Yes—this needs urgent attention. At eight months, not feeling the baby move for a whole day is concerning, although it does not necessarily mean something is wrong.\n\nGo to the nearest hospital or maternity unit now, or call your doctor/midwife immediately. Do not wait until tomorrow. The baby’s heartbeat and wellbeing need to be checked promptly.",
+          "expertAnswer": "Yes, please go to the clinic right away. Absence of baby movements needs to be checked immediately. The healthcare provider will listen for the baby's heartbeat to make sure everything is okay.",
+          "score": 82,
+          "runtimeSeconds": 6.787,
+          "runUrl": "https://gooey.ai/agent/?run_id=b9iiwr1qnmb9&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 31,
+          "category": "Agriculture",
+          "audioUrl": "data/amh/audio/amharic-q31.mp3",
+          "audioDurationSeconds": 6.696,
+          "transcript": "በዩጋንዳ የተቆረጡ የካሳቫ ግንድ ቁርጥራጮችን በምን ያህል ጥልቀት ነው መትከል ያለብኝ?",
+          "questionEnglish": "How deep should I plant cassava stem cuttings in Uganda?",
+          "answer": "Plant cassava stem cuttings 5–10 cm deep, leaving most of the cutting above the soil. Use the deeper end of this range in dry conditions, and avoid waterlogged soil.",
+          "expertAnswer": "When digging holes to plant cassava stem cuttings, they should be at a depth of 6-10 cm. This is roughly the size of a folded fist from pinkie finger to the top of the thumb. Deeper holes of up to 15cm are recommended for sandy soils while shallow holes are recommended for moist and heavy soils.",
+          "score": 70,
+          "runtimeSeconds": 9.871,
+          "runUrl": "https://gooey.ai/agent/?run_id=h4ox6pnsz722&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/amh/audio/amharic-q4.mp3",
+          "audioDurationSeconds": 7.512,
+          "transcript": "ከወሊድ በኋላ ከፍተኛ ደም እየፈሰሰኝ በመሆኑ  የንጽህና መጠበቂያ በ20 ደቂቃው እየቀየርኩ ነው።",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "This is an emergency. Heavy bleeding after childbirth that requires changing a pad every 20 minutes may be postpartum hemorrhage. It can become life-threatening quickly.\n\nCall your local emergency number for an ambulance now, or go to the nearest hospital emergency/maternity unit immediately. Do this even if you feel well. Do not wait or drive yourself.\n\nHave someone stay with you and arrange transport. If you feel dizzy, faint, very weak, short of breath, cold or clammy, or your heart is racing, tell the emergency operator immediately. Take your delivery records if easily available, but do not delay leaving.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 83,
+          "runtimeSeconds": 10.181,
+          "runUrl": "https://gooey.ai/agent/?run_id=yf9i4zmzml59&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "Ergo 1.0",
+      "logo": "logo-ergo",
+      "speech": "Gemini Transcribe",
+      "speechLogo": "logo-gemini"
+    },
+    "volume": {
+      "subject": {
+        "cost": 50.5978,
+        "co2e": 194.1679347826087,
+        "waterL": 1.7370271739130434,
+        "energyKwh": 0.48858152173913044
+      },
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "የ8 ወር ነፍሰጡር ነኝ ጽንሱ",
+        "ዛሬ አልተንቀሳቀሰም…"
+      ],
+      "sub": [
+        "My baby hasn't moved today",
+        "and I'm 8 months pregnant…"
+      ],
+      "time": "0:06",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+    "maker": "Amazon",
+    "kind": "Open-weight model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls and can be self-hosted.",
+    "stats": {
+      "score": "70",
+      "time": "8.5 s",
+      "timeRank": "#2 of 5",
+      "cost": "$50.60",
+      "costRank": "#2 of 5"
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "8.5",
+    "timeRank": 2,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$50.60",
+      "word": "mid-priced",
+      "extreme": null
+    },
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "Among the fastest, #2 of 5",
+      "Phone-ready, under 10 s",
+      "8 points below the leader",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": null,
+      "rank": 3,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "70",
+      "scoreSub": "#3 of 5",
+      "scoreBest": false,
+      "time": "8.5 s",
+      "timeSub": "#2 of 5",
+      "timeBest": true,
+      "cost": "$50.60",
+      "costSub": "#2 of 5",
+      "costBest": true
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/amharic/",
+      "rank": 1,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "↑ 8",
+      "scoreBest": true,
+      "time": "9.6 s",
+      "timeSub": "↑ 1.1 s",
+      "timeBest": false,
+      "cost": "$52.77",
+      "costSub": "↑ $2.17",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/amharic/",
+      "rank": 2,
+      "sov": false,
+      "score": "76",
+      "scoreSub": "↑ 6",
+      "scoreBest": false,
+      "time": "8.8 s",
+      "timeSub": "↑ 0.3 s",
+      "timeBest": false,
+      "cost": "$52.34",
+      "costSub": "↑ $1.74",
+      "costBest": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/amharic/",
+      "rank": 4,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "67",
+      "scoreSub": "↓ 3",
+      "scoreBest": false,
+      "time": "15.4 s",
+      "timeSub": "↑ 6.9 s",
+      "timeBest": false,
+      "cost": "$61.41",
+      "costSub": "↑ $10.81",
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Ethiopia",
+    "maker": "Amazon",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$50.60",
+    "chain": "Ergo 1.0 + Omnilingual",
+    "score": 70,
+    "host": null
+  },
+  "planet": {
+    "chain": "Ergo 1.0 + Gemini Transcribe",
+    "ref": null,
+    "covered": {
+      "co2e": "194.2",
+      "low": "65.6",
+      "high": "510.8",
+      "position": "29",
+      "confidence": "low",
+      "water": "1737",
+      "energy": "489",
+      "treeMinutes": "4860",
+      "ledMinutes": "2931",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Ergo 1.0 at Amharic?",
+      "a": "As of December 2026, Ergo 1.0 with Gemini Transcribe speech recognition scores 70 out of 100 on the Amharic questions, #3 of 5 models. It answers in 8.5 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Ergo 1.0 understand Amharic?",
+      "a": "Partly. Ergo 1.0 scored 70 out of 100 on spoken Amharic questions with Gemini Transcribe, #3 of 5 models; Claude Fable 5.2 scored 78.",
+      "open": false
+    },
+    {
+      "q": "Can I run Ergo 1.0 on my own servers?",
+      "a": "Yes. Ergo 1.0 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Ergo 1.0 cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for Ergo 1.0 + Gemini Transcribe was $50.60 per 1,000 questions. Its estimated footprint is 194.2 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 24, 2026 run of 184 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "ergo-1-0/swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "ergo-1-0/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

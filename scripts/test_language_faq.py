@@ -33,7 +33,7 @@ class LanguageFAQTests(unittest.TestCase):
             "Can AI models understand and answer questions in Example?",
             "Can I run Example AI on my own servers?",
             "Which Example AI models are best for phone calls and WhatsApp?",
-            "How much does a Example AI workflow cost?",
+            "How much does an Example AI workflow cost?",
             "What does the Example Index measure?",
             "How were the Example AI models evaluated?",
             "What is the environmental impact of Example AI models?",
@@ -56,7 +56,7 @@ class LanguageFAQTests(unittest.TestCase):
         self.assertIn("10.0 seconds", answer)
 
     def test_pricing_keeps_per_chain_averages(self):
-        answer = dict(self.items())["How much does a Example AI workflow cost?"]
+        answer = dict(self.items())["How much does an Example AI workflow cost?"]
         self.assertIn("$0.04–$0.06", answer)
         self.assertIn("$40.00–$60.00 per 1,000", answer)
         self.assertIn("each chain’s average independently", answer)
@@ -64,7 +64,7 @@ class LanguageFAQTests(unittest.TestCase):
 
     def test_pricing_coming_soon_preserves_question_without_amounts(self):
         answers = dict(self.items(pricing_coming_soon=True))
-        answer = answers["How much does a Example AI workflow cost?"]
+        answer = answers["How much does an Example AI workflow cost?"]
         self.assertIn('class="pricing-pending"', answer)
         self.assertIn("Coming soon", answer)
         self.assertNotIn("$", answer)
@@ -95,6 +95,14 @@ class LanguageFAQTests(unittest.TestCase):
         self.assertIn("no covered text-model estimates", dict(self.items(eco=uncovered))[
             "What is the environmental impact of Example AI models?"])
 
+    def test_estimated_costs_are_named_and_left_out_of_the_range(self):
+        price = self.pricing | {"workflows": [self.pricing["workflows"][0], *(
+            {"workflow": f"Guess {i}", "cost_source": "estimate", "cost_usd_per_1000": 999} for i in range(len(self.rows) - 1))]}
+        answer = dict(self.items(pricing=price))["How much does an Example AI workflow cost?"]
+        self.assertIn("Guess 0", answer)
+        self.assertIn("estimated until", answer)
+        self.assertNotIn("999", answer)
+
     def test_escape_editorial_text(self):
         # Questions and answers are HTML (answers carry links); Faq.astro inserts them as they are.
         page = self.page | {"lang": "A&B <Language>"}
@@ -120,7 +128,10 @@ class LanguageFAQTests(unittest.TestCase):
                 parts = build.hub_parts(slug)
                 section = "".join(item["q"] + item["a"] for item in parts["faq"])
                 # eight data questions + "Can Gooey.AI help us deploy" + "Can you evaluate a language that isn't listed?"
-                self.assertEqual(len(parts["faq"]), 10)
+                # leaderboard pages (boards-<snapshot>.json) also answer "What is word error rate?"
+                has_boards = "boards" in parts
+                self.assertEqual("What is word error rate?" in section, has_boards)
+                self.assertEqual(len(parts["faq"]), 11 if has_boards else 10)
                 self.assertIn("Can you evaluate a language that isn", section)
                 self.assertNotIn("Does ChatGPT", section)
                 self.assertNotIn("still being verified", section)
@@ -128,15 +139,21 @@ class LanguageFAQTests(unittest.TestCase):
                 self.assertEqual(section.count(CLINICAL_SAFETY_CAVEAT), 1)
                 page = build.content(slug)
                 self.assertIn(f"data/{page['code']}/ecocost-{page['snapshot']}.json", section)
-                self.assertNotIn(f"data/{page['code']}/pricing-{page['snapshot']}.json", section)
-                self.assertIn("Coming soon", section)
-                self.assertNotIn("$", section)
-                self.assertTrue(parts["config"]["pricingComingSoon"])
+                if page.get("show_pricing"):  # the pricing snapshot holds real run charges
+                    self.assertIn(f"data/{page['code']}/pricing-{page['snapshot']}.json", section)
+                    self.assertNotIn("Coming soon", section)
+                    self.assertIn("$", section)
+                    self.assertFalse(parts["config"]["pricingComingSoon"])
+                else:
+                    self.assertNotIn(f"data/{page['code']}/pricing-{page['snapshot']}.json", section)
+                    self.assertIn("Coming soon", section)
+                    self.assertNotIn("$", section)
+                    self.assertTrue(parts["config"]["pricingComingSoon"])
                 if slug == "kinyarwanda":
                     self.assertIn("22 general-knowledge questions about Kenya and two medical questions", section)
                     self.assertNotIn("health and farming", section)
                 if slug == "hausa":
-                    self.assertIn("None of the 13 tested Hausa chains met", section)
+                    self.assertIn("Claude Fable 5.2 + ElevenLabs Scribe v3 is the highest-scoring chain below our 10-second", section)
                     self.assertIn("qualified clinical review", section)
 
 

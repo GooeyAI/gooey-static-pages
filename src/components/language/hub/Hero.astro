@@ -1,6 +1,7 @@
 ---
 // The language page's hero: country map, voice note, the hero sentence and the card for the chain with the highest
-// Index. Every value is computed by hub_parts() and hero_top() in scripts/build_language_pages.py.
+// Index. Every value is computed by hub_parts() and hero_top() in scripts/build_language_pages.py. A leaderboard page
+// puts its own sentence and cards (boards/Recommended.astro) in the default slot instead.
 import VoiceNote from "../VoiceNote.astro";
 import type { ComponentProps } from "astro/types";
 
@@ -69,91 +70,103 @@ const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
           <span>·</span>Updated {updated}
         </p>
         <h1 id="hero-title">Best AI for {lang}</h1>
-        <!-- prettier-ignore -->
-        <p class="lead">
+        <slot>
+          <!-- prettier-ignore -->
+          <p class="lead">
           Our latest {lang} Index eval conducted on <strong>{top.date}</strong> found that {top.speech && "the "}<strong>{top.model}</strong>{top.speech ? <Fragment> language model paired with <strong>{top.speech}</strong> ASR</Fragment> : ", listening to the audio directly,"} scored the <strong>highest Index</strong> on answers to questions asked by native speakers.
         </p>
-        <div class="rec-card">
-          <div class="rec-chain">
-            <span class="rec-logos">
-              {top.logos.map((logo) => (
-                <img src={icon(logo)} alt="" width="24" height="24" />
-              ))}
-            </span>
-            <div class="rec-name">
-              <strong>{top.name}</strong>
-              <span>
-                {top.sovereign
-                  ? "Most accurate · Sovereign"
-                  : "Most accurate · Private API"}
+          <div class="rec-card">
+            <div class="rec-chain">
+              <span class="rec-logos">
+                {top.logos.map((logo) => (
+                  <img src={icon(logo)} alt="" width="24" height="24" />
+                ))}
               </span>
-            </div>
-          </div>
-          <div class="rec-metrics">
-            <div class="rec-metric">
-              <img src={icon("icon-bullseye")} alt="" width="16" height="16" />
-              <b>{top.score}</b>
-              <span>/ 100</span>
-              <small>{lang} Index</small>
-            </div>
-            {top.co2e && (
-              <div class="rec-metric">
-                <img src={icon("icon-leaf")} alt="" width="16" height="16" />
-                <b>{top.co2e.grams} g</b>
-                <span>CO₂e</span>
-                <small class="good">
-                  per 1,000 questions{top.co2e.lowest && ", lowest"}
-                </small>
+              <div class="rec-name">
+                <strong>{top.name}</strong>
+                <span>
+                  {top.sovereign
+                    ? "Most accurate · Sovereign"
+                    : "Most accurate · Private API"}
+                </span>
               </div>
-            )}
-            <i class="rec-divider" aria-hidden="true"></i>
-            <div class="rec-more">
-              <span>
+            </div>
+            <div class="rec-metrics">
+              <div class="rec-metric">
                 <img
-                  src={icon("icon-stopwatch")}
+                  src={icon("icon-bullseye")}
                   alt=""
-                  width="14"
-                  height="14"
+                  width="16"
+                  height="16"
                 />
-                <b>{top.time} s</b> median reply
-              </span>
-              {top.cost && (
+                <b>{top.score}</b>
+                <span>/ 100</span>
+                <small>{lang} Index</small>
+              </div>
+              {top.co2e && (
+                <div class="rec-metric">
+                  <img src={icon("icon-leaf")} alt="" width="16" height="16" />
+                  <b>{top.co2e.grams} g</b>
+                  <span>CO₂e</span>
+                  <small class="good">
+                    per 1,000 questions{top.co2e.lowest && ", lowest"}
+                  </small>
+                </div>
+              )}
+              <i class="rec-divider" aria-hidden="true"></i>
+              <div class="rec-more">
                 <span>
                   <img
-                    src={icon("icon-dollar")}
+                    src={icon("icon-stopwatch")}
                     alt=""
                     width="14"
                     height="14"
                   />
-                  <b>{top.cost} / 1,000</b> questions
+                  <b>{top.time} s</b> median reply
                 </span>
-              )}
+                {top.cost && (
+                  <span>
+                    <img
+                      src={icon("icon-dollar")}
+                      alt=""
+                      width="14"
+                      height="14"
+                    />
+                    <b>{top.cost} / 1,000</b> questions
+                  </span>
+                )}
+              </div>
+            </div>
+            <div class="top-actions">
+              <a
+                class="hero-btn primary"
+                href={top.buildUrl}
+                data-cta="language-top-card"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <!-- prettier-ignore -->
+                <span>Build <span class="cta-long">{lang} </span>agent</span>
+              </a>
+              <a
+                class="hero-btn secondary"
+                href={top.evalUrl}
+                data-cta="language-top-eval"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <!-- prettier-ignore -->
+                <span>View <span class="cta-long">{lang} AI </span>evaluation</span>
+                <img
+                  src={icon("icon-arrow-ur")}
+                  alt=""
+                  width="12"
+                  height="12"
+                />
+              </a>
             </div>
           </div>
-          <div class="top-actions">
-            <a
-              class="hero-btn primary"
-              href={top.buildUrl}
-              data-cta="language-top-card"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <!-- prettier-ignore -->
-              <span>Build <span class="cta-long">{lang} </span>agent</span>
-            </a>
-            <a
-              class="hero-btn secondary"
-              href={top.evalUrl}
-              data-cta="language-top-eval"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <!-- prettier-ignore -->
-              <span>View <span class="cta-long">{lang} AI </span>evaluation</span>
-              <img src={icon("icon-arrow-ur")} alt="" width="12" height="12" />
-            </a>
-          </div>
-        </div>
+        </slot>
         <p class="hero-help">
           Deploying {lang} AI for your organisation?{" "}
           <a

@@ -1,0 +1,3024 @@
+{
+  "slug": "amharic",
+  "lang": "Amharic",
+  "layout": "wide",
+  "updated": "Dec 24, 2026",
+  "nChains": 20,
+  "links": {
+    "contact": "https://gooey.ai/contact/",
+    "partner": "mailto:research@gooey.ai?subject=Amharic%20evaluation%20%E2%80%94%20Partner%20with%20us",
+    "newEval": "https://gooey.ai/new/?text=Build+an+Amharic+Evaluation+with+my+dataset",
+    "newLanguage": "mailto:research@gooey.ai?subject=New%20language%20evaluation%3A%20%3Cyour%20language%3E&body=Hi%20Gooey.AI%20team%2C%0A%0AWe%27d%20like%20to%20build%20an%20AI%20evaluation%20for%20a%20language%20you%20don%27t%20cover%20yet.%0A%0ALanguage%3A%0ACountry%20/%20region%3A%0ANumber%20of%20question%20%2B%20expert%20answer%20pairs%3A%0ADo%20you%20have%20audio%20recordings%3F%20%28yes%20/%20no%29%0ACan%20the%20data%20be%20shared%20back%20publicly%3F%20%28yes%20/%20no%20/%20need%20to%20discuss%29%0AOrganisation%3A%0A%0AThanks%21"
+  },
+  "seo": "    <title>Best AI for Amharic: 2026 Voice AI Benchmark | Gooey.AI</title>\n    <meta name=\"description\" content=\"Compare Amharic AI models for voice calls and WhatsApp by accuracy, response time, cost, and sovereign deployment options. Tested on 184 spoken questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/language/amharic/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/language/amharic/\" />\n    <meta property=\"og:title\" content=\"Best AI for Amharic: 2026 Voice AI Benchmark\" />\n    <meta property=\"og:description\" content=\"Compare Amharic AI models for voice calls and WhatsApp by accuracy, response time, cost, and sovereign deployment options. Tested on 184 spoken questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/language/amharic/og-1f649d8c33.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Best AI for Amharic: Claude Fable 5.2 + Gemini Transcribe scored 78 out of 100, the highest of 20 AI chains tested on 184 spoken Amharic questions.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Best AI for Amharic: Claude Fable 5.2 + Gemini Transcribe scored 78 out of 100, the highest of 20 AI chains tested on 184 spoken Amharic questions.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/language/amharic/\", \"url\": \"https://gooey.ai/language/amharic/\", \"name\": \"Best AI for Amharic: 2026 Voice AI Benchmark | Gooey.AI\", \"description\": \"Compare Amharic AI models for voice calls and WhatsApp by accuracy, response time, cost, and sovereign deployment options. Tested on 184 spoken questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/language/amharic/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/language/amharic/og-1f649d8c33.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-24\", \"about\": {\"@type\": \"Language\", \"name\": \"Amharic\", \"alternateName\": \"አማርኛ\"}}, {\"@type\": \"Dataset\", \"@id\": \"https://gooey.ai/language/amharic/#dataset\", \"name\": \"Amharic AI evaluation, Dec 24, 2026\", \"description\": \"Scores and median response times for 20 AI chains answering 184 spoken Amharic questions, from the Gooey.AI Amharic evaluation.\", \"url\": \"https://gooey.ai/language/amharic/\", \"creator\": {\"@id\": \"https://gooey.ai/#organization\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"dateModified\": \"2026-12-24\", \"isAccessibleForFree\": true, \"variableMeasured\": [\"Amharic Index\", \"Median response time (seconds)\"], \"distribution\": [{\"@type\": \"DataDownload\", \"encodingFormat\": \"application/json\", \"contentUrl\": \"https://gooey-static-pages.pages.dev/language/data/amh/evaluation-2026-12-24.json\"}]}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/language/amharic/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Amharic\", \"item\": \"https://gooey.ai/language/amharic/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/language/amharic/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the best AI for Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Claude Fable 5.2 + Gemini Transcribe 1 was the highest-scoring chain in our 2026-12-24 Amharic benchmark. It achieved an Amharic Index of 78/100 with a median response time of 9.6 seconds across 184 questions; see the benchmark results . This result applies to the tested questions and workflows, not every use case.\"}}, {\"@type\": \"Question\", \"name\": \"Can AI models understand and answer questions in Amharic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes—the tested workflows processed spoken Amharic questions and produced answers in English. Across 20 chains, the Amharic Index ranged from 64 to 78/100 in the benchmark results . These are complete-workflow results, not standalone speech-recognition scores or a test of answers written in Amharic.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Amharic AI on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open-weight language models such as DeepSeek V4.1 Flash 1214, Ergo 1.0 and Kimi K3.1 Pro offer a starting point for running Amharic AI on your own servers. A fully local voice workflow also requires speech recognition that supports Amharic on local hardware. Choose hardware that meets the models’ requirements and check each component’s licence and language support before deployment.\"}}, {\"@type\": \"Question\", \"name\": \"Which Amharic AI models are best for phone calls and WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For phone-call pilots, Claude Fable 5.2 + Gemini Transcribe 1 is the highest-scoring chain below our 10-second median response-time target (78/100, 9.6 seconds). For WhatsApp voice-note replies, Claude Fable 5.2 + Gemini Transcribe 1 had the highest Amharic Index (78/100) in the benchmark results . These timings exclude a complete phone connection and spoken reply; test telephony, network and text-to-speech latency before launch.\"}}, {\"@type\": \"Question\", \"name\": \"How much does an Amharic AI workflow cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In our 2026-12-24 benchmark, the observed average whole-workflow Gooey.AI charge was $0.05–$0.0697 per question, or $50.00–$69.73 per 1,000 questions, depending on the chain. The pricing snapshot calculates each chain’s average independently from its own recorded runs, including the speech-recognition or direct-audio step used by that workflow. These historical charges are not current provider list prices or a guarantee of future costs.\"}}, {\"@type\": \"Question\", \"name\": \"What is word error rate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Word error rate (WER) is the share of words a speech model gets wrong when its transcript is compared with what the speaker said. Lower is better. Gemini Transcribe 1 had the lowest in our 2026-12-24 Amharic benchmark, 18.9% on average across 184 voice notes. We also report LLM-WER, where an AI model judges each difference and forgives those that mean the same, such as spelling variants or numbers written as words. On that measure Gemini Transcribe 1 scored 11.9%, and Omnilingual ASR 7B had the lowest, 11.8%. The Amharic Index uses LLM-WER.\"}}, {\"@type\": \"Question\", \"name\": \"What does the Amharic Index measure?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Amharic Index is an overall score from 0 to 100 for each answer: 75% semantic similarity between the workflow’s answer and the reference answer, judged by GPT-6 Luna, and 25% transcript accuracy, 100 minus the speech recognizer’s LLM-WER against the expert Amharic transcript. The evaluation records scores for the 184 benchmark questions, with a higher Index indicating closer agreement in meaning. It is not the percentage of questions answered correctly, a standalone transcription score or a safety certification.\"}}, {\"@type\": \"Question\", \"name\": \"How were the Amharic AI models evaluated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On 2026-12-24, we evaluated 20 chains using 184 spoken Amharic questions: 46 health and agriculture questions (maternal and newborn health, crops and farming), each recorded by 4 speakers (2 men, 2 women), 184 recordings in all; the farming questions are about Uganda and Rwanda, not Ethiopia. The workflows used direct audio or speech recognition with a language model, and their answers were scored by semantic similarity (75%) and transcript accuracy (25%) against the reference answers supplied in the dataset; the evaluation contains the questions, references, scores and run links. Scores are averaged and response times are medians; 46 questions from 4 speakers do not establish performance across all topics, accents or real-world conditions, and the written Amharic transcripts of 20 questions are still being checked. These benchmark results are not a clinical safety assessment. Any clinical or patient-facing use requires qualified clinical review.\"}}, {\"@type\": \"Question\", \"name\": \"What is the environmental impact of Amharic AI models?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our EcoCost estimates cover text-model inference for all 20 tested Amharic chains, not their full environmental impact. The EcoCost snapshot reports estimated CO₂e per 1,000 questions and uncertainty ranges with low confidence. Speech recognition and direct-audio inference are excluded; these data cannot establish the lowest-impact complete voice workflow.\"}}, {\"@type\": \"Question\", \"name\": \"Can Gooey.AI help us deploy Amharic AI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The Gooey.AI team helps organisations turn a benchmarked chain into a WhatsApp bot, phone line or web agent, including self-hosted setups. Contact us to talk about your use case, or partner with us to add your own model or dataset to the evaluation.\"}}, {\"@type\": \"Question\", \"name\": \"Can you evaluate a language that isn’t listed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If you have spoken or written questions with expert answers in another language, propose a language and we’ll build its evaluation with you. To test Amharic AI on your own questions, build your own eval .\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Amharic",
+    "dataDir": "data/amh",
+    "layout": "wide",
+    "questions": 184,
+    "csv": [
+      [
+        "Claude Fable 5.2",
+        "Gemini Transcribe",
+        0.78154348,
+        9.587,
+        false
+      ],
+      [
+        "Claude Fable 5.2",
+        "Omnilingual",
+        0.77927717,
+        11.277,
+        false
+      ],
+      [
+        "Claude Fable 5.2",
+        "ElevenLabs",
+        0.77797283,
+        9.591,
+        false
+      ],
+      [
+        "Claude Fable 5.2",
+        "Intron",
+        0.75880435,
+        11.508,
+        false
+      ],
+      [
+        "GPT-6.3 Astra",
+        "ElevenLabs",
+        0.75730978,
+        8.814,
+        false
+      ],
+      [
+        "GPT-6.3 Astra",
+        "Gemini Transcribe",
+        0.749875,
+        8.704,
+        false
+      ],
+      [
+        "GPT-6.3 Astra",
+        "Omnilingual",
+        0.74679348,
+        10.361,
+        false
+      ],
+      [
+        "Claude Fable 5.2",
+        "Mansa",
+        0.73995652,
+        15.489,
+        false
+      ],
+      [
+        "GPT-6.3 Astra",
+        "Intron",
+        0.73536413,
+        10.409,
+        false
+      ],
+      [
+        "Ergo 1.0",
+        "Gemini Transcribe",
+        0.703,
+        8.478,
+        true
+      ],
+      [
+        "GPT-6.3 Astra",
+        "Mansa",
+        0.7001413,
+        14.078,
+        false
+      ],
+      [
+        "Ergo 1.0",
+        "Omnilingual",
+        0.6968587,
+        9.977,
+        true
+      ],
+      [
+        "Ergo 1.0",
+        "ElevenLabs",
+        0.67966304,
+        8.401,
+        true
+      ],
+      [
+        "Ergo 1.0",
+        "Intron",
+        0.67177717,
+        10.133,
+        true
+      ],
+      [
+        "Kimi K3.1 Pro",
+        "Gemini Transcribe",
+        0.66895652,
+        15.381,
+        true
+      ],
+      [
+        "Kimi K3.1 Pro",
+        "ElevenLabs",
+        0.65214674,
+        15.376,
+        true
+      ],
+      [
+        "Kimi K3.1 Pro",
+        "Omnilingual",
+        0.651,
+        17.038,
+        true
+      ],
+      [
+        "DeepSeek V4.1 Flash 1214",
+        "Gemini Transcribe",
+        0.64939674,
+        7.3,
+        true
+      ],
+      [
+        "DeepSeek V4.1 Flash 1214",
+        "Omnilingual",
+        0.64305435,
+        9.049,
+        true
+      ],
+      [
+        "DeepSeek V4.1 Flash 1214",
+        "ElevenLabs",
+        0.64175543,
+        7.075,
+        true
+      ]
+    ],
+    "pricing": [
+      52.7717,
+      52.1739,
+      53.4783,
+      69.7283,
+      52.337,
+      52.337,
+      52.337,
+      52.8261,
+      68.8587,
+      50.5978,
+      52.0109,
+      50.4348,
+      50.3261,
+      67.2283,
+      61.413,
+      60.4891,
+      61.087,
+      50.0,
+      50.0,
+      50.0
+    ],
+    "eco": [
+      {
+        "value": 87.1951,
+        "min": 25.3033,
+        "max": 269.3641
+      },
+      {
+        "value": 86.1005,
+        "min": 24.9734,
+        "max": 265.9348
+      },
+      {
+        "value": 88.7891,
+        "min": 25.7304,
+        "max": 274.2446
+      },
+      {
+        "value": 87.3293,
+        "min": 25.2554,
+        "max": 269.9239
+      },
+      {
+        "value": 99.4315,
+        "min": 22.0734,
+        "max": 434.3424
+      },
+      {
+        "value": 100.8201,
+        "min": 22.3293,
+        "max": 440.7717
+      },
+      {
+        "value": 101.7049,
+        "min": 22.4772,
+        "max": 445.0761
+      },
+      {
+        "value": 88.1446,
+        "min": 25.5435,
+        "max": 272.3207
+      },
+      {
+        "value": 100.8989,
+        "min": 22.3027,
+        "max": 441.4728
+      },
+      {
+        "value": 194.1679,
+        "min": 65.5582,
+        "max": 510.8478
+      },
+      {
+        "value": 96.1212,
+        "min": 21.3918,
+        "max": 419.4185
+      },
+      {
+        "value": 185.2005,
+        "min": 62.5897,
+        "max": 487.087
+      },
+      {
+        "value": 187.8652,
+        "min": 63.488,
+        "max": 494.1848
+      },
+      {
+        "value": 192.7853,
+        "min": 65.0495,
+        "max": 507.087
+      },
+      {
+        "value": 414.038,
+        "min": 83.4668,
+        "max": 1201.4565
+      },
+      {
+        "value": 396.7391,
+        "min": 80.0478,
+        "max": 1151.087
+      },
+      {
+        "value": 405.587,
+        "min": 81.8022,
+        "max": 1176.9565
+      },
+      {
+        "value": 20.7984,
+        "min": 4.1914,
+        "max": 62.4
+      },
+      {
+        "value": 20.4348,
+        "min": 4.12,
+        "max": 61.2984
+      },
+      {
+        "value": 19.2193,
+        "min": 3.8933,
+        "max": 57.5283
+      }
+    ],
+    "pricingComingSoon": false,
+    "scatter": {
+      "x": [
+        58,
+        6.5,
+        55
+      ],
+      "xTicks": [
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "labelBestSovereign": true,
+      "metrics": {
+        "score": {
+          "min": 60,
+          "max": 85,
+          "ticks": [
+            60,
+            65,
+            70,
+            75,
+            80,
+            85
+          ],
+          "front": "Best trade-offs: none is both faster and higher",
+          "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI. The transcripts of 20 of the 46 questions are still being checked."
+        },
+        "cost": {
+          "min": 45,
+          "max": 75,
+          "ticks": [
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75
+          ],
+          "front": "Best trade-offs: none is both faster and lower",
+          "note": "Arithmetic mean of 184 observed whole-workflow Gooey.AI charges per chain, normalized to 1,000 questions. Historical benchmark pricing, not a future-price guarantee. Source: Gooey.AI run records, Dec 24, 2026."
+        },
+        "carbon": {
+          "min": 0,
+          "max": 450,
+          "ticks": [
+            0,
+            100,
+            200,
+            300,
+            400
+          ],
+          "front": "Best trade-offs: none is both faster and lower",
+          "note": "EcoCost estimate from 184 runs per chain; low confidence. Speech recognition is excluded. Source: Gooey.AI run records, Dec 24, 2026."
+        }
+      }
+    },
+    "archive": [],
+    "sample": {
+      "model": "Claude Fable 5.2",
+      "logo": "logo-claude",
+      "speech": "Gemini Transcribe 1",
+      "speechLogo": "logo-gemini"
+    },
+    "labSpeech": "Intron",
+    "labSpeechShort": null,
+    "slug": "amharic",
+    "workflows": [
+      "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=m165cx59k41o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=z6t1ten23tv8&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=dmog90ycz9t3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=5itn97i6x6yr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=nsl9e1v6pddn&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=8p9nklse3524&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=xkrsowv5ta0l&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=le7dendcuttl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=kgn1yrjty2fm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=utikgpr09g08&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=ymvuipyt7ion&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=9wjriimc77jy&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=t8dlge2f39b1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+      "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    ],
+    "modelSlugs": {
+      "DeepSeek V4": "deepseek-v4",
+      "GPT-5.6 Sol": "gpt-5-6-sol",
+      "Gemini 3.1 Pro": "gemini-3-1-pro",
+      "Gemini 3.7 Flash": "gemini-3-7-flash",
+      "Claude Sonnet 5": "claude-sonnet-5",
+      "Kimi K3": "kimi-k3",
+      "Claude Fable 5.2": "claude-fable-5-2",
+      "GPT-6.3 Astra": "gpt-6-3-astra",
+      "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
+      "DeepSeek V4.1 Flash 1214": "deepseek-v4-1-flash-1214",
+      "Kimi K3.1 Pro": "kimi-k3-1-pro",
+      "Ergo 1.0": "ergo-1-0"
+    },
+    "registry": {
+      "logos": {
+        "DeepSeek V4": "logo-deepseek",
+        "Gemini 3.1 Pro": "logo-gemini",
+        "Gemini 3.7 Flash": "logo-gemini",
+        "GPT-5.6 Sol": "logo-openai",
+        "Claude Sonnet 5": "logo-claude",
+        "Kimi K3": "logo-kimi",
+        "GPT-5.1": "logo-openai",
+        "GPT Realtime": "logo-openai",
+        "Gemini 3 Pro": "logo-gemini",
+        "Gemini 3 Flash": "logo-gemini",
+        "Claude Fable 5.2": "logo-claude",
+        "GPT-6.3 Astra": "logo-openai",
+        "DeepSeek V4.1 Flash 1214": "logo-deepseek",
+        "Kimi K3.1 Pro": "logo-kimi",
+        "Ergo 1.0": "logo-ergo",
+        "Gemini 4 Neon": "logo-gemini",
+        "MiniMax M4": "logo-minimax"
+      },
+      "speechLogos": {
+        "Omnilingual": "logo-meta",
+        "Intron": "logo-intron",
+        "GPT Transcribe": "logo-openai",
+        "Kikuyu Whisper v2": "icon-mic-legend",
+        "Mbaza": "icon-mic-legend",
+        "Sunbird": "icon-mic-legend",
+        "Mbaza + Translate": "icon-mic-legend",
+        "Gemini Transcribe": "logo-gemini",
+        "MAI Transcribe": "logo-microsoft",
+        "ElevenLabs": "logo-elevenlabs",
+        "Mansa": "icon-mic-legend",
+        "Built-in audio": "icon-mic"
+      },
+      "makers": {
+        "DeepSeek V4": "DeepSeek",
+        "Gemini 3.1 Pro": "Google",
+        "Gemini 3.7 Flash": "Google",
+        "GPT-5.6 Sol": "OpenAI",
+        "Claude Sonnet 5": "Anthropic",
+        "Kimi K3": "Moonshot AI",
+        "GPT-5.1": "OpenAI",
+        "GPT Realtime": "OpenAI",
+        "Gemini 3 Pro": "Google",
+        "Gemini 3 Flash": "Google",
+        "Claude Fable 5.2": "Anthropic",
+        "GPT-6.3 Astra": "OpenAI",
+        "DeepSeek V4.1 Flash 1214": "DeepSeek",
+        "Kimi K3.1 Pro": "Moonshot AI",
+        "Ergo 1.0": "Amazon",
+        "Gemini 4 Neon": "Google",
+        "MiniMax M4": "MiniMax"
+      },
+      "short": {
+        "DeepSeek V4": "DeepSeek",
+        "Gemini 3.1 Pro": "Gemini",
+        "Gemini 3.7 Flash": "Gemini Flash",
+        "GPT-5.6 Sol": "GPT",
+        "Claude Sonnet 5": "Claude",
+        "Kimi K3": "Kimi",
+        "GPT-5.1": "GPT",
+        "GPT Realtime": "GPT Realtime",
+        "Gemini 3 Pro": "Gemini Pro",
+        "Gemini 3 Flash": "Gemini Flash",
+        "Claude Fable 5.2": "Claude",
+        "GPT-6.3 Astra": "GPT",
+        "DeepSeek V4.1 Flash 1214": "DeepSeek",
+        "Kimi K3.1 Pro": "Kimi",
+        "Ergo 1.0": "Ergo",
+        "Gemini 4 Neon": "Gemini Neon",
+        "MiniMax M4": "MiniMax"
+      },
+      "ring": {
+        "DeepSeek V4": "#4d6bfe",
+        "Gemini 3.1 Pro": "#4285f4",
+        "Gemini 3.7 Flash": "#4285f4",
+        "GPT-5.6 Sol": "#10131c",
+        "Claude Sonnet 5": "#d97757",
+        "Kimi K3": "#1783ff",
+        "GPT-5.1": "#10131c",
+        "GPT Realtime": "#10131c",
+        "Gemini 3 Pro": "#4285f4",
+        "Gemini 3 Flash": "#4285f4",
+        "Claude Fable 5.2": "#d97757",
+        "GPT-6.3 Astra": "#10131c",
+        "DeepSeek V4.1 Flash 1214": "#4d6bfe",
+        "Kimi K3.1 Pro": "#1783ff",
+        "Ergo 1.0": "#6b7280",
+        "Gemini 4 Neon": "#4285f4",
+        "MiniMax M4": "#6b7280"
+      },
+      "speechNames": {
+        "Omnilingual": "Omnilingual ASR 7B",
+        "Intron": "Intron Sahara",
+        "GPT Transcribe": "GPT Transcribe",
+        "Gemini Transcribe": "Gemini Transcribe 1",
+        "MAI Transcribe": "MAI-Transcribe 2.5",
+        "ElevenLabs": "ElevenLabs Scribe v3",
+        "Mansa": "Mansa Transcribe"
+      }
+    },
+    "boards": {
+      "limit": 10,
+      "native": [
+        [
+          "GPT-6.3 Astra",
+          71.63,
+          7.813,
+          "https://gooey.ai/agent/?run_id=3p5bpdscx9a4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        ],
+        [
+          "Gemini 4 Neon",
+          71.59,
+          10.334,
+          "https://gooey.ai/agent/?run_id=qeowel3p53ys&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        ]
+      ],
+      "where": [
+        "Anthropic, Google clouds",
+        "Anthropic + own servers",
+        "Anthropic, ElevenLabs clouds",
+        "Anthropic + own servers",
+        "OpenAI, ElevenLabs clouds",
+        "OpenAI, Google clouds",
+        "OpenAI + own servers",
+        "Anthropic, Mansa clouds",
+        "OpenAI + own servers",
+        "Own servers + Google",
+        "OpenAI, Mansa clouds",
+        "Your own servers",
+        "Own servers + ElevenLabs",
+        "Your own servers",
+        "Own servers + Google",
+        "Own servers + ElevenLabs",
+        "Your own servers",
+        "Own servers + Google",
+        "Your own servers",
+        "Own servers + ElevenLabs"
+      ]
+    }
+  },
+  "hero": {
+    "endonym": "አማርኛ",
+    "country": "Ethiopia",
+    "flag": "et",
+    "map": {
+      "file": "map-ethiopia-led.svg",
+      "alt": "Dotted LED map of Ethiopia",
+      "pin": false,
+      "key": "ethiopia-led"
+    },
+    "voice": {
+      "audio": "data/amh/audio/amharic-q2.mp3",
+      "text": "የ8 ወር ነፍሰጡር  ነኝ ጽንሱ ዛሬ አልተንቀሳቀሰም። ልጨነቅ ይገባኛል?",
+      "sub": "My baby hasn't moved today and I'm 8 months pregnant. Should I worry?",
+      "time": "0:06",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "top": {
+      "date": "24th Dec, 2026",
+      "model": "Claude Fable 5.2",
+      "speech": "Gemini Transcribe",
+      "name": "Claude Fable 5.2 + Gemini Transcribe",
+      "logos": [
+        "logo-claude",
+        "logo-gemini-24"
+      ],
+      "sovereign": false,
+      "score": 78,
+      "co2e": {
+        "grams": "87.2",
+        "lowest": false
+      },
+      "time": "9.6",
+      "cost": "$52.77",
+      "buildUrl": "https://gooey.ai/new/?text=Build+Amharic+WhatsApp+bot+with+Claude+and+Gemini+Transcribe",
+      "evalUrl": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+    }
+  },
+  "boards": {
+    "nSov": 10,
+    "nPriv": 10,
+    "samplesIntro": "Three of the 184 voice notes, sent over WhatsApp. The best chain answers in English, graded against a reference answer.",
+    "recommended": {
+      "date": "24 Dec 2026",
+      "sovereignIsTop": false,
+      "cards": [
+        {
+          "key": "overall",
+          "model": "Claude Fable 5.2",
+          "speech": "Gemini Transcribe 1",
+          "logos": [
+            "logo-claude",
+            "logo-gemini-24"
+          ],
+          "sovereign": false,
+          "score": 78,
+          "time": "9.6",
+          "co2e": "87.2",
+          "cost": "$52.77",
+          "host": "Both steps run in their makers’ clouds.",
+          "buildUrl": "https://gooey.ai/new/?text=Build+Amharic+WhatsApp+bot+with+Claude+and+Gemini+Transcribe",
+          "evalUrl": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "key": "sovereign",
+          "model": "Ergo 1.0",
+          "speech": "Gemini Transcribe 1",
+          "logos": [
+            "logo-ergo",
+            "logo-gemini-24"
+          ],
+          "sovereign": true,
+          "score": 70,
+          "time": "8.5",
+          "co2e": "194.2",
+          "cost": "$50.60",
+          "host": "Ergo 1.0 can run on your own servers; Gemini Transcribe 1 runs in Google’s cloud.",
+          "buildUrl": "https://gooey.ai/new/?text=Build+Amharic+WhatsApp+bot+with+Ergo+and+Gemini+Transcribe",
+          "evalUrl": "https://gooey.ai/eval/?run_id=e9l86rbwemns&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "boards": {
+      "slug": "amharic",
+      "intro": [
+        "46 health and farming questions, recorded by four speakers each: 184 voice notes.",
+        "Every model and chain below answered the same set."
+      ],
+      "questions": 184,
+      "nChains": 20,
+      "reviewed": false,
+      "speech": {
+        "cut": null,
+        "llmWerLeader": "Omnilingual ASR 7B",
+        "rows": [
+          {
+            "logo": "logo-gemini-24",
+            "name": "Gemini Transcribe 1",
+            "share": "49.3",
+            "sov": false,
+            "values": [
+              "18.9%",
+              "11.9%"
+            ]
+          },
+          {
+            "logo": "logo-elevenlabs",
+            "name": "ElevenLabs Scribe v3",
+            "share": "55.0",
+            "sov": false,
+            "values": [
+              "21.1%",
+              "11.9%"
+            ]
+          },
+          {
+            "logo": "logo-meta-24",
+            "name": "Omnilingual ASR 7B",
+            "share": "62.0",
+            "sov": true,
+            "values": [
+              "23.8%",
+              "11.8%"
+            ]
+          },
+          {
+            "logo": "logo-intron",
+            "name": "Intron Sahara",
+            "share": "64.9",
+            "sov": true,
+            "values": [
+              "24.9%",
+              "19.4%"
+            ]
+          },
+          {
+            "logo": "icon-mic-legend",
+            "name": "Mansa Transcribe",
+            "share": "89.3",
+            "sov": false,
+            "values": [
+              "34.2%",
+              "26.3%"
+            ]
+          }
+        ]
+      },
+      "wer": {
+        "lang": "am",
+        "says": [
+          [
+            "",
+            "ከወለድኩ"
+          ],
+          [
+            "ከ6",
+            ""
+          ],
+          [
+            "",
+            "ሰዓታት"
+          ],
+          [
+            "",
+            "በኋላ"
+          ],
+          [
+            "የማዞር",
+            ""
+          ],
+          [
+            "",
+            "ስሜት"
+          ],
+          [
+            "",
+            "እየተሰማኝ"
+          ],
+          [
+            "",
+            "ሲሆን"
+          ],
+          [
+            "",
+            "የልብ"
+          ],
+          [
+            "",
+            "ምቴም"
+          ],
+          [
+            "",
+            "በጣም"
+          ],
+          [
+            "",
+            "ጨምሯል።"
+          ]
+        ],
+        "hears": [
+          [
+            "",
+            "ከወለድኩ"
+          ],
+          [
+            "ከስድስት",
+            ""
+          ],
+          [
+            "",
+            "ሰዓታት"
+          ],
+          [
+            "",
+            "በኋላ"
+          ],
+          [
+            "የማዙር",
+            ""
+          ],
+          [
+            "",
+            "ስሜት"
+          ],
+          [
+            "",
+            "እየተሰማኝ"
+          ],
+          [
+            "",
+            "ሲሆን"
+          ],
+          [
+            "",
+            "የልብ"
+          ],
+          [
+            "",
+            "ምቴም"
+          ],
+          [
+            "",
+            "በጣም"
+          ],
+          [
+            "",
+            "ጨምሯል።"
+          ]
+        ],
+        "english": "I'm feeling dizzy and my heart is racing 6 hours after delivery.",
+        "words": 12,
+        "differences": [
+          {
+            "from": "ከ6",
+            "to": "ከስድስት",
+            "note": "Same number, written as a word",
+            "forgiven": true
+          },
+          {
+            "from": "የማዞር",
+            "to": "የማዙር",
+            "note": "One vowel off in “dizziness”",
+            "forgiven": false
+          }
+        ],
+        "wer": "2 (17%)",
+        "llmWer": "1 (8%)"
+      },
+      "text": {
+        "cut": 5,
+        "rows": [
+          {
+            "logo": "logo-claude",
+            "name": "Claude Fable 5.2",
+            "share": "74.4",
+            "sov": false,
+            "values": [
+              "74"
+            ]
+          },
+          {
+            "logo": "logo-openai-24",
+            "name": "GPT-6.3 Astra",
+            "share": "70.5",
+            "sov": false,
+            "values": [
+              "70"
+            ]
+          },
+          {
+            "logo": "logo-ergo",
+            "name": "Ergo 1.0",
+            "share": "62.0",
+            "sov": true,
+            "values": [
+              "62"
+            ]
+          },
+          {
+            "logo": "logo-kimi",
+            "name": "Kimi K3.1 Pro",
+            "share": "57.7",
+            "sov": true,
+            "values": [
+              "58"
+            ]
+          },
+          {
+            "logo": "logo-deepseek-24",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "share": "55.0",
+            "sov": true,
+            "values": [
+              "55"
+            ]
+          },
+          {
+            "logo": "logo-minimax",
+            "name": "MiniMax M4",
+            "share": "50.8",
+            "sov": true,
+            "values": [
+              "51"
+            ]
+          }
+        ]
+      },
+      "native": {
+        "rows": [
+          {
+            "logo": "logo-openai-24",
+            "name": "GPT-6.3 Astra",
+            "share": "71.6",
+            "sov": false,
+            "values": [
+              "71.6",
+              "7.8 s"
+            ]
+          },
+          {
+            "logo": "logo-gemini-24",
+            "name": "Gemini 4 Neon",
+            "share": "71.6",
+            "sov": false,
+            "values": [
+              "71.6",
+              "10.3 s"
+            ]
+          }
+        ]
+      }
+    },
+    "chains": {
+      "intro": "A chain pairs a speech model with a text model. These are the best 20 of the 30 we tested, ranked by Amharic Index. Native audio models from OpenAI and Google are shown alongside, scored on answers alone.",
+      "notes": [
+        "Amharic Index: 75% answer quality, 25% transcript accuracy. Cost is the average Gooey.AI charge recorded over the 184 runs. CO₂e covers the text model only.",
+        "The Amharic transcripts of 20 of the 46 questions are still being checked, so these scores may change.",
+        "Sovereign-deployable: the language model is open-weight. Gemini Transcribe 1, ElevenLabs Scribe v3 and Mansa Transcribe speech recognition still run in their makers’ clouds."
+      ],
+      "speechKey": [
+        {
+          "logo": "logo-gemini",
+          "name": "Gemini Transcribe 1"
+        },
+        {
+          "logo": "logo-elevenlabs",
+          "name": "ElevenLabs Scribe v3"
+        },
+        {
+          "logo": "logo-meta",
+          "name": "Omnilingual ASR 7B"
+        },
+        {
+          "logo": "logo-intron",
+          "name": "Intron Sahara"
+        },
+        {
+          "logo": "icon-mic-legend",
+          "name": "Mansa Transcribe"
+        }
+      ],
+      "charts": [
+        {
+          "metric": "score",
+          "icon": "icon-bullseye",
+          "title": "Amharic Index",
+          "sub": "Out of 100. Higher is better.",
+          "base": 199,
+          "limit": null,
+          "lines": [
+            157,
+            114,
+            72,
+            29
+          ],
+          "native": {
+            "divide": "91.313%",
+            "label": "91.919%"
+          },
+          "columns": [
+            {
+              "group": "priv",
+              "i": 0,
+              "left": "5.422%",
+              "height": 133,
+              "value": "78.2",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 1,
+              "left": "9.765%",
+              "height": 132,
+              "value": "77.9",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 2,
+              "left": "14.109%",
+              "height": 132,
+              "value": "77.8",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=m165cx59k41o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "priv",
+              "i": 3,
+              "left": "18.452%",
+              "height": 129,
+              "value": "75.9",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z6t1ten23tv8&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 4,
+              "left": "22.795%",
+              "height": 129,
+              "value": "75.7",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=dmog90ycz9t3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "priv",
+              "i": 5,
+              "left": "27.139%",
+              "height": 127,
+              "value": "75.0",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 6,
+              "left": "31.482%",
+              "height": 127,
+              "value": "74.7",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=5itn97i6x6yr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 7,
+              "left": "35.826%",
+              "height": 126,
+              "value": "74.0",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=nsl9e1v6pddn&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "priv",
+              "i": 8,
+              "left": "40.169%",
+              "height": 125,
+              "value": "73.5",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=8p9nklse3524&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "sov",
+              "i": 9,
+              "left": "44.513%",
+              "height": 120,
+              "value": "70.3",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 10,
+              "left": "48.856%",
+              "height": 119,
+              "value": "70.0",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "sov",
+              "i": 11,
+              "left": "53.199%",
+              "height": 118,
+              "value": "69.7",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=xkrsowv5ta0l&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 12,
+              "left": "57.543%",
+              "height": 116,
+              "value": "68.0",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=le7dendcuttl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 13,
+              "left": "61.886%",
+              "height": 114,
+              "value": "67.2",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=kgn1yrjty2fm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "sov",
+              "i": 14,
+              "left": "66.230%",
+              "height": 114,
+              "value": "66.9",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=utikgpr09g08&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "sov",
+              "i": 15,
+              "left": "70.573%",
+              "height": 111,
+              "value": "65.2",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=ymvuipyt7ion&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 16,
+              "left": "74.917%",
+              "height": 111,
+              "value": "65.1",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9wjriimc77jy&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 17,
+              "left": "79.260%",
+              "height": 110,
+              "value": "64.9",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "sov",
+              "i": 18,
+              "left": "83.604%",
+              "height": 109,
+              "value": "64.3",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=t8dlge2f39b1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 19,
+              "left": "87.947%",
+              "height": 109,
+              "value": "64.2",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "92.290%",
+              "height": 122,
+              "value": "71.6",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=3p5bpdscx9a4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": null
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "96.634%",
+              "height": 122,
+              "value": "71.6",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-gemini",
+                "alt": "Google"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=qeowel3p53ys&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Gemini 4 Neon Amharic run on Gooey.AI"
+              },
+              "label": "Gemini 4 Neon",
+              "speech": null
+            }
+          ],
+          "best": [
+            {
+              "sov": true,
+              "chain": "Ergo 1.0 + Gemini Transcribe 1",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "shown": "70.3"
+            },
+            {
+              "sov": false,
+              "chain": "Claude Fable 5.2 + Gemini Transcribe 1",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "shown": "78.2"
+            }
+          ]
+        },
+        {
+          "metric": "time",
+          "icon": "icon-stopwatch",
+          "title": "Response time",
+          "sub": "Median seconds from voice note to answer. Lower is better.",
+          "base": 199,
+          "limit": {
+            "seconds": 10,
+            "y": 114
+          },
+          "lines": [
+            157,
+            72,
+            29
+          ],
+          "native": {
+            "divide": "91.313%",
+            "label": "91.919%"
+          },
+          "columns": [
+            {
+              "group": "sov",
+              "i": 19,
+              "left": "5.422%",
+              "height": 60,
+              "value": "7.1",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 17,
+              "left": "9.765%",
+              "height": 62,
+              "value": "7.3",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "sov",
+              "i": 12,
+              "left": "14.109%",
+              "height": 71,
+              "value": "8.4",
+              "clear": true,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=le7dendcuttl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 9,
+              "left": "18.452%",
+              "height": 72,
+              "value": "8.5",
+              "clear": true,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 5,
+              "left": "22.795%",
+              "height": 74,
+              "value": "8.7",
+              "clear": true,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 4,
+              "left": "27.139%",
+              "height": 75,
+              "value": "8.8",
+              "clear": true,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=dmog90ycz9t3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 18,
+              "left": "31.482%",
+              "height": 77,
+              "value": "9.0",
+              "clear": true,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=t8dlge2f39b1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 0,
+              "left": "35.826%",
+              "height": 81,
+              "value": "9.6",
+              "clear": true,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 2,
+              "left": "40.169%",
+              "height": 82,
+              "value": "9.6",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=m165cx59k41o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 11,
+              "left": "44.513%",
+              "height": 85,
+              "value": "10.0",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=xkrsowv5ta0l&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 13,
+              "left": "48.856%",
+              "height": 86,
+              "value": "10.1",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=kgn1yrjty2fm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 6,
+              "left": "53.199%",
+              "height": 88,
+              "value": "10.4",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=5itn97i6x6yr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 8,
+              "left": "57.543%",
+              "height": 88,
+              "value": "10.4",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=8p9nklse3524&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 1,
+              "left": "61.886%",
+              "height": 96,
+              "value": "11.3",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 3,
+              "left": "66.230%",
+              "height": 98,
+              "value": "11.5",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z6t1ten23tv8&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 10,
+              "left": "70.573%",
+              "height": 120,
+              "value": "14.1",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "sov",
+              "i": 15,
+              "left": "74.917%",
+              "height": 131,
+              "value": "15.4",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=ymvuipyt7ion&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 14,
+              "left": "79.260%",
+              "height": 131,
+              "value": "15.4",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=utikgpr09g08&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 7,
+              "left": "83.604%",
+              "height": 132,
+              "value": "15.5",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=nsl9e1v6pddn&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "sov",
+              "i": 16,
+              "left": "87.947%",
+              "height": 145,
+              "value": "17.0",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9wjriimc77jy&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "92.290%",
+              "height": 66,
+              "value": "7.8",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=3p5bpdscx9a4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": null
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "96.634%",
+              "height": 88,
+              "value": "10.3",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-gemini",
+                "alt": "Google"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=qeowel3p53ys&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Gemini 4 Neon Amharic run on Gooey.AI"
+              },
+              "label": "Gemini 4 Neon",
+              "speech": null
+            }
+          ],
+          "best": [
+            {
+              "sov": true,
+              "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "shown": "7.1 s"
+            },
+            {
+              "sov": false,
+              "chain": "GPT-6.3 Astra + Gemini Transcribe 1",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "shown": "8.7 s"
+            }
+          ]
+        },
+        {
+          "metric": "cost",
+          "icon": "icon-dollar",
+          "title": "Cost",
+          "sub": "US$ per 1,000 questions. Lower is better.",
+          "base": 199,
+          "limit": null,
+          "lines": [
+            157,
+            114,
+            72,
+            29
+          ],
+          "native": {
+            "divide": "91.313%",
+            "label": "91.919%"
+          },
+          "columns": [
+            {
+              "group": "sov",
+              "i": 17,
+              "left": "5.422%",
+              "height": 106,
+              "value": "$50",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "sov",
+              "i": 18,
+              "left": "9.765%",
+              "height": 106,
+              "value": "$50",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=t8dlge2f39b1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 19,
+              "left": "14.109%",
+              "height": 106,
+              "value": "$50",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 12,
+              "left": "18.452%",
+              "height": 107,
+              "value": "$50",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=le7dendcuttl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 11,
+              "left": "22.795%",
+              "height": 107,
+              "value": "$50",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=xkrsowv5ta0l&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 9,
+              "left": "27.139%",
+              "height": 108,
+              "value": "$51",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 10,
+              "left": "31.482%",
+              "height": 111,
+              "value": "$52",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "priv",
+              "i": 1,
+              "left": "35.826%",
+              "height": 111,
+              "value": "$52",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 4,
+              "left": "40.169%",
+              "height": 111,
+              "value": "$52",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=dmog90ycz9t3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "priv",
+              "i": 5,
+              "left": "44.513%",
+              "height": 111,
+              "value": "$52",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 6,
+              "left": "48.856%",
+              "height": 111,
+              "value": "$52",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=5itn97i6x6yr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 0,
+              "left": "53.199%",
+              "height": 112,
+              "value": "$53",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 7,
+              "left": "57.543%",
+              "height": 112,
+              "value": "$53",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=nsl9e1v6pddn&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "priv",
+              "i": 2,
+              "left": "61.886%",
+              "height": 114,
+              "value": "$53",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=m165cx59k41o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 15,
+              "left": "66.230%",
+              "height": 129,
+              "value": "$60",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=ymvuipyt7ion&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 16,
+              "left": "70.573%",
+              "height": 130,
+              "value": "$61",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9wjriimc77jy&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 14,
+              "left": "74.917%",
+              "height": 131,
+              "value": "$61",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=utikgpr09g08&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "sov",
+              "i": 13,
+              "left": "79.260%",
+              "height": 143,
+              "value": "$67",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=kgn1yrjty2fm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 8,
+              "left": "83.604%",
+              "height": 146,
+              "value": "$69",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=8p9nklse3524&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 3,
+              "left": "87.947%",
+              "height": 148,
+              "value": "$70",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z6t1ten23tv8&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "92.290%",
+              "height": 88,
+              "value": "$41",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=3p5bpdscx9a4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": null
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "96.634%",
+              "height": 91,
+              "value": "$43",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-gemini",
+                "alt": "Google"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=qeowel3p53ys&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Gemini 4 Neon Amharic run on Gooey.AI"
+              },
+              "label": "Gemini 4 Neon",
+              "speech": null
+            }
+          ],
+          "best": [
+            {
+              "sov": true,
+              "chain": "DeepSeek V4.1 Flash 1214 + Gemini Transcribe 1",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "shown": "$50.00"
+            },
+            {
+              "sov": false,
+              "chain": "GPT-6.3 Astra + Mansa Transcribe",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "shown": "$52.01"
+            }
+          ]
+        },
+        {
+          "metric": "carbon",
+          "icon": "icon-leaf",
+          "title": "CO₂e",
+          "sub": "Grams per 1,000 questions. Lower is better. N/A: no estimate published yet.",
+          "base": 199,
+          "limit": null,
+          "lines": [
+            165,
+            131,
+            97,
+            63
+          ],
+          "native": {
+            "divide": "91.313%",
+            "label": "91.919%"
+          },
+          "columns": [
+            {
+              "group": "sov",
+              "i": 19,
+              "left": "5.422%",
+              "height": 7,
+              "value": "19",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 18,
+              "left": "9.765%",
+              "height": 7,
+              "value": "20",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=t8dlge2f39b1&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 17,
+              "left": "14.109%",
+              "height": 7,
+              "value": "21",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-deepseek",
+                "alt": "DeepSeek"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z05odcsgud8h&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "DeepSeek 1214",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 1,
+              "left": "18.452%",
+              "height": 29,
+              "value": "86",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "priv",
+              "i": 0,
+              "left": "22.795%",
+              "height": 30,
+              "value": "87",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=bz2xlaq62xw4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 3,
+              "left": "27.139%",
+              "height": 30,
+              "value": "87",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=z6t1ten23tv8&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 7,
+              "left": "31.482%",
+              "height": 30,
+              "value": "88",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=nsl9e1v6pddn&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "priv",
+              "i": 2,
+              "left": "35.826%",
+              "height": 30,
+              "value": "89",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-claude",
+                "alt": "Anthropic"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=m165cx59k41o&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Claude Fable 5.2",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "priv",
+              "i": 10,
+              "left": "40.169%",
+              "height": 33,
+              "value": "96",
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=2t4y0gzxw5gu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Mansa Transcribe Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Mansa Transcribe"
+            },
+            {
+              "group": "priv",
+              "i": 4,
+              "left": "44.513%",
+              "height": 34,
+              "value": "99",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=dmog90ycz9t3&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "priv",
+              "i": 5,
+              "left": "48.856%",
+              "height": 34,
+              "value": "101",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9uv035fozyxh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": 8,
+              "left": "53.199%",
+              "height": 34,
+              "value": "101",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=8p9nklse3524&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "priv",
+              "i": 6,
+              "left": "57.543%",
+              "height": 35,
+              "value": "102",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=5itn97i6x6yr&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 11,
+              "left": "61.886%",
+              "height": 63,
+              "value": "185",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=xkrsowv5ta0l&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 12,
+              "left": "66.230%",
+              "height": 64,
+              "value": "188",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=le7dendcuttl&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 13,
+              "left": "70.573%",
+              "height": 66,
+              "value": "193",
+              "clear": false,
+              "asr": "logo-intron",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=kgn1yrjty2fm&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Intron Sahara Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Intron Sahara"
+            },
+            {
+              "group": "sov",
+              "i": 9,
+              "left": "74.917%",
+              "height": 66,
+              "value": "194",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-ergo",
+                "alt": "Amazon"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=jm0ljpknzvwh&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Ergo 1.0 + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Ergo 1.0",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "sov",
+              "i": 15,
+              "left": "79.260%",
+              "height": 135,
+              "value": "397",
+              "clear": false,
+              "asr": "logo-elevenlabs",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=ymvuipyt7ion&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "ElevenLabs Scribe v3"
+            },
+            {
+              "group": "sov",
+              "i": 16,
+              "left": "83.604%",
+              "height": 138,
+              "value": "406",
+              "clear": false,
+              "asr": "logo-meta",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=9wjriimc77jy&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Omnilingual ASR 7B"
+            },
+            {
+              "group": "sov",
+              "i": 14,
+              "left": "87.947%",
+              "height": 141,
+              "value": "414",
+              "clear": false,
+              "asr": "logo-gemini",
+              "llm": {
+                "logo": "logo-kimi",
+                "alt": "Moonshot AI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=utikgpr09g08&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Kimi K3.1 Pro + Gemini Transcribe 1 Amharic run on Gooey.AI"
+              },
+              "label": "Kimi K3.1 Pro",
+              "speech": "Gemini Transcribe 1"
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "92.290%",
+              "height": 0,
+              "value": null,
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-openai",
+                "alt": "OpenAI"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=3p5bpdscx9a4&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the GPT-6.3 Astra Amharic run on Gooey.AI"
+              },
+              "label": "GPT-6.3 Astra",
+              "speech": null
+            },
+            {
+              "group": "priv",
+              "i": null,
+              "left": "96.634%",
+              "height": 0,
+              "value": null,
+              "clear": false,
+              "asr": "icon-mic-legend",
+              "llm": {
+                "logo": "logo-gemini",
+                "alt": "Google"
+              },
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=qeowel3p53ys&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Gemini 4 Neon Amharic run on Gooey.AI"
+              },
+              "label": "Gemini 4 Neon",
+              "speech": null
+            }
+          ],
+          "best": [
+            {
+              "sov": true,
+              "chain": "DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=tba86me6kguu&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the DeepSeek V4.1 Flash 1214 + ElevenLabs Scribe v3 Amharic run on Gooey.AI"
+              },
+              "shown": "19.2 g"
+            },
+            {
+              "sov": false,
+              "chain": "Claude Fable 5.2 + Omnilingual ASR 7B",
+              "run": {
+                "href": "https://gooey.ai/agent/?run_id=70iqqajna951&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2",
+                "label": "Open the Claude Fable 5.2 + Omnilingual ASR 7B Amharic run on Gooey.AI"
+              },
+              "shown": "86.1 g"
+            }
+          ]
+        }
+      ]
+    },
+    "callLimit": 10,
+    "labWer": "24.9%, fourth lowest of 5"
+  },
+  "picks": [
+    {
+      "icon": "icon-cloud",
+      "title": "Private API",
+      "sub": "10 chains",
+      "class": "",
+      "cards": [
+        {
+          "model": "Claude Fable 5.2",
+          "modelLogo": "logo-claude",
+          "speech": "Gemini Transcribe 1",
+          "speechLogo": "logo-gemini",
+          "score": "78",
+          "time": "9.6 s",
+          "href": "https://gooey.ai/new/?text=Build+Amharic+voice+agent+with+Claude+and+Gemini+Transcribe",
+          "cta": "language-pick-private-api-voice"
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "modelLogo": "logo-claude",
+          "speech": "Gemini Transcribe 1",
+          "speechLogo": "logo-gemini",
+          "score": "78",
+          "time": "9.6 s",
+          "href": "https://gooey.ai/new/?text=Build+Amharic+WhatsApp+bot+with+Claude+and+Gemini+Transcribe",
+          "cta": "language-pick-private-api-whatsapp"
+        }
+      ]
+    },
+    {
+      "icon": "icon-landmark",
+      "title": "Sovereign-deployable",
+      "sub": "10 chains",
+      "class": "sovereign",
+      "cards": [
+        {
+          "model": "Ergo 1.0",
+          "modelLogo": "logo-ergo",
+          "speech": "Gemini Transcribe 1",
+          "speechLogo": "logo-gemini",
+          "score": "70",
+          "time": "8.5 s",
+          "href": "https://gooey.ai/new/?text=Build+Amharic+voice+agent+with+Ergo+and+Gemini+Transcribe",
+          "cta": "language-pick-sovereign-deployable-voice"
+        },
+        {
+          "model": "Ergo 1.0",
+          "modelLogo": "logo-ergo",
+          "speech": "Gemini Transcribe 1",
+          "speechLogo": "logo-gemini",
+          "score": "70",
+          "time": "8.5 s",
+          "href": "https://gooey.ai/new/?text=Build+Amharic+WhatsApp+bot+with+Ergo+and+Gemini+Transcribe",
+          "cta": "language-pick-sovereign-deployable-whatsapp"
+        }
+      ]
+    }
+  ],
+  "tradeoff": {
+    "aria": "Claude Fable 5.2 with Gemini Transcribe has the highest Amharic Index, just ahead of Claude Fable 5.2 with Omnilingual and with ElevenLabs; DeepSeek V4.1 Flash 1214 with ElevenLabs is the fastest.",
+    "front": "Best trade-offs: none is both faster and higher",
+    "note": "Hover a point for a quick look, select it for details. Source: Gooey.AI. The transcripts of 20 of the 46 questions are still being checked."
+  },
+  "chains": {
+    "models": [
+      {
+        "name": "Claude Fable 5.2",
+        "href": "../models/claude-fable-5-2/amharic/"
+      },
+      {
+        "name": "GPT-6.3 Astra",
+        "href": "../models/gpt-6-3-astra/amharic/"
+      },
+      {
+        "name": "Ergo 1.0",
+        "href": "../models/ergo-1-0/amharic/"
+      },
+      {
+        "name": "Kimi K3.1 Pro",
+        "href": "../models/kimi-k3-1-pro/amharic/"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash 1214",
+        "href": "../models/deepseek-v4-1-flash-1214/amharic/"
+      }
+    ]
+  },
+  "labs": {
+    "title": "Featured lab",
+    "slides": [
+      {
+        "name": "Intron",
+        "logo": "logo-intron",
+        "map": "map-africa-nigeria.svg",
+        "site": "https://intron.io/",
+        "site_label": "intron.io",
+        "blurb": "Speech recognition and text to speech for African languages.",
+        "points": [
+          [
+            "icon-language",
+            "Language switching",
+            "Handles several languages in one model"
+          ],
+          [
+            "icon-globe",
+            "57 languages",
+            "500+ accents, from Kinyarwanda to Zulu"
+          ],
+          [
+            "icon-mic-legend",
+            "Live speech in and out",
+            "Streaming recognition and text to speech"
+          ],
+          [
+            "icon-lock",
+            "Can run offline",
+            "Sahara v2 served 2,000+ clinic consultations"
+          ],
+          [
+            "icon-landmark",
+            "Proven in Rwanda",
+            "Irembo piloted it on 10,000+ requests"
+          ]
+        ],
+        "button": {
+          "text": "Build agent with Intron",
+          "cta": "language-intron-card",
+          "external": true,
+          "href": "https://gooey.ai/new/?text=Build+Amharic+WhatsApp+bot+with+Intron"
+        }
+      }
+    ],
+    "rank": "3 of 20 chains"
+  },
+  "more": {
+    "speechToText": null
+  },
+  "faq": [
+    {
+      "q": "What is the best AI for Amharic?",
+      "a": "Claude Fable 5.2 + Gemini Transcribe 1 was the highest-scoring chain in our 2026-12-24 Amharic benchmark. It achieved an Amharic Index of 78/100 with a median response time of 9.6 seconds across 184 questions; see the <a href=\"amharic/#all-chains\">benchmark results</a>. This result applies to the tested questions and workflows, not every use case.",
+      "open": true
+    },
+    {
+      "q": "Can AI models understand and answer questions in Amharic?",
+      "a": "Yes—the tested workflows processed spoken Amharic questions and produced answers in English. Across 20 chains, the Amharic Index ranged from 64 to 78/100 in the <a href=\"amharic/#all-chains\">benchmark results</a>. These are complete-workflow results, not standalone speech-recognition scores or a test of answers written in Amharic.",
+      "open": false
+    },
+    {
+      "q": "Can I run Amharic AI on my own servers?",
+      "a": "Open-weight language models such as DeepSeek V4.1 Flash 1214, Ergo 1.0 and Kimi K3.1 Pro offer a starting point for running Amharic AI on your own servers. A fully local voice workflow also requires speech recognition that supports Amharic on local hardware. Choose hardware that meets the models’ requirements and check each component’s licence and language support before deployment.",
+      "open": false
+    },
+    {
+      "q": "Which Amharic AI models are best for phone calls and WhatsApp?",
+      "a": "For phone-call pilots, Claude Fable 5.2 + Gemini Transcribe 1 is the highest-scoring chain below our 10-second median response-time target (78/100, 9.6 seconds). For WhatsApp voice-note replies, Claude Fable 5.2 + Gemini Transcribe 1 had the highest Amharic Index (78/100) in the <a href=\"amharic/#all-chains\">benchmark results</a>. These timings exclude a complete phone connection and spoken reply; test telephony, network and text-to-speech latency before launch.",
+      "open": false
+    },
+    {
+      "q": "How much does an Amharic AI workflow cost?",
+      "a": "In our 2026-12-24 benchmark, the observed average whole-workflow Gooey.AI charge was $0.05–$0.0697 per question, or $50.00–$69.73 per 1,000 questions, depending on the chain. The <a href=\"data/amh/pricing-2026-12-24.json\">pricing snapshot</a> calculates each chain’s average independently from its own recorded runs, including the speech-recognition or direct-audio step used by that workflow. These historical charges are not current provider list prices or a guarantee of future costs.",
+      "open": false
+    },
+    {
+      "q": "What is word error rate?",
+      "a": "Word error rate (WER) is the share of words a speech model gets wrong when its transcript is compared with what the speaker said. Lower is better. Gemini Transcribe 1 had the lowest in our 2026-12-24 Amharic benchmark, 18.9% on average across 184 voice notes. We also report LLM-WER, where an AI model judges each difference and forgives those that mean the same, such as spelling variants or numbers written as words. On that measure Gemini Transcribe 1 scored 11.9%, and Omnilingual ASR 7B had the lowest, 11.8%. The Amharic Index uses LLM-WER.",
+      "open": false
+    },
+    {
+      "q": "What does the Amharic Index measure?",
+      "a": "The Amharic Index is an overall score from 0 to 100 for each answer: 75% semantic similarity between the workflow’s answer and the reference answer, judged by GPT-6 Luna, and 25% transcript accuracy, 100 minus the speech recognizer’s LLM-WER against the expert Amharic transcript. The evaluation records scores for the 184 benchmark questions, with a higher Index indicating closer agreement in meaning. It is not the percentage of questions answered correctly, a standalone transcription score or a safety certification.",
+      "open": false
+    },
+    {
+      "q": "How were the Amharic AI models evaluated?",
+      "a": "On 2026-12-24, we evaluated 20 chains using 184 spoken Amharic questions: 46 health and agriculture questions (maternal and newborn health, crops and farming), each recorded by 4 speakers (2 men, 2 women), 184 recordings in all; the farming questions are about Uganda and Rwanda, not Ethiopia. The workflows used direct audio or speech recognition with a language model, and their answers were scored by semantic similarity (75%) and transcript accuracy (25%) against the reference answers supplied in the dataset; the evaluation contains the questions, references, scores and run links. Scores are averaged and response times are medians; 46 questions from 4 speakers do not establish performance across all topics, accents or real-world conditions, and the written Amharic transcripts of 20 questions are still being checked. These benchmark results are not a clinical safety assessment. Any clinical or patient-facing use requires qualified clinical review.",
+      "open": false
+    },
+    {
+      "q": "What is the environmental impact of Amharic AI models?",
+      "a": "Our EcoCost estimates cover text-model inference for all 20 tested Amharic chains, not their full environmental impact. The <a href=\"data/amh/ecocost-2026-12-24.json\">EcoCost snapshot</a> reports estimated CO₂e per 1,000 questions and uncertainty ranges with low confidence. Speech recognition and direct-audio inference are excluded; these data cannot establish the lowest-impact complete voice workflow.",
+      "open": false
+    },
+    {
+      "q": "Can Gooey.AI help us deploy Amharic AI?",
+      "a": "Yes. The Gooey.AI team helps organisations turn a benchmarked chain into a WhatsApp bot, phone line or web agent, including self-hosted setups. <a href=\"https://gooey.ai/contact/\" data-cta=\"language-faq-contact\">Contact us</a> to talk about your use case, or <a href=\"mailto:research@gooey.ai?subject=Amharic%20evaluation%20%E2%80%94%20Partner%20with%20us\" data-cta=\"language-faq-partner\">partner with us</a> to add your own model or dataset to the evaluation.",
+      "open": false
+    },
+    {
+      "q": "Can you evaluate a language that isn’t listed?",
+      "a": "Yes. If you have spoken or written questions with expert answers in another language, <a href=\"mailto:research@gooey.ai?subject=New%20language%20evaluation%3A%20%3Cyour%20language%3E&amp;body=Hi%20Gooey.AI%20team%2C%0A%0AWe%27d%20like%20to%20build%20an%20AI%20evaluation%20for%20a%20language%20you%20don%27t%20cover%20yet.%0A%0ALanguage%3A%0ACountry%20/%20region%3A%0ANumber%20of%20question%20%2B%20expert%20answer%20pairs%3A%0ADo%20you%20have%20audio%20recordings%3F%20%28yes%20/%20no%29%0ACan%20the%20data%20be%20shared%20back%20publicly%3F%20%28yes%20/%20no%20/%20need%20to%20discuss%29%0AOrganisation%3A%0A%0AThanks%21\" data-cta=\"language-faq-new-language\">propose a language</a> and we’ll build its evaluation with you. To test Amharic AI on your own questions, <a href=\"https://gooey.ai/new/?text=Build+an+Amharic+Evaluation+with+my+dataset\" data-cta=\"language-faq-build-eval\">build your own eval</a>.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "kinyarwanda/"
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "swahili/"
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "kikuyu/"
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": "mailto:research@gooey.ai?subject=New%20language%20evaluation%3A%20%3Cyour%20language%3E&body=Hi%20Gooey.AI%20team%2C%0A%0AWe%27d%20like%20to%20build%20an%20AI%20evaluation%20for%20a%20language%20you%20don%27t%20cover%20yet.%0A%0ALanguage%3A%0ACountry%20/%20region%3A%0ANumber%20of%20question%20%2B%20expert%20answer%20pairs%3A%0ADo%20you%20have%20audio%20recordings%3F%20%28yes%20/%20no%29%0ACan%20the%20data%20be%20shared%20back%20publicly%3F%20%28yes%20/%20no%20/%20need%20to%20discuss%29%0AOrganisation%3A%0A%0AThanks%21"
+  }
+}

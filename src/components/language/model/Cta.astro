@@ -1,5 +1,6 @@
 ---
 // The closing call to action: build an agent in this language from this model's best chain, or use it through the API.
+import { article } from "../../../lib/article";
 interface Props {
   model: string;
   lang: string;
@@ -14,7 +15,7 @@ const { model, lang, slug, speech, api } = Astro.props;
   <div class="container">
     <div class="md-cta">
       <h2 id="cta-title">
-        Build a {lang} agent with {model}
+        Build {article(lang)} agent with {model}
       </h2>
       <p>
         Start from {model} with {speech}, the best-scoring chain for this model.

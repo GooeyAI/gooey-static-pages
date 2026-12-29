@@ -354,7 +354,13 @@
       "Gemini 3.1 Pro": "gemini-3-1-pro",
       "Gemini 3.7 Flash": "gemini-3-7-flash",
       "Claude Sonnet 5": "claude-sonnet-5",
-      "Kimi K3": "kimi-k3"
+      "Kimi K3": "kimi-k3",
+      "Claude Fable 5.2": "claude-fable-5-2",
+      "GPT-6.3 Astra": "gpt-6-3-astra",
+      "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
+      "DeepSeek V4.1 Flash 1214": "deepseek-v4-1-flash-1214",
+      "Kimi K3.1 Pro": "kimi-k3-1-pro",
+      "Ergo 1.0": "ergo-1-0"
     },
     "registry": {
       "logos": {
@@ -367,7 +373,14 @@
         "GPT-5.1": "logo-openai",
         "GPT Realtime": "logo-openai",
         "Gemini 3 Pro": "logo-gemini",
-        "Gemini 3 Flash": "logo-gemini"
+        "Gemini 3 Flash": "logo-gemini",
+        "Claude Fable 5.2": "logo-claude",
+        "GPT-6.3 Astra": "logo-openai",
+        "DeepSeek V4.1 Flash 1214": "logo-deepseek",
+        "Kimi K3.1 Pro": "logo-kimi",
+        "Ergo 1.0": "logo-ergo",
+        "Gemini 4 Neon": "logo-gemini",
+        "MiniMax M4": "logo-minimax"
       },
       "speechLogos": {
         "Omnilingual": "logo-meta",
@@ -377,6 +390,10 @@
         "Mbaza": "icon-mic-legend",
         "Sunbird": "icon-mic-legend",
         "Mbaza + Translate": "icon-mic-legend",
+        "Gemini Transcribe": "logo-gemini",
+        "MAI Transcribe": "logo-microsoft",
+        "ElevenLabs": "logo-elevenlabs",
+        "Mansa": "icon-mic-legend",
         "Built-in audio": "icon-mic"
       },
       "makers": {
@@ -389,7 +406,14 @@
         "GPT-5.1": "OpenAI",
         "GPT Realtime": "OpenAI",
         "Gemini 3 Pro": "Google",
-        "Gemini 3 Flash": "Google"
+        "Gemini 3 Flash": "Google",
+        "Claude Fable 5.2": "Anthropic",
+        "GPT-6.3 Astra": "OpenAI",
+        "DeepSeek V4.1 Flash 1214": "DeepSeek",
+        "Kimi K3.1 Pro": "Moonshot AI",
+        "Ergo 1.0": "Amazon",
+        "Gemini 4 Neon": "Google",
+        "MiniMax M4": "MiniMax"
       },
       "short": {
         "DeepSeek V4": "DeepSeek",
@@ -401,7 +425,14 @@
         "GPT-5.1": "GPT",
         "GPT Realtime": "GPT Realtime",
         "Gemini 3 Pro": "Gemini Pro",
-        "Gemini 3 Flash": "Gemini Flash"
+        "Gemini 3 Flash": "Gemini Flash",
+        "Claude Fable 5.2": "Claude",
+        "GPT-6.3 Astra": "GPT",
+        "DeepSeek V4.1 Flash 1214": "DeepSeek",
+        "Kimi K3.1 Pro": "Kimi",
+        "Ergo 1.0": "Ergo",
+        "Gemini 4 Neon": "Gemini Neon",
+        "MiniMax M4": "MiniMax"
       },
       "ring": {
         "DeepSeek V4": "#4d6bfe",
@@ -413,7 +444,14 @@
         "GPT-5.1": "#10131c",
         "GPT Realtime": "#10131c",
         "Gemini 3 Pro": "#4285f4",
-        "Gemini 3 Flash": "#4285f4"
+        "Gemini 3 Flash": "#4285f4",
+        "Claude Fable 5.2": "#d97757",
+        "GPT-6.3 Astra": "#10131c",
+        "DeepSeek V4.1 Flash 1214": "#4d6bfe",
+        "Kimi K3.1 Pro": "#1783ff",
+        "Ergo 1.0": "#6b7280",
+        "Gemini 4 Neon": "#4285f4",
+        "MiniMax M4": "#6b7280"
       }
     }
   },
@@ -2078,7 +2116,7 @@
       {
         "name": "Amharic",
         "flag": "et",
-        "href": null
+        "href": "amharic/"
       },
       {
         "name": "Hindi",

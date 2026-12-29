@@ -8,7 +8,9 @@ The language, ai-agent, speech-to-text, model and model EcoCost pages are Astro 
 
   * a chain uses a model or speech engine language/_src/registry.json has no logo / name for;
   * a built page (dist/) or the shared script points at an image or data file that doesn't exist;
-  * an old Python-built copy of one of these pages is still in the repo.
+  * an old Python-built copy of one of these pages is still in the repo;
+  * an evaluator CSV is in language/data/ (which is committed and served) or in the built site: they are private
+    (scripts/language_eval.py).
 
 All of them are covered: /language/<name>, /language/<name>/ai-agent, /language/<name>/speech-to-text,
 /models/<model>/<language> and /models/<model>/ecocost, and the links between them (every internal link resolves, no
@@ -26,6 +28,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_language_pages as build  # noqa: E402
 import build_model_ecocost  # noqa: E402
 import build_model_pages  # noqa: E402
+import language_boards  # noqa: E402
+import language_eval  # noqa: E402
 import site_paths  # noqa: E402
 
 LANG = build.LANG
@@ -47,6 +51,7 @@ def check_hub(slug: str) -> list[str]:
         problems.append(f"{rel}: model {missing!r} has no label_box in {REGISTRY}")
     for missing in sorted(speech - set(build.REGISTRY["speech"])):
         problems.append(f"{rel}: speech engine {missing!r} is missing from {REGISTRY}")
+    problems += [f"{rel}: {p}" for p in language_boards.problems(page)]
     return problems + built_assets(rel)
 
 
@@ -163,6 +168,13 @@ def main() -> int:
            *(build.ROOT / "models").glob("*/*/index.html")]
     for page in sorted(old):
         problems.append(f"{page.relative_to(build.ROOT)}: this page is built by Astro now; delete this file")
+
+    # evaluator CSVs are private: only the ones published before that rule may be in the served folder
+    for folder in (language_eval.DATA, DIST / "language" / "data"):
+        for path in sorted(folder.rglob("*")):
+            if path.suffix.lower() in (".csv", ".xlsx", ".tsv") and path.relative_to(folder).as_posix() not in language_eval.LEGACY_CSVS:
+                problems.append(f"{path.relative_to(build.ROOT)}: evaluator CSVs are private. Move it to private-data/language/<code>/"
+                                "evaluation-<date>.csv and run scripts/build_language_data.py (AGENTS.md, section 5)")
 
     if problems:
         print("\n".join(problems))

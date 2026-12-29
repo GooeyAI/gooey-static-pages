@@ -1,0 +1,17 @@
+---
+// The sovereign / private chips; hovering one highlights its chains (language-page.js).
+interface Props {
+  nSov: number;
+  nPriv: number;
+}
+const { nSov, nPriv } = Astro.props;
+---
+
+<div class="legend chips">
+  <span data-g="sov" tabindex="0">
+    <i class="sw sov"></i>Sovereign-deployable <em>{nSov}</em>
+  </span>
+  <span data-g="priv" tabindex="0">
+    <i class="sw"></i>Private API <em>{nPriv}</em>
+  </span>
+</div>

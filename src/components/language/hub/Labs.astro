@@ -15,8 +15,11 @@ interface Props {
   lang: string;
   partnerUrl: string;
   labs: { title: string; slides: Slide[]; rank: string };
+  /** Leaderboard pages: the lab's word error rate with its place, and the evaluation's date. */
+  wer?: string;
+  updated?: string;
 }
-const { lang, partnerUrl, labs } = Astro.props;
+const { lang, partnerUrl, labs, wer, updated } = Astro.props;
 const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
 ---
 
@@ -25,6 +28,7 @@ const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
     <div class="lab-head-row">
       <div class="sec-head">
         <h2 id="labs-title">{labs.title}</h2>
+        {wer && <p>Labs whose models run in our {lang} leaderboard.</p>}
       </div>
       <div class="carousel-controls" id="labControls" hidden>
         <span class="carousel-count" aria-live="polite">
@@ -122,6 +126,12 @@ const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
             ))}
           </div>
           <div class="lab-rank">
+            {wer && (
+              <div class="lab-rank-head">
+                <span>Word error rate</span>
+                <span>{wer}</span>
+              </div>
+            )}
             <div class="lab-rank-head">
               <span>In our leaderboard</span>
               <span>{labs.rank}</span>
@@ -142,6 +152,12 @@ const icon = (name: string) => `assets/kinyarwanda/${name}.svg`;
       ))}
       <div class="carousel-dots" hidden></div>
     </div>
+    {wer && (
+      <p class="lab-note">
+        Facts come from {labs.slides[0].name}’s website and press coverage.
+        Leaderboard figures are from our {updated} run.
+      </p>
+    )}
     <div class="lab-partner">
       <p>
         <strong>Building speech or language models for {lang}?</strong>Get your

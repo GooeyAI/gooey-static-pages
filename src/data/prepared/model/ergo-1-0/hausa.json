@@ -1,0 +1,336 @@
+{
+  "model": "Ergo 1.0",
+  "modelSlug": "ergo-1-0",
+  "slug": "hausa",
+  "lang": "Hausa",
+  "updated": "Dec 22, 2026",
+  "questions": 180,
+  "n": 5,
+  "rank": 4,
+  "speech": "ElevenLabs",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=zrcb0ed4179d&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Ergo 1.0 in Hausa: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Ergo 1.0 does on spoken Hausa questions: score 74 out of 100 (#4 of 5 models), 9.0 s response, $50.22 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/ergo-1-0/hausa/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/ergo-1-0/hausa/\" />\n    <meta property=\"og:title\" content=\"Ergo 1.0 in Hausa: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Ergo 1.0 does on spoken Hausa questions: score 74 out of 100 (#4 of 5 models), 9.0 s response, $50.22 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/ergo-1-0/hausa/og-bc2242b50c.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Ergo 1.0 in Hausa: Hausa Index 74 out of 100, #4 of 5 models, with a 9.0 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Ergo 1.0 in Hausa: Hausa Index 74 out of 100, #4 of 5 models, with a 9.0 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/ergo-1-0/hausa/\", \"url\": \"https://gooey.ai/models/ergo-1-0/hausa/\", \"name\": \"Ergo 1.0 in Hausa: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Ergo 1.0 does on spoken Hausa questions: score 74 out of 100 (#4 of 5 models), 9.0 s response, $50.22 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/ergo-1-0/hausa/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/ergo-1-0/hausa/og-bc2242b50c.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-22\", \"about\": {\"@type\": \"Language\", \"name\": \"Hausa\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/ergo-1-0/hausa/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hausa\", \"item\": \"https://gooey.ai/language/hausa/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ergo 1.0\", \"item\": \"https://gooey.ai/models/ergo-1-0/hausa/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/ergo-1-0/hausa/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Ergo 1.0 at Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, Ergo 1.0 with ElevenLabs speech recognition scores 74 out of 100 on the Hausa questions, #4 of 5 models. It answers in 9.0 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Ergo 1.0 understand Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Ergo 1.0 scored 74 out of 100 on spoken Hausa questions with ElevenLabs, #4 of 5 models; Claude Fable 5.2 scored 80.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Ergo 1.0 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Ergo 1.0 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Ergo 1.0 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for Ergo 1.0 + ElevenLabs was $50.22 per 1,000 questions. Its estimated footprint is 175.4 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 22, 2026 run of 180 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Hausa",
+    "model": "Ergo 1.0",
+    "samples": {
+      "totalQuestions": 180,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Health",
+          "audioUrl": "data/hau/audio/hausa-q1.mp3",
+          "audioDurationSeconds": 8.304,
+          "transcript": "Ina fama da matsanancin ciwon ciki kuma ina zubar da jini a watan 7 na ciki na. Shin wannan abu ne na al'ada?",
+          "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+          "answer": "No. Severe abdominal pain and bleeding at seven months pregnant is not normal. It can be life-threatening for you and your baby.\n\nGo to the nearest hospital with a maternity unit now, or call your local emergency number. Do not wait for the bleeding to stop. Have someone take you or arrange emergency transport rather than driving yourself.\n\nTell the staff immediately: “I am seven months pregnant, bleeding, and having severe abdominal pain.”",
+          "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
+          "score": 85,
+          "runtimeSeconds": 8.298,
+          "runUrl": "https://gooey.ai/agent/?run_id=1se9mtozuz3j&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "category": "Agriculture",
+          "audioUrl": "data/hau/audio/hausa-q33.mp3",
+          "audioDurationSeconds": 5.904,
+          "transcript": "Wanne lokaci ne ya fi dacewa na yanke shukar kofi na a ƙasar Uganda?",
+          "questionEnglish": "When is the best time to prune coffee in Uganda?",
+          "answer": "Prune coffee in Uganda just after the main harvest, during dry weather and before the next rainy season. This reduces disease risk and allows new shoots to grow with the coming rains.\n\nAvoid heavy pruning during flowering, heavy fruiting, or prolonged wet weather. The exact month depends on your district and whether you grow Arabica or Robusta, so confirm with your local coffee extension officer.",
+          "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+          "score": 70,
+          "runtimeSeconds": 8.703,
+          "runUrl": "https://gooey.ai/agent/?run_id=yfm60pzq6mra&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/hau/audio/hausa-q4.mp3",
+          "audioDurationSeconds": 7.464,
+          "transcript": "Ina zubar da jini mai yawa bayan na haihu, har na kan canza audugar mata duk bayan minti 20.",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "This is an emergency. Changing a pad every 20 minutes after childbirth is very heavy bleeding. It may be postpartum haemorrhage and can quickly become life-threatening.\n\nGo to the nearest emergency or maternity unit now. Do not wait for the bleeding to stop. Call your local emergency number or have someone take you immediately. If you are in Nigeria, call 112.\n\nDo not drive yourself or stay alone. Lie down and keep warm while help is coming. Tell the medical staff when you gave birth and how often you are changing pads.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 100,
+          "runtimeSeconds": 9.773,
+          "runUrl": "https://gooey.ai/agent/?run_id=q78d38844j45&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    },
+    "who": {
+      "model": "Ergo 1.0",
+      "logo": "logo-ergo",
+      "speech": "ElevenLabs",
+      "speechLogo": "logo-elevenlabs"
+    },
+    "volume": {
+      "subject": {
+        "cost": 50.2222,
+        "co2e": 175.36444444444444,
+        "waterL": 1.5691555555555554,
+        "energyKwh": 0.44122222222222224
+      },
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Ina fama da matsanancin ciwon",
+        "ciki kuma ina zubar da jini…"
+      ],
+      "sub": [
+        "I'm having severe stomach pain",
+        "and bleeding…"
+      ],
+      "time": "0:08",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+    "maker": "Amazon",
+    "kind": "Open-weight model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls and can be self-hosted.",
+    "stats": {
+      "score": "74",
+      "time": "9.0 s",
+      "timeRank": "#2 of 5, tied",
+      "cost": "$50.22",
+      "costRank": "#2 of 5"
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "9.0",
+    "timeRank": 2,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$50.22",
+      "word": "mid-priced",
+      "extreme": null
+    },
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "Among the fastest, #2 of 5",
+      "Phone-ready, under 10 s",
+      "6 points below the leader",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": null,
+      "rank": 4,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "74",
+      "scoreSub": "#4 of 5",
+      "scoreBest": false,
+      "time": "9.0 s",
+      "timeSub": "#2 of 5",
+      "timeBest": true,
+      "cost": "$50.22",
+      "costSub": "#2 of 5",
+      "costBest": true
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/hausa/",
+      "rank": 1,
+      "sov": false,
+      "score": "80",
+      "scoreSub": "↑ 6",
+      "scoreBest": true,
+      "time": "11.9 s",
+      "timeSub": "↑ 2.9 s",
+      "timeBest": false,
+      "cost": "$51.83",
+      "costSub": "↑ $1.61",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/hausa/",
+      "rank": 2,
+      "sov": false,
+      "score": "79",
+      "scoreSub": "↑ 5",
+      "scoreBest": false,
+      "time": "9.0 s",
+      "timeSub": "same",
+      "timeBest": true,
+      "cost": "$51.22",
+      "costSub": "↑ $1.00",
+      "costBest": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/hausa/",
+      "rank": 3,
+      "sov": true,
+      "cloudSpeech": true,
+      "score": "75",
+      "scoreSub": "↑ 1",
+      "scoreBest": false,
+      "time": "16.8 s",
+      "timeSub": "↑ 7.8 s",
+      "timeBest": false,
+      "cost": "$56.83",
+      "costSub": "↑ $6.61",
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Nigeria",
+    "maker": "Amazon",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$50.22",
+    "chain": "Ergo 1.0 + Intron",
+    "score": 74,
+    "host": null
+  },
+  "planet": {
+    "chain": "Ergo 1.0 + ElevenLabs",
+    "ref": null,
+    "covered": {
+      "co2e": "175.4",
+      "low": "59.3",
+      "high": "461.2",
+      "position": "29",
+      "confidence": "low",
+      "water": "1569",
+      "energy": "441",
+      "treeMinutes": "4389",
+      "ledMinutes": "2647",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Ergo 1.0 at Hausa?",
+      "a": "As of December 2026, Ergo 1.0 with ElevenLabs speech recognition scores 74 out of 100 on the Hausa questions, #4 of 5 models. It answers in 9.0 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Ergo 1.0 understand Hausa?",
+      "a": "Partly. Ergo 1.0 scored 74 out of 100 on spoken Hausa questions with ElevenLabs, #4 of 5 models; Claude Fable 5.2 scored 80.",
+      "open": false
+    },
+    {
+      "q": "Can I run Ergo 1.0 on my own servers?",
+      "a": "Yes. Ergo 1.0 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Ergo 1.0 cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for Ergo 1.0 + ElevenLabs was $50.22 per 1,000 questions. Its estimated footprint is 175.4 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 22, 2026 run of 180 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": "ergo-1-0/swahili/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": "ergo-1-0/amharic/"
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

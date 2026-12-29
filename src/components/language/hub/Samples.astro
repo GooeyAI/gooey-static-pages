@@ -1,11 +1,17 @@
 ---
 // "Sample answers": the sample cards, drawn by language-samples.js from the language's samples.json.
+interface Props {
+  /** Leaderboard pages: what the samples are and who answered them. */
+  intro?: string;
+}
+const { intro } = Astro.props;
 ---
 
 <section class="section" id="samples" aria-labelledby="samples-title">
   <div class="container samples">
     <div class="sec-head samples-head">
       <h2 id="samples-title">Sample answers</h2>
+      {intro && <p>{intro}</p>}
     </div>
     <div class="sample-cards" id="sampleCards"></div>
   </div>

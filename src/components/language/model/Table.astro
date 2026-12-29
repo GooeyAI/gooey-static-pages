@@ -2,12 +2,15 @@
 // "Against the top N": this model's best chain beside the three best other models'. model_parts() in
 // scripts/build_model_pages.py gives each column's values, its line under them (this model's rank, or the arrow and
 // difference from it) and which cell of a row is best. A null cost means pricing is still to come.
+import { article } from "../../../lib/article";
 interface Column {
   model: string;
   logo: string;
   href: string | null;
   rank: number;
   sov: boolean;
+  /** An open-weight model whose speech recognizer here only runs in its maker's cloud. */
+  cloudSpeech?: boolean;
   score: string;
   scoreSub: string;
   scoreBest: boolean;
@@ -28,6 +31,9 @@ interface Props {
 const { model, lang, questions, links, columns } = Astro.props;
 const td = (me: boolean, best: boolean) =>
   ["md-td", me && "me", best && "best"].filter(Boolean).join(" ");
+const blue = columns.some((c) => c.cloudSpeech)
+  ? "an open-weight language model you can host yourself; its speech recognition may still run in its maker’s cloud"
+  : "a chain every step of which can run in your own country";
 const pending = columns[0].cost === null;
 ---
 
@@ -115,8 +121,8 @@ const pending = columns[0].cost === null;
         Best chain for each model. The answer score is the match with the expert
         answer, from 0 to 100, averaged over {questions} questions; speed and
         cost are shown separately. Arrows compare each column with {model}.
-        Green marks the best value among these columns. Blue marks a chain every
-        step of which can run in your own country; grey is a private API.
+        Green marks the best value among these columns. Blue marks {blue}; grey
+        is a private API.
       </p>
       <span class="md-table-links">
         <a href={links.bulk} data-cta="model-table-answers">
@@ -129,7 +135,7 @@ const pending = columns[0].cost === null;
         Test these models on your own questions
       </a>
       <a class="md-btn" href={links.contact} data-cta="model-get-evaluated">
-        Built a {lang} model? Get it evaluated
+        Built {article(lang)} model? Get it evaluated
       </a>
     </div>
   </div>
