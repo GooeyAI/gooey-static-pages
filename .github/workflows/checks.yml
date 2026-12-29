@@ -54,6 +54,10 @@ jobs:
         run: python3 scripts/test_language_faq.py
       - name: Test which pages the link check treats as changed
         run: python3 scripts/test_site_paths.py
+      - name: Check no page has lost headings, words, links or images
+        run: python3 scripts/check_content.py
+      - name: Test the lost-content check
+        run: python3 scripts/test_check_content.py
       - name: Test the pages' calculations
         run: python3 scripts/test_calculations.py
       - name: Test the evaluation importer

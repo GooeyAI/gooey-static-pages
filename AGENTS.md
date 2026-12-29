@@ -343,6 +343,9 @@ the tokens its own `:root` already defines and add no new raw values. Colours an
    `python3 scripts/check_tokens.py` (any change to CSS under `src/`)
    `python3 scripts/check_language_pages.py` and `python3 scripts/test_language_faq.py`
    (for `/language/<name>` pages, or any change to `language/_src/` or `scripts/language_faq.py`)
+   `python3 scripts/check_content.py` and `python3 scripts/test_check_content.py` (every page): the first fails when
+   a page loses a heading, or more than 5% of its words, links or images, or a page is added or removed. If that
+   is what you meant, run it with `--update` and commit `scripts/testdata/content.json`, whose diff shows what went.
    `python3 scripts/build_static_seo.py --check`, `python3 scripts/check_og_images.py` and
    `python3 scripts/build_sitemap.py --check` (every page)
    `node scripts/compare_pages.mjs --check-only` (CI runs it during the migration; see `docs/astro-migration.md`,
