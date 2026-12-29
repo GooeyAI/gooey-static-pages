@@ -1,0 +1,95 @@
+---
+// "Where <model> runs, and its grid's carbon": one card per place in language/_src/models-ecocost.json, with its grid's
+// energy sources. Prices, zero data retention and a Build button come from `runs_in` in language/_src/models.json.
+import Flag from "../Flag.astro";
+import Icon from "../Icon.astro";
+
+interface Source {
+  name: string;
+  color: string;
+}
+interface Props {
+  model: string;
+  turn: string;
+  places: {
+    label: string;
+    flag: string;
+    lowest: boolean;
+    price: { in: string; out: string } | null;
+    carbon: string;
+    likely: string;
+    mix: (Source & { flex: string; percent: string })[];
+    grid: { value: string; low: string; high: string; led: string };
+    provider: string | null;
+    zdr: boolean;
+    buildUrl: string | null;
+  }[];
+  legend: Source[];
+  gridSources: string;
+}
+const { model, turn, places, legend, gridSources } = Astro.props;
+---
+
+<section class="mo-section" id="where" aria-labelledby="where-title">
+  <div class="container">
+    <h2 id="where-title">Where {model} runs, and its grid’s carbon</h2>
+    <div class="mo-places">
+      {places.map((p) => (
+        <article class="mo-place">
+          <div class="mo-place-head">
+            <h3>
+              <Flag name={p.flag} />
+              <span>{p.label}</span>
+            </h3>
+            {p.lowest && <span class="mo-chip">Lowest EcoCost</span>}
+          </div>
+          <!-- prettier-ignore -->
+          {p.price && <p class="mo-price"><b>{p.price.in} → {p.price.out}</b><small>/M</small></p>}
+          <!-- prettier-ignore -->
+          <p class="mo-place-co2"><Icon name="leaf" /><b>{p.carbon} CO₂e per 1,000 turns</b><span class="mo-tip" tabindex="0" aria-label={`Likely ${p.likely}`}><Icon name="info" /><span role="tooltip">Likely {p.likely}</span></span></p>
+          <span
+            class="mo-mix"
+            role="img"
+            aria-label={p.mix.map((s) => `${s.name} ${s.percent}`).join(", ")}
+          >
+            {p.mix.map((s) => (
+              <i
+                style={`flex:${s.flex};background:${s.color}`}
+                title={`${s.name} ${s.percent}`}
+              />
+            ))}
+          </span>
+          <p class="mo-place-sub">
+            {p.grid.value} g CO₂e per kWh ({p.grid.low}–{p.grid.high}) ·{" "}
+            {p.grid.led}
+          </p>
+          <p class="mo-place-sub">
+            <Icon name="server" />
+            {p.provider ?? "Provider not named; US grid assumed"}
+          </p>
+          {p.zdr && (
+            <p class="mo-place-sub">
+              <Icon name="shield" />
+              Zero data retention
+            </p>
+          )}
+          {p.buildUrl && (
+            <a class="mo-btn secondary wide" href={p.buildUrl}>
+              Build here
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+    <ul class="mo-legend" aria-label="Grid energy sources">
+      {legend.map((s) => (
+        <li>
+          <i style={`background:${s.color}`} />
+          {s.name}
+        </li>
+      ))}
+    </ul>
+    <!-- prettier-ignore -->
+    <p class="mo-note">{places.some((p) => p.price) && "Prices are input → output per 1M tokens (M). "}EcoCost is for 1,000 turns of {turn}. Grid intensity is location-based ({gridSources}).</p>
+  </div>
+</section>

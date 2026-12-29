@@ -4,6 +4,7 @@
 // scripts/build_language_pages.py. Each section is a component in src/components/language/speech-to-text/.
 import type { ComponentProps } from "astro/types";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { scriptJson } from "../../../../lib/script-json";
 import Faq from "../../../../components/language/Faq.astro";
 import Api from "../../../../components/language/speech-to-text/Api.astro";
 import Cta from "../../../../components/language/speech-to-text/Cta.astro";
@@ -40,7 +41,7 @@ export function getStaticPaths() {
 }
 
 const { p } = Astro.props as { p: Prepared };
-const config = `window.STT_PAGE = ${JSON.stringify(p.config)};`;
+const config = `window.STT_PAGE = ${scriptJson(p.config)};`;
 ---
 
 <BaseLayout

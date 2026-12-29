@@ -74,15 +74,12 @@ phase, re-read `routers/static_pages.py` and update this section and `scripts/pr
    `/research/`) **before** the placeholder; Phase 4 keeps that or replaces it. Astro's HTML compression must not strip the
    comment. Check the built HTML; if it is stripped, emit it with `<Fragment set:html="<!-- GOOEY-BASE-HREF -->" />`.
 3. The header's login link contains the literal text `>Login<`, and nothing earlier in the document does.
-   Exception: the research paper pages (`research/papers/<slug>/`) have no Login link and no footer today. They stay
-   that way until Phase 4 decides otherwise, and checks must list them as exempt rather than fail on them.
+   The research paper pages (`research/papers/<slug>/`) had neither a Login link nor a footer until Phase 4.
 4. Every asset URL resolves under that `<base>`: paths relative to the page's folder, or root-absolute paths (such as
    Astro's `/_astro/…` or shared `/fonts/…`), which resolve against the `pages.dev` origin of the injected base. Prove
    each kind through the proxy imitation (section 5) rather than assuming.
-5. Pages with `scripts/site_header.py`'s header keep its behaviour: `#siteHeader` gets `.scrolled` on scroll, and
-   pages define `--pad-x` and `--site-header-h`. Pages built with Astro carry the MegaMenu instead
-   (`src/components/Header.astro`), whose Login button must be the first `>Login<` in the page: the proxy swaps it
-   for "Hi, <name>", as on the older header.
+5. Every page carries the MegaMenu (`src/components/Header.astro`), whose Login button must be the first `>Login<` in
+   the page: the proxy swaps it for "Hi, <name>".
 
 ### The pages
 
@@ -97,7 +94,7 @@ Python that writes into hand-written pages or next to them today:
 |---|---|
 | `build_static_seo.py` | the block between `<!-- SEO: generated … -->` and `<!-- /SEO -->` in each hand-written page, from `scripts/static_seo.json` and the rules in `scripts/seo.py` (title ≤ 60 chars, description 120–155) |
 | `sync_research.py` | `<script type="application/json" id="research-data">` in `research/index.html`, and `research/data/*.csv`, from the Google Sheet (since Phase 3: `src/data/research.json`, which the page renders into that block) |
-| `build_papers.py` | `research/papers/<slug>/index.html`, and the `PAPER_PAGES` manifest between `/* BEGIN PAPER PAGES` and `/* END PAPER PAGES */` in `research/index.html` (since Phase 3: `src/data/paper-pages.json`) |
+| `build_papers.py` | `research/papers/<slug>/index.html`, and the `PAPER_PAGES` manifest between `/* BEGIN PAPER PAGES` and `/* END PAPER PAGES */` in `research/index.html` (since Phase 3: `src/data/paper-pages.json`; since Phase 4 it writes no files: the papers are `src/content/papers/*.md`) |
 | `build_og_images.py` | `og-<hash>.jpg` next to each page (needs Pillow and a Chromium browser) |
 | `build_sitemap.py` | `pages-sitemap.xml` at the root, read from every page's canonical link |
 
@@ -164,7 +161,8 @@ Phase 0 settles them.
    - load the page through the proxy imitation from both the `master` build and the branch build, with and without the
      trailing slash, at 1440×900 and 375×812;
    - save side-by-side screenshots and a pixel-diff percentage to `review/<phase>/` (gitignored);
-   - fail on console errors, uncaught exceptions, or failed requests (4xx/5xx) for the page's own assets.
+   - fail on console errors, uncaught exceptions, or failed requests (4xx/5xx) for the page's own assets;
+   - fail when an in-page link (`#main`) leaves the page, because it resolves against `<base>`.
 
    Animated sections (the sovereignty globe, scroll reveals, charts) may need animations disabled or a wait before the
    screenshot; document what was done.
@@ -300,7 +298,7 @@ their body markup unchanged. One commit per page.
 6. **The footer note is a slot** (`footer-note` in `BaseLayout`), so it can carry links (replaces the prop of Phase 2
    decision 1). Research gets the footer too, with "Gooey.AI Research".
 7. **Assets only the old header or `@font-face` used are removed** from each ported page's folder. Research keeps its
-   Domine copy: the paper pages load it through `<base href="/research/">`.
+   Domine copy: the paper pages load it through `<base href="/research/">` (removed when they moved in Phase 4).
 
 **Done when:** all five pages pass the comparison (differences listed and explained) and the proxy smoke test.
 
@@ -385,6 +383,21 @@ Same rules as Phase 3 (Phase 3 decisions 1–7). After this phase, every page is
 
 **Done when:** both pages pass the comparison (differences listed and explained) and the proxy smoke test, and no page
 carries the older header.
+
+**Decided in Phase 5 (2026-12-29):**
+
+1. **Heights stay in `vh`** on sovereignty: its slides fill the screen by design. Phase 3 decision 2 is about widths.
+   Its slide padding is `--pad-y` and `--section-space`; its full-width slides take the shared column as padding, so the
+   rules between them still cross the page.
+2. **sovereignty's inline script is `public/sovereignty/sovereignty.js`**, next to `art.js` and `globe.js`, not
+   `is:inline` as section 4 says: 1,700 lines whose SVG labels are in viewBox units, which `check_tokens.py` would read
+   as CSS. The globe docks where the figure column is measured to be; the phone layout is `max-width: 991px` in the CSS
+   and `MOBILE_BP` in the script, which must agree.
+3. **sovereignty's text is `<!-- prettier-ignore -->`:** Prettier splits `</a>)` over lines, which shows as a space.
+4. **Differences from master:** the header and footer; h1s and slide headings at 32px; sovereignty's text at 20px on
+   desktop (was 18px) and 16px on phones (was 17px), so its longest slides run past one screen; two columns from
+   992px (were 900 and 850px); the "03 / Infrastructure" label readable on ink; the acknowledgements headings styled
+   again (the CSS named h4, the markup h3).
 
 ### Phase 6: Cutover
 

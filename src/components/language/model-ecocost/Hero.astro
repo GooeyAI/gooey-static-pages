@@ -1,0 +1,107 @@
+---
+// The model EcoCost page's hero: breadcrumb, the card with 1,000 turns' carbon, energy and water, the model's facts and
+// a Build button. The tiles below them come through the slot. ecocost_parts() in scripts/build_model_ecocost.py formats
+// every figure.
+import type { ComponentProps } from "astro/types";
+import Confidence from "./Confidence.astro";
+
+interface Props {
+  model: string;
+  maker: string;
+  manyPlaces: boolean;
+  sameEnergy: boolean;
+  totals: {
+    carbon: string;
+    energy: string;
+    water: string;
+    led: string;
+    /** The likely carbon range, when the model runs in one place. */
+    likely: string | null;
+  };
+  confidence: ComponentProps<typeof Confidence>["level"];
+  agentUrl: string;
+  /** As in totals, written as a range: "144 g – 1.0 kg". */
+  carbon: string;
+  logo: string;
+  open: boolean;
+  params: string | null;
+  /** "in the United States"; null when there are several places. */
+  where: string | null;
+}
+const {
+  model,
+  maker,
+  manyPlaces,
+  sameEnergy,
+  totals,
+  confidence,
+  agentUrl,
+  carbon,
+  logo,
+  open,
+  params,
+  where,
+} = Astro.props;
+const asset = "../language/assets/";
+const chevron = `${asset}kinyarwanda/chevron-right.svg`;
+---
+
+<section class="mo-hero" aria-labelledby="mo-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="https://gooey.ai/">Home</a>
+      <img src={chevron} alt="" width="12" height="12" />
+      <a href="../ecocost/">EcoCost</a>
+      <img src={chevron} alt="" width="12" height="12" />
+      <strong aria-current="page">{model}</strong>
+    </nav>
+    <div class="mo-hero-row">
+      <div class="mo-hero-card">
+        <!-- prettier-ignore -->
+        <div class="mo-card-head"><span class="mo-card-title"><img src={`${asset}models/picture-leaf.png`} alt="" width="24" height="24" />EcoCost</span><Confidence level={confidence} /></div>
+        <!-- prettier-ignore -->
+        <p class="mo-big"><b>{carbon}</b><small>CO₂e</small></p>
+        <p class="mo-big-sub">
+          {manyPlaces
+            ? "per 1,000 conversation turns, depending on where it runs"
+            : `per 1,000 conversation turns · likely ${totals.likely}`}
+        </p>
+        <ul class="mo-card-facts">
+          <!-- prettier-ignore -->
+          <li><img src={`${asset}models/picture-bolt.png`} alt="" width="24" height="24" /><span><b>{totals.energy} of electricity</b><small>About {totals.led}{sameEnergy && ", in any region"}</small></span></li>
+          <!-- prettier-ignore -->
+          <li><img src={`${asset}models/picture-drop.png`} alt="" width="24" height="24" /><span><b>{totals.water} of water</b><small>Cooling plus the power plants that feed the data centre</small></span></li>
+        </ul>
+        <a class="mo-link" href="#method">
+          How we calculate this ↓
+        </a>
+      </div>
+      <div class="mo-hero-copy">
+        <!-- prettier-ignore -->
+        <p class="mo-meta"><img src={logo} alt="" width="16" height="16" />{maker}<span>·</span>{open ? "Open weights" : "Proprietary"}{params && <><span>·</span>{params} parameters</>}</p>
+        <!-- prettier-ignore -->
+        <h1 id="mo-title">{model} <span>Carbon footprint, energy and water use</span></h1>
+        <p class="mo-lead">
+          EcoCost is Gooey.AI’s estimate of the carbon, energy and water an AI
+          model uses. {model} is {open ? "an open-weights" : "a proprietary"}
+          model from {maker}: 1,000 conversation turns use about {totals.energy}
+          {manyPlaces
+            ? `and emit ${totals.carbon} of CO₂e, depending on where it runs.`
+            : `and emit about ${totals.carbon} of CO₂e when it runs ${where}.`}
+        </p>
+        <div class="mo-actions">
+          <a
+            class="mo-btn primary"
+            href={agentUrl}
+            data-cta="model-ecocost-hero-agent"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Build an agent with this
+          </a>
+        </div>
+      </div>
+    </div>
+    <slot />
+  </div>
+</section>

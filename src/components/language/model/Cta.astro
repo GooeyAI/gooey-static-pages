@@ -1,0 +1,37 @@
+---
+// The closing call to action: build an agent in this language from this model's best chain, or use it through the API.
+interface Props {
+  model: string;
+  lang: string;
+  slug: string;
+  speech: string;
+  api: string;
+}
+const { model, lang, slug, speech, api } = Astro.props;
+---
+
+<section class="md-cta-wrap" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="md-cta">
+      <h2 id="cta-title">
+        Build a {lang} agent with {model}
+      </h2>
+      <p>
+        Start from {model} with {speech}, the best-scoring chain for this model.
+        Free to start.
+      </p>
+      <div class="md-actions">
+        <a
+          class="hero-btn primary"
+          href={`../language/${slug}/ai-agent/`}
+          data-cta="model-cta-agent"
+        >
+          Build agent with this
+        </a>
+        <a class="md-textlink" href={api} data-cta="model-api">
+          Use via API
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

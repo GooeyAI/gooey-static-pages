@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Compute the /language/<name> pages and their ai-agent and speech-to-text pages, and build the model pages.
-
-    python3 scripts/build_language_pages.py              # rewrite every generated page
-    python3 scripts/build_language_pages.py swahili      # just one
-    python3 scripts/build_language_pages.py --check      # fail if a page is stale
+"""Compute the /language/<name> pages and their ai-agent and speech-to-text pages. scripts/prepare_pages.py runs this.
 
 /language/<name>/ itself is an Astro page (src/pages/language/[slug]/index.astro). Its values come from hub_parts()
 here, which scripts/prepare_pages.py writes to src/data/prepared/language/<slug>.json; its layout and behaviour live
@@ -20,8 +16,9 @@ engines (logos, makers, short names) are in language/_src/registry.json.
 
 The ai-agent and speech-to-text pages are Astro pages too (src/pages/language/[slug]/ai-agent/ and speech-to-text/),
 filled from agent_parts() and stt_parts() the same way. Everything on them that is not wording (recommended chains,
-scores, costs, CO2e, FAQ numbers, transcripts) is computed from the same data. This script still writes the
-/models/<model>/<language>/ pages (scripts/build_model_pages.py).
+scores, costs, CO2e, FAQ numbers, transcripts) is computed from the same data. So are the /models/<model>/<language>/
+pages, from model_parts() in scripts/build_model_pages.py, and /models/<model>/ecocost/, from ecocost_parts() in
+scripts/build_model_ecocost.py.
 """
 
 from __future__ import annotations
@@ -37,8 +34,7 @@ from html import escape
 from urllib.parse import quote, quote_plus
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_header import HEADER_CSS, HEADER_HTML  # noqa: E402
-from language_faq import PRICING_COMING_SOON, faq_items  # noqa: E402
+from language_faq import faq_items, pricing_pending  # noqa: E402
 import seo  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -56,8 +52,10 @@ def content(slug: str) -> dict:
 
 
 def agent_content(slug: str) -> dict:
-    """The language's fields with its "agent" block (models, knowledge files) on top, as the ai-agent page reads them."""
-    c = content(slug)
+    """The language's fields with its "agent" block (models, knowledge files) on top, as the ai-agent and model pages
+    read them. The sovereign overrides are left out: they only group the language page's leaderboard, and these pages
+    say a chain can run on your own servers, which needs every step to be self-hostable."""
+    c = {k: v for k, v in content(slug).items() if k not in ("sovereign_models", "sovereign_speech")}
     return {**c, **c["agent"]}
 
 
@@ -69,8 +67,8 @@ SHORT_MODEL = {m: v["short"] for m, v in REGISTRY["models"].items()}
 LABEL_BOX = {m: tuple(v["label_box"]) for m, v in REGISTRY["models"].items() if "label_box" in v}
 SPEECH_FILES = {s: v["logo"] for s, v in REGISTRY["speech"].items()}
 # A chain is sovereign-deployable when every step can run in the country: an open-weight language model
-# (models.json "open") plus a speech step that can be self-hosted (registry.json "self_host"). Override per page
-# with "sovereign_models" / "sovereign_speech" in the language's content file.
+# (models.json "open") plus a speech step that can be self-hosted (registry.json "self_host"). Override the
+# language page's grouping with "sovereign_models" / "sovereign_speech" in the language's content file.
 SOVEREIGN_MODELS = {m for m, v in json.loads((SRC / "models.json").read_text(encoding="utf-8")).items() if v["open"]}
 SOVEREIGN_SPEECH = {s for s, v in REGISTRY["speech"].items() if v.get("self_host")}
 DIRECT_AUDIO = "Built-in audio"
@@ -125,11 +123,13 @@ def chains_for(page: dict) -> tuple[list, list, list]:
 # A language's evaluation link must be its own bulk run, never the generic gooey.ai/bulk/ page:
 # ask the team for the specific run when adding or updating a language.
 BULK_RE = re.compile(r"^https://gooey\.ai/bulk/[a-z0-9-]+/$")
+# A language evaluated with the Gooey eval workflow (not the Bulk Runner) may link that eval's own run instead.
+EVAL_RUN_RE = re.compile(r"^https://gooey\.ai/eval/\?run_id=[a-z0-9]+&uid=[A-Za-z0-9]+$")
 
 
 def eval_url(page: dict) -> str:
     url = page["hero"]["bulk_url"]
-    if not BULK_RE.match(url):
+    if not (BULK_RE.match(url) or EVAL_RUN_RE.match(url)):
         raise SystemExit(f"{page['slug']}: hero.bulk_url must be this language's own evaluation run "
                          f"(https://gooey.ai/bulk/<run>/), not {url!r}. Ask the team for the specific run.")
     return url
@@ -254,26 +254,15 @@ def archive_for(page: dict) -> list:
     return out
 
 
-def language_list(current: str, href=None) -> dict:
+def language_list(current: str | None, href=None) -> dict:
     """The footer's other-languages list (src/components/language/LanguageFooter.astro). `href(slug)` gives the link
-    for a language that has a page; a language without one (or no `href`) gets None."""
+    for a language that has a page; a language without one (or no `href`) gets None. `current`, the page's own language,
+    is left out."""
     cfg = json.loads((SRC / "languages.json").read_text())
     slug_of = {content(s)["lang"]: s for s in slugs()}
     items = [{"name": n, "flag": cfg.get("flags", {}).get(n), "href": href(slug_of[n]) if href and n in slug_of else None}
              for n in cfg["languages"] if n != current]
     return {"languages": items, "all": cfg["all"], "newLanguageUrl": NEW_LANGUAGE_URL}
-
-
-def language_pill(name: str, link: str | None, cfg: dict, asset: str = "assets/") -> str:
-    """One footer language on a model page: a pill with the country's round flag (`flags` in languages.json) and the
-    name. A language with a page links to it and shows an arrow; one without is a muted pill. `asset` is the assets
-    folder relative to the page's <base href>."""
-    code = cfg.get("flags", {}).get(name)
-    flag = f'<img class="lang-flag" src="{asset}flags/{code}.svg" alt="" width="24" height="24" />' if code else ""
-    if not link:
-        return f'<li><span class="lang-pill">{flag}<span>{name}</span></span></li>'
-    arrow = f'<img class="lang-arrow" src="{asset}kinyarwanda/icon-arrow-ur.svg" alt="" width="12" height="12" />'
-    return f'<li><a class="lang-pill" href="{link}">{flag}<span>{name}</span>{arrow}</a></li>'
 
 
 def ordinal_date(snapshot: str) -> str:
@@ -303,7 +292,7 @@ def hero_top(page: dict, csv_rows: list, pricing: list, ecocost: list) -> dict:
     return {"date": ordinal_date(page["snapshot"]), "model": model, "speech": None if direct else speech,
             "name": f"{model} (direct audio)" if direct else f"{model} + {speech}", "logos": logos, "sovereign": sov,
             "score": round(acc * 100 + 1e-9), "co2e": co2e, "time": f"{time:.1f}",
-            "cost": None if PRICING_COMING_SOON else money(pricing[i]),
+            "cost": None if pricing_pending(page) else money(pricing[i]),
             "buildUrl": new_url(page["lang"], {"model": model, "speech": SPEECH_ALIASES.get(speech, speech)}),
             "evalUrl": page["hero"]["bulk_url"]}
 
@@ -369,7 +358,7 @@ def hub_parts(slug: str) -> dict:
     config = {
         "lang": page["lang"], "dataDir": f"data/{page['code']}", "layout": page["layout"],
         "questions": page["questions"], "csv": csv_rows, "pricing": pricing, "eco": ecocost,
-        "pricingComingSoon": PRICING_COMING_SOON,
+        "pricingComingSoon": pricing_pending(page),
         "scatter": {k: page["scatter"][k] for k in ("x", "xTicks", "labelBestSovereign", "metrics")},
         "archive": archive_for(page),
         "sample": samples_answered_by(page), "labSpeech": page.get("labSpeech"), "labSpeechShort": page.get("labSpeechShort"), "slug": slug, "workflows": workflow_urls(page, csv_rows),
@@ -503,7 +492,9 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     ]
     pitch = g["pitch"]
     limit_y = js_round(PLOT_BASE - 10 * g["time"])
-    at = (lambda x: f"{js_num(x)}px") if wide else (lambda x: js_fixed(x / 470 * 100, 3) + "%")
+    # Positions are drawn on a plot of this many px and written as percentages, so the chart stretches with its card.
+    plot_w = 990 if wide else 470
+    at = lambda x: js_fixed(x / plot_w * 100, 3) + "%"
     # Figma leaves gaps in the dashed line under the value labels; wide layouts just skip colliding dashes.
     dashes = [i * 7 for i in range(138)] if wide else [i * 7 for i in range(41)] + [364, 406, 413, 420, 427, 434, 441]
     run = lambda c: {"href": c["workflow"], "label": f"Open the {full(c)} {lang} run on Gooey.AI"}
@@ -512,7 +503,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
     for ch in charts:
         cols = sorted(chains, key=ch["order"])
         height = lambda c: ch["b"] + ch["v"](c) * ch["k"]
-        pending = PRICING_COMING_SOON and ch["key"] == "cost"
+        pending = pricing_pending(page) and ch["key"] == "cost"
         # Smaller value labels when neighbours would touch; the 10 s label goes to the top when bars already cross it.
         tight = max(len(ch["value"](c)) for c in cols) * 6.6 > pitch + 2
         limit = None
@@ -522,7 +513,7 @@ def metric_charts(page: dict, csv_rows: list, pricing: list, ecocost: list, work
                 h, center, n = js_round(height(c)), 60 + i * pitch, len(ch["value"](c))
                 label_boxes.append((center - n * 3.4, center + n * 3.4, PLOT_BASE - h - 18, PLOT_BASE - h - 4))
             limit = {"top": PLOT_BASE - height(cols[0]) < limit_y + 24, "dashes": [
-                26 + x for x in dashes
+                at(26 + x) for x in dashes
                 if not any(26 + x + 4 > x1 and 26 + x < x2 and y1 <= limit_y + 1 and y2 >= limit_y
                            for x1, x2, y1, y2 in label_boxes)]}
         columns = []
@@ -1065,40 +1056,3 @@ def stt_parts(slug: str) -> dict:
             "models": cards, "steps": steps, "api": {"recognizer": api["label"], "prompt": prompt, "curl": curl},
             "faq": faq_list(faq), "cta": {"chain": name(top), "buildUrl": new_url(lang, top, "voice agent")},
             "footer": language_list(lang, lambda s: f"{s}/speech-to-text/" if "stt" in content(s) else None)}
-
-
-def all_pages(only: list[str] | None = None) -> dict[pathlib.Path, str]:
-    """Every generated page: output path -> HTML. `only` filters by language slug."""
-    pages = {}
-    import build_model_pages  # imported here: it imports this module
-    for path, page in build_model_pages.pages().items():
-        if not only or path.parent.name in only:
-            pages[path] = page
-    return pages
-
-
-def main(argv: list[str]) -> int:
-    check = "--check" in argv
-    wanted = [a for a in argv if not a.startswith("--")]
-    pages = all_pages(wanted)
-    stale = []
-    for out, html in pages.items():
-        rel = out.relative_to(ROOT)
-        if check:
-            if not out.exists() or out.read_text(encoding="utf-8") != html:
-                stale.append(str(rel))
-        else:
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(html, encoding="utf-8")
-            print(f"wrote {rel}")
-    if stale:
-        print("stale (run: python3 scripts/build_language_pages.py):")
-        for item in stale:
-            print("  " + item)
-        return 1
-    if check:
-        print(f"ok: {len(pages)} language page(s) match their template + data")
-    return 0
-
-if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))

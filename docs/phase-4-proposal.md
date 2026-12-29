@@ -141,6 +141,8 @@ data collection.
 I'd do (b) without MDX, in the paper PR, because the papers are prose and Markdown is the Phase 7 direction. If that
 PR turns out to need MDX, it stops and asks. The paper PR is last, so this can be decided then.
 
+**Decided 2026-12-28: (b), without MDX** (section 14).
+
 ## 3. Schemas (`src/content.config.ts`)
 
 Collections, all with Zod schemas, so a missing or misspelled field fails `astro build` with the file and the field:
@@ -437,3 +439,187 @@ committed, checked Python step (section 6).
   was tested.
 - Master's model EcoCost pages were surveyed from `origin/master`'s source, not built or loaded.
 - The screenshots override two custom properties on today's pages; they show the colour change, not a ported page.
+
+## 12. Step B, model pages: the plan (proposed 2026-12-21)
+
+The 23 pages at `models/<model>/<language>/` move to Astro the way the language pages did in #7, so they read the same
+way: Python computes, one JSON file per page, one component per section, and the page's CSS and JS load unchanged.
+
+**Today.** `render_model()` (`scripts/build_model_pages.py:295-690`) computes everything and writes it as HTML strings
+into `language/_src/model.tmpl` and `model-changed.tmpl`. It also holds 13 inline SVG icons (`ICONS`), 4 region flags
+(`FLAGS`) and the page's `<head>` (`HEAD`, `TAIL`). The page loads `language-page.css` and `language-model.css`, then
+`language-samples.js`, `language-model.js` and `language-links.js`, configured by `window.MODEL_PAGE`.
+
+**After.**
+
+- `model_parts(model, language)` replaces `render_model()`. It returns plain data grouped by section, in page order.
+  `prepare_pages.py` writes it to `src/data/prepared/model/<model>/<language>.json` (its `--check` glob becomes
+  `**/*.json`).
+- `src/pages/models/[model]/[language]/index.astro` renders it on `BaseLayout` with `<base href="/models/">`, the
+  MegaMenu and the shared Footer.
+- Sections go in `src/components/language/model/`:
+
+| Section | Component | From Python |
+|---|---|---|
+| Hero: crumbs, art, voice note, meta line, title, lead, buttons, three stats | `Hero` (reuses `VoiceNote`, `Art`) | rank, N, month, the verdict's points, each stat's value and rank |
+| How it compares, and its chips | `Compare` | score, level, speed word, time and rank, phone band, the self-hosting comparison, the deltas against the previous version |
+| Against the top N | `Table` | one column per model: logo, rank, kind, score, time, cost and their deltas, which cell is best |
+| Sample answers | `Samples` | the intro's model and speech; the cards stay drawn by `language-samples.js` |
+| What changed since the previous version | `Changed` | rows, notes, bar heights, caption; left out when there's no `replaces` data |
+| Where you can run it | `Run` | country, `hosted_in`, `zdr_in`, `in_region_note`, open weights, the best self-hostable chain |
+| What it costs the planet | `Planet` | covered or not (and why), CO2e, range position, confidence, water, energy, tree and LED minutes, the slider's tiles |
+| FAQ | shared `Faq` | question and answer text, escaped by Python as today |
+| Build an agent | `Cta` | language, model, speech |
+| Footer: the model in other languages | shared `LanguageFooter` | its pills; the model's EcoCost link goes in a new slot, and the "Your language" pill shows only when the page passes `newLanguageUrl`, as model pages don't today |
+
+- **Where the wording lives.** Words picked by a number threshold ("above average", "among the fastest", "well inside
+  the 10-second limit", the verdict's points) stay in Python, as strings, so the logic isn't written twice. The
+  sentences around them, and every `<strong>`, go in the components.
+- **Icons.** `ICONS` becomes `Icon.astro` (`<Icon name="leaf" />`), used by `Run`, `Planet` and `Changed`. `FLAGS`
+  goes into `Run`, its only user.
+- **SEO.** Tags are written as today, with one change: the FAQ's JSON-LD comes from the FAQ items through
+  `seo.faq_page`, the way the language pages do it, instead of being scraped from the HTML by `seo.faq`. The share
+  cards and their `og-*.jpg` files don't change.
+- **`language-model.js`** loses its `#siteHeader` scroll listener, since the MegaMenu has its own.
+
+**Deleted:** `model.tmpl`, `model-changed.tmpl`, `render_model()`, `HEAD`, `TAIL`, `ICONS`, `FLAGS`, `hero_art()`,
+`eco_art()`, the 23 `index.html` files and their entries in `PAGES` (`scripts/site_header.py`). Also deleted: the
+model pages' part of `build_language_pages.py --check`. `check_language_pages.py` checks the model pages in `dist/`
+instead, as it does for the language pages, keeping every invariant: links resolve, no orphans, and each page links to
+its language page and ai-agent page. `astro.config.mjs` stops copying `models/<model>/<language>/index.html`. It still
+copies their share images and `models/assets/`.
+
+**Kept for the EcoCost step:** `fill()`, `language_pill()` and `seo.faq`. `build_model_ecocost.py` still uses them.
+
+**Not in this step:** `language-model.css` on tokens, root-absolute links, the model EcoCost pages and the paper pages.
+The language pages left their CSS and links the same way in #7.
+
+**Intended differences:** the MegaMenu and the shared Footer. The footer's legal line goes in `footer-note`. Nothing
+else may move. As in #7, any change to a number, unit, rank or chart position is a failure.
+
+**Verification:**
+
+- Snapshot all 23 Python-built pages first. Afterwards, compare each page's `<main>` DOM, `window.MODEL_PAGE` and every
+  SEO tag against the snapshot.
+- Through `proxy_preview.py`, compare every element's box and the `innerText` of `<main>` and the footer, at 1440px and
+  375px.
+- Exercise the sample cards, the "At your volume" slider and the FAQ, and check for console errors.
+- Run every CI check.
+
+**Found while surveying, for the maintainer:**
+
+1. **"What changed since" never renders.** None of the 23 pages shows it, because no model in `models.json` has
+   `replaces`. Kinyarwanda's archived run (2026-01-12) would supply the data. I'd port it as `Changed`. With no live
+   page to compare against, I'd check it with a temporary `replaces` entry, comparing the Python and Astro output,
+   and then remove the entry. The alternative is to delete the section and its code.
+2. **The footer's "Email me when <model>'s <language> results change" is plain text with no link,** on all 23 pages. It
+   is ported as it is; the team should give it a link or drop it.
+
+### Done (2026-12-23), and where it differs from the plan
+
+The maintainer chose to port "What changed since" (item 1 above). The 23 pages are Astro pages as planned. Differences
+from the plan:
+
+- **The hero's voice note is not `VoiceNote.astro`.** The model page shows the language's `hero.voice` lines with no
+  player button or audio; `VoiceNote` would change that markup. `Hero.astro` keeps the model page's own. The content
+  file breaks those lines with `<br />`; `model_parts()` splits them, so no HTML goes into the prepared JSON, and
+  fails if anything else in them looks like HTML.
+- **`ICONS`, `FLAGS` and the page `HEAD` stay in Python for now.** `build_model_ecocost.py` uses `ICONS` and `FLAGS`;
+  `HEAD` moved into it, its only user. They go with the EcoCost step.
+- **`LanguageFooter`** gained `label`, `assets` and a slot before "All N languages" (the model's EcoCost link), and its
+  "Your language" pill shows only when `newLanguageUrl` is given, as the model pages never had one.
+
+Checked:
+
+- `<main>` DOM (tags, attributes, text), `window.MODEL_PAGE` and every SEO tag: identical on all 23 pages.
+- In a browser through `proxy_preview.py`, at 1440px and 375px: same elements, same boxes (within 1 px) and same text
+  in `<main>` and the footer's language list, once the old content column is copied onto the new page. The real
+  differences are the chrome's: the MegaMenu (64 px, the old header was 60 px) and the site's content column from
+  `global.css` (1320 px at 1440, the old one was 1147 px), which the language pages already use.
+- "What changed since", with a temporary `replaces` for GPT-5.6 Sol (after GPT-5.1 and GPT Realtime, with notes) and
+  Gemini 3.1 Pro (after Gemini 3 Pro): the section matches Python's output. Python had a bug the port doesn't keep:
+  `render_model()` reused its `speech` variable inside the section, so once a `replaces` exists the sample intro and
+  the first FAQ answer would say "Omnilingual speech recognition speech recognition" and the call to action "with
+  Omnilingual speech recognition". No live page showed it.
+- The slider, the sample cards, the FAQ and `cta_click` reaching `gtag`, with no console errors.
+
+Still open for the team: item 2 (the footer's "Email me when …" text has no link). It is in `footer-note`.
+
+## 13. Step B, model EcoCost pages (done 2026-12-28)
+
+The 6 pages at `models/<model>/ecocost/` are Astro pages, ported the way section 12 describes: `ecocost_parts()` in
+`scripts/build_model_ecocost.py` replaces `render_ecocost_page()`, `prepare_pages.py` writes
+`src/data/prepared/model-ecocost/<model>.json`, and `src/pages/models/[model]/ecocost/index.astro` renders it with one
+component per section in `src/components/language/model-ecocost/`: `Hero` (with `Tiles`), `Use` (slider, region picker,
+tiles, formula), `Where`, `InGooey`, `Calculation`, `Languages`, `Cta`, and the shared `Faq` and `LanguageFooter`.
+
+- **Shared pieces.** `Icon.astro` moved up to `src/components/language/`, and the region flags came out of `Run.astro`
+  into `Flag.astro`, as two page kinds use them now. `Faq` takes an optional `title`; `LanguageFooter` takes an optional
+  `allHref`, since "All N languages" is a link on these pages.
+- **Grid source colours** stay in the data (`MIX`), as the chart's ring colours do in `registry.json`: the bar and its
+  legend share them.
+- **Deleted:** `model-ecocost.tmpl`, the 6 `index.html` files and their `PAGES` entries, `fill()`, `language_pill()`,
+  `seo.faq()`, the Python `ICONS` and `FLAGS`, and `build_language_pages.py`'s command line: no page is written as HTML
+  by it any more. `prepare_pages.py --check` covers what its `--check` did.
+
+Checked:
+
+- `<main>` DOM, `window.MODEL_ECOCOST` and every SEO tag: identical on all 6 pages, except that the FAQ's width class is
+  on its section, as on the model pages.
+- The same on made-up data, for the branches no live page uses: prices, a Build button, an unnamed provider, high and
+  medium confidence, regions that differ in energy, energy from a proxy, no tiles, a model tested in no language or in
+  one.
+- In a browser through `proxy_preview.py`, at 1440px and 375px: same elements, boxes (within 1px), text styles and
+  text, once the old content column is copied onto the new page. The real differences are the chrome's, as in section 12.
+- The slider, the region picker, the tooltip, the FAQ, the "EcoCost in Gooey" carousel and `cta_click`: same results on
+  both, with no page errors.
+
+**Fixed after the port:** in-page links (`#method`, and the skip link's `#main`) left the page, on the old pages too. They
+resolve against `<base>`, which is `/language/` or `/models/` on these pages and the pages.dev address on every other
+page the proxy serves. `BaseLayout` now gives each one the page's own URL, `sovereignty` has the same script until
+Phase 5, and `compare_pages.mjs` fails when one leaves the page.
+
+**For the maintainer:** `zeroentropy.dev`, cited as the source of the "Prefill" figure on all 6 pages, no longer exists
+(DNS says NXDOMAIN). `language/_src/models-ecocost.json` links its Wayback Machine copy instead (2026-12-29).
+`scripts/fetch_model_ecocost.py` copies the URL from the `ecocost` package, so the next fetch brings the dead link back
+until the source is changed there.
+
+## 14. Step B, research paper pages (done 2026-12-28)
+
+The 4 pages at `research/papers/<slug>/` are Astro pages. Each paper is now one Markdown file (decided 2026-12-28, section
+2), and this is the last page kind Python rendered.
+
+- **Content:** `src/content/papers/<slug>.md`, an Astro content collection (`src/content.config.ts`, a strict schema). The
+  front matter is TOML, not YAML: Astro reads both, and `scripts/build_papers.py` reads TOML with the standard library.
+- **Markdown:** `src/lib/paper-markdown.mjs`, a plugin for the Markdown processor Astro already ships, adds sections,
+  figures, attributions and section numbers. No MDX. `@astrojs/markdown-satteri` is named in `package.json` so that
+  `astro.config.mjs` can configure it; it was installed already, as a dependency of `astro`.
+- **`npm run build` runs `astro build --force`.** Astro caches rendered Markdown by the file's own text, so a changed
+  plugin or a replaced figure would otherwise keep the old HTML.
+- **Search tags** stay in Python: `paper_seo()`, written by `prepare_pages.py` to `src/data/prepared/papers/<slug>.json`.
+- **`src/data/paper-pages.json` is gone:** the research page reads the collection. So is `listed_as`: a paper's file name is
+  checked against the Papers list itself.
+- **Deleted:** `scripts/papers_content.py`, the page template, styles and block renderer in `build_papers.py`, the 4
+  `index.html` files, research's copy of Domine, and the papers' exceptions in `check_site_header.py` and
+  `compare_pages.mjs`. If `papers_content.py` changes on `master` before cutover, make the same change in the Markdown.
+
+**Intended differences:**
+
+- The MegaMenu and the footer, with the paper's toolbar sticky below the menu (decided 2026-12-17).
+- The Phase 3 rules. Text is 16px at 1.5 (was 17px at 1.72; decided 2026-12-28), titles are 32px (were up to 40px), the
+  gap between columns is 24px (was up to 56px), and the page uses the site's content column. The text keeps its 760px
+  width, so on a wide screen there is empty space to its right. The contents list moves above the text below 992px
+  (was 900px).
+- The reference numbers are drawn by CSS, so they aren't in copied text.
+- "Gooey.AI Research" goes to `/research/`, not `/research/index.html`, which gooey.ai redirects to the pages.dev host.
+- In the research page's JSON-LD, the papers are in the order the page lists them.
+
+**Two faults fixed on the way,** both on the old pages too: a contents link past a figure that hadn't loaded stopped up to
+about 1,000px short (figures now carry their size), and two papers scrolled sideways at 320px (long DOIs now wrap).
+
+Checked: the text, links, emphasis, heading ids and SEO tags of all 4 papers are identical to the old pages' (apart from
+the reference numbers); every contents link lands below the toolbar and is the only one highlighted, at 1440, 1280, 375
+and 320px; no page scrolls sideways or logs an error.
+
+**For the maintainer:** the PDF button on "Beyond Bias: Evaluating Cultural AI Through Participation and Interpretation"
+opens the page itself (a choice made on 2026-10-16), although the PDF is on the site. It is ported as it is.

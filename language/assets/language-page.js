@@ -443,6 +443,8 @@ renderTable();
 renderLabRank();
 initLabCarousel();
 renderScatter();
+// The scatter card stretches with the page; redraw it at its new size, so stacked labels and their bands still fit.
+new ResizeObserver(() => renderScatter()).observe(scatterCard);
 renderPanel();
 fitPanelHeight();
 if (document.fonts) document.fonts.ready.then(fitPanelHeight);
@@ -452,12 +454,6 @@ document.querySelectorAll("[data-sort]").forEach(button => button.addEventListen
   document.querySelectorAll("[data-sort]").forEach(item => item.classList.toggle("active", item === button));
   renderTable(button.dataset.sort);
 }));
-
-const header = document.getElementById("siteHeader");
-// Pages built with Astro carry the MegaMenu, which has no #siteHeader.
-const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 220);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
 
 // Hovering (or focusing) a legend item spotlights that group in the charts, scatter plot and table.
 document.querySelectorAll(".legend > [data-g]").forEach(item => {

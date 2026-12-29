@@ -1,0 +1,78 @@
+---
+// "What changed since <previous model>": shown only when language/_src/models.json says which model this one replaced
+// ("replaces") and an archived run of the language asked that model the same questions (previous_runs() in
+// scripts/build_model_pages.py). The score and time rows, the "In the answers" notes, and one bar per version.
+import Icon from "../Icon.astro";
+
+interface Row {
+  before: string;
+  after: string;
+  change: string;
+  good: boolean;
+}
+interface Props {
+  model: string;
+  lang: string;
+  questions: number;
+  updated: string;
+  pricingPending: boolean;
+  prev: string;
+  on: string | null;
+  prevRun: string;
+  like: boolean;
+  speech: string;
+  prevChain: string;
+  chain: string;
+  score: Row;
+  time: Row;
+  notes: { good: boolean; text: string }[];
+  bars: { name: string; month: string; score: number; height: string }[];
+  caption: string;
+}
+const {
+  model,
+  lang,
+  questions,
+  updated,
+  pricingPending,
+  prev,
+  on,
+  prevRun,
+  like,
+  speech,
+  prevChain,
+  chain,
+  score,
+  time,
+  notes,
+  bars,
+  caption,
+} = Astro.props;
+const chip = (row: Row) => (row.good ? "md-chip-d good" : "md-chip-d");
+---
+
+<section class="md-section" aria-labelledby="changed-title">
+  <div class="container">
+    <h2 id="changed-title">What changed since {prev}</h2>
+    <!-- prettier-ignore -->
+    <p class="md-sub">{model} replaced {prev}{on && ` on ${on}`}. Both answered the same {questions} questions: {prev} on {prevRun}, {model} on {updated}. {like ? `Both with ${speech}.` : `${prevChain} then, ${chain} now: ${prev} did not run with ${speech}.`}</p>
+    <div class="md-change">
+      <div class="md-change-card">
+        <!-- prettier-ignore -->
+        <div class="md-change-row"><span><b>Answer score</b><small>matches the expert answer</small></span><em>{score.before}</em><i>→</i><strong>{score.after}</strong><span class={chip(score)}>{score.change}</span></div>
+        <!-- prettier-ignore -->
+        <div class="md-change-row"><span><b>Response time</b><small>median per answer</small></span><em>{time.before}<small>s</small></em><i>→</i><strong>{time.after}</strong><span class={chip(time)}>{time.change}</span></div>
+        <!-- prettier-ignore -->
+        {pricingPending && <div class="md-change-row pricing-pending"><span><b>Cost</b><small>per 1,000 questions</small></span><em></em><i></i><strong>Coming soon</strong></div>}
+        <!-- prettier-ignore -->
+        {notes.length > 0 && <div class="md-in"><small>In the answers</small><ul>{notes.map((note) => <li class={note.good ? "good" : "info"}><Icon name={note.good ? "check" : "info"} />{note.text}</li>)}</ul></div>}
+      </div>
+      <div class="md-change-card md-versions">
+        <b>{lang} answer score by version</b>
+        <!-- prettier-ignore -->
+        <div class="md-bars">{bars.map((bar, i) => <div class={i === bars.length - 1 ? "md-bar me" : "md-bar"}><b>{bar.score}</b><span style={`height:${bar.height}px`}></span><small>{bar.name}<br />{bar.month}</small></div>)}</div>
+        <p class="md-bars-note">{caption}</p>
+      </div>
+    </div>
+  </div>
+</section>

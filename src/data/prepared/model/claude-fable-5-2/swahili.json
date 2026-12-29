@@ -1,0 +1,348 @@
+{
+  "model": "Claude Fable 5.2",
+  "modelSlug": "claude-fable-5-2",
+  "slug": "swahili",
+  "lang": "Swahili",
+  "updated": "Dec 21, 2026",
+  "questions": 184,
+  "n": 4,
+  "rank": 1,
+  "speech": "Gemini Transcribe",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=5fj4hfnnto0i&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Claude Fable 5.2 in Swahili: Accuracy, Speed &amp; Cost</title>\n    <meta name=\"description\" content=\"How Claude Fable 5.2 does on spoken Swahili questions: score 82 out of 100 (#1 of 4 models), 9.6 s response, $52.45 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/claude-fable-5-2/swahili/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/claude-fable-5-2/swahili/\" />\n    <meta property=\"og:title\" content=\"Claude Fable 5.2 in Swahili: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Claude Fable 5.2 does on spoken Swahili questions: score 82 out of 100 (#1 of 4 models), 9.6 s response, $52.45 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/claude-fable-5-2/swahili/og-6fc7fe66c9.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Claude Fable 5.2 in Swahili: Swahili Index 82 out of 100, #1 of 4 models, with a 9.6 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Claude Fable 5.2 in Swahili: Swahili Index 82 out of 100, #1 of 4 models, with a 9.6 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/claude-fable-5-2/swahili/\", \"url\": \"https://gooey.ai/models/claude-fable-5-2/swahili/\", \"name\": \"Claude Fable 5.2 in Swahili: Accuracy, Speed & Cost\", \"description\": \"How Claude Fable 5.2 does on spoken Swahili questions: score 82 out of 100 (#1 of 4 models), 9.6 s response, $52.45 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/claude-fable-5-2/swahili/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/claude-fable-5-2/swahili/og-6fc7fe66c9.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-21\", \"about\": {\"@type\": \"Language\", \"name\": \"Swahili\", \"alternateName\": \"Kiswahili\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/claude-fable-5-2/swahili/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Swahili\", \"item\": \"https://gooey.ai/language/swahili/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Claude Fable 5.2\", \"item\": \"https://gooey.ai/models/claude-fable-5-2/swahili/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/claude-fable-5-2/swahili/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Claude Fable 5.2 at Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, Claude Fable 5.2 with Gemini Transcribe speech recognition scores 82 out of 100 on the Swahili questions, #1 of 4 models. It answers in 9.6 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Claude Fable 5.2 understand Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Claude Fable 5.2 scored highest of the 4 models we tested: 82 out of 100 on spoken Swahili questions with Gemini Transcribe.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Claude Fable 5.2 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Claude Fable 5.2 is only available from Anthropic’s cloud. The best chain you can host yourself is Kimi K3.1 Pro + Omnilingual (score 78).\"}}, {\"@type\": \"Question\", \"name\": \"What does Claude Fable 5.2 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for Claude Fable 5.2 + Gemini Transcribe was $52.45 per 1,000 questions. Its estimated footprint is 82.8 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 21, 2026 run of 184 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Swahili",
+    "model": "Claude Fable 5.2",
+    "samples": {
+      "totalQuestions": 184,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Health",
+          "audioUrl": "data/swa/audio/swahili-q1.mp3",
+          "audioDurationSeconds": 16.176,
+          "transcript": "Nina maumivu makali ya tumbo na damu kutoka, nikiwa katika mwezi wa 7 wa ujauzito. Je, hii ni hali ya kawaida?",
+          "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+          "answer": "No, this is not normal. Severe abdominal pain with bleeding in the seventh month of pregnancy is an emergency.\n\n- Go to the nearest hospital or health facility right now.\n- Do not wait to see if it stops.\n- Do not travel alone if you can avoid it.\n- Do not insert anything into the vagina.\n- Use a pad so you can show the nurse how much blood there is.\n- Tell them if the baby is moving less than usual.\n\nThis can be a problem with the placenta or early labour. Both can be dangerous for you and your baby, so you need care quickly.\n\nIf you cannot get transport, call an ambulance. In Kenya you can dial 999 or 112, or the Red Cross at 1199.",
+          "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
+          "score": 100,
+          "runtimeSeconds": 10.881,
+          "runUrl": "https://gooey.ai/agent/?run_id=pcppi5h8dfne&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "category": "Agriculture",
+          "audioUrl": "data/swa/audio/swahili-q33.mp3",
+          "audioDurationSeconds": 6.984,
+          "transcript": "Ni wakati gani mzuri zaidi wa kupogoa kahawa nchini Uganda?",
+          "questionEnglish": "When is the best time to prune coffee in Uganda?",
+          "answer": "The best time to prune coffee in Uganda is right after the main harvest, before the next rains and flowering begin.\n\nThe exact months depend on your region, since harvest seasons differ across Uganda. In many areas, this falls around February to March or August to September.\n\nRemove dead, broken, and unproductive branches at this time. Unwanted suckers can be removed throughout the year.",
+          "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+          "score": 85,
+          "runtimeSeconds": 7.976,
+          "runUrl": "https://gooey.ai/agent/?run_id=sr9ytu4hi3lg&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/swa/audio/swahili-q4.mp3",
+          "audioDurationSeconds": 10.416,
+          "transcript": "Ninatokwa na damu nyingi baada ya kujifungua na ninabadilisha pedi kila baada ya dakika 20.",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "**This is an emergency. Go to the nearest hospital now.**\n\nSoaking a pad every 20 minutes after birth is too much bleeding. It can be life-threatening.\n\nDo this now:\n- Call for help. Dial 999 or 112, or have someone take you to hospital immediately.\n- Do not go alone, and do not wait to see if it stops.\n- Lie down and keep warm while waiting for transport.\n- Rub your lower belly firmly, below the navel. This helps the womb tighten.\n- Breastfeed the baby if you can. This also helps the womb contract.\n- Empty your bladder if you can.\n\nTell the health workers when you gave birth and how many pads you have soaked.\n\nGo even faster if you feel dizzy, weak, or cold, have a racing heart, or pass large clots.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 70,
+          "runtimeSeconds": 8.64,
+          "runUrl": "https://gooey.ai/agent/?run_id=zoaqy2gcwewb&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    },
+    "who": {
+      "model": "Claude Fable 5.2",
+      "logo": "logo-claude",
+      "speech": "Gemini Transcribe",
+      "speechLogo": "logo-gemini"
+    },
+    "volume": {
+      "subject": {
+        "cost": 52.4457,
+        "co2e": 82.80054347826086,
+        "waterL": 1.099646739130435,
+        "energyKwh": 0.2256907608695652
+      },
+      "ref": {
+        "label": "Kimi K3.1 Pro + Omnilingual",
+        "cost": 56.9565,
+        "co2e": 303.9456521739129,
+        "waterL": 3.019565217391303,
+        "energyKwh": 0.7924402173913037
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Nina maumivu makali ya tumbo",
+        "na damu kutoka…"
+      ],
+      "sub": [
+        "I have severe stomach pain",
+        "and bleeding…"
+      ],
+      "time": "0:16",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+    "maker": "Anthropic",
+    "kind": "Proprietary model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "82",
+      "time": "9.6 s",
+      "timeRank": "#3 of 4",
+      "cost": "$52.45",
+      "costRank": "#3 of 4"
+    }
+  },
+  "compare": {
+    "level": "above average",
+    "contrast": "but",
+    "speedWord": "among the slowest",
+    "time": "9.6",
+    "timeRank": 3,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$52.45",
+      "word": "mid-priced",
+      "extreme": null
+    },
+    "selfHost": {
+      "label": "Kimi K3.1 Pro + Omnilingual",
+      "score": 78,
+      "points": 4,
+      "dir": "lower"
+    },
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "The most accurate of the 4"
+    ]
+  },
+  "table": [
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": null,
+      "rank": 1,
+      "sov": false,
+      "score": "82",
+      "scoreSub": "#1 of 4",
+      "scoreBest": true,
+      "time": "9.6 s",
+      "timeSub": "#3 of 4",
+      "timeBest": false,
+      "cost": "$52.45",
+      "costSub": "#3 of 4",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/swahili/",
+      "rank": 2,
+      "sov": false,
+      "score": "81",
+      "scoreSub": "↓ 1",
+      "scoreBest": false,
+      "time": "9.1 s",
+      "timeSub": "↓ 0.5 s",
+      "timeBest": false,
+      "cost": "$51.79",
+      "costSub": "↓ $0.66",
+      "costBest": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/swahili/",
+      "rank": 3,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "↓ 4",
+      "scoreBest": false,
+      "time": "13.4 s",
+      "timeSub": "↑ 3.8 s",
+      "timeBest": false,
+      "cost": "$57.07",
+      "costSub": "↑ $4.62",
+      "costBest": false
+    },
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": "ergo-1-0/swahili/",
+      "rank": 4,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "↓ 4",
+      "scoreBest": false,
+      "time": "8.4 s",
+      "timeSub": "↓ 1.2 s",
+      "timeBest": true,
+      "cost": "$50.27",
+      "costSub": "↓ $2.18",
+      "costBest": true
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Kenya",
+    "maker": "Anthropic",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$52.45",
+    "chain": "Claude Fable 5.2 + Gemini Transcribe",
+    "score": 82,
+    "host": {
+      "href": "kimi-k3-1-pro/swahili/",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "label": "Kimi K3.1 Pro + Omnilingual",
+      "score": 78
+    }
+  },
+  "planet": {
+    "chain": "Claude Fable 5.2 + Gemini Transcribe",
+    "ref": "Kimi K3.1 Pro + Omnilingual",
+    "covered": {
+      "co2e": "82.8",
+      "low": "22.9",
+      "high": "260.4",
+      "position": "25",
+      "confidence": "low",
+      "water": "1100",
+      "energy": "226",
+      "treeMinutes": "2072",
+      "ledMinutes": "1354",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Claude Fable 5.2 at Swahili?",
+      "a": "As of December 2026, Claude Fable 5.2 with Gemini Transcribe speech recognition scores 82 out of 100 on the Swahili questions, #1 of 4 models. It answers in 9.6 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Claude Fable 5.2 understand Swahili?",
+      "a": "Claude Fable 5.2 scored highest of the 4 models we tested: 82 out of 100 on spoken Swahili questions with Gemini Transcribe.",
+      "open": false
+    },
+    {
+      "q": "Can I run Claude Fable 5.2 on my own servers?",
+      "a": "No. Claude Fable 5.2 is only available from Anthropic’s cloud. The best chain you can host yourself is Kimi K3.1 Pro + Omnilingual (score 78).",
+      "open": false
+    },
+    {
+      "q": "What does Claude Fable 5.2 cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for Claude Fable 5.2 + Gemini Transcribe was $52.45 per 1,000 questions. Its estimated footprint is 82.8 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 21, 2026 run of 184 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

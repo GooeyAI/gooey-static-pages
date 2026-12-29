@@ -6,39 +6,36 @@ Adding or editing a page? See [AGENTS.md](AGENTS.md) — it covers the two
 repo-wide checks (link validity, header/button consistency) that CI runs on
 every PR.
 
-Each folder in `public/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
-as it is, builds the pages already moved to Astro (`src/pages/`), and adds `language/` and `models/` (generated pages,
-kept at the repo root). The move to Astro is planned in
+Each folder in `src/pages/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
+as it is, builds the pages (`src/pages/`), and adds `language/` and `models/` (the generated
+pages' assets, data and share images, kept at the repo root). The move to Astro is planned in
 [docs/astro-migration.md](docs/astro-migration.md); until its cutover, production still deploys `master` as described
 below.
 
 ```
 gooey-static-pages/
 ├── public/
-│   ├── sovereignty/           ← this folder name = the URL /sovereignty
-│   │   ├── index.html         ← the html page for /sovereignty
+│   ├── sovereignty/           ← the assets of /sovereignty
+│   │   ├── sovereignty.js     ← its charts, slides and globe flight
 │   │   ├── globe.js
 │   │   ├── globe-grid.bin
 │   │   ├── art.js
 │   │   ├── assets/ ...
 │   │   └── images/ ...
-│   ├── research/              ← this folder name = the URL /research
-│   │   ├── index.html         ← the html page for /research
+│   ├── research/              ← the assets of /research
 │   │   ├── data/              ← content snapshot pulled from the Sheet
 │   │   ├── pdf/               ← the hosted paper PDFs
-│   │   ├── papers/            ← one folder per paper
-│   │   │   └── <slug>/
-│   │   │       ├── index.html ← /research/papers/<slug>/  (generated)
-│   │   │       └── fig-N.jpg  ← figures extracted from that paper's PDF
+│   │   ├── papers/<slug>/     ← each paper's figures (fig-N.jpg) and share image
 │   │   ├── assets/ ...
 │   │   └── images/ ...
 │   └── pages-sitemap.xml
 ├── src/
-│   ├── pages/digital-public-good/index.astro  ← /digital-public-good (its images stay in public/)
+│   ├── pages/sovereignty/index.astro          ← /sovereignty (its images stay in public/)
 │   ├── layouts/, components/, styles/         ← the shared page shell, header, footer and the
 │   │                                             gooey-server design tokens (docs/design-tokens.md)
+│   ├── content/papers/        ← the research papers' text, one Markdown file each
 │   └── data/seo.json          ← search tags, written by scripts/build_static_seo.py
-├── language/, models/         ← generated pages, copied into dist/ by the build
+├── language/, models/         ← the generated pages' assets and data, copied into dist/ by the build
 └── dist/                      ← the built site (npm run build; not committed)
 ```
 
@@ -48,11 +45,13 @@ This repo is connected to **Cloudflare Pages**, so **pushing to GitHub deploys t
 
 ### 1. Edit the files
 
-Edit the files under `public/sovereignty/`. Keep these in mind so the page keeps working when served through gooey.ai (the current page already does this — don't break it):
+The text, markup and CSS are in `src/pages/sovereignty/index.astro`; its scripts and images are in
+`public/sovereignty/`. Check the page with `npm run build` and `python3 scripts/proxy_preview.py dist`. Keep these in
+mind so it works when served through gooey.ai:
 
-- **Required:** keep the `<!-- GOOEY-BASE-HREF -->` comment in `<head>`. The proxy swaps it for the right CDN `<base>` tag — remove it and images/fonts/the globe break on gooey.ai.
-- **Required:** use **relative** asset paths (`assets/x.png`, `images/y.png`) — never `/static/...` or `/sovereignty/...`. The proxy rewrites relative paths to the right CDN base.
-- **Optional:** add a `<...>Login</...>` button — it gets replaced with the user's name when they're logged in.
+- Use **relative** asset paths (`assets/x.png`, `images/y.png`), never `/static/...` or `/sovereignty/...`: they resolve
+  against the `<base>` tag the proxy adds.
+- Leave the `<!-- prettier-ignore -->` comments: Prettier's line breaks would show as spaces in the text.
 
 ### 2. Commit and push
 
@@ -100,8 +99,8 @@ Three tabs — **Papers**, **Articles**, **Profiles**:
 | `Articles` | `column, title, meta, url, hidden` — but see below: the Medium and Gooey Blog columns are pulled from feeds, not the Sheet |
 | `Profiles` | `name, role, photo, link_label, link_url, hidden` |
 
-- **`slug`** is what joins a row to its paper page — it must match the folder name
-  under `public/research/papers/`. Leave it blank and the page falls back to deriving a slug
+- **`slug`** is what joins a row to its paper page — it must match the file name
+  under `src/content/papers/`. Leave it blank and the page falls back to deriving a slug
   from the title, which is fine until someone rewords the title: the link then breaks
   silently. Fill it in for any paper that has a page.
 - **`tags`** drives the filter chips — comma-separated, e.g. `Culture, India`. A new tag
@@ -153,7 +152,9 @@ It fetches the three tabs and rewrites:
 - `src/data/research.json` — what the page actually renders, into its
   `<script type="application/json" id="research-data">` block
 
-Use `--dry-run` to see what would change without writing. Then commit and push; Cloudflare
+Use `--dry-run` to see what would change without writing. If a row of the Papers tab changed, also run
+`prepare_pages.py`, `build_static_seo.py` and `build_og_images.py` (all in `scripts/`): the papers' search tags and share
+images name their venue and date. Then commit and push; Cloudflare
 Pages deploys as usual. **Sheet edits are not live until this runs** — that is the
 intended trade: no page-load dependency on Google.
 
@@ -163,43 +164,39 @@ so the team can edit it.
 
 ### Paper pages
 
-Each paper we host a PDF for gets its own page, laid out to match the "Shaping AI
-Paper" artboard: sticky contents sidebar, title, authors, abstract card, numbered
-sections, figures, and references.
+Each paper has its own page, `/research/papers/<slug>/`, laid out to match the "Shaping AI Paper" artboard: sticky
+contents sidebar, title, authors, abstract card, numbered sections, figures, and references.
+
+A paper is one Markdown file, [`src/content/papers/<slug>.md`](src/content/papers/). Its details (title, description,
+status, PDF, abstract, authors and the rows under the abstract) are at the top, between the `+++` lines; its text is
+below them. The page is `src/pages/research/papers/[slug]/index.astro`, the same for every paper. Beyond ordinary
+Markdown:
+
+| Write | For |
+| --- | --- |
+| `## 1 Introduction {#introduction}` | a section: its number, title and the end of its address (`#introduction`) |
+| `## References {#references .ruled}` | a closing section, with no number; `.ruled` draws a line above it |
+| `![Figure 1: …](/research/papers/<slug>/fig-1.jpg)` on its own line | a figure with that caption |
+| `> The quote`, then `>` and `> — Name, Role` | a quotation and who said it |
+| `1. …` under References | the numbered references, shown as [1], [2], … |
+
+To add a paper:
+
+1. Put its PDF at `public/research/pdf/<slug>.pdf` and its figures at `public/research/papers/<slug>/fig-N.jpg`.
+2. Copy an existing `src/content/papers/<slug>.md` and edit it. The file name must be the row's `slug` in the Sheet, or
+   the slug derived from the row's title when that cell is blank: that is how the row in the list finds its page.
+3. Run these, and commit what they write:
 
 ```bash
-python3 scripts/build_papers.py
+python3 scripts/prepare_pages.py       # search tags
+python3 scripts/build_static_seo.py    # the research page's list of papers
+python3 scripts/build_og_images.py     # the share image
+npm run build
+python3 scripts/build_sitemap.py
 ```
 
-- The text lives in [`scripts/papers_content.py`](scripts/papers_content.py), one entry
-  per paper. Edit there and re-run — never edit `public/research/papers/<slug>/index.html` by hand, it is
-  overwritten.
-- `listed_as` in each entry must match the paper's `title` in the Sheet **exactly**.
-  That is the join between a row in the list and its page.
-- The build writes the `PAPER_PAGES` manifest to `src/data/paper-pages.json`, which the
-  research page renders. A paper in
-  that manifest gets a linked title and a PDF button; **a paper without a hosted PDF
-  gets neither.** The Sheet's `pdf_url` column is no longer read by the page.
-- Add a paper by dropping `public/research/pdf/<slug>.pdf`, extracting its figures to
-  `public/research/papers/<slug>/fig-N.jpg`, adding an entry to `papers_content.py`, and
-  re-running. The build fails loudly if a referenced figure is missing.
-
-#### Why paper pages carry a second `<base>` tag
-
-Paper pages sit two levels down, at `/research/papers/<slug>/`, but **every asset
-path in them is relative to `research/`** — `pdf/x.pdf`, `papers/<slug>/fig-1.jpg`,
-`assets/fonts/...`. That is because the gooey.ai proxy pins the base to the
-top-level folder; `/sovereignty` is served with
-`<base href="https://gooey-static-pages.pages.dev/sovereignty/">`.
-
-Served directly — the raw CDN, or a local preview — nothing injects a base, so the
-same relative paths would resolve from the page's own folder and 404. Each paper
-page therefore carries its own `<base href="../../">` **after** the
-`<!-- GOOEY-BASE-HREF -->` comment. Only the first `<base>` in a document counts,
-so the proxy's wins in production and the fallback applies everywhere else. Both
-resolve to `research/`.
-
-Keep that ordering if you hand-edit the template.
+They fail if no row in the Sheet matches the paper, or if its PDF, a figure or a detail is missing. After changing only a
+paper's text, `npm run build` is enough.
 
 `fig-N.jpg` files came out of the PDFs with `pdfimages -png`, de-duplicated (every
 PDF carries masks and repeated page furniture), then downscaled to 1600px wide.
@@ -208,8 +205,7 @@ PDF carries masks and repeated page furniture), then downscaled to 1600px wide.
 
 Edit `src/pages/research/index.astro` for anything that isn't sheet content — the hero, "Our vision",
 "Focus areas", the card "All" links (`COLUMN_LINKS`) and the chip icons (`TAG_ICONS`).
-Don't hand-edit `src/data/research.json` or `src/data/paper-pages.json`; `sync_research.py` and
-`build_papers.py` overwrite them.
+Don't hand-edit `src/data/research.json`; `sync_research.py` overwrites it.
 
 `BaseLayout` supplies the `<!-- GOOEY-BASE-HREF -->` comment, the MegaMenu (with its Login button)
 and the footer. Keep asset paths **relative** (`assets/x.png`, `images/y.png`); the files stay in

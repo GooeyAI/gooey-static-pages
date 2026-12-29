@@ -1,0 +1,1135 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout route="rural-journalism">
+  <style is:global>
+    :root {
+      /* page layout: the old clamp()s sampled at Bootstrap's breakpoints */
+      --section-space: 64px;
+      --column-gap: 36px;
+    }
+    @media (min-width: 576px) {
+      :root {
+        --column-gap: 40px;
+      }
+    }
+    @media (min-width: 768px) {
+      :root {
+        --section-space: 69px;
+        --column-gap: 54px;
+      }
+    }
+    @media (min-width: 992px) {
+      :root {
+        --section-space: 89px;
+        --column-gap: 69px;
+      }
+    }
+    @media (min-width: 1200px) {
+      :root {
+        --section-space: 108px;
+        --column-gap: 84px;
+      }
+    }
+    @media (min-width: 1400px) {
+      :root {
+        --section-space: 120px;
+        --column-gap: 98px;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--gooey-bg-page);
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-normal);
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+    a:focus-visible,
+    video:focus-visible {
+      outline: 2px solid var(--gooey-teal-700);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 101;
+      top: -100%;
+      left: var(--gooey-space-2);
+      padding: var(--gooey-space-2) var(--gooey-space-3);
+      background: var(--gooey-ink);
+      color: var(--gooey-white);
+      border-radius: var(--gooey-radius-xs);
+      font-size: var(--gooey-text-md);
+      font-weight: var(--gooey-weight-semibold);
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: var(--gooey-space-2);
+    }
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: var(--gooey-teal-700);
+      z-index: 101;
+    }
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding-inline: var(--pad-x);
+    }
+    .media-frame {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-pill);
+      background: var(--gooey-surface-100);
+    }
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---------- type ---------- */
+    main h1,
+    main h2,
+    main h3 {
+      margin-top: 0;
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      line-height: var(--gooey-leading-tight);
+    }
+    main h1 {
+      max-width: 13ch;
+      margin-bottom: var(--gooey-space-5);
+      font-size: var(--gooey-text-2xl);
+    }
+    main h2 {
+      margin-bottom: var(--gooey-space-6);
+      font-size: var(--gooey-text-2xl);
+    }
+    main h3 {
+      margin-bottom: var(--gooey-space-3);
+      font-size: var(--gooey-text-lg);
+    }
+    .lead {
+      max-width: 52ch;
+      color: var(--gooey-ink-muted);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-lg);
+      line-height: var(--gooey-leading-normal);
+    }
+    .body-large {
+      max-width: 72ch;
+    }
+    @media (min-width: 992px) {
+      .lead {
+        font-size: var(--gooey-text-xl);
+      }
+    }
+    @media (min-width: 1200px) {
+      main h3 {
+        font-size: var(--gooey-text-xl);
+      }
+      .body-large {
+        font-size: var(--gooey-text-lg);
+      }
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      padding: 80px 0 var(--section-space);
+    }
+    .hero-grid {
+      display: grid;
+      gap: var(--column-gap);
+      align-items: center;
+    }
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gooey-space-2);
+      margin: var(--gooey-space-6) 0;
+    }
+    .chip {
+      padding: var(--gooey-space-2) var(--gooey-space-3);
+      border: 1px solid var(--gooey-line-default);
+      border-radius: var(--gooey-radius-xs);
+      background: var(--gooey-surface-50);
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-sm);
+    }
+    .hero-collage {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--gooey-space-2);
+      height: 520px;
+      border: 0;
+      background: transparent;
+    }
+    .hero-collage img {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    /* ---------- sections ---------- */
+    main section {
+      padding: var(--section-space) 0;
+      border-top: 1px solid var(--gooey-line-soft);
+    }
+    .section-grid {
+      display: grid;
+      gap: var(--column-gap);
+    }
+    .section-index {
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-semibold);
+    }
+    .prose {
+      max-width: 72ch;
+    }
+    .prose p {
+      margin: 0 0 var(--gooey-space-5);
+    }
+    .intro-panel,
+    .future {
+      background: var(--gooey-surface-50);
+    }
+
+    .phase-grid {
+      display: grid;
+      gap: var(--gooey-space-5);
+      margin-top: var(--gooey-space-6);
+    }
+    .phase {
+      padding: var(--gooey-space-6);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-white);
+    }
+    .phase-img {
+      margin: 0 0 var(--gooey-space-6);
+      overflow: hidden;
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-surface-100);
+    }
+    .phase-img img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+    .phase-num {
+      display: block;
+      margin-bottom: var(--gooey-space-6);
+      color: var(--gooey-teal-700);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-lg);
+    }
+    .phase p {
+      margin-bottom: 0;
+      color: var(--gooey-ink-muted);
+    }
+
+    .approach-grid {
+      display: grid;
+      margin-top: var(--gooey-space-6);
+      border-top: 1px solid var(--gooey-line-soft);
+    }
+    .approach-card {
+      padding: var(--gooey-space-6) 0;
+      border-bottom: 1px solid var(--gooey-line-soft);
+    }
+    .approach-card .n {
+      display: block;
+      margin-bottom: var(--gooey-space-6);
+      color: var(--gooey-teal-700);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-md);
+    }
+    .approach-card p {
+      margin: 0;
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-md);
+    }
+
+    .infrastructure {
+      background: var(--gooey-ink);
+      color: var(--gooey-white);
+    }
+    .infrastructure .section-index {
+      color: var(--gooey-line-strong);
+    }
+    .infrastructure .prose p {
+      color: var(--gooey-line-soft);
+    }
+    .infrastructure-media {
+      display: grid;
+      gap: var(--gooey-space-2);
+      margin-top: var(--gooey-space-6);
+      padding: var(--gooey-space-2);
+      border-color: var(--gooey-ink-muted);
+      background: var(--gooey-ink);
+    }
+    .infrastructure-media img {
+      height: auto;
+      aspect-ratio: 16/9;
+      background: var(--gooey-surface-100);
+    }
+    .infrastructure-media img:first-child {
+      border-radius: var(--gooey-radius-lg) var(--gooey-radius-lg) 0 0;
+    }
+    .infrastructure-media img:last-child {
+      border-radius: 0 0 var(--gooey-radius-lg) var(--gooey-radius-lg);
+    }
+
+    /* ---------- library ---------- */
+    .resources-grid {
+      display: grid;
+      gap: var(--gooey-space-4);
+      margin-top: var(--gooey-space-6);
+    }
+    .resource {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+      padding: var(--gooey-space-6);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-white);
+    }
+    /* the icons are black SVG files; the filter turns them teal */
+    .resource .icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      object-position: left top;
+      filter: invert(46%) sepia(99%) saturate(750%) hue-rotate(131deg)
+        brightness(89%) contrast(101%);
+    }
+    .resource span {
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-normal);
+    }
+    .soon {
+      display: inline-flex;
+      margin-top: var(--gooey-space-6);
+      padding: var(--gooey-space-2) var(--gooey-space-4);
+      border: 1px dashed var(--gooey-line-strong);
+      border-radius: var(--gooey-radius-xs);
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-semibold);
+      letter-spacing: var(--gooey-tracking-caps);
+      text-transform: uppercase;
+    }
+    .lib-block {
+      margin-top: calc(3 * var(--gooey-space-6));
+    }
+    .lib-note {
+      max-width: 60ch;
+      margin: 0 0 var(--gooey-space-6);
+      color: var(--gooey-ink-muted);
+    }
+    .workspace-shot img,
+    .poster-shot img {
+      height: auto;
+    }
+    .workspace-shot figcaption {
+      padding: var(--gooey-space-3) var(--gooey-space-4);
+      font-size: var(--gooey-text-sm);
+    }
+    .workspace-shot figcaption a {
+      font-weight: var(--gooey-weight-semibold);
+    }
+    .poster-shot {
+      max-width: 640px;
+      background: var(--gooey-white);
+    }
+    .tool-grid {
+      display: grid;
+      gap: var(--gooey-space-4);
+      margin-top: var(--gooey-space-4);
+    }
+    .tool {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-2);
+      padding: var(--gooey-space-6);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-white);
+      text-decoration: none;
+    }
+    .tool:hover {
+      border-color: var(--gooey-teal-700);
+    }
+    .tool b {
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-lg);
+      font-weight: var(--gooey-weight-medium);
+    }
+    .tool span {
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-md);
+    }
+    .video-grid {
+      display: grid;
+      gap: var(--gooey-space-5);
+      margin-top: var(--gooey-space-5);
+    }
+    .video-frame {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-pill);
+      background: var(--gooey-ink);
+    }
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 72vh;
+      background: var(--gooey-ink);
+    }
+    .video-credit {
+      margin: var(--gooey-space-3) var(--gooey-space-1) 0;
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-xs);
+    }
+    .comic-grid {
+      display: grid;
+      gap: var(--gooey-space-4);
+      margin-top: var(--gooey-space-6);
+    }
+    .comic-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-4);
+    }
+    .comic-grid .media-frame {
+      background: var(--gooey-white);
+    }
+    .comic-grid img {
+      height: auto;
+      object-fit: contain;
+    }
+    .comic-tall {
+      display: flex;
+      align-items: center;
+    }
+
+    /* ---------- future, partners ---------- */
+    .future h2 {
+      margin-top: var(--gooey-space-6);
+    }
+    .future-grid {
+      display: grid;
+      gap: var(--column-gap);
+      align-items: center;
+    }
+    .future-quote,
+    .future-copy {
+      max-width: 60ch;
+      margin: var(--gooey-space-6) 0 0;
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-lg);
+    }
+    .future-copy {
+      margin-top: var(--gooey-space-5);
+    }
+    .future-photo {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--gooey-radius-lg);
+    }
+    .partners-grid {
+      display: grid;
+      gap: var(--gooey-space-4);
+      margin-top: var(--gooey-space-6);
+    }
+    .partner {
+      padding: var(--gooey-space-6);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-white);
+    }
+    .partner small {
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-xs);
+      letter-spacing: var(--gooey-tracking-caps);
+      text-transform: uppercase;
+    }
+    .logo-slot {
+      display: grid;
+      place-items: center;
+      height: 110px;
+      margin-top: var(--gooey-space-5);
+      padding: var(--gooey-space-4);
+      border: 1px solid var(--gooey-line-strong);
+      border-radius: var(--gooey-radius-sm);
+    }
+    .logo-slot img {
+      display: block;
+      width: 82%;
+      height: 58px;
+      object-fit: contain;
+    }
+    .logo-slot .square-logo {
+      height: 76px;
+    }
+    .case-study-note {
+      margin: 0;
+      padding: var(--gooey-space-6) var(--pad-x);
+      border-top: 1px solid var(--gooey-line-soft);
+      color: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-sm);
+      text-align: center;
+    }
+
+    @media (min-width: 576px) {
+      .approach-grid,
+      .resources-grid,
+      .partners-grid,
+      .tool-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 576px) and (max-width: 991px) {
+      .approach-card:nth-child(odd) {
+        padding-right: var(--gooey-space-6);
+        border-right: 1px solid var(--gooey-line-soft);
+      }
+      .approach-card:nth-child(even) {
+        padding-left: var(--gooey-space-6);
+      }
+    }
+    /* Side-by-side columns start at 992px, where the content column is wide enough for them. */
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+      }
+      .hero-collage {
+        height: 560px;
+      }
+      .section-grid {
+        grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.8fr);
+      }
+      .phase-grid,
+      .video-grid,
+      .comic-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .approach-grid,
+      .resources-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .approach-card:not(:nth-child(3n)) {
+        padding-right: var(--gooey-space-6);
+        border-right: 1px solid var(--gooey-line-soft);
+      }
+      .approach-card:not(:nth-child(3n + 1)) {
+        padding-left: var(--gooey-space-6);
+      }
+      .tool-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .partners-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .future-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+  <Fragment slot="before-header">
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+    <div class="progress" id="progress"></div>
+  </Fragment>
+  <main id="main-content">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>AI Journalism Fellowship</h1>
+          <p class="lead">Beyond AI literacy. Towards AI agency.</p>
+          <div class="topics">
+            <span class="chip">Participatory AI</span>
+            <span class="chip">Linguistic Equity</span>
+            <span class="chip">Media Futures</span>
+          </div>
+          <p class="body-large">
+            The AI Journalism Fellowship brings together journalists,
+            researchers, technologists and media practitioners to explore how
+            artificial intelligence can be shaped by the communities it serves.
+          </p>
+        </div>
+        <figure class="media-frame hero-collage">
+          <img
+            src="assets/aijf/roundtable-laptop.jpg"
+            style="object-position:center 40%"
+            alt="Four fellows and facilitators gathered around a laptop at the in-person roundtable"
+          />
+          <img
+            src="assets/aijf/roundtable-laptop-closeup.jpg"
+            alt="A participant holding up a laptop showing the Shaping AI workshop page"
+          />
+        </figure>
+      </div>
+    </header>
+
+    <section class="intro-panel">
+      <div class="wrap section-grid">
+        <div>
+          <span class="section-index">00 / Overview</span>
+        </div>
+        <div class="prose">
+          <p>
+            An initiative by <strong>Gooey.AI</strong>, supported by{" "}
+            <strong>Jaaga</strong> and <strong>Goethe-Institut</strong>, the
+            programme commenced with a two-day, in-person roundtable involving
+            journalists and media practitioners from Chambal Media and Video
+            Volunteers, followed by a three-month fellowship in collaboration
+            with Chambal Media.
+          </p>
+          <p>
+            The fellowship brought together rural women journalists from the
+            hinterlands of northern India, drawing on their situated knowledge,
+            linguistic diversity, lived experiences and editorial practices to
+            inform the development of AI technologies.
+          </p>
+          <p>
+            It positioned grassroots journalists not merely as users of emerging
+            technologies, but as active contributors to their design,
+            development and evaluation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-grid">
+          <div>
+            <span class="section-index">01 / Programme</span>
+          </div>
+          <div>
+            <h2>About the Programme</h2>
+            <div class="prose">
+              <p>
+                As artificial intelligence increasingly shapes how information
+                is produced, circulated and consumed, critical questions emerge
+                around whose knowledge, languages, values and lived experiences
+                inform these systems.
+              </p>
+              <p>
+                The AI Journalism Fellowship addresses these questions through a
+                practice-led, participatory approach, structured across two
+                interconnected phases.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="phase-grid">
+          <article class="phase">
+            <figure class="phase-img">
+              <img
+                src="assets/aijf/roundtable-huddle.jpg"
+                style="object-position:55% center"
+                alt="Participants leaning over a sheet of paper, working through an exercise together at the roundtable"
+                loading="lazy"
+              />
+            </figure>
+            <span class="phase-num">01</span>
+            <h3>Phase 1: Roundtable</h3>
+            <p>
+              A two-day, in-person roundtable brought together journalists and
+              media practitioners from Chambal Media and Video Volunteers to
+              critically engage with the opportunities, challenges and
+              implications of AI for grassroots journalism.
+            </p>
+            <p>
+              The roundtable created a space for collective inquiry, knowledge
+              exchange and dialogue around the needs, aspirations and concerns
+              of journalists working within diverse linguistic, cultural and
+              socioeconomic contexts.
+            </p>
+          </article>
+          <article class="phase">
+            <figure class="phase-img">
+              <img
+                src="assets/aijf/fellows-on-call.jpg"
+                style="object-position:center 35%"
+                alt="Fellows and facilitators together on a video call during the fellowship"
+                loading="lazy"
+              />
+            </figure>
+            <span class="phase-num">02</span>
+            <h3>Phase 2: Fellowship</h3>
+            <p>
+              Building on the roundtable, a three-month fellowship was
+              undertaken in collaboration with Chambal Media.
+            </p>
+            <p>
+              Bringing together rural women journalists from the northern Indian
+              hinterlands, the fellowship created a space for hands-on
+              experimentation, critical inquiry and collaborative technological
+              development. Fellows explored emerging AI technologies, examined
+              their limitations and co-designed tools and workflows grounded in
+              their everyday journalistic practices.
+            </p>
+            <p>
+              Central to the fellowship was the recognition that these
+              journalists possess a wealth of situated expertise, cultural
+              knowledge and linguistic intelligence that remains
+              underrepresented in mainstream AI development.
+            </p>
+            <p>
+              With an emphasis on Hindi-first technological development, local
+              knowledge and editorial agency, the fellowship sought to advance
+              more inclusive, equitable and culturally responsive AI
+              infrastructures for journalism.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-grid">
+          <div>
+            <span class="section-index">02 / Approach</span>
+          </div>
+          <div>
+            <h2>Our Approach</h2>
+          </div>
+        </div>
+        <div class="approach-grid">
+          <article class="approach-card">
+            <span class="n">01</span>
+            <h3>Beyond AI Literacy</h3>
+            <p>
+              Moving from learning to use AI towards actively shaping how it
+              works.
+            </p>
+          </article>
+          <article class="approach-card">
+            <span class="n">02</span>
+            <h3>Participatory Design</h3>
+            <p>
+              Positioning journalists as collaborators, knowledge holders and
+              co-creators in technological development.
+            </p>
+          </article>
+          <article class="approach-card">
+            <span class="n">03</span>
+            <h3>Linguistic Equity</h3>
+            <p>
+              Developing AI workflows that centre Hindi and regional languages,
+              challenging the dominance of English-first technological systems.
+            </p>
+          </article>
+          <article class="approach-card">
+            <span class="n">04</span>
+            <h3>Critical AI Practice</h3>
+            <p>
+              Examining bias, representation, accuracy, editorial integrity and
+              accountability in AI-generated media.
+            </p>
+          </article>
+          <article class="approach-card">
+            <span class="n">05</span>
+            <h3>Situated Innovation</h3>
+            <p>
+              Developing tools and methodologies informed by the everyday
+              realities of grassroots journalism.
+            </p>
+          </article>
+          <article class="approach-card">
+            <span class="n">06</span>
+            <h3>Community Agency</h3>
+            <p>
+              Strengthening the capacity of communities to influence the
+              technological systems that shape their narratives and futures.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="infrastructure">
+      <div class="wrap section-grid">
+        <div>
+          <span class="section-index">03 / Infrastructure</span>
+          <figure class="media-frame infrastructure-media">
+            <img
+              src="assets/aijf/roundtable-phone-laptops.jpg"
+              alt="A participant trying out AI image generation on her phone and laptops"
+              loading="lazy"
+            />
+            <img
+              src="assets/aijf/comic-neelu.jpg"
+              alt="Hindi comic created by a fellow about a tribal family&#39;s struggle for housing"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+        <div>
+          <h2>From Practice to Infrastructure</h2>
+          <div class="prose">
+            <p>
+              Through hands-on experimentation, collaborative workshops and
+              reflective research, the initiative investigates how journalistic
+              practices can inform the development of AI workflows, datasets,
+              interfaces and evaluation methodologies.
+            </p>
+            <p>
+              Rather than introducing predetermined technological solutions, the
+              programme treats the lived experiences and professional expertise
+              of rural women journalists as starting points for innovation.
+            </p>
+            <p>
+              The initiative contributes to a broader inquiry into how
+              communities historically underrepresented in technological
+              development can exercise greater agency over the infrastructures
+              that increasingly shape public knowledge, cultural representation
+              and democratic participation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-grid">
+          <div>
+            <span class="section-index">04 / Library</span>
+          </div>
+          <div>
+            <h2>Research &amp; Resources</h2>
+            <p class="body-large">
+              The AI Journalism Fellowship brings together practice-based
+              experimentation, participatory research and technological
+              development.
+            </p>
+            <p>This section will bring together:</p>
+          </div>
+        </div>
+        <div class="resources-grid">
+          <div class="resource">
+            <img class="icon" src="assets/icons/file-lines.svg" alt="" />
+            <span>Research publications and findings</span>
+          </div>
+          <div class="resource">
+            <img class="icon" src="assets/icons/address-book.svg" alt="" />
+            <span>Fellow profiles and perspectives</span>
+          </div>
+          <div class="resource">
+            <img class="icon" src="assets/icons/folder-open.svg" alt="" />
+            <span>Experimental AI tools and workflows</span>
+          </div>
+          <div class="resource">
+            <img class="icon" src="assets/icons/lightbulb.svg" alt="" />
+            <span>Learning resources and methodologies</span>
+          </div>
+          <div class="resource">
+            <img class="icon" src="assets/icons/clipboard.svg" alt="" />
+            <span>Roundtable and fellowship documentation</span>
+          </div>
+          <div class="resource">
+            <img class="icon" src="assets/icons/chart-bar.svg" alt="" />
+            <span>Programme insights and reflections</span>
+          </div>
+        </div>
+        <span class="soon">More coming soon</span>
+        <div class="lib-block">
+          <h3>Tools and workflows built with the fellows</h3>
+          <p class="lib-note">
+            Try the AI workflows that powered the fellowship, all built on
+            Gooey.AI.
+          </p>
+          <figure class="media-frame workspace-shot">
+            <a href="https://gooey.ai/AIJF2026/" target="_blank" rel="noopener">
+              <img
+                loading="lazy"
+                src="assets/aijf/aijf-workspace.jpg"
+                alt="The AI Journalism Fellowship workspace on Gooey.AI"
+              />
+            </a>
+            <figcaption>
+              <a
+                href="https://gooey.ai/AIJF2026/"
+                target="_blank"
+                rel="noopener"
+              >
+                Visit the AIJF workspace on Gooey.AI
+              </a>
+            </figcaption>
+          </figure>
+          <div class="tool-grid">
+            <a
+              class="tool"
+              href="https://gooey.ai/agent/aijf-hindi-comic-bot-pw0pxsx171kl/"
+              target="_blank"
+              rel="noopener"
+            >
+              <b>Hindi Comic Bot</b>
+              <span>Turn a story idea into a comic.</span>
+            </a>
+            <a
+              class="tool"
+              href="https://gooey.ai/agent/aijf-news-anchor-bot-1ot9t5vkh3g3/"
+              target="_blank"
+              rel="noopener"
+            >
+              <b>News Anchor Bot</b>
+              <span>Create an AI news-anchor video.</span>
+            </a>
+            <a
+              class="tool"
+              href="https://gooey.ai/agent/aijf-fact-checker-bot-h3rzmwszdba8/"
+              target="_blank"
+              rel="noopener"
+            >
+              <b>Fact-Checker Bot</b>
+              <span>Check claims in Hindi with sources.</span>
+            </a>
+            <a
+              class="tool"
+              href="https://gooey.ai/agent/ishas-assignment-pdf-helper-xtpmrajqpm1d/"
+              target="_blank"
+              rel="noopener"
+            >
+              <b>Assignment Helper Bot</b>
+              <span>Get help with fellowship assignments.</span>
+            </a>
+          </div>
+        </div>
+        <div class="lib-block">
+          <h3>From reporter to AI news anchor</h3>
+          <div class="video-grid">
+            <div>
+              <figure class="video-frame">
+                <video
+                  controls
+                  preload="metadata"
+                  poster="assets/aijf/anchor-suchitra.jpg"
+                >
+                  <source
+                    src="assets/video/suchitra-news-anchor.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support embedded video.
+                </video>
+              </figure>
+              <p class="video-credit">
+                Video created by Suchitra, AI Journalism Fellow.
+              </p>
+            </div>
+            <div>
+              <figure class="video-frame">
+                <video
+                  controls
+                  preload="none"
+                  poster="assets/aijf/poster-lahariya.jpg"
+                >
+                  <source
+                    src="assets/video/khabar-lahariya-anchor.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support embedded video.
+                </video>
+              </figure>
+              <p class="video-credit">
+                Video created by Babita, AI Journalism Fellow.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lib-block">
+          <h3>Comics by the fellows</h3>
+          <div class="comic-grid">
+            <div class="comic-col">
+              <figure class="media-frame">
+                <img
+                  loading="lazy"
+                  src="assets/aijf/comic-democracy.jpg"
+                  alt="Six-panel Hindi comic about peaceful protest and dialogue at Jantar Mantar"
+                />
+              </figure>
+              <figure class="media-frame">
+                <img
+                  loading="lazy"
+                  src="assets/aijf/comic-birth.jpg"
+                  alt="Hindi comic contrasting how the birth of a girl and a boy is received"
+                />
+              </figure>
+            </div>
+            <figure class="media-frame comic-tall">
+              <img
+                loading="lazy"
+                src="assets/aijf/comic-journey.jpg"
+                alt="Hindi comic about a young woman from Banda who becomes a journalist"
+              />
+            </figure>
+          </div>
+        </div>
+        <div class="lib-block">
+          <h3>Research poster</h3>
+          <p class="lib-note">
+            The Case for EcoCost Labelling of AI, presented at NeurIPS.{" "}
+            <a href="https://gooey.ai/ecocost/" target="_blank" rel="noopener">
+              gooey.ai/ecocost
+            </a>
+          </p>
+          <figure class="media-frame poster-shot">
+            <a
+              href="assets/aijf/neurips-ecocost-poster.jpg"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                loading="lazy"
+                src="assets/aijf/neurips-ecocost-poster.jpg"
+                alt="Poster: The Case for EcoCost Labelling of AI, with the eco-cost labelling architecture"
+              />
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="future">
+      <div class="wrap">
+        <span class="section-index">05 / Future</span>
+        <div class="future-grid">
+          <div class="future-text">
+            <h2>Towards a More Inclusive AI Future</h2>
+            <p class="future-quote">
+              The future of AI in journalism should not be determined by
+              technology companies alone. It must also be shaped by the people
+              who document, interpret and communicate the complexities of our
+              world.
+            </p>
+            <p class="future-copy">
+              By centring the knowledge, languages and professional practices of
+              rural women journalists from the Global South, the fellowship
+              seeks to establish pathways towards more equitable, culturally
+              responsive and participatory technological futures.
+            </p>
+          </div>
+          <figure class="media-frame future-photo">
+            <img
+              src="assets/aijf/roundtable-future.jpg"
+              alt="Participants and facilitators gathered around a table, discussing and working together at the roundtable"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-grid">
+          <div>
+            <span class="section-index">06 / Network</span>
+          </div>
+          <div>
+            <h2>Partners &amp; Collaborators</h2>
+          </div>
+        </div>
+        <div class="partners-grid">
+          <div class="partner">
+            <small>An initiative by</small>
+            <div class="logo-slot has-logo">
+              <img src="assets/gooey-logo.png" alt="Gooey.AI" />
+            </div>
+          </div>
+          <div class="partner">
+            <small>
+              Roundtable collaborator
+              <br />
+              Fellowship collaborator
+            </small>
+            <div class="logo-slot has-logo">
+              <img src="assets/logos/chambal-media.png" alt="Chambal Media" />
+            </div>
+          </div>
+          <div class="partner">
+            <small>Roundtable collaborator</small>
+            <div class="logo-slot has-logo">
+              <img
+                class="square-logo"
+                src="assets/logos/video-volunteers.jpg"
+                alt="Video Volunteers"
+              />
+            </div>
+          </div>
+          <div class="partner">
+            <small>Supported by</small>
+            <div class="logo-slot has-logo">
+              <img src="assets/logos/jaaga.png" alt="Jaaga" />
+            </div>
+          </div>
+          <div class="partner">
+            <small>Supported by</small>
+            <div class="logo-slot has-logo">
+              <img
+                src="assets/logos/goethe-institut.png"
+                alt="Goethe-Institut / Max Mueller Bhavan"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p class="case-study-note" id="case-study">
+    Case study coming soon.
+  </p>
+  <Fragment slot="footer-note">
+    AI Journalism Fellowship · Participatory AI · Linguistic Equity · Media
+    Futures
+  </Fragment>
+  <Fragment slot="after-footer">
+    <script is:inline>
+      // Reading progress bar.
+      const progress = document.getElementById("progress");
+      addEventListener(
+        "scroll",
+        () => {
+          const h = document.documentElement;
+          progress.style.width =
+            (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+        },
+        { passive: true },
+      );
+    </script>
+  </Fragment>
+</BaseLayout>

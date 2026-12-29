@@ -1,0 +1,13 @@
+---
+// The "Low confidence" badge, in the hero card and under the EcoCost figures.
+import Icon from "../Icon.astro";
+
+interface Props {
+  level: "high" | "medium" | "low";
+}
+const { level } = Astro.props;
+const names = { high: "High", medium: "Medium", low: "Low" };
+---
+
+<!-- prettier-ignore -->
+<span class={`mo-badge ${level}`}><Icon name="info" />{names[level]} confidence</span>

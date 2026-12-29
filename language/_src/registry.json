@@ -84,6 +84,56 @@
       "maker": "Google",
       "short": "Gemini Flash",
       "ring": "#4285f4"
+    },
+    "Claude Fable 5.2": {
+      "logo": "logo-claude",
+      "maker": "Anthropic",
+      "short": "Claude",
+      "ring": "#d97757",
+      "label_box": [
+        76.42,
+        4.56
+      ]
+    },
+    "GPT-6.3 Astra": {
+      "logo": "logo-openai",
+      "maker": "OpenAI",
+      "short": "GPT",
+      "ring": "#10131c",
+      "label_box": [
+        65.529,
+        4.76
+      ]
+    },
+    "DeepSeek V4.1 Flash": {
+      "logo": "logo-deepseek",
+      "maker": "DeepSeek",
+      "short": "DeepSeek",
+      "ring": "#4d6bfe",
+      "label_box": [
+        95.639,
+        4.2
+      ]
+    },
+    "Kimi K3.1 Pro": {
+      "logo": "logo-kimi",
+      "maker": "Moonshot AI",
+      "short": "Kimi",
+      "ring": "#1783ff",
+      "label_box": [
+        67.451,
+        4.72
+      ]
+    },
+    "Ergo 1.0": {
+      "logo": "logo-ergo",
+      "maker": "Amazon",
+      "short": "Ergo",
+      "ring": "#6b7280",
+      "label_box": [
+        41.825,
+        5.2
+      ]
     }
   },
   "speech": {
@@ -116,6 +166,18 @@
     },
     "Built-in audio": {
       "logo": "icon-mic"
+    },
+    "Gemini Transcribe": {
+      "logo": "logo-gemini"
+    },
+    "MAI Transcribe": {
+      "logo": "logo-microsoft"
+    },
+    "ElevenLabs": {
+      "logo": "logo-elevenlabs"
+    },
+    "Mansa": {
+      "logo": "icon-mic-legend"
     }
   }
 }

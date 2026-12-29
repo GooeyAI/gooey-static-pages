@@ -1,0 +1,35 @@
+---
+// The closing call to action: build an agent with this model, or use it through the API.
+interface Props {
+  model: string;
+  /** The language the model scores highest in; undefined before it is tested in one. */
+  bestLanguage: string | undefined;
+  agentUrl: string;
+  api: string;
+}
+const { model, bestLanguage, agentUrl, api } = Astro.props;
+---
+
+<section class="mo-section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="mo-cta">
+      <h2 id="cta-title">Build an agent with {model}</h2>
+      <!-- prettier-ignore -->
+      <p>Start from {model}{bestLanguage && ` (it scores highest in ${bestLanguage})`}, then add your own tools, data and a WhatsApp number. Free to start.</p>
+      <div class="mo-actions">
+        <a
+          class="mo-btn primary"
+          href={agentUrl}
+          data-cta="model-ecocost-cta-agent"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Build an agent with this
+        </a>
+        <a class="mo-btn ghost" href={api} data-cta="model-ecocost-api">
+          Use via API
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

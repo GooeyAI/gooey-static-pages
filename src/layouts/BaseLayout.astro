@@ -47,6 +47,12 @@ const { route, base, seo, bodyClass } = Astro.props;
       <slot name="footer" />
       <slot name="footer-note" slot="note" />
     </Footer>
+    <script is:inline>
+      // "#main" resolves against <base>, not this page, so an in-page link would leave it: give each one the page's URL.
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.href = location.href.split("#")[0] + a.getAttribute("href");
+      });
+    </script>
     <slot name="after-footer" />
   </body>
 </html>

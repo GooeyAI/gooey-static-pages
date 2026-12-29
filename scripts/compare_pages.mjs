@@ -10,7 +10,8 @@
 // as a logged-in user. A load has a problem when the page throws an uncaught exception, or logs a console error or
 // makes a request that fails or answers 4xx/5xx on the site itself (the proxy or the CDN); when the proxy found no
 // <!-- GOOEY-BASE-HREF --> to replace; or when, in the HTML it served, the name it swapped in for >Login< is not in the
-// header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu).
+// header: #siteHeader (scripts/site_header.py's header) or #megaHeader (the MegaMenu); or when an in-page link ("#main")
+// leaves the page, because it resolves against <base> (see src/layouts/BaseLayout.astro).
 // Problems fail the run. The same failures from other hosts (Google Fonts, Font Awesome) are printed as notes: they
 // explain a screenshot difference, but a third party's outage shouldn't fail the check.
 //
@@ -41,8 +42,6 @@ import { chromium } from "playwright";
 const REPO = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(REPO, "dist");
 const USER = "Proxy Preview";
-// Pages with no Login link and no header, until Phase 4 of docs/astro-migration.md decides otherwise.
-const NO_HEADER = /^research\/papers\//;
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   phone: { width: 375, height: 812 },
@@ -162,11 +161,16 @@ async function load(context, server, route, slash) {
     return found?.textContent ?? null;
   }, html);
   if (header === null) {
-    if (!NO_HEADER.test(route))
-      problems.push("no header (#siteHeader or #megaHeader)");
+    problems.push("no header (#siteHeader or #megaHeader)");
   } else if (!header.includes(`Hi, ${USER}`)) {
     problems.push("the proxy swapped >Login< somewhere other than the header");
   }
+  const leaving = await page.evaluate(() =>
+    [...document.querySelectorAll('a[href^="#"]')]
+      .filter((a) => a.href.split("#")[0] !== location.href.split("#")[0])
+      .map((a) => `${a.getAttribute("href")} goes to ${a.href}`),
+  );
+  problems.push(...leaving.map((l) => `in-page link ${l}`));
   return { page, problems, notes };
 }
 

@@ -38,7 +38,7 @@ jobs:
           else
             python3 scripts/check_links.py
           fi
-      - name: Check header/button consistency across pages
+      - name: Check every page carries the MegaMenu
         run: python3 scripts/check_site_header.py
       - name: Check Astro pages use the --gooey-* design tokens
         run: python3 scripts/check_tokens.py
@@ -48,7 +48,9 @@ jobs:
         run: python3 scripts/prepare_pages.py --check
       - name: Test shared language FAQ generation
         run: python3 scripts/test_language_faq.py
-      - name: Check hand-written pages' SEO tags are current
+      - name: Test which pages the link check treats as changed
+        run: python3 scripts/test_site_paths.py
+      - name: Check top-level pages' SEO tags are current
         run: python3 scripts/build_static_seo.py --check
       - name: Check share images (og:image) exist
         run: python3 scripts/check_og_images.py

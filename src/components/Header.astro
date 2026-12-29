@@ -1,10 +1,10 @@
 ---
-// The MegaMenu header every page built with Astro carries (Figma "MegaMenu", page "Mega menu"); the hand-written and
-// generated pages keep scripts/site_header.py's header until they move to Astro. Content is src/data/mega-menu.ts.
+// The MegaMenu header every page built with Astro carries (Figma "MegaMenu", page "Mega menu"). Content is
+// src/data/mega-menu.ts.
 //
 // Signed in: the gooey.ai proxy replaces the first ">Login<" in the page with ">Hi, <first name><". The Login button
 // in the bar is that first one (BaseLayout puts nothing with one before the header), shown at every width, so a
-// signed-in visitor sees "Hi, <name>" there, as on the older header. Figma's account menu and phone account sheet are
+// signed-in visitor sees "Hi, <name>" there. Figma's account menu and phone account sheet are
 // left out: the proxy sends nothing else about the user.
 //
 // Icons are root-absolute (/mega-menu/…) and resolve against the <base href> origin, like /fonts/ and /_astro/.
@@ -331,12 +331,18 @@ function linkTarget(href: string) {
     var header = document.getElementById("megaHeader");
     var html = document.documentElement;
 
-    // Desktop: hover or click a trigger to open its panel; the dimmed page, the logo, Pricing and the actions close it.
+    // Desktop: rest on or click a trigger to open its panel; the logo, Pricing, the actions and leaving the header
+    // (for the page, or out of the window) close it. Hovering opens a panel only after HOVER_DELAY, so the pointer
+    // crossing the bar on its way to the browser's tabs opens nothing; with a panel open, another trigger switches
+    // at once.
+    var HOVER_DELAY = 120;
     var scrim = document.getElementById("megaScrim");
     var triggers = header.querySelectorAll("[data-panel]");
     var canHover = window.matchMedia("(hover: hover)");
     var openPanel = null;
+    var hoverTimer = 0;
     function setPanel(id) {
+      header.toggleAttribute("data-switch", Boolean(openPanel && id));
       openPanel = id;
       triggers.forEach(function (t) {
         var on = t.getAttribute("data-panel") === id;
@@ -348,21 +354,40 @@ function linkTarget(href: string) {
     triggers.forEach(function (t) {
       var id = t.getAttribute("data-panel");
       t.addEventListener("mouseenter", function () {
-        if (canHover.matches) setPanel(id);
+        if (!canHover.matches) return;
+        clearTimeout(hoverTimer);
+        if (openPanel) setPanel(id);
+        else hoverTimer = setTimeout(setPanel, HOVER_DELAY, id);
+      });
+      t.addEventListener("mouseleave", function () {
+        clearTimeout(hoverTimer);
       });
       t.addEventListener("click", function () {
+        clearTimeout(hoverTimer);
         setPanel(openPanel === id ? null : id);
       });
     });
-    var closers = [scrim].concat(
-      Array.prototype.slice.call(
-        header.querySelectorAll("[data-close-panels]"),
-      ),
-    );
-    closers.forEach(function (el) {
+    header.querySelectorAll("[data-close-panels]").forEach(function (el) {
       el.addEventListener("mouseenter", function () {
         if (canHover.matches) setPanel(null);
       });
+    });
+    // The panels' images are lazy, and hidden panels load none; start them as the pointer reaches the bar, so they
+    // are there when a panel opens.
+    header.addEventListener(
+      "mouseenter",
+      function () {
+        header
+          .querySelectorAll('.mega-panel img[loading="lazy"]')
+          .forEach(function (img) {
+            img.loading = "eager";
+          });
+      },
+      { once: true },
+    );
+    header.addEventListener("mouseleave", function () {
+      clearTimeout(hoverTimer);
+      if (canHover.matches) setPanel(null);
     });
     scrim.addEventListener("click", function () {
       setPanel(null);
@@ -591,12 +616,19 @@ function linkTarget(href: string) {
     background: var(--gooey-bg-page);
     border-bottom: 1px solid var(--gooey-line-soft);
     box-shadow: var(--gooey-shadow-sm);
-    transition: opacity 150ms ease-out;
+    /* The shadow falls below the panel only: clipped at its top, so it doesn't fade over the bar's line. */
+    clip-path: inset(0 0 -100% 0);
+    transition: clip-path 200ms ease-out;
   }
+  /* Opening reveals the panel downward from the bar while the page dims; switching to another panel is instant
+     (data-switch), so nothing replays. */
   @starting-style {
     .mega-panel {
-      opacity: 0;
+      clip-path: inset(0 0 100% 0);
     }
+  }
+  .mega[data-switch] .mega-panel {
+    transition: none;
   }
   .mega-panel[hidden] {
     display: none;
@@ -734,6 +766,12 @@ function linkTarget(href: string) {
     inset: var(--site-header-h) 0 0;
     z-index: 99;
     background: var(--gooey-scrim);
+    transition: opacity 200ms ease-out;
+  }
+  @starting-style {
+    .mega-scrim {
+      opacity: 0;
+    }
   }
   .mega-scrim[hidden] {
     display: none;
@@ -858,6 +896,7 @@ function linkTarget(href: string) {
 
   @media (prefers-reduced-motion: reduce) {
     .mega-panel,
+    .mega-scrim,
     .mega-card-arrow,
     .mega-cta img {
       transition: none;

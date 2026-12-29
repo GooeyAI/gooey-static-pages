@@ -33,7 +33,6 @@
     "Domine", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --pad-x: clamp(20px, 4vw, 60px);
   --site-header-h: 60px;
-  --maxw: 1120px;
 }
 
 *,
@@ -115,10 +114,6 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-.container {
-  width: min(100% - (2 * var(--pad-x)), var(--maxw));
-  margin-inline: auto;
-}
 .section {
   padding-block: clamp(64px, 8vw, 108px);
 }
@@ -205,7 +200,6 @@ summary:focus-visible {
   --gooey-surface-200: #ededed;
   --gooey-blue: #3531bc;
   --gooey-blue-soft: #f0efff;
-  --maxw: 1032px;
 }
 body {
   font-size: 14px;
@@ -236,9 +230,6 @@ h3 {
   font-size: 17px;
   font-weight: 600;
   line-height: 1.2;
-}
-.container {
-  width: min(100% - (2 * var(--pad-x)), var(--maxw));
 }
 .section {
   padding-block: 58px;
@@ -294,7 +285,10 @@ h3 {
   --gooey-line-soft: var(--line-soft);
   --gooey-blue: var(--brand-blue);
   --gooey-surface-100: var(--bg-panel);
-  --maxw: 1032px;
+  /* The content column, gutters included, as in tokens.css: max-width var(--maxw), padding-inline var(--pad-x).
+     tokens.css loads after this file on the Astro pages and replaces both with the site's column; the model
+     pages, which don't load it, keep these: a 1032px column. */
+  --maxw: calc(1032px + (2 * var(--pad-x)));
 }
 body {
   background: var(--bg-page);
@@ -302,11 +296,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
 }
-/* tokens.css loads after this file on the Astro pages and sets the site's column (--maxw, --pad-x) on :root.
-   Setting it on main keeps these pages' 1032px column for the content and leaves the MegaMenu and footer on the site's. */
 main {
-  --pad-x: clamp(20px, 4vw, 60px);
-  --maxw: 1032px;
   display: flex;
   flex-direction: column;
   gap: 72px;
@@ -319,8 +309,9 @@ main {
   border-top: 0;
 }
 .container {
-  width: min(100% - (2 * var(--pad-x)), var(--maxw));
+  max-width: var(--maxw);
   margin-inline: auto;
+  padding-inline: var(--pad-x);
 }
 .top h1,
 .board h2,
@@ -599,9 +590,10 @@ main {
   gap: 6px;
   color: var(--text-secondary);
 }
+/* Two charts a row while each card fits its plot at the 470px it was drawn at (plus 20px padding a side), else one. */
 .charts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 510px), 1fr));
   gap: 12px;
 }
 .chart-card {
@@ -649,7 +641,7 @@ main {
 .plot,
 .labels {
   position: relative;
-  width: 470px;
+  width: 100%;
   flex: none;
 }
 .plot {
@@ -1076,9 +1068,6 @@ main {
   .board-title {
     flex-wrap: wrap;
   }
-  .charts {
-    grid-template-columns: 1fr;
-  }
   .chart-card {
     overflow-x: auto;
   }
@@ -1125,11 +1114,14 @@ main {
   display: flex;
   gap: 12px;
 }
+/* The scatter fills the row beside the panel and keeps the 690:509 frame its points are placed in (percentages of
+   it), so it grows taller as it grows wider; never shorter than the tallest panel (--sc-h, set by the page script). */
 .scatter-card {
   position: relative;
-  width: 690px;
-  height: var(--sc-h, 509px);
-  flex: none;
+  min-width: 0;
+  min-height: var(--sc-h, 509px);
+  flex: 1 1 0;
+  aspect-ratio: 690 / 509;
   border: 1px solid var(--line-soft);
   border-radius: 16px;
   background: var(--bg-page);
@@ -1466,7 +1458,7 @@ main {
 .panel {
   display: flex;
   width: 330px;
-  height: var(--sc-h, 509px);
+  min-height: var(--sc-h, 509px);
   flex: none;
   flex-direction: column;
   padding: 20px;
@@ -2377,10 +2369,6 @@ main {
   font-weight: 600;
 }
 
-.faq {
-  width: 760px;
-  margin-inline: max(var(--pad-x), calc((100% - 1032px) / 2));
-}
 .faq h2 {
   margin-bottom: 20px;
 }
@@ -2559,11 +2547,8 @@ a.lang-pill.lang-pill-new {
   .ct-row {
     min-width: 1032px;
   }
-  .faq {
-    width: auto;
-  }
   .language-list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .page-footer {
     padding-inline: var(--pad-x);
@@ -2603,13 +2588,11 @@ a.lang-pill.lang-pill-new {
   .chart-card {
     height: auto;
   }
-  .plot,
-  .labels {
-    width: 100%;
-  }
   .scatter-card {
     display: flex;
-    height: auto;
+    min-height: 0;
+    flex: none;
+    aspect-ratio: auto;
     flex-direction: column;
     gap: 12px;
     padding: 16px;
@@ -2639,7 +2622,7 @@ a.lang-pill.lang-pill-new {
     gap: 4px;
   }
   .panel {
-    height: auto;
+    min-height: 0;
   }
   .panel .p-btn {
     margin-top: 24px;
@@ -2663,8 +2646,7 @@ a.lang-pill.lang-pill-new {
   }
 }
 @media (max-width: 640px) {
-  :root,
-  main {
+  :root {
     --pad-x: 16px;
   }
   main {
@@ -2879,7 +2861,7 @@ a.lang-pill.lang-pill-new {
     padding: 32px 16px;
   }
   .language-list {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Keep the board key readable above the standard two-column chart grid. */
@@ -2965,24 +2947,13 @@ a.lang-pill.lang-pill-new {
 .layout-wide .charts {
   grid-template-columns: 1fr;
 }
-.layout-wide .plot,
-.layout-wide .labels {
-  width: 100%;
-}
 .layout-wide .gl,
 .layout-wide .zone {
   width: calc(100% - 26px);
 }
 @media (max-width: 1100px) {
-  .charts {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .chart-card {
     height: auto;
-  }
-  .plot,
-  .labels {
-    width: 100%;
   }
   .layout-wide .chart-card {
     min-width: 0;
@@ -3041,13 +3012,14 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 @media (min-width: 1101px) {
   .matrix {
     display: grid;
-    grid-template-columns: 188px 410px 410px;
+    grid-template-columns: 188px repeat(2, minmax(0, 1fr));
     grid-template-rows: 112px auto auto;
     align-items: stretch;
     gap: 12px;
   }
   .matrix-rows,
   .matrix-col {
+    width: auto;
     display: grid;
     grid-row: 1 / span 3;
     grid-template-rows: subgrid;
@@ -3084,7 +3056,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   font-size: 10px;
   letter-spacing: -0.2px;
 }
-.limit.top {
+.limit.at-top {
   top: 6px;
 }
 
@@ -3115,17 +3087,21 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 
 /* Hero: map on the left, copy and the recommended chain on the right */
 .hub .top { align-items: stretch; }
-.hub .top-visual { position: relative; display: flex; width: 400px; flex: none; }
+/* The map takes 2 parts of the row to the copy's 3 (the design's 400:600), never under 400px; the map and the voice
+   note stay centred in it. */
+.hub .top-visual { position: relative; display: flex; min-width: 400px; flex: 2 1 0; }
+.hub .top-copy { flex-grow: 3; }
 .hub .top-art { width: 100%; height: auto; min-height: 450px; }
-.hub .top-art img { top: 40px; left: 64px; }
-.hub .voice-note { top: auto; bottom: 24px; left: 24px; }
+.hub .top-art img { top: 40px; left: calc(50% - 136.5px); }
+.hub .voice-note { top: auto; bottom: 24px; left: 0; right: 0; margin-inline: auto; }
 .hub .crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 0; }
 .hub .top-section { padding-top: 24px; }
 .hub .select-eval .select-btn { display: inline-flex; align-items: center; gap: 8px; padding-left: 12px; }
 .hub .crumbs { padding-top: 0; margin: 0; }
 .hub .lead { font-size: 16px; line-height: 24px; }
 .hub .lead strong { font-weight: 500; }
-.rec-card { display: flex; flex-direction: column; gap: 20px; padding: 20px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: var(--bg-page); box-shadow: 0 0 0 6px rgba(47, 45, 181, 0.1); }
+/* The recommendation card hugs its contents rather than stretching across the hero copy; on a phone it is full width. */
+.rec-card { display: flex; max-width: 100%; align-self: flex-start; flex-direction: column; gap: 20px; padding: 20px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: var(--bg-page); box-shadow: 0 0 0 6px rgba(47, 45, 181, 0.1); }
 .rec-chain { display: flex; align-items: center; gap: 12px; }
 .rec-logos { display: flex; flex: none; gap: 4px; }
 .rec-name { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
@@ -3263,7 +3239,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .hub .more-card.disabled { background: #fbfaf8; }
 
 @media (max-width: 1100px) {
-  .hub .top-visual { width: 100%; }
+  .hub .top-visual { width: 100%; min-width: 0; flex: none; }
   .hub .top-art { height: 300px; }
   .hub .top-art img { top: 24px; left: 50%; transform: translateX(-50%); }
   .hub .voice-note { position: relative; top: auto; left: auto; width: auto; margin: -72px 16px 0; }
@@ -3281,6 +3257,11 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .lead { font-size: 16px; line-height: 24px; }
   .hub .lab-points { grid-template-columns: 1fr; }
   .hub .lab-head-row { flex-direction: column; }
+  /* The recommendation's two buttons share a row: "Build agent" and "View evaluation"; the language's name is
+     kept for screen readers (.cta-long). On a screen too narrow for both, the second wraps under the first. */
+  .hub .top-actions { flex-flow: row wrap; }
+  .hub .top-actions .hero-btn { width: auto; flex: 1 1 auto; }
+  .hub .cta-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Scatter footer: hint on the left, source on the right */
@@ -3389,9 +3370,10 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 :is(.hub, .stt) .voice-note .wave i.dim { background: #9ea0d9; opacity: 1; }
 
 /* Continue the map's grey dot grid across the whole box. Each background tile holds one dot, on the same pitch
-   and offset as the dots in the map image (placed at 64px, 40px), so the two grids line up. */
-.hub .top-art { background-image: radial-gradient(circle, rgba(209, 211, 217, 0.5) 0.8px, transparent 1.2px); background-position: 64px 40px; background-size: 10.5px 10.5px; }
-.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: 64.5px 40.5px; background-size: 11px 11px; }
+   and offset as the dots in the map image, so the two grids line up. The map is centred, at (box - 273px) / 2;
+   background-position 50% puts a tile at (box - tile) / 2, and the px offsets below move that onto the map's grid. */
+.hub .top-art { background-image: radial-gradient(circle, rgba(209, 211, 217, 0.5) 0.8px, transparent 1.2px); background-position: calc(50% - 5.25px) 40px; background-size: 10.5px 10.5px; }
+.hub .top-art.map-kenya-led, .hub .top-art.map-nigeria-led { background-image: radial-gradient(circle, rgba(140, 143, 153, 0.25) 0.6px, transparent 1px); background-position: calc(50% - 9.5px) 40.5px; background-size: 11px 11px; }
 @media (max-width: 1100px) { .hub .top-art { background-image: none; } }
 
 /* Leaderboard column of the lab card: no panel fill, just the Africa map's fine dot grid, faded in the middle so
@@ -3405,8 +3387,9 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .hub .lab-slide { border-radius: 24px; }
 
 /* ------------------------------------------------------------------------------------------------------------
-   Tablet and phone. Everything below only applies under 1100px (two-column matrix, stacked hero) or under
-   760px (phone: compact charts and table, sideways rails for the sample and "More" cards).
+   Tablet and phone. Everything below only applies under 1100px (two-column matrix, stacked hero) or under 767px,
+   where the content column steps down to 540px (phone: compact charts and table, sideways rails for the sample and
+   "More" cards).
    ------------------------------------------------------------------------------------------------------------ */
 .hub .country-line, .hub .map-pin { display: none; }
 .rail-dots { display: none; }
@@ -3442,11 +3425,11 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .chains-head { height: auto; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .hub .speech { min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 8px 14px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .hub .top { gap: 24px; }
   /* The map and its voice note are decoration; a phone shows the copy and the recommendation only */
   .hub .top-visual { display: none; }
-  .hub .rec-card { padding: 20px; }
+  .hub .rec-card { align-self: stretch; padding: 20px; }
   /* Recommendation numbers: two equal columns (number over its label), then the two smaller facts as a ruled strip */
   .hub .rec-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0; padding: 16px 0 14px; border-block: 1px solid var(--line-soft); }
   .hub .rec-metric { grid-template-columns: auto auto minmax(0, 1fr); align-items: baseline; gap: 6px 5px; }
@@ -3469,6 +3452,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
   .hub .bars .name { transform: scale(0.82); transform-origin: 100% 0; }
   .hub .col[data-i] { cursor: auto; }
   .hub .best { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hub .best > div { max-width: 100%; white-space: normal; }
   .hub .speech-label { flex-basis: 100%; }
 
   /* Pick matrix on a phone: compact cards, number first */
@@ -3684,7 +3668,7 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .footer-ctas a:hover {
   text-decoration: underline;
 }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .cta-grid {
     grid-template-columns: 1fr;
   }

@@ -1,0 +1,3091 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout route="sovereignty">
+  <script
+    slot="head"
+    is:inline
+    src="https://kit.fontawesome.com/8af9787bd5.js"
+    crossorigin="anonymous"
+  ></script>
+  <style is:global>
+    :root {
+      /* page layout: the slides are sized by the viewport's height, so their vertical padding is too */
+      --column-gap: 64px;
+      --pad-y: 8vh; /* above and below a slide's text */
+      --section-space: 14vh; /* above a section's first slide */
+    }
+    @media (max-width: 991px) {
+      :root {
+        --column-gap: var(--gooey-space-5);
+        --pad-y: 34px;
+        --section-space: 34px;
+      }
+    }
+    .skip-link {
+      position: absolute;
+      left: var(--gooey-space-3);
+      top: -100%;
+      z-index: 101;
+      padding: var(--gooey-space-2) var(--gooey-space-4);
+      background: var(--gooey-ink);
+      color: var(--gooey-white);
+      border-radius: var(--gooey-radius-xs);
+      font-size: var(--gooey-text-md);
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus-visible {
+      top: var(--gooey-space-2);
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      padding: 80px 0 var(--gooey-space-6);
+      overflow: hidden;
+      border-bottom: 1px solid var(--gooey-line-soft);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .hero h1 {
+      max-width: 15ch;
+      margin: 0 0 var(--gooey-space-6);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-2xl);
+      font-weight: var(--gooey-weight-bold);
+      line-height: var(--gooey-leading-tight);
+    }
+    .hero .dek {
+      max-width: 30ch;
+      margin: 0 0 var(--gooey-space-6);
+      color: var(--gooey-ink-muted);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-lg);
+      font-style: italic;
+      line-height: var(--gooey-leading-normal);
+    }
+    #globeHeroAnchor {
+      display: none;
+    }
+
+    /* ---------- slides ----------
+       The rules between sections run the full width of the page, so the shared column (--maxw, --pad-x) is padding here. */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      column-gap: var(--column-gap);
+      align-items: start;
+      padding-inline: calc((100% - var(--maxw)) / 2 + var(--pad-x));
+    }
+    .scrolly + .scrolly {
+      padding-top: calc(var(--pad-y) / 2);
+      border-top: 1px solid var(--gooey-line-soft);
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 84vh;
+      padding: var(--pad-y) 0;
+    }
+    .step:first-child {
+      padding-top: var(--section-space);
+    }
+    .step h2 {
+      margin: 0 0 var(--gooey-space-5);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-xl);
+      font-weight: var(--gooey-weight-regular);
+      line-height: var(--gooey-leading-tight);
+    }
+    .step p {
+      margin: 0 0 var(--gooey-space-5);
+      color: var(--gooey-ink);
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-normal);
+    }
+    @media (min-width: 992px) {
+      .hero .dek,
+      .step h2 {
+        font-size: var(--gooey-text-xl);
+      }
+      .step h2 {
+        font-size: var(--gooey-text-2xl);
+      }
+      .step p {
+        font-size: var(--gooey-text-lg);
+      }
+    }
+
+    /* ---------- figures, charts and text ---------- */
+    body {
+      margin: 0;
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-normal);
+      background: var(--gooey-bg-page);
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      color: var(--gooey-ink);
+      text-underline-offset: 2px;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--gooey-teal-700);
+      outline-offset: 2px;
+    }
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 101;
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--gooey-teal-700);
+      transition: width 90ms linear;
+    }
+    .globe-float {
+      position: fixed;
+      z-index: 40;
+      pointer-events: none;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+    }
+    #globeDockAnchor {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(420px, 88%, 60vh);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .figlayer[data-vis="art-abstract"] {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: none !important;
+    }
+    .hero .tag {
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-semibold);
+      letter-spacing: var(--gooey-tracking-caps);
+      text-transform: uppercase;
+      color: var(--gooey-ink-muted);
+      margin-bottom: var(--gooey-space-6);
+    }
+    .hero-authors {
+      margin-bottom: var(--gooey-space-4);
+    }
+    .hero-authors .faces {
+      display: flex;
+      align-items: center;
+      gap: var(--gooey-space-4);
+    }
+    .hero-authors img {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--gooey-radius-full);
+      object-fit: cover;
+      border: 1px solid var(--gooey-line-soft);
+    }
+    .hero .byline {
+      display: flex;
+      align-items: center;
+      gap: var(--gooey-space-3);
+      font-size: var(--gooey-text-md);
+      color: var(--gooey-ink-muted);
+      flex-wrap: wrap;
+    }
+    .hero .byline b {
+      color: var(--gooey-ink);
+      font-weight: var(--gooey-weight-semibold);
+    }
+    .hero .byline .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: var(--gooey-radius-full);
+      background: var(--gooey-line-strong);
+    }
+    .col-text {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .media {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      top: auto;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(var(--media-y, 0));
+    }
+    .media.media-docked {
+      position: sticky;
+      top: 0;
+      transform: none;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 84vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .figlayer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gooey-space-4);
+      opacity: 0;
+      transform: translateY(10px) scale(0.99);
+      transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+      pointer-events: none;
+    }
+    .figlayer.active {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .figlayer[data-vis="img-desire"].fly-in.active {
+      transform: var(--fly-y, none);
+    }
+    .figlayer img {
+      max-height: 74vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: var(--gooey-radius-md);
+    }
+    .figlayer[data-vis="img-wright"] img {
+      max-height: 63vh;
+      max-width: 85%;
+    }
+    .figlayer[data-vis="chart-gemini"] .bench-chart-wrap,
+    .figlayer[data-vis="chart-glm"] .bench-chart-wrap {
+      width: 100%;
+      max-width: min(100%, 720px);
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: var(--gooey-space-2);
+    }
+    .bench-chart-head {
+      flex: none;
+    }
+    .scrolly-04 .stage:has(.figlayer[data-vis="chart-glm"].active) {
+      max-width: 700px;
+    }
+    .culture-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-4);
+      width: 100%;
+      max-width: 640px;
+    }
+    .culture-stack img {
+      max-height: 36vh;
+      width: 100%;
+      object-fit: contain;
+      border: none;
+      border-radius: 0;
+    }
+    .figlayer[data-vis="img-hotswap"] .culture-stack img {
+      max-height: 32vh;
+    }
+    .figlayer[data-vis="art-edge"] .culture-stack img {
+      max-height: 32vh;
+    }
+    .figlayer[data-vis="art-actors"] img {
+      border: none;
+      border-radius: 0;
+    }
+    .figlayer .artbox {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .figlayer .artbox svg {
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+    }
+    .figlayer figcaption {
+      font-size: var(--gooey-text-sm);
+      color: var(--gooey-ink-meta);
+      text-align: center;
+      line-height: var(--gooey-leading-normal);
+      max-width: 90%;
+    }
+    .figlayer figcaption a {
+      color: var(--gooey-ink-muted);
+    }
+    .figlayer .badge {
+      position: absolute;
+      top: calc(-1 * var(--gooey-space-1));
+      left: 0;
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-bold);
+      letter-spacing: var(--gooey-tracking-caps);
+      text-transform: uppercase;
+      color: var(--gooey-ink-soft);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-full);
+      padding: var(--gooey-space-1) var(--gooey-space-3);
+      background: var(--gooey-bg-page);
+    }
+    .stage-meta {
+      position: absolute;
+      right: var(--gooey-space-2);
+      bottom: var(--gooey-space-5);
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-xs);
+      color: var(--gooey-ink-soft);
+      letter-spacing: var(--gooey-tracking-caps);
+    }
+    .stage-meta b {
+      color: var(--gooey-ink);
+      font-weight: var(--gooey-weight-bold);
+    }
+    .chartwrap {
+      width: 100%;
+    }
+    .csvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      max-height: 62vh;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gooey-space-2) var(--gooey-space-3);
+      justify-content: center;
+      margin: var(--gooey-space-2) 0;
+    }
+    .chart-legend .li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gooey-space-2);
+      font-size: var(--gooey-text-xs);
+      color: var(--gooey-ink-muted);
+      cursor: pointer;
+      user-select: none;
+      padding: var(--gooey-space-1) var(--gooey-space-1);
+      border-radius: var(--gooey-radius-xs);
+    }
+    .chart-legend .li:hover {
+      background: var(--gooey-surface-100);
+    }
+    .chart-legend .li.off {
+      opacity: 0.34;
+    }
+    .chart-legend .sw {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--gooey-radius-xs);
+      flex: none;
+    }
+    .chart-legend .sw.line {
+      height: 3px;
+      width: 15px;
+      border-radius: var(--gooey-radius-xs);
+    }
+    text.tick {
+      fill: var(--gooey-ink-soft);
+      font-size: var(--gooey-text-xs);
+      font-family: var(--gooey-font-ui);
+    }
+    text.axlbl {
+      fill: var(--gooey-ink-muted);
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-semibold);
+      font-family: var(--gooey-font-ui);
+    }
+    #pubChart text.tick {
+      font-size: var(--gooey-text-md);
+    }
+    #pubLegend .li {
+      font-size: var(--gooey-text-md);
+    }
+    #dcChart text.tick {
+      font-size: var(--gooey-text-md);
+    }
+    #dcChart text.axlbl {
+      font-size: var(--gooey-text-md);
+    }
+    #dcLegend .li {
+      font-size: var(--gooey-text-md);
+    }
+    .bench-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gooey-space-2);
+      justify-content: center;
+      padding: var(--gooey-space-4) 0 var(--gooey-space-1);
+    }
+    .bench-chip {
+      appearance: none;
+      border: 1.5px solid var(--gooey-line-default);
+      background: var(--gooey-surface-50);
+      color: var(--gooey-ink-muted);
+      border-radius: var(--gooey-radius-full);
+      padding: var(--gooey-space-2) var(--gooey-space-4);
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-md);
+      font-weight: var(--gooey-weight-semibold);
+      line-height: var(--gooey-leading-tight);
+      cursor: pointer;
+      transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+    }
+    .bench-chip:hover {
+      border-color: var(--gooey-line-strong);
+      background: var(--gooey-surface-100);
+      color: var(--gooey-ink);
+    }
+    .bench-chip.active {
+      background: var(--gooey-ink);
+      border-color: var(--gooey-ink);
+      color: var(--gooey-white);
+    }
+    .bench-panels {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--gooey-space-6);
+      flex: 1;
+      min-height: 430px;
+      overflow: hidden;
+    }
+    .bench-panel {
+      flex: none;
+    }
+    .bench-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .dot {
+      cursor: pointer;
+    }
+    .barseg {
+      cursor: pointer;
+    }
+    .linedot {
+      cursor: pointer;
+    }
+    .linepath {
+      fill: none;
+      stroke-width: 2.4;
+    }
+    .pub-hit {
+      cursor: crosshair;
+    }
+    .col-text {
+      max-width: 560px;
+    }
+    #section-abstract {
+      max-width: 560px;
+      width: 100%;
+    }
+    .step-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gooey-space-2);
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-bold);
+      letter-spacing: var(--gooey-tracking-caps);
+      text-transform: uppercase;
+      color: var(--gooey-teal-700);
+      margin-bottom: var(--gooey-space-4);
+    }
+    .step-eyebrow .n {
+      color: var(--gooey-ink-soft);
+    }
+    .step h3 {
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      font-size: var(--gooey-text-xl);
+      line-height: var(--gooey-leading-tight);
+      margin: var(--gooey-space-6) 0 var(--gooey-space-2);
+    }
+    .step h4 {
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      font-size: var(--gooey-text-lg);
+      line-height: var(--gooey-leading-tight);
+      margin: var(--gooey-space-6) 0 var(--gooey-space-2);
+    }
+    .step p:last-child {
+      margin-bottom: 0;
+    }
+    .step .lead {
+      font-size: var(--gooey-text-lg);
+      line-height: var(--gooey-leading-normal);
+    }
+    .step .pull {
+      margin: var(--gooey-space-2) 0 0;
+      padding: var(--gooey-space-1) 0 var(--gooey-space-1) var(--gooey-space-6);
+      border-left: 3px solid var(--gooey-teal-700);
+    }
+    .step .pull p {
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-xl);
+      line-height: var(--gooey-leading-tight);
+      margin: 0;
+    }
+    .step .pull-wright p {
+      font-size: var(--gooey-text-2xl);
+      line-height: var(--gooey-leading-tight);
+    }
+    .step .pull-wright {
+      margin-bottom: var(--gooey-space-6);
+    }
+    .step .pull-wright .wright-red {
+      color: var(--gooey-danger);
+    }
+    .step .pull-wright .wright-teal {
+      color: var(--gooey-teal-700);
+    }
+    .step .pull .by {
+      font-size: var(--gooey-text-md);
+      color: var(--gooey-ink-muted);
+      margin-top: var(--gooey-space-3);
+    }
+    .step .mini {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--gooey-space-3);
+      margin-top: var(--gooey-space-2);
+    }
+    .step-text-cols-grid p {
+      margin: 0;
+    }
+    .step-text-cols-col h3 {
+      margin: 0 0 var(--gooey-space-2);
+    }
+    .step-text-cols-col h3:not(:first-child) {
+      margin-top: var(--gooey-space-6);
+    }
+    .step-text-cols-col h4 {
+      margin: 0 0 var(--gooey-space-2);
+    }
+    .step-text-cols-col h4:not(:first-child) {
+      margin-top: var(--gooey-space-6);
+    }
+    .step-text-cols-col p {
+      margin: 0;
+    }
+    .step-text-cols-figure {
+      margin: var(--gooey-space-6) 0 0;
+    }
+    .step-text-cols-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: none;
+      border-radius: 0;
+    }
+    .step-text-cols-figure figcaption {
+      font-size: var(--gooey-text-sm);
+      color: var(--gooey-ink-meta);
+      margin-top: var(--gooey-space-2);
+      line-height: var(--gooey-leading-normal);
+    }
+    .step-text-cols-figure figcaption a {
+      color: inherit;
+    }
+    .hausa-scatter-wrap {
+      width: 100%;
+      background: var(--gooey-blue-tint);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-md);
+      padding: var(--gooey-space-3) var(--gooey-space-2) var(--gooey-space-2);
+    }
+    .hausa-scatter-wrap h4 {
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      font-size: var(--gooey-text-lg);
+      line-height: var(--gooey-leading-tight);
+      margin: 0;
+      padding: var(--gooey-space-2) var(--gooey-space-3) 0;
+      text-align: center;
+      color: var(--gooey-ink);
+    }
+    .hausa-scatter-wrap .hausa-scatter-byline {
+      margin: 0;
+      padding: 0 var(--gooey-space-3) var(--gooey-space-2);
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-sm);
+      line-height: var(--gooey-leading-normal);
+      color: var(--gooey-ink-meta);
+      text-align: center;
+    }
+    .hausa-scatter-wrap .hausa-scatter-byline a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .hausa-scatter-svg .hausa-scatter-brand-logo {
+      pointer-events: none;
+    }
+    .hausa-scatter-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .hausa-scatter-svg .dot-hit {
+      cursor: pointer;
+    }
+    .hausa-scatter-svg .dot-logo {
+      pointer-events: none;
+    }
+    .step-text-cols-figure-below {
+      margin-top: var(--gooey-space-6);
+      max-width: min(100%, 640px);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .step-text-cols-figure-below .culture-stack {
+      max-width: none;
+    }
+    #section-workflows .step-text-cols-figure-below {
+      overflow: hidden;
+      line-height: var(--gooey-leading-none);
+    }
+    #section-workflows .step-text-cols-figure-below img {
+      display: block;
+      clip-path: inset(0 0 4px 0);
+      margin-bottom: calc(-1 * var(--gooey-space-1));
+    }
+    #section-workflows h2 {
+      max-width: 900px;
+    }
+    #section-rec-swap h3 {
+      margin-bottom: var(--gooey-space-6);
+    }
+    .step .mini .m {
+      display: flex;
+      gap: var(--gooey-space-3);
+      background: var(--gooey-surface-50);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-md);
+      padding: var(--gooey-space-4);
+    }
+    .step .mini .m i {
+      color: var(--gooey-ink);
+      font-size: var(--gooey-text-base);
+      margin-top: var(--gooey-space-1);
+    }
+    .step .mini .m h5 {
+      font-family: var(--gooey-font-ui);
+      font-weight: var(--gooey-weight-bold);
+      font-size: var(--gooey-text-md);
+      margin: 0 0 var(--gooey-space-1);
+    }
+    .step .mini .m p {
+      font-size: var(--gooey-text-md);
+      color: var(--gooey-ink-muted);
+      margin: 0;
+      line-height: var(--gooey-leading-normal);
+    }
+    .lever-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gooey-space-3);
+      width: 100%;
+      max-width: 540px;
+    }
+    .lever-grid .lg-card {
+      background: var(--gooey-surface-50);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-md);
+      padding: var(--gooey-space-3) var(--gooey-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-2);
+    }
+    .lever-grid .lg-card i {
+      color: var(--gooey-teal-700);
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-none);
+    }
+    .lever-grid .lg-card h5 {
+      font-family: var(--gooey-font-ui);
+      font-weight: var(--gooey-weight-bold);
+      font-size: var(--gooey-text-sm);
+      margin: 0;
+      line-height: var(--gooey-leading-tight);
+      color: var(--gooey-ink);
+    }
+    .lever-grid .lg-card p {
+      font-size: var(--gooey-text-xs);
+      color: var(--gooey-ink-muted);
+      margin: 0;
+      line-height: var(--gooey-leading-normal);
+    }
+    .hscroll-spacer {
+      height: 0;
+      pointer-events: none;
+    }
+    .hcard img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      border-bottom: 1px solid var(--gooey-line-soft);
+      max-height: 42vh;
+    }
+    .hcard h3 {
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      font-size: var(--gooey-text-xl);
+      line-height: var(--gooey-leading-tight);
+      margin: var(--gooey-space-5) var(--gooey-space-5) var(--gooey-space-3);
+    }
+    .hcard p {
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-normal);
+      color: var(--gooey-ink-muted);
+      margin: 0 var(--gooey-space-5) var(--gooey-space-6);
+      flex: 1;
+    }
+    .chart-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--gooey-space-3);
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-base);
+      margin: 0 0 var(--gooey-space-2);
+    }
+    .chart-brand img {
+      border-radius: var(--gooey-radius-xs);
+    }
+    .chart-brand a {
+      color: var(--gooey-ink-muted);
+    }
+    .inline-vis {
+      display: none;
+    }
+
+    /* ---------- full-width slides ---------- */
+    .step.step-text-cols {
+      position: relative;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    .step-text-cols-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--column-gap);
+      align-items: start;
+      width: 100%;
+    }
+    .scrolly-text-wide,
+    .scrolly-finale,
+    .scrolly-img-slide,
+    .scrolly-quote,
+    .scrolly-hscroll {
+      display: block;
+    }
+    .scrolly-text-wide .col-text {
+      max-width: none;
+    }
+    .scrolly-text-wide .stage-meta,
+    .scrolly-finale .stage-meta {
+      right: 0;
+      bottom: var(--gooey-space-6);
+    }
+    .scrolly-finale .col-text {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .scrolly-finale .step {
+      position: relative;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* one figure, or one line, in the middle of the screen */
+    .scrolly.scrolly-img-slide,
+    .scrolly.scrolly-quote,
+    .scrolly.scrolly-hscroll {
+      padding: 0;
+    }
+    .scrolly .step-img-slide,
+    .scrolly .step-quote {
+      position: relative;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: calc(var(--site-header-h) + var(--gooey-space-2))
+        calc((100% - var(--maxw)) / 2 + var(--pad-x));
+    }
+    .step-img-slide-figure {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1180px;
+      min-height: 0;
+      margin: 0;
+    }
+    .step-img-slide-figure img {
+      width: 100%;
+      height: auto;
+      max-height: calc(
+        100vh - 2 * (var(--site-header-h) + var(--gooey-space-2))
+      );
+      max-height: calc(
+        100dvh - 2 * (var(--site-header-h) + var(--gooey-space-2))
+      );
+      object-fit: contain;
+    }
+    .step-quote {
+      text-align: center;
+    }
+    .step-quote h2 {
+      max-width: 16ch;
+      margin: 0;
+      font-size: var(--gooey-text-2xl);
+      font-weight: var(--gooey-weight-bold);
+    }
+    .step-img-slide .stage-meta,
+    .step-quote .stage-meta {
+      right: calc((100% - var(--maxw)) / 2 + var(--pad-x));
+      bottom: var(--gooey-space-6);
+    }
+
+    /* cards that scroll sideways as the page scrolls down (initHScrollSections) */
+    .hscroll-header.step {
+      --pad-y: 3vh;
+      --section-space: 5vh;
+      min-height: auto;
+      padding-inline: calc((100% - var(--maxw)) / 2 + var(--pad-x));
+    }
+    .hscroll-pin {
+      position: sticky;
+      top: var(--site-header-h);
+      display: flex;
+      align-items: center;
+      height: calc(100vh - var(--site-header-h));
+      overflow: hidden;
+    }
+    .hscroll-track {
+      display: flex;
+      gap: var(--gooey-space-6);
+      padding: 0 calc((100% - var(--maxw)) / 2 + var(--pad-x));
+      will-change: transform;
+    }
+    .hcard {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 min(440px, calc(100vw - 2 * var(--pad-x)));
+      min-height: min(68vh, 600px);
+      overflow: hidden;
+      background: var(--gooey-surface-50);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+    }
+
+    /* ---------- phones and tablets: one column, each figure under its text (initMobileFlow) ---------- */
+    @media (max-width: 991px) {
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+        padding-bottom: 0;
+      }
+      #globeHeroAnchor {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: min(92vw, 480px);
+        padding: var(--gooey-space-6) 0;
+      }
+      .scrolly {
+        display: block;
+      }
+      .scrolly + .scrolly {
+        padding-top: 0;
+      }
+      .step {
+        min-height: auto;
+      }
+      .step-text-cols-grid {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-text-wide .stage-meta,
+      .scrolly-finale .stage-meta {
+        position: static;
+        margin-top: var(--gooey-space-6);
+        text-align: right;
+      }
+      .scrolly .step-img-slide {
+        padding: 0;
+      }
+      .step-img-slide-figure img {
+        max-height: 100vh;
+        max-height: 100dvh;
+      }
+      .step-img-slide .stage-meta,
+      .step-quote .stage-meta {
+        right: var(--pad-x);
+        bottom: var(--gooey-space-4);
+      }
+      .hscroll-header.step {
+        --pad-y: 4vh;
+        --section-space: 12vh;
+      }
+      .hcard {
+        flex-basis: min(340px, calc(100vw - 2 * var(--pad-x)));
+      }
+    }
+    @media (max-width: 991px) {
+      .mobile-flow .scrolly:not(.scrolly-hscroll) {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+      .mobile-flow .col-text {
+        max-width: 100%;
+        min-width: 0;
+      }
+      .globe-in-hero {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: min(92vw, 440px) !important;
+        height: min(92vw, 440px) !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .scrolly:not(.scrolly-hscroll) .media {
+        display: none !important;
+      }
+      .mobile-flow .inline-vis {
+        display: block;
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        padding: var(--gooey-space-2) 0 var(--gooey-space-6);
+        margin: 0;
+      }
+      .mobile-flow .inline-vis .figlayer {
+        position: relative !important;
+        inset: unset !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        align-items: stretch;
+        justify-content: flex-start;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto;
+        gap: var(--gooey-space-3);
+      }
+      .mobile-flow .inline-vis .chartwrap,
+      .mobile-flow .inline-vis .csvg,
+      .mobile-flow .inline-vis .bench-chart-wrap,
+      .mobile-flow .inline-vis .bench-panels,
+      .mobile-flow .inline-vis .bench-panel,
+      .mobile-flow .inline-vis .bench-svg,
+      .mobile-flow .inline-vis .hausa-scatter-wrap,
+      .mobile-flow .inline-vis .hausa-scatter-svg,
+      .mobile-flow .inline-vis .culture-stack,
+      .mobile-flow .inline-vis .artbox,
+      .mobile-flow .step-text-cols-figure .hausa-scatter-wrap,
+      .mobile-flow .step-text-cols-figure .hausa-scatter-svg {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      .mobile-flow .inline-vis .figlayer figcaption {
+        max-width: 100%;
+      }
+      .mobile-flow .inline-vis .figlayer > img {
+        max-width: 100%;
+        width: 100%;
+        object-fit: contain;
+        max-height: 70vh;
+        border-radius: var(--gooey-radius-md);
+        border: 1px solid var(--gooey-line-soft);
+      }
+      .mobile-flow .inline-vis .chart-brand {
+        font-size: var(--gooey-text-md);
+        line-height: var(--gooey-leading-normal);
+        gap: var(--gooey-space-2);
+        justify-content: center;
+        text-align: center;
+        flex-wrap: wrap;
+      }
+      .mobile-flow .inline-vis .chart-brand img {
+        width: 22px;
+        height: 22px;
+        max-width: 22px;
+        max-height: 22px;
+        flex: 0 0 22px;
+        border: none;
+        border-radius: var(--gooey-radius-xs);
+        object-fit: contain;
+      }
+      .mobile-flow .inline-vis .chart-brand span {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .mobile-flow .inline-vis .culture-stack img {
+        max-height: 40vh;
+        border: none;
+        border-radius: 0;
+      }
+      .mobile-flow
+        .inline-vis
+        .figlayer[data-vis="img-hotswap"]
+        .culture-stack
+        img {
+        max-height: 36vh;
+      }
+      .mobile-flow
+        .inline-vis
+        .figlayer[data-vis="art-edge"]
+        .culture-stack
+        img {
+        max-height: 36vh;
+      }
+      .mobile-flow .inline-vis .figlayer[data-vis="img-wright"] > img {
+        max-height: 60vh;
+        max-width: 85%;
+      }
+      .mobile-flow
+        .inline-vis
+        .figlayer[data-vis="chart-gemini"]
+        .bench-chart-wrap,
+      .mobile-flow
+        .inline-vis
+        .figlayer[data-vis="chart-glm"]
+        .bench-chart-wrap {
+        max-height: none;
+      }
+      .mobile-flow .inline-vis .figlayer[data-vis="chart-gemini"] .chart-brand,
+      .mobile-flow .inline-vis .figlayer[data-vis="chart-glm"] .chart-brand {
+        font-size: var(--gooey-text-base);
+      }
+      .mobile-flow .inline-vis .figlayer[data-vis="chart-gemini"] .bench-chip,
+      .mobile-flow .inline-vis .figlayer[data-vis="chart-glm"] .bench-chip {
+        font-size: var(--gooey-text-base);
+        padding: var(--gooey-space-2) var(--gooey-space-4);
+      }
+      .mobile-flow .inline-vis .figlayer[data-vis="art-actors"] > img {
+        border: none;
+        border-radius: 0;
+      }
+      .mobile-flow .inline-vis .figlayer .artbox svg {
+        max-height: 50vh;
+      }
+      .mobile-flow .inline-vis .csvg {
+        width: 100%;
+        max-width: 100%;
+        max-height: 45vh;
+        overflow: hidden;
+      }
+      .mobile-flow .inline-vis .lever-grid {
+        max-width: none;
+      }
+      .mobile-flow .inline-vis .figlayer figcaption {
+        font-size: var(--gooey-text-xs);
+      }
+      .col-text {
+        max-width: none;
+      }
+      .hausa-scatter-wrap .hausa-scatter-byline {
+        font-size: var(--gooey-text-sm);
+        line-height: var(--gooey-leading-normal);
+      }
+    }
+
+    /* ---------- motion, tooltip, acknowledgements ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .figlayer {
+        transition: none;
+      }
+    }
+    .tip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      background: var(--gooey-ink);
+      color: var(--gooey-white);
+      border-radius: var(--gooey-radius-sm);
+      padding: var(--gooey-space-2) var(--gooey-space-3);
+      font-size: var(--gooey-text-sm);
+      line-height: var(--gooey-leading-normal);
+      box-shadow: var(--gooey-shadow-md);
+      max-width: 250px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition:
+        opacity 0.11s ease,
+        transform 0.11s ease;
+    }
+    .tip.on {
+      opacity: 1;
+      transform: none;
+    }
+    .tip b {
+      font-weight: var(--gooey-weight-bold);
+    }
+    .tip .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--gooey-space-4);
+    }
+    .tip .tt-k {
+      color: var(--gooey-line-strong);
+    }
+    .tip .muted {
+      color: var(--gooey-line-strong);
+    }
+    .ack {
+      max-width: 680px;
+    }
+    .ack h3 {
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      font-size: var(--gooey-text-xl);
+      margin: 0 0 var(--gooey-space-4);
+    }
+    .ack ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: var(--gooey-text-md);
+      color: var(--gooey-ink-muted);
+      line-height: var(--gooey-leading-normal);
+    }
+    .ack ul b {
+      color: var(--gooey-ink);
+      font-weight: var(--gooey-weight-semibold);
+    }
+    .refs {
+      margin-top: var(--gooey-space-6);
+    }
+    .refs h3 {
+      font-family: var(--gooey-font-heading);
+      font-weight: var(--gooey-weight-regular);
+      font-size: var(--gooey-text-lg);
+      margin: 0 0 var(--gooey-space-3);
+    }
+    .ref-list {
+      margin: 0;
+      padding: 0 0 0 var(--gooey-space-5);
+      font-size: var(--gooey-text-sm);
+      color: var(--gooey-ink-meta);
+      line-height: var(--gooey-leading-normal);
+    }
+    .ref-list li {
+      margin: 0 0 var(--gooey-space-3);
+    }
+    .ref-list a {
+      color: var(--gooey-ink-muted);
+      word-break: break-word;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+  <Fragment slot="before-header">
+    <a class="skip-link" href="#main">
+      Skip to main content
+    </a>
+    <div class="progress">
+      <i id="progbar"></i>
+    </div>
+  </Fragment>
+  <!-- prettier-ignore -->
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div class="tag">Gooey.AI · Position paper</div>
+        <h1>How Middle Powers Cooperate for AI&nbsp;Sovereignty</h1>
+        <p class="dek">What AI sovereignty means and how we can achieve it.</p>
+        <div class="hero-authors">
+          <div class="faces">
+            <a
+              href="https://www.linkedin.com/in/sean-blagsvedt"
+              target="_blank"
+              rel="noopener"
+              aria-label="Sean Blagsvedt on LinkedIn"
+              ><img
+                src="assets/sean-blagsvedt.jpg"
+                width="56"
+                height="56"
+                alt="Sean Blagsvedt"
+            /></a>
+            <a
+              href="https://www.linkedin.com/in/arcnoid"
+              target="_blank"
+              rel="noopener"
+              aria-label="Archana Prasad on LinkedIn"
+              ><img
+                src="assets/archana-prasad.jpg"
+                width="56"
+                height="56"
+                alt="Archana Prasad"
+            /></a>
+          </div>
+        </div>
+        <div class="byline">
+          <span
+            >By
+            <a
+              href="https://www.linkedin.com/in/sean-blagsvedt"
+              target="_blank"
+              rel="noopener"
+              ><b>Sean Blagsvedt</b></a
+            >
+            &amp;
+            <a
+              href="https://www.linkedin.com/in/arcnoid"
+              target="_blank"
+              rel="noopener"
+              ><b>Archana Prasad</b></a
+            ></span
+          ><span class="dot"></span
+          ><span
+            >Founders,
+            <a href="https://gooey.ai" target="_blank" rel="noopener"
+              >Gooey.AI</a
+            ></span
+          >
+        </div>
+      </div>
+      <div id="globeHeroAnchor" aria-hidden="true"></div>
+    </header>
+
+    <!-- ===================== SCROLLYTELLING ===================== -->
+
+    <div class="scrolly scrolly-abstract">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="art-abstract">
+            <div id="globeDockAnchor" aria-hidden="true"></div>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-abstract"
+          data-vis="art-abstract"
+          data-section="Abstract"
+        >
+          <span class="step-eyebrow">Abstract</span>
+          <p class="lead">
+            Middle power nations trail the US &amp; China in AI compute and talent but together we can
+            thrive with <b>sovereign AI</b> that is <b>beneficial to local communities and businesses;
+            reflective of our languages, culture, and productivity needs; not extractive, surveilled
+            nor suspendable</b> by other nations; and <b>open</b> to democratize expertise and achieve
+            autonomy through choice.
+</p>
+<p>
+            We argue middle powers - including India, UK and the nations of Europe, SE Asia, Africa,
+            Latin America - should cooperate to <b>shape AI benchmarks</b>; <b>publish representative
+            datasets</b> to improve both private and open source models; work to <b>commoditize models</b>
+            by mandating standards, supporting locally deployable models and architecting for
+            swappability; <b>spread AI impactful workflows</b> that advance SDGs and empower every
+            nation.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-img-slide">
+      <section
+        class="step step-img-slide"
+        id="section-overview"
+        data-vis="img-overview"
+        data-section="Overview"
+      >
+        <figure class="step-img-slide-figure">
+          <img
+            src="images/image42.png"
+            alt="How Middle Powers Cooperate for AI Sovereignty — infographic summarizing AI sovereignty goals and recommendations"
+          />
+        </figure>
+        <div class="stage-meta">
+          <b class="step-count">01</b> / <span class="step-total">30</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="scrolly scrolly-01 scrolly-text-wide">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-sovereign-desire"
+          data-vis="img-desire"
+          data-section="The sovereign desire"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">01</span> The sovereign desire</span
+          >
+          <h2>The sovereign desire</h2>
+          <div class="step-text-cols-grid">
+            <p>
+              Amidst the global AI race, middle powers face immense pressure to
+              forge their own digital destiny. The risk is concrete: rising
+              integration and ubiquity of AI in private and public infrastructure
+              implies that systems running local businesses, schools, hospitals,
+              banks, and government services will be trained on non-local norms
+              and languages; susceptible to be repriced, surveilled, or suspended
+              by foreign governments and corporations. With the June 2026 US
+              directive suspending access to Anthropic's latest Claude Fable 5 and
+              Mythos models to all foreign nationals, this is no longer a distant
+              reality. Frontier model capabilities are increasingly viewed as
+              national security assets, framed not as software but strategic
+              infrastructure. Increasingly, dependence on a foreign AI ecosystem
+              means inviting structural vulnerability.
+            </p>
+            <p>
+              For middle powers, AI sovereignty thus has never been more urgent.
+              We argue that the path forward is not what some political rhetoric
+              suggests: complete self-sufficiency across the entire AI value chain
+              — energy, chips, infrastructure, models and applications. That path
+              is neither economically realistic, desirable nor necessary.
+            </p>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-02">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="chart-dc">
+            <div class="chartwrap">
+              <div class="chart-brand">
+                <img
+                  src="https://www.google.com/s2/favicons?domain=epoch.ai&amp;sz=32"
+                  width="22"
+                  height="22"
+                  alt=""
+                /><span
+                  >US Frontier Data Centers ·
+                  <a href="https://epoch.ai" target="_blank" rel="noopener"
+                    >Epoch.AI</a
+                  ></span
+                >
+              </div>
+              <div class="chart-legend" id="dcLegend"></div>
+              <svg
+                class="csvg"
+                id="dcChart"
+                viewBox="0 0 760 560"
+                role="img"
+                aria-label="Frontier data center cost scatter"
+              ></svg>
+            </div>
+            <figcaption>
+              Build cost vs. operational date, bubble ≈ power. Hover any
+              project. Cost figures are public estimates.
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="chart-pub">
+            <div class="chartwrap">
+              <div class="chart-brand">
+                <img
+                  src="https://www.google.com/s2/favicons?domain=oecd.ai&amp;sz=32"
+                  width="22"
+                  height="22"
+                  alt=""
+                /><span
+                  >AI publications by country ·
+                  <a href="https://oecd.ai" target="_blank" rel="noopener"
+                    >OECD</a
+                  ></span
+                >
+              </div>
+              <div class="chart-legend" id="pubLegend"></div>
+              <svg
+                class="csvg"
+                id="pubChart"
+                viewBox="0 0 760 520"
+                role="img"
+                aria-label="AI publications by country"
+              ></svg>
+            </div>
+            <figcaption>
+              Share of the world's AI publications (%), 2016–2026. Click a
+              country to toggle.
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-wright">
+            <img
+              src="images/image1.png"
+              alt="Nonzero: The Logic of Human Destiny by Robert Wright"
+            />
+            <figcaption>
+              Robert Wright, <i>Nonzero: The Logic of Human Destiny</i>.
+            </figcaption>
+          </figure>
+  
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-outgunned"
+          data-vis="chart-dc"
+          data-section="Current AI Landscape"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">02</span> Current AI Landscape</span
+          >
+          <h2>But let's face it. We're outgunned.</h2>
+          <p>
+            Let's look at the numbers. When it comes to
+            <a
+              href="https://epoch.ai/data/data-centers?view=graph&tab=cost&colorCategorization=primaryUser"
+              target="_blank"
+              rel="noopener"
+              >compute spend</a
+            >
+            — the energy, real estate, chips and data centers driving AI — the
+            US and China are orders of magnitude ahead of any other country.
+          </p>
+          <p>
+            The single largest planned US site — Microsoft's Fairwater Wisconsin
+            (3,328&nbsp;MW, primary user OpenAI) — alone rivals the entire
+            national AI budget of most middle powers.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          data-vis="chart-pub"
+          data-section="Current AI Landscape"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">02</span> Current AI Landscape</span
+          >
+          <p>
+            AI talent &amp; research is similarly concentrated; China and the US
+            are expected to publish more than half of all AI papers in 2026,
+            with the 27 EU nations publishing 11.3% and India at 8.4%.
+          </p>
+          <p>
+            A 2026 Economist
+            <a
+              href="https://www.economist.com/interactive/science-and-technology/2026/03/25/china-is-winning-the-ai-talent-race"
+              target="_blank"
+              rel="noopener"
+              >report</a
+            >
+            reveals that Chinese organisations account for 37% of world's
+            leading AI researchers, with U.S. organisations trailing with a
+            close 32%.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          data-vis="img-wright"
+          data-section="Current AI Landscape"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">02</span> Current AI Landscape</span
+          >
+          <p>
+            And from this collective but under-resourced stance, we recall
+            Robert Wright.
+          </p>
+          <div class="pull pull-wright">
+            <p>
+              "<span class="wright-red">Zero-sum threats</span>
+              create<br /><span class="wright-teal"
+                >non-zero-sum incentives</span
+              >."
+            </p>
+            <div class="by">— Robert Wright, <i>Nonzero</i></div>
+          </div>
+          <p>
+            While independent nations may not be able to effectively compete and
+            sway the AI market, like-minded coordinated states can. Instead of
+            building walled gardens, middle power nations can work together on
+            shared infrastructure and standards, to help create digital
+            foundations that build on everyone's progress.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-hscroll scrolly-03" id="hscroll-goals">
+      <div
+        class="hscroll-header step"
+        id="section-goals"
+        data-vis="hcards-goals"
+        data-section="Our goals"
+      >
+        <span class="step-eyebrow"><span class="n">03</span> Our goals</span>
+        <h2>Our goals for AI sovereignty</h2>
+        <p>Four properties define sovereign AI worth building. It must be:</p>
+      </div>
+
+
+
+      <div class="hscroll-pin">
+        <div class="hscroll-track" aria-label="Goals — scroll horizontally">
+          <article class="hcard">
+            <img
+              src="images/image13.png"
+              alt="Beneficial to local citizens, communities, and businesses"
+            />
+            <h3>Beneficial to local citizens, communities, and businesses</h3>
+            <p>
+              Sovereign AI must benefit each nation's people, society and
+              economy, while mitigating harms and risks.
+            </p>
+          </article>
+          <article class="hcard">
+            <img
+              src="images/image6.png"
+              alt="Reflective of local languages, culture, and productivity needs"
+            />
+            <h3>
+              Reflective of local languages, culture, and productivity needs
+            </h3>
+            <p>
+              Sovereign AI must not only speak the languages of each nation, but
+              also reflect its broader visual, audio and cultural traditions. It
+              must enhance the productivity needs of a nation. A model that can
+              solve English coding challenges, but can't provide reasonable
+              farming advice in Indic languages when 65% of
+              <a
+                href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1939473&amp;reg=3&amp;lang=2"
+                target="_blank"
+                rel="noopener"
+                >Indians work in agriculture</a
+              >
+              and related industries, by definition can't be very useful to most
+              Indians.
+            </p>
+          </article>
+          <article class="hcard">
+            <img
+              src="images/image17.png"
+              alt="Not extractive, surveilled nor suspendable by other nations"
+            />
+            <h3>Not extractive, surveilled nor suspendable by other nations</h3>
+            <p>
+              The greatest productivity leap of this century cannot come with a
+              foreign tax on every digital interaction to the powers that
+              dominated the last one. Sovereign AI implies freedom from citizen
+              conversations being subject to
+              <a
+                href="https://www.bbc.co.uk/news/articles/ckge8zkr0d2o"
+                target="_blank"
+                rel="noopener"
+                >foreign surveillance</a
+              >
+              and government communication tools that can't be suspended with
+              geopolitical shifts (see EU prosecutor
+              <a
+                href="https://www.euractiv.com/news/international-criminal-court-to-ditch-microsoft-office-for-european-open-source-alternative/"
+                target="_blank"
+                rel="noopener"
+                >Karim Khan's suspended Microsoft Office account</a
+              >). Sovereign telecommunications can be a guide here too; nations
+              don't pay US or Chinese companies to connect every domestic phone
+              call. We should demand the same of AI.
+            </p>
+          </article>
+          <article class="hcard">
+            <img
+              src="images/image46.png"
+              alt="World map showing AI workflows and expertise spreading across Germany, Nigeria, Kenya, India, Indonesia, and Brazil"
+            />
+            <h3>Impactful with benefits and expertise that can easily spread</h3>
+            <p>
+              Finally, sovereign AI must push forward each country's and the
+              <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener"
+                >UN's Sustainable Development Goals</a
+              >. And when we find AI hardware, software and solutions that work
+              responsibly and sustainably, they should easily spread, with each
+              country able to quickly learn from and sell new AI products to
+              each other.
+            </p>
+          </article>
+        </div>
+      </div>
+      <div class="hscroll-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="scrolly scrolly-quote">
+      <section
+        class="step step-quote"
+        id="section-cooperate"
+        data-vis="art-levers"
+        data-section="How they cooperate"
+      >
+      
+        <h2>So how do middle powers cooperate for AI sovereignty?</h2>
+        <div class="stage-meta">
+          <b class="step-count">01</b> / <span class="step-total">30</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="scrolly scrolly-04">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+        
+          <figure class="figlayer" data-vis="art-scoreboard">
+            <div class="artbox"></div>
+          </figure>
+          <figure class="figlayer" data-vis="chart-gemini">
+            <div class="chartwrap bench-chart-wrap">
+              <div class="bench-chart-head">
+                <div class="chart-brand">
+                  <img
+                    src="https://www.google.com/s2/favicons?domain=deepmind.google&amp;sz=32"
+                    width="22"
+                    height="22"
+                    alt=""
+                  /><span
+                    >Gemini 3.5 Flash benchmarks ·
+                    <a
+                      href="https://deepmind.google/models/gemini/flash/#performance"
+                      target="_blank"
+                      rel="noopener"
+                      >Google DeepMind</a
+                    ></span
+                  >
+                </div>
+                <div class="bench-chips" id="geminiBenchChips"></div>
+              </div>
+              <div class="bench-panels" id="geminiBenchPanels"></div>
+            </div>
+            <figcaption>
+              Benchmarks showcased by Gemini 3.5 Flash on release ·
+              <a
+                href="https://deepmind.google/models/gemini/flash/#performance"
+                target="_blank"
+                rel="noopener"
+                >Google DeepMind</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="chart-glm">
+            <div class="chartwrap bench-chart-wrap">
+              <div class="bench-chart-head">
+                <div class="chart-brand">
+                  <img
+                    src="assets/zhipu-logo.svg"
+                    width="22"
+                    height="22"
+                    alt=""
+                  /><span
+                    >GLM 5.2 benchmarks ·
+                    <a
+                      href="https://docs.z.ai/guides/llm/glm-5.2"
+                      target="_blank"
+                      rel="noopener"
+                      >Z.ai</a
+                    ></span
+                  >
+                </div>
+                <div class="bench-chips" id="glmBenchChips"></div>
+              </div>
+              <div class="bench-panels" id="glmBenchPanels"></div>
+            </div>
+            <figcaption>
+              Benchmarks showcased by GLM 5.2 on release ·
+              <a
+                href="https://docs.z.ai/guides/llm/glm-5.2"
+                target="_blank"
+                rel="noopener"
+                >Z.ai</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-bench">
+            <img
+              src="images/image22.png"
+              alt="Benchmark opportunity for middle powers — agriculture and local productivity"
+            />
+          </figure>
+          <figure class="figlayer" data-vis="img-culture7">
+            <div class="culture-stack">
+              <img
+                src="images/image26.png"
+                alt="Van Gogh landscape vs Kamala Harris in the style of Van Gogh (DALL·E 3)"
+              />
+              <img
+                src="images/image27.png"
+                alt="Madhubani painting vs Kamala Harris in the style of a Madhubani painting"
+              />
+            </div>
+          </figure>
+          <figure class="figlayer" data-vis="img-culture8">
+            <img
+              src="images/image36.gif"
+              alt="Indian miniature-style painting — two women in traditional dress riding a motorcycle past a street scene"
+            />
+            <figcaption>
+              Dataset → fine-tuned image model → custom video —
+              <a
+                href="https://gooey.ai/beyondbias"
+                target="_blank"
+                rel="noopener"
+                >gooey.ai/beyondbias</a
+              >
+            </figcaption>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-benchmarks"
+          data-vis="chart-gemini"
+          data-section="1 · Shape Benchmarks"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 01</span> Shape Benchmarks</span
+          >
+          <h2>Influence the AI benchmarks</h2>
+          <p>
+            What gets measured, gets built. Every AI lab is pouring billions
+            into topping an ever-evolving and frankly highly geeky set of
+            benchmarks attempting to evaluate which AI model beats the others.
+          </p>
+          <div class="pull">
+            <p>
+              "My engineers will work 25 hours per day to score a tenth of a
+              point higher on a popular eval."
+            </p>
+            <div class="by">
+              —
+              <a href="mailto:dorukc@google.com" target="_blank" rel="noopener"
+                >Doruk Caner</a
+              >, Director at DeepMind
+            </div>
+          </div>
+          <p>
+            Popular AI benchmarks published by model makers as a proof of their
+            AI supremacy tend to reflect the fields that produce AI engineers
+            and over-index on arcane knowledge.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          data-vis="chart-glm"
+          data-section="1 · Shape Benchmarks"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 01</span> Shape Benchmarks</span
+          >
+          <p>
+            Benchmarks such as
+            <a href="https://agi.safe.ai/" target="_blank" rel="noopener"
+              >Humanity's Last Exam</a
+            >,
+            <a
+              href="https://arcprize.org/arc-agi/2"
+              target="_blank"
+              rel="noopener"
+              >ARC-AGI2</a
+            >
+            and
+            <a
+              href="https://epoch.ai/benchmarks/gpqa-diamond"
+              target="_blank"
+              rel="noopener"
+              >GPQA Diamond</a
+            >
+            test deep knowledge and skills in math, programming and the most
+            lucrative professional services of the West — medicine, finance and
+            law.
+          </p>
+          <p>
+            The opportunity for middle powers is to create and proselytize
+            benchmarks that represent their specific national productivity
+            needs. E.g. Wouldn't it be great if Google and OpenAI loudly
+            proclaimed the quality of their smallholder agriculture advice — a
+            field that 42% of the world's households (<a
+              href="https://documents1.worldbank.org/curated/en/587251468175472382/pdf/41455optmzd0PA18082136807701PUBLIC1.pdf"
+              target="_blank"
+              rel="noopener"
+              >World Bank</a
+            >) rely on for their primary income and is changing dramatically
+            with wars, increased fertilizer prices and climate change — vs just
+            PhD level math?
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="section-datasets"
+          data-vis="img-dataset-trio"
+          data-vis-desktop="img-culture7"
+          data-section="2 · Publish  Datasets"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 02</span> Publish Datasets</span
+          >
+          <h2>Publish representative datasets</h2>
+          <p>
+            All AI models are reflections of their training datasets. AI model
+            makers trained their models on
+            <a href="https://commoncrawl.org/" target="_blank" rel="noopener"
+              >much of the Internet</a
+            >. Hence, the cultures, languages and nations that dominated the
+            imagery, text and increasingly video of the early 2020s Internet are
+            those that AI now generates for everyone.
+          </p>
+          <p>
+            The problem that arises is one of continued cultural and economic
+            hegemony manifested in AI model performance along three axes.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-dataset-axes-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-dataset-axes"
+          data-vis="img-culture7"
+          data-vis-desktop="text-axes"
+          data-section="2 · Publish Datasets"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 02</span> Publish Datasets</span
+          >
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <h3>Axis 01: Language</h3>
+              <p>
+                English, EU and Chinese languages dominate much of the world's
+                Internet text and their speakers command most of the world's richest
+                economies. Hence, these languages tend to be reasonably well
+                understood and generated in text and voice. Low-resource languages
+                spoken by less than 100 million people traditionally have not
+                garnered the datasets nor requisite market potential for AI makers
+                to focus on, and hence, the digital divide exacerbates, with
+                low-resource language speakers engaging with often addictive social
+                media, without the economic and knowledge access of
+                productivity-enhancing AI.
+              </p>
+              <h3>Axis 02: Domain understanding &amp; reasoning</h3>
+              <p>
+                The major AI labs have spent billions of dollars to train AI on the
+                most valuable Western professions including programming, finance,
+                medicine and law. Thousands of person-years of coders, accountants,
+                doctors and lawyers have been spent rating and annotating AI
+                generated, mostly English responses and these efforts have achieved
+                incredible gains in step-by-step "thinking" and AI performance in
+                the fields mostly US tech firms believed would be the easiest to
+                monetize. Those industries and markets far from Beijing and Silicon
+                Valley have seen far less investment and hence, the potential impact
+                of AI in these non-lucrative fields isn't being met.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <h3>Axis 03: Culture</h3>
+              <p>
+                This inequity in AI generated output is detectable in language but
+                often ridiculous in images. Ask image models for culturally specific
+                visual styles and they may flatten, confuse, or Westernize them. Ask
+                for local people, clothing, architecture, crops, festivals, or
+                classroom settings and AI models often return the Western gaze on
+                Global South culture — see Kamala Harris in Bollywood dress — rather
+                than indigenous cultural styles (as shown above).
+              </p>
+              <br>
+              <p>
+                This problem is particularly urgent as many emerging countries seek
+                to equip their students with AI skills, pushing tools such as Google
+                Slides and M365 into classrooms, with students then using image
+                generation models that often don't represent local cultures well.
+                These misrepresentations — images and the textual descriptions
+                around them — then become training data for future iterations of AI
+                models, baking in deeply flawed representations of Global South
+                cultures.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-dataset-areas-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-dataset-areas"
+          data-vis="img-bench"
+          data-section="2 · Publish Datasets"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 02</span> Publish Datasets</span
+          >
+          <p><b>
+            To build more inclusive AI, middle powers should cooperate on
+            datasets that cover three areas:
+          </b>
+          </p>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <h3>Languages</h3>
+              <p>
+                Speech, text, dialects, code-switching, and local scripts. The
+                good news here is that low-resource language investments made by
+                the Gates Foundation, the World Bank, Google and Meta and others
+                appear to be working. As we at
+                <a
+                  href="../language-evaluation/"
+                  target="_blank"
+                  rel="noopener"
+                  >Gooey.AI can attest</a
+                >, text and speech recognition AI performance on low-resource
+                language is improving dramatically in both private and the latest
+                open source models.
+              </p>
+              <figure class="step-text-cols-figure">
+                <div class="hausa-scatter-wrap">
+                  <h4>Hausa Evaluation of Audio AI Models</h4>
+                  <p class="hausa-scatter-byline">
+                    By Gooey.AI, ClearGlobal and the Gates Foundation · 15 June
+                    2026 ·
+                    <a
+                      href="https://gooey.ai/language"
+                      target="_blank"
+                      rel="noopener"
+                      >Gooey.AI/language</a
+                    >
+                  </p>
+                  <svg
+                    class="hausa-scatter-svg"
+                    data-hausa-scatter
+                    viewBox="0 0 560 327"
+                    role="img"
+                    aria-label="Hausa evaluation — accuracy vs latency scatter plot comparing AI models"
+                  ></svg>
+                </div>
+              </figure>
+              <h3>Productivity needs &amp; domain-specific reasoning</h3>
+              <p>
+                The actual tasks people perform in agriculture, health, education, government, and business. Additionally, we should consider not just whether the model speaks our languages but “Does it give expert and locally informed advice to the problems my community faces?” This should include critical and under-resourced datasets in areas critical to each country. Eg 1000s of labeled images taken on cheap Android phones of ailing plants. 
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <h3>Culture</h3>
+              <p>
+                Custodians of local indigenous cultures (including libraries,
+                museums and universities) have a valuable role to play in
+                digitizing, labeling and publishing under-represented culture in
+                its broadest forms — including visual art, music, dance, film,
+                handwriting, scripts — so that all generative AI models can
+                accurately create new forms of culture.
+              </p>
+              <figure class="step-text-cols-figure">
+                <img
+                  src="images/image47.png"
+                  alt="Dataset to trained image to custom video — fine-tuning image models on Global South cultural datasets"
+                />
+                <figcaption>
+                  <b>Goal:</b> Enable Global South users to fine-tune image and
+                  video models on their own datasets, via accessible communication
+                  channels (WhatsApp) in their own language ·
+                  <a
+                    href="https://gooey.ai/beyondbias"
+                    target="_blank"
+                    rel="noopener"
+                    >gooey.ai/beyondbias</a
+                  >
+                </figcaption>
+              </figure>
+              <figure class="step-text-cols-figure">
+                <img
+                  src="images/image48.gif"
+                  alt="Custom video — miniature-style painting of two women in traditional dress riding a motorcycle"
+                />
+                <figcaption>
+                  Custom video ·
+                  <a
+                    href="https://gooey.ai/beyondbias"
+                    target="_blank"
+                    rel="noopener"
+                    >gooey.ai/beyondbias</a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-deployable-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-deployable"
+          data-vis="art-lockin"
+          data-section="3 · Commoditize models"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 03</span> Commoditize models</span
+          >
+          <h2>Foster locally deployable frontier models</h2>
+          <p
+            style="font-family: var(--gooey-font-heading); font-style: italic; color: var(--gooey-ink-muted); font-size: var(--gooey-text-lg)"
+          >
+            No country or vendor lock-in.
+          </p>
+          <div class="step-text-cols-grid">
+            <p>
+              When cell phones spread to every country, nations did not have to
+              pay a tax to the US or China with every phone call. They could also
+              be reasonably confident that their citizens were not being
+              surveilled en masse by a foreign power with every domestic
+              conversation. Compare this to private usage today with ChatGPT,
+              Gemini or Claude. The data and dollars of every BigTech AI
+              conversation flows to US companies, subject to the
+              <a
+                href="https://en.wikipedia.org/wiki/CLOUD_Act"
+                target="_blank"
+                rel="noopener"
+                >Cloud Act</a
+              >
+              and
+              <a
+                href="https://www.bbc.co.uk/news/articles/ckge8zkr0d2o"
+                target="_blank"
+                rel="noopener"
+                >FISA</a
+              >, with rising token costs as models improve their intelligence.
+              Similar data and dollar leakage occurs with usage of
+              <a href="https://deepseek.com" target="_blank" rel="noopener"
+                >deepseek.com</a
+              >.
+            </p>
+            <div class="step-text-cols-col">
+              <p>
+                Jensen Huang's
+                <a
+                  href="https://blogs.nvidia.com/blog/world-governments-summit/"
+                  target="_blank"
+                  rel="noopener"
+                  >calls for nations</a
+                >
+                to build their own sovereign data centers has resonated (there's a
+                reason Nvidia is the
+                <a
+                  href="https://en.wikipedia.org/wiki/List_of_public_corporations_by_market_capitalization"
+                  target="_blank"
+                  rel="noopener"
+                  >world's most valuable company</a
+                >) and though middle powers can't spend $500 billion on data
+                centers, they can spend millions and once they do, they will want
+                to monetize these data center investments.
+              </p>
+              <p>
+                Training frontier AI models
+                <a
+                  href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+                  target="_blank"
+                  rel="noopener"
+                  >demand</a
+                >
+                energy equivalents to the needs of entire countries and most middle
+                powers simply haven't made the investments required to be even
+                distant players in this space. BUT they can run inference — on
+                mobiles, personal computers and data center GPUs — so long as there
+                are good enough pre-trained models with customer demand. Hence,
+                middle powers must organize markets to ensure these sovereign
+                deployable AI models are viable intelligence contenders.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-deployable-actors-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          data-vis="art-actors"
+          data-section="3 · Commoditize models"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 03</span> Commoditize models</span
+          >
+          <p><b>
+            This is where the differing assets and aspirations of other powers
+            are relevant:
+          </b>
+          </p>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <h3>The United States</h3>
+              <p>
+                The US (and its BigTech giants that now make up more than
+                <a
+                  href="https://www.cnbc.com/2025/10/22/your-portfolio-may-be-more-tech-heavy-than-you-think.html"
+                  target="_blank"
+                  rel="noopener"
+                  >30% of the S&amp;P 500</a
+                >) have business models based on private inference, betting that
+                companies and governments of the world will spend for most
+                intelligent AI models from US-based firms and data centers serving
+                inference tokens via private models. Meta was the only BigTech firm
+                publishing frontier capable, sovereign data center deployable models
+                but with
+                <a
+                  href="https://techcrunch.com/2025/11/11/metas-chief-ai-scientist-yann-lecun-reportedly-plans-to-leave-to-build-his-own-startup/"
+                  target="_blank"
+                  rel="noopener"
+                  >Yann LeCun's departure</a
+                >, this appears to have slowed. Google is publishing capable
+                <a
+                  href="https://deepmind.google/models/gemma/"
+                  target="_blank"
+                  rel="noopener"
+                  >Gemma models</a
+                >, but their best-in-class performance is limited to low-parameter
+                models (intended to increase demand for new Android devices) while
+                the most intelligent large models like 
+                <a
+                  href="https://deepmind.google/models/gemini/"
+                  target="_blank"
+                  rel="noopener"
+                  >Gemini</a
+                >
+                are not sovereign deployable. Nvidia has a strong interest in
+                selling sovereign AI and hence, may end up being the US company
+                willing to invest billions in capable open source models like
+                Nemotron Ultra.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <h3>China</h3>
+              <p>
+                China leads the world in manufacturing, has the 2nd best compute
+                resources and strategically wants to disrupt US AI with open-source,
+                open-weight AI models. China's strategy is to leverage its
+                significant hardware advantage and embed open source AI into every
+                piece of electronics it sells. China's tech giants such as
+                <a href="https://www.moonshot.ai/" target="_blank" rel="noopener"
+                  >Moonshot AI</a
+                >,
+                <a href="https://www.tencent.com/" target="_blank" rel="noopener"
+                  >Tencent</a
+                >,
+                <a href="https://z.ai" target="_blank" rel="noopener">Z.ai</a> and
+                <a href="https://www.alibaba.com/" target="_blank" rel="noopener"
+                  >Alibaba</a
+                >
+                are currently creating the world's most intelligent AI models that
+                can be deployed in sovereign data centers.
+              </p>
+              <h3>Middle powers</h3>
+              <p>
+                Middle powers on the upper end of the AI spectrum — India, the UK,
+                the EU, Korea — are attempting to create their own LLMs but none
+                have fine-tuned nor created models with that later achieved
+                significant traction.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-swap-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-rec-swap"
+          data-vis="rec-swap"
+          data-section="3 · Commoditize models"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 03</span> Commoditize models</span
+          >
+          <h2>Recommendations</h2>
+          <h3>
+            Leverage collective market power and standard bodies to foster instant
+            swapability
+          </h3>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <p>
+                Rather than spending billions on indigenous AI tech stacks, we
+                believe middle powers should enable open, modular AI architectures
+                that preserve choice and substitutability by collaborating on
+                technical standards. The goal is AI model and provider
+                commoditization. Success should be gauged by how easily
+                applications can be moved across providers and models. As David
+                Eaves and Mike Brackon
+                <a
+                  href="https://www.techpolicy.press/the-path-to-a-sovereign-tech-stack-is-via-a-commodified-tech-stack/"
+                  target="_blank"
+                  rel="noopener"
+                  >argue</a
+                >, "Domination by a local champion, free to extract rents, may be
+                a path to greater autonomy, but it is unlikely to lead to
+                increased competitiveness or greater global influence."
+              </p>
+              <p>
+                We've seen this play out in the past. In the 1800s, the US
+                government shaped railways markets through standards on railway
+                gauges to break up emerging monopolies. The Internet we enjoy today
+                rests on protocols like HTML and https, open standards that allow
+                any browser, app and server to interoperate. India's digital
+                payment architecture UPI is similarly built on open, shared
+                protocols, where any financial institution, business and/or
+                financial app can securely communicate with any other with minimal
+                transaction fees. No small groups of gatekeepers control access and
+                AI should be the same.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <p>
+                By championing open-source middleware, abstraction and orchestration
+                layers — the connective tissue that shapes how models interact with
+                tools and are evaluated — middle powers can build an architecture of
+                choice, where swappability is real and no single supplier becomes
+                structurally irreplaceable.
+              </p>
+              <p>
+                Standards can also create new forms of accountability. Modern AI
+                demands incredible energy, accelerating the climate crisis. Like the
+                Fair Trade Certification in the food and meat industry, standards
+                bodies could mandate emission disclosure and energy labelling on AI
+                inference APIs, enabling AI consumers and businesses to make
+                trade-offs about the cost, speed, intelligence and environment
+                impact of their AI purchases.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-bias-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-rec-bias"
+          data-vis="rec-bias"
+          data-section="3 · Commoditize models"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 03</span> Commoditize models </span
+          >
+          <h3>
+            Develop tools to detect and undo model bias and misinformation
+          </h3>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <p>
+                AI models do not come with a clean slate; they instill their own
+                cultural worldviews and ideologies — and for Chinese trained models,
+                this means importing histories inline with Chinese Communist Party's
+                (CCP) guidelines. Middle powers must be able to reinsert history like
+                <a
+                  href="https://www.perplexity.ai/api-platform/resources/open-sourcing-r1-1776"
+                  target="_blank"
+                  rel="noopener"
+                  >Perplexity's 1776 model</a
+                >
+                did by taking DeepSeek R1 as a base and stripping documented CCP
+                censorship and
+                <a
+                  href="https://www.abc.net.au/news/2025-06-04/beijing-ai-and-censors-erase-tiananmen-square-massacre/105370772"
+                  target="_blank"
+                  rel="noopener"
+                  >re-adding suppressed historical records</a
+                >.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <p>
+                Additionally, there is a credible risk that frontier models may
+                deliberately misdirect strategically sensitive queries and deliver
+                inaccurate results to thwart each other's progress and retain
+                competitive advantage (see Fable 5's reported misdirection when asked
+                how to train distributed AI models). For middle powers, developing
+                on top of these models carries the risk of spreading misinformation
+                and foreign interests downstream. Research on detection and reversal
+                of these misdirections currently remain nascent; middle powers must
+                collaborate to fill this lacuna.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-diloco-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-rec-diloco"
+          data-vis="rec-diloco"
+          data-section="3 · Commoditize models"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 03</span> Commoditize models</span
+          >
+          <h3>Invest in distributed model training and cheaper inference</h3>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <p>
+                Rather than matching the compute of the US and China, middle powers
+                can redirect their investments to distributed training. Recent
+                advances in distributed machine learning (e.g.
+                <a
+                  href="https://deepmind.google/blog/decoupled-diloco/"
+                  target="_blank"
+                  rel="noopener"
+                  >Google DeepMind's DiLoCo framework</a
+                >) demonstrate how frontier models can be trained across
+                geographically dispersed computing datacenters. We've seen this play
+                out in airlines, with Airbus mounting a credible alternative to
+                Boeing through a cooperative multi-country effort.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <p>
+                By improving the technical capabilities to distribute workloads,
+                middle powers can apply the same logic towards open-source frontier
+                model development. Additionally, middle powers should
+                <a
+                  href="https://www.youtube.com/watch?v=xmkSf5IS-zw"
+                  target="_blank"
+                  rel="noopener"
+                  >invest in cheaper inference</a
+                >, so they can run top AI models on their own data centers more
+                efficiently too.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-hardware-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-rec-hardware"
+          data-vis="rec-hardware"
+          data-section="3 · Commoditize models"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 03</span> Commoditize models</span
+          >
+          <h3>
+            Encourage small, capable models designed for commodity hardware
+          </h3>
+          <p>
+            Middle powers should facilitate the creation of effective, locally
+            deployable AI models that can run not only on sovereign data centers,
+            but also on cheap, ubiquitous hardware.
+          </p>
+          <p>Here, we have natural ecosystem allies.</p>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <h4>Mobiles</h4>
+              <p>
+                AI on the phone can enable offline speech understanding as its most
+                relevant near-term use case. Google, Apple and the mostly
+                Chinese-based handset ecosystem will continue to invest here (e.g.
+                Google's
+                <a
+                  href="https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"
+                  target="_blank"
+                  rel="noopener"
+                  >Gemma 4 Effective</a
+                >
+                series) because they hope it will drive demand for new mobile
+                purchases. With sufficient localized datasets of low-resource
+                languages, we hope to see offline speech understanding available to
+                most languages in the coming 12–18 months, enabling everyone to
+                harness humanity's collective knowledge and reasoning, regardless of
+                their literacy or connectivity. Sovereign nations can nudge this
+                important development with better datasets for low-resource languages
+                and incentives or regulations on handset makers to pass speech
+                recognition standards for their country's languages.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <h4>High-end Laptops, Mac Mini and Surface Ultra</h4>
+              <p>
+                Personal computers — costing $1,000–$5,000 — can be effective
+                hardware to run AI sovereignly in the years ahead. Nvidia, Intel,
+                Apple, Microsoft and the largely Taiwanese and Chinese computer
+                hardware industry all have business model alignment to create
+                increasingly capable AI models that run on personal computers.
+                <a
+                  href="https://www.youtube.com/watch?v=wykPErJ8M-8"
+                  target="_blank"
+                  rel="noopener"
+                  >Apple</a
+                >
+                has bet their future on improving prosumer hardware for AI (e.g. see
+                upcoming
+                <a
+                  href="https://like2byte.com/mac-mini-m4-local-llm-server-agency/"
+                  target="_blank"
+                  rel="noopener"
+                  >Mac Minis</a
+                >) and Microsoft hopes to re-energize PC purchases with AI workhorses
+                like the Surface Ultra. Getting capable AI running on hardware any
+                organization can buy has the potential to level the AI playing field
+                for middle powers. Though we acknowledge that incredibly smart
+                battery-powered AI will also accelerate the terrifying drone arms
+                race in countries like Ukraine.
+              </p>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-workflows-wrap">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-workflows"
+          data-vis="img-hotswap"
+          data-section="4 · Spread impactful AI recipes"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 04</span> Spread impactful AI recipes</span
+          >
+          <h2>
+            Spread impactful AI via open source software, markets &amp;
+            workflows
+          </h2>
+          <div class="step-text-cols-grid">
+            <div class="step-text-cols-col">
+              <p>
+                The model landscape is moving quickly. OpenAI, Google, Anthropic,
+                Mistral, Qwen, DeepSeek, Kimi, and other model families keep
+                changing the frontier of cost, quality, latency, multilingual
+                support, and deployability.
+              </p>
+              <p>
+                Many use-cases worldwide benefit from the frontier intelligence of
+                US and China based AI companies and often the data privacy risks and
+                costs are worth it.
+              </p>
+              <p>
+                The key is designing for substitutability. When AI systems are built
+                on open, interoperable standards, institutions retain the practical
+                ability to switch providers as the landscape shifts.
+              </p>
+            </div>
+            <div class="step-text-cols-col">
+              <p>
+                Hence, we should facilitate hot-swapping: the ability to easily
+                evaluate and then switch to whichever model is best,
+                fastest, cheapest, safest, or most sovereign for the task. The point
+                is not to reject private frontier models; but rather to avoid
+                dependency on any single provider and encourage competition.
+              </p>
+              <p>
+                We should be able to easily run, fork and test AI
+                solutions in the cloud — where the global marketplace of
+                hyperscalers can keep costs lower — and quickly deploy them to
+                sovereign data centers if needed.
+              </p>
+            </div>
+          </div>
+          <figure class="step-text-cols-figure step-text-cols-figure-below">
+            <img
+              src="images/image49.png"
+              alt="Today vs with AI standards — app talking to OpenAI APIs compared with app talking via AI Standard APIs to private and open source providers"
+            />
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-05">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="img-landscape">
+            <img
+              src="images/image3.png"
+              alt="The Agriculture AI Landscape (Figure 8)"
+            />
+            <figcaption>
+              <b>Figure 8.</b> An Overview of the Agriculture AI landscape.
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-dg">
+            <img
+              src="images/image23.png"
+              alt="Digital Green impact: 17% income increase; 4.1M farmers reached"
+            />
+            <figcaption>
+              Digital Green's impact: +17% farmer income, cost down from
+              $35→$3.50, 4.1M farmers reached (70% women).
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-chat">
+            <img
+              src="images/image7.png"
+              alt="Farmer.CHAT WhatsApp exchange"
+            />
+            <figcaption>
+              A real Farmer.CHAT exchange — grounded, cited advice by text or
+              voice, in the user's language.
+            </figcaption>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-sdg"
+          data-vis="img-landscape"
+          data-section="Spread impactful AI recipes"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">05</span> Spread impactful AI recipes</span
+          >
+          <h2>From models to shared workflows that move SDGs</h2>
+          <p>
+            Sovereignty should not stop at national capacity. It should improve
+            the speed at which useful AI spreads among public-interest
+            organizations. This is where open-source infrastructure and reusable
+            AI workflows matter.
+          </p>
+          <p>
+            At <a href="https://www.youtube.com/watch?v=8cHAskVN8Nc" target="_blank" rel="noopener">Gooey.AI</a>, we think of an AI workflow as a human-readable recipe:
+            prompts, model choices, tools, APIs, knowledge documents, analytics,
+            and importantly bespoke evaluations bundled around a real use case.
+            A workflow can be easily inspected, improved, forked, translated,
+            and redeployed.
+          </p>
+          <p>
+            That matters because the best AI solutions for global impact must be
+            patterns that spread. If a farmer advisory workflow works in one
+            region, another organization should be able to inspect it, adapt it
+            to local crops and languages, test it against local benchmarks, and
+            deploy it through WhatsApp, SMS, voice, or web.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="section-farmers"
+          data-vis="img-dg"
+          data-section="Sidebar · Farmers"
+        >
+          <span class="step-eyebrow"
+            ><i class="fa-regular fa-bookmark"></i> Sidebar · A story of farmers
+            and AI</span
+          >
+          <h2>"We built in a day what we'd worked on for three months"</h2>
+          <p>
+            <b
+              ><a
+                href="https://help.gooey.ai/farmerchat"
+                target="_blank"
+                rel="noopener"
+                >Farmer.Chat</a
+              ></b
+            >
+            is one example of what this looks like in practice. Built from the
+            wisdom of thousands of
+            <a href="https://digitalgreen.org/" target="_blank" rel="noopener"
+              >Digital Green</a
+            >'s farmer
+            <a
+              href="https://www.youtube.com/user/digitalgreenorg"
+              target="_blank"
+              rel="noopener"
+              >videos</a
+            >, farmers can ask a multilingual WhatsApp or Android bot questions
+            by text or voice, upload photos of ailing plants and receive answers
+            in their language.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          data-vis="img-chat"
+          data-section="Sidebar · Farmers"
+        >
+          <span class="step-eyebrow"
+            ><i class="fa-regular fa-bookmark"></i> Sidebar · A story of farmers
+            and AI</span
+          >
+          <p>
+            Farmer.Chat was demo'd at the 2023 UN General Assembly's Science
+            Panel and garnered press including an
+            <a
+              href="https://openai.com/index/digital-green/"
+              target="_blank"
+              rel="noopener"
+              >OpenAI case-study</a
+            >. Importantly,
+            <a
+              href="https://gooey.ai/copilot/farmerchat-via-gpt-4o-nuwsqmzp"
+              target="_blank"
+              rel="noopener"
+              >Farmer.Chat's AI workflow recipe</a
+            >
+            — the LLM instructions, model settings, analysis scripts, knowledge
+            documents — were available so that other organizations serving
+            smallholder farmers could find, customize and re-deploy the AI
+            recipe for their own markets and users.
+            <a href="https://opportunity.org/" target="_blank" rel="noopener"
+              >Opportunity International</a
+            >
+            — an 80 year old NGO with offices in 33 countries — quickly forked
+            and deployed the agriculture chatbot in Malawi (as
+            <a
+              href="https://unlocked.microsoft.com/opportunity-international/"
+              target="_blank"
+              rel="noopener"
+              >Ulangizi</a
+            >), Ghana (as
+            <a
+              href="https://www.dbg.com.gh/opportunity-international-development-bank-ghana-launch-a-pilot-ai-chatbot-for-smallholder-farmers/"
+              target="_blank"
+              rel="noopener"
+              >Farmer AI</a
+            >), and Kenya (as
+            <a
+              href="https://opportunity.org/news/press-releases/opportunity-international-and-safaricom-launch-new-ai-chatbot-for-smallholder-farmers"
+              target="_blank"
+              rel="noopener"
+              >DigiFarm</a
+            >
+            with Safaricom).
+          </p>
+          <div class="pull">
+            <p>
+              "We built in a day what we had been working on for three months."
+            </p>
+            <div class="by">— Paul Essene, Opportunity International</div>
+          </div>
+          <p style="margin-top: var(--gooey-space-5)">
+            If a mental health triage assistant works for one public health
+            context, another should be able to fork it, replace the knowledge
+            base, adjust safety rules, and run local evaluations. This is what
+            the Wellcome Trust is supporting with their
+            <a
+              href="https://mexa.app/accelerator"
+              target="_blank"
+              rel="noopener"
+              >mental-health accelerator</a
+            >, in partnership with Google and Gooey.AI.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-conclusion">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="art-conclusion">
+            <div class="lever-grid" aria-label="Four levers for AI sovereignty">
+              <article class="lg-card">
+                <i class="fa-regular fa-ruler"></i>
+                <h3>Shape benchmarks</h3>
+                <p>around each country’s languages and domain-specific needs.</p>
+              </article>
+              <article class="lg-card">
+                <i class="fa-regular fa-database"></i>
+                <h3>Publish datasets</h3>
+                <p>
+                  that make underrepresented cultures visible and drive the next wave of productivity for everyone.
+                </p>
+              </article>
+              <article class="lg-card">
+                <i class="fa-regular fa-microchip"></i>
+                <h3>Commoditize models</h3>
+                <p>through standards, abstraction, local deployability & swappability.</p>
+              </article>
+              <article class="lg-card">
+                <i class="fa-regular fa-diagram-project"></i>
+                <h3>Spread impactful AI recipes</h3>
+                <p>that every nation can adapt.</p>
+              </article>
+            </div>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-conclusion"
+          data-vis="art-conclusion"
+          data-section="Conclusion"
+        >
+          <span class="step-eyebrow">Conclusion</span>
+          <h2>Sovereignty through cooperation</h2>
+          <p>
+            AI sovereignty is not digging a moat around national AI systems. It
+            is about ensuring that AI is beneficial, reflective, non-extractive,
+            and open enough to spread.
+          </p>
+          <p>
+            Middle powers need to cooperate where cooperation creates leverage:
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-finale" id="section-finale-wrap">
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-finale"
+          data-vis="art-final"
+          data-section="Conclusion"
+        >
+          <span class="step-eyebrow">Conclusion</span>
+          <p>
+            The future of AI will not only be decided in frontier labs and data
+            centers. It will also be decided in classrooms, clinics, farms,
+            public agencies, cultural institutions, and civil society
+            organizations that ask a more grounded question:
+          </p>
+          <h2 style="font-style: italic; color: var(--gooey-ink)">
+            "Does this AI help our people, in our language, on our terms?"
+          </h2>
+          <p
+            style="font-family: var(--gooey-font-heading); font-size: var(--gooey-text-xl); color: var(--gooey-teal-700)"
+          >
+            That is the sovereignty worth building.
+          </p>
+         
+
+          <p>
+            <i>Inspired to turn these ideas into action? Get in touch at
+            <a href="mailto:research@gooey.ai">research@gooey.ai</a></i>.
+          </p>
+
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+    <!-- ===================== FOOTER ===================== -->
+    </main>
+  <Fragment slot="footer">
+    <!-- prettier-ignore -->
+    <div class="ack">
+          <h3>Acknowledgements &amp; thanks to</h3>
+          <ul>
+            <li>
+              <b>Rishita Chaudhary, Isha Singh, <a href="https://devxpy.com/">Dev Aggarwal</a></b> — Gooey.AI
+            </li>
+            <li><b>Howard Lakougna</b> — Gates Foundation</li>
+            <li><b><a href="https://airenaissance.org">AI Renaissance Community</a></b> —  for collaboration and shared vision on sovereign AI.
+</li>
+          </ul>
+        
+          <div class="refs">
+            <h3>References</h3>
+            <ol class="ref-list">
+              <li>
+                Caulfield, B. (2024, February 12). NVIDIA CEO: Every country
+                needs sovereign AI. <i>NVIDIA Blog</i>.
+                <a
+                  href="https://blogs.nvidia.com/blog/world-governments-summit/"
+                  target="_blank"
+                  rel="noopener"
+                  >https://blogs.nvidia.com/blog/world-governments-summit/</a
+                >
+              </li>
+              <li>
+                Douillard, A., &amp; the DiLoCo Team. (2026, April 23).
+                Decoupled DiLoCo: A new frontier for resilient, distributed AI
+                training. <i>Google DeepMind</i>.
+                <a
+                  href="https://deepmind.google/blog/decoupled-diloco/"
+                  target="_blank"
+                  rel="noopener"
+                  >https://deepmind.google/blog/decoupled-diloco/</a
+                >
+              </li>
+              <li>
+                Epoch AI. (2025). Data centers cost and capacity visualization.
+                <i>Frontier Data Centers Hub</i>.
+                <a
+                  href="https://epoch.ai/data/data-centers?view=graph&amp;tab=cos"
+                  target="_blank"
+                  rel="noopener"
+                  >https://epoch.ai/data/data-centers?view=graph&amp;tab=cos</a
+                >
+              </li>
+              <li>
+                <i>The Economist</i>. (2026, March 25). China is winning the AI
+                talent race.
+                <a
+                  href="https://www.economist.com/interactive/science-and-technology/2026/03/25/china-is-winning-the-ai-talent-race"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.economist.com/interactive/science-and-technology/2026/03/25/china-is-winning-the-ai-talent-race</a
+                >
+              </li>
+              <li>
+                Gooey.AI. (2026). Low-resource language evaluation work:
+                Kinyarwanda benchmark study.
+                <a
+                  href="https://gooey.ai/language"
+                  target="_blank"
+                  rel="noopener"
+                  >https://gooey.ai/language</a
+                >
+              </li>
+              <li>
+                Henning, M. (2025, October 30). International Criminal Court to
+                ditch Microsoft Office for European open source alternative.
+                <i>Euractiv</i>.
+                <a
+                  href="https://www.euractiv.com/news/international-criminal-court-to-ditch-microsoft-office-for-european-open-source-alternative/"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.euractiv.com/news/international-criminal-court-to-ditch-microsoft-office-for-european-open-source-alternative/</a
+                >
+              </li>
+              <li>
+                International Energy Agency. (2025). <i>Energy and AI</i>. IEA.
+                <a
+                  href="https://www.iea.org/reports/energy-and-ai"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.iea.org/reports/energy-and-ai</a
+                >
+              </li>
+              <li>
+                Iyer, R. (2025, November 11). Meta's chief AI scientist Yann
+                LeCun reportedly plans to leave to build his own startup.
+                <i>TechCrunch</i>.
+                <a
+                  href="https://techcrunch.com/2025/11/11/metas-chief-ai-scientist-yann-lecun-reportedly-plans-to-leave-to-build-his-own-startup/"
+                  target="_blank"
+                  rel="noopener"
+                  >https://techcrunch.com/2025/11/11/metas-chief-ai-scientist-yann-lecun-reportedly-plans-to-leave-to-build-his-own-startup/</a
+                >
+              </li>
+              <li>
+                Morabito, C. (2025, October 22). The S&amp;P 500 is more
+                concentrated with AI than ever. Here's how to manage your risk.
+                <i>CNBC</i>.
+                <a
+                  href="https://www.cnbc.com/2025/10/22/your-portfolio-may-be-more-tech-heavy-than-you-think.html"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.cnbc.com/2025/10/22/your-portfolio-may-be-more-tech-heavy-than-you-think.html</a
+                >
+              </li>
+              <li>
+                OECD. (n.d.). AI Policy Observatory – Artificial intelligence
+                research and publication trends.
+                <a href="https://oecd.ai" target="_blank" rel="noopener"
+                  >https://oecd.ai</a
+                >
+              </li>
+              <li>
+                OpenAI. (2024). Building agricultural database for farmers:
+                Digital Green uses OpenAI to increase farmer income.
+                <i>OpenAI</i>.
+                <a
+                  href="https://openai.com/index/digital-green/"
+                  target="_blank"
+                  rel="noopener"
+                  >https://openai.com/index/digital-green/</a
+                >
+              </li>
+              <li>
+                Press Information Bureau. (2023, July 6). Government of India.
+                <a
+                  href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1939473&amp;reg=3&amp;lang=2"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1939473&amp;reg=3&amp;lang=2</a
+                >
+              </li>
+              <li>
+                Saad, N. (2026, April 18). What is the Fisa law Trump wants
+                extended and why are lawmakers resisting? <i>BBC News</i>.
+                <a
+                  href="https://www.bbc.co.uk/news/articles/ckge8zkr0d2o"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.bbc.co.uk/news/articles/ckge8zkr0d2o</a
+                >
+              </li>
+              <li>
+                United Nations. (n.d.). The 17 goals | Sustainable development.
+                <i>United Nations Sustainable Development</i>.
+                <a
+                  href="https://sdgs.un.org/goals"
+                  target="_blank"
+                  rel="noopener"
+                  >https://sdgs.un.org/goals</a
+                >
+              </li>
+              <li>
+                Xiao, B. (2025, June 4). Leaked files reveal how China is using
+                AI to erase the history of the Tiananmen Square massacre.
+                <i>ABC News</i>.
+                <a
+                  href="https://www.abc.net.au/news/2025-06-04/beijing-ai-and-censors-erase-tiananmen-square-massacre/105370772"
+                  target="_blank"
+                  rel="noopener"
+                  >https://www.abc.net.au/news/2025-06-04/beijing-ai-and-censors-erase-tiananmen-square-massacre/105370772</a
+                >
+              </li>
+              <li>
+                World Bank. (2008).
+                <i
+                  >The growth report: Strategies for sustained growth and
+                  inclusive development</i
+                >. World Bank.
+                <a
+                  href="https://documents1.worldbank.org/curated/en/587251468175472382/pdf/41455optmzd0PA18082136807701PUBLIC1.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >https://documents1.worldbank.org/curated/en/587251468175472382/pdf/41455optmzd0PA18082136807701PUBLIC1.pdf</a
+                >
+              </li>
+            </ol>
+          </div>
+        </div>
+  </Fragment>
+  <Fragment slot="footer-note">
+    How Middle Powers Cooperate for AI Sovereignty
+  </Fragment>
+  <Fragment slot="after-footer">
+    <div class="tip" id="tip" role="tooltip"></div>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <script is:inline src="art.js"></script>
+    <script is:inline src="globe.js"></script>
+    <script is:inline src="sovereignty.js"></script>
+  </Fragment>
+</BaseLayout>

@@ -17,7 +17,7 @@ Cost and EcoCost are not in the CSV; every "(N chain - Language) Run URL" column
 Gooey.AI run page that embeds them, so this fetches those pages (cached in --cache, resumable).
 
 Then: copy language/_src/languages/<existing>.json to language/_src/languages/<slug>.json, edit it, and run
-scripts/prepare_pages.py and scripts/build_language_pages.py (AGENTS.md, section 5).
+scripts/prepare_pages.py (AGENTS.md, section 5).
 """
 
 from __future__ import annotations

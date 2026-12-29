@@ -1,10 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import research from '../../data/research.json';
-import paperPages from '../../data/paper-pages.json';
+import { scriptJson as json } from '../../lib/script-json';
 
-// '<' escaped so the JSON can never break out of its <script> block.
-const json = (value: unknown, indent?: number) => JSON.stringify(value, null, indent).replace(/</g, '\\u003c');
+const papers = await getCollection('papers');
+const paperPages = Object.fromEntries(
+  papers.map(({ id, data }) => [id, { page: `papers/${id}/`, pdf: data.pdf }]),
+);
 ---
 <BaseLayout route="research">
   <script slot="head" is:inline src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>
@@ -788,7 +791,7 @@ const json = (value: unknown, indent?: number) => JSON.stringify(value, null, in
   <Fragment slot="after-footer">
     <!-- Content snapshot from the Google Sheet, from src/data/research.json. Regenerate with scripts/sync_research.py. -->
     <script type="application/json" id="research-data" is:inline set:html={json(research)} />
-    <!-- Paper pages, from src/data/paper-pages.json, written by scripts/build_papers.py. -->
+    <!-- Paper pages, from src/content/papers/. -->
     <script is:inline set:html={`const PAPER_PAGES = ${json(paperPages, 2)};`} />
     <script is:inline>
       /* =====================================================================
@@ -906,7 +909,7 @@ const json = (value: unknown, indent?: number) => JSON.stringify(value, null, in
         "Rural Journalists as Co-Designers: A Case Study of the AI Journalism Fellowship":
           "Prasad, A., Singh, I., Blagsvedt, S., & Aggarwal, D. (2026). Rural journalists as co-designers: A case study of the AI Journalism Fellowship. GlobalSouthAI Affinity Event, NeurIPS 2026.",
         "The Case for Eco-cost Labelling of AI Inference":
-          "Blagsvedt, S., Aggarwal, D., Prasad, A., & Singh, I. (2026). The case for eco-cost labelling of AI inference. GlobalSouthAI Affinity Event, NeurIPS 2026.",
+          "Blagsvedt, S., Choudhary, M., Aggarwal, D., Prasad, A., & Singh, I. (2026). The case for eco-cost labelling of AI inference. GlobalSouthAI Affinity Event, NeurIPS 2026.",
         "Shaping AI: Ethics, Power and Responsibility":
           "Prasad, A., Singh, I., & Simmons, T. (2026). Shaping AI: Ethics, power and responsibility. Art of Research Conference 2026, Aalto University, Espoo, Finland.",
         "Beyond Bias: Participatory Design for Inclusive AI":

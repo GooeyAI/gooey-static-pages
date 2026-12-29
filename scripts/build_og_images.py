@@ -5,8 +5,8 @@
     python3 scripts/build_og_images.py --force    # re-render every card
 
 Each page's card is described by the page builders through scripts/seo.py (og_image), and saved next to the page's
-index.html as og-<hash>.jpg. Run this after build_language_pages.py or build_papers.py whenever a page's numbers,
-title or picture change; check_og_images.py (in CI) fails until you do.
+index.html as og-<hash>.jpg. Run this after prepare_pages.py whenever a page's numbers, title or picture
+change; check_og_images.py (in CI) fails until you do.
 
 Needs Pillow and a Chromium-family browser (Chrome, Brave, Edge, Chromium, or Playwright's). Set OG_BROWSER to the
 browser's executable to pick one. Inter is loaded from Google Fonts, so it needs the network.
@@ -48,21 +48,11 @@ def browser() -> str:
 
 def cards() -> dict[pathlib.Path, dict]:
     """Build every generated page in memory (nothing is written), which registers each page's card."""
-    import build_language_pages
-    import build_papers
     import build_static_seo
-    build_language_pages.all_pages()
-    # the language, ai-agent and speech-to-text pages are Astro pages; their cards are registered here
-    for slug in build_language_pages.slugs():
-        build_language_pages.hub_parts(slug)
-    for slug in build_language_pages.agent_slugs():
-        build_language_pages.agent_parts(slug)
-    for slug in build_language_pages.stt_slugs():
-        build_language_pages.stt_parts(slug)
+    import prepare_pages
+    for pages in prepare_pages.KINDS.values():
+        pages()
     build_static_seo.pages()
-    for paper in build_papers.PAPERS:
-        if (build_papers.RESEARCH / "pdf" / f"{paper['slug']}.pdf").exists():
-            build_papers.build_page(paper)
     return dict(seo.CARDS)
 
 
