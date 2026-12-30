@@ -20,7 +20,7 @@
   font-weight: 400;
 }
 .stt h1 {
-  font-size: 40px;
+  font-size: var(--gooey-text-hero);
   line-height: 1.1;
   letter-spacing: -0.5px;
 }
@@ -597,9 +597,6 @@
   }
 }
 @media (max-width: 640px) {
-  .stt h1 {
-    font-size: 36px;
-  }
   .stt h2 {
     font-size: 26px;
   }

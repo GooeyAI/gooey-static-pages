@@ -46,7 +46,6 @@ EXCEPTIONS: list[tuple[str, str, str]] = [
     ("components/Footer.astro", "margin-top: 32px", "sovereignty's footer spacing, past the 24px top of the scale"),
     ("components/Footer.astro", "padding-top: 22px", "sovereignty's footer spacing, off the 4px step"),
     ("pages/digital-public-good/index.astro", "--control-height: 36px", "the server's control height is 40px"),
-    ("pages/digital-public-good/index.astro", "font-size: 2.5rem", "the h1, past the server's largest step (2rem)"),
     ("pages/digital-public-good/index.astro", "background: rgb(0 0 0 / 75%)", "image viewer backdrop; the scrim is 30%"),
     ("pages/digital-public-good/index.astro", "gap: 32px", "stacked columns on tablets, past the 24px top of the scale"),
     ("styles/pages/ecocost.css", "padding: 80px var(--pad-x) var(--gooey-space-6)", HERO_TOP),

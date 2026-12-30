@@ -3327,12 +3327,12 @@ body[data-hl="priv"] :is(.col, .val, .ct-row, .sc-point)[data-g="sov"] {
 .hub .crumb-row .updated img { width: 14px; height: 14px; opacity: 0.6; }
 .hub .crumb-row .updated b { color: var(--text-secondary); font-weight: 500; }
 .hub .top-hero { flex: 1 1 auto; gap: 0; padding-top: 40px; }
-.hub .top h1 { margin: 0 0 12px; font-size: 48px; line-height: 1.1; letter-spacing: -0.5px; }
+.hub .top h1 { margin: 0 0 12px; font-size: var(--gooey-text-hero); line-height: 1.1; letter-spacing: -0.5px; }
 .hub .lead { margin: 0 0 28px; }
 .hub .top-hero .rec-card { margin-top: auto; }
 @media (max-width: 640px) {
   .hub .top-hero { padding-top: 24px; }
-  .hub .top h1 { font-size: 36px; white-space: normal; }
+  .hub .top h1 { white-space: normal; }
   .hub .lead { margin-bottom: 20px; }
 }
 

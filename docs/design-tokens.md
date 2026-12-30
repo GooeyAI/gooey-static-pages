@@ -47,6 +47,7 @@ Add each to gooey-server's set, or replace it with one of the server's?
 | `--gooey-blue` | `rgb(120, 158, 214)` here; `#3430b8` / `#3531bc` on the language pages | language CSS (5). Already open for the designer |
 | `--gooey-blue-soft`, `--gooey-blue-tint` | `rgb(184, 212, 238)`, `rgb(235, 242, 251)` | sovereignty (1 each) |
 | `--gooey-green` | `rgb(34, 167, 93)` | nowhere |
+| `--gooey-text-hero` | 36px on phones, 48px above 640px | every page's h1 (the 48px and 36px the language pages already used); the server's largest step is 32px |
 | `--gooey-shadow-sm`, `--gooey-shadow-md` | `0 0 16px 0` at 10% and 12% black | sovereignty (1, md) |
 | `--gooey-teal`, `--gooey-mint`, `--gooey-yellow`, `--gooey-lilac` | `#007f73`, `#d8f7ee`, `#ffcf26`, `#e1dcff` | language CSS only (2, 1, 2, 0) |
 
@@ -55,7 +56,6 @@ Add each to gooey-server's set, or replace it with one of the server's?
 | Where | Value | Why it has no token |
 |---|---|---|
 | Footer | `padding: 54px var(--pad-x) 64px`, `margin-top: 32px`, `padding-top: 22px` | sovereignty's footer spacing; the space scale stops at 24px, and 22px is off the 4px step |
-| digital-public-good h1 | `font-size: 2.5rem` | the server's largest type step is `--gooey-text-2xl`, 2rem |
 | digital-public-good | `gap: 32px` (stacked columns on tablets) | past the 24px top of the space scale |
 | digital-public-good | `--control-height: 36px`, image viewer backdrop | see B |
 | lokalibrary, language-evaluation, ecocost, research, sovereignty, rural-journalism | hero top padding `80px` | the hero starts 80px from the page top on every ported page (decided 2026-12-16); past the 24px top of the scale |

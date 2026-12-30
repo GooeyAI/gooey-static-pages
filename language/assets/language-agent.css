@@ -38,7 +38,7 @@
   margin-top: 73px;
 }
 .agent h1 {
-  font-size: 40px;
+  font-size: var(--gooey-text-hero);
   line-height: 1.2;
 }
 .ag-lead {
@@ -598,9 +598,6 @@
   }
 }
 @media (max-width: 640px) {
-  .agent h1 {
-    font-size: 32px;
-  }
   .ag-steps h2,
   .ag-cost h2,
   .agent .faq h2 {

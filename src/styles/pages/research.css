@@ -54,7 +54,7 @@
   .hero h1 {
     font-family: var(--gooey-font-heading);
     font-weight: var(--gooey-weight-regular);
-    font-size: var(--gooey-text-2xl);
+    font-size: var(--gooey-text-hero);
     line-height: var(--gooey-leading-none);
     margin: 0;
     letter-spacing: 0;

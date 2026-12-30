@@ -267,7 +267,7 @@
   display: flex;
   flex-direction: column;
   font-family: var(--gooey-font-heading);
-  font-size: 48px;
+  font-size: var(--gooey-text-hero);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1190,10 +1190,6 @@
 @media (max-width: 560px) {
   .mo {
     gap: 72px;
-  }
-  .mo h1 {
-    font-size: 28px;
-    line-height: 36px;
   }
   .mo h1 span {
     margin-top: 0;

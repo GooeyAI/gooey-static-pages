@@ -73,7 +73,7 @@ main h3 {
 main h1 {
   max-width: 13ch;
   margin-bottom: var(--gooey-space-5);
-  font-size: var(--gooey-text-2xl);
+  font-size: var(--gooey-text-hero);
 }
 main h2 {
   margin-bottom: var(--gooey-space-6);
