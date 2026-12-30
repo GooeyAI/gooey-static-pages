@@ -71,6 +71,14 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
+    <loc>https://gooey.ai/models/claude-sonnet-5/swahili/</loc>
+    <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/deepseek-v4-1-flash/swahili/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://gooey.ai/models/deepseek-v4/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
@@ -84,6 +92,10 @@
   </url>
   <url>
     <loc>https://gooey.ai/models/deepseek-v4/kinyarwanda/</loc>
+    <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/deepseek-v4/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
@@ -107,6 +119,10 @@
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
+    <loc>https://gooey.ai/models/gemini-3-1-pro/swahili/</loc>
+    <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
     <loc>https://gooey.ai/models/gemini-3-7-flash/ecocost/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
@@ -116,6 +132,10 @@
   </url>
   <url>
     <loc>https://gooey.ai/models/gemini-3-7-flash/kikuyu/</loc>
+    <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/gemini-3-7-flash/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
@@ -132,6 +152,10 @@
   </url>
   <url>
     <loc>https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/</loc>
+    <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/gpt-5-6-sol/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>
@@ -156,6 +180,10 @@
   </url>
   <url>
     <loc>https://gooey.ai/models/kimi-k3/kinyarwanda/</loc>
+    <lastmod>2026-08-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gooey.ai/models/kimi-k3/swahili/</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
   <url>

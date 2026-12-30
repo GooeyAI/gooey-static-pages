@@ -208,6 +208,11 @@ appears only when `models.json` lists the model it replaced (`replaces`) and an 
 content file's `archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
 `scripts/build_model_pages.py`.
 
+Seven Swahili model pages whose models the current evaluation left out are kept as they were published:
+`src/pages/models/<model>/swahili/index.astro` (GPT-5.6 Sol, Claude Sonnet 5, Gemini 3.1 Pro, Gemini 3.7 Flash, Kimi K3,
+DeepSeek V4, DeepSeek V4.1 Flash) hold their HTML, tags and data on the shared layout. No script writes them. If an
+evaluation includes one of these models again, delete its file: it would hide the generated page at the same address.
+
 Each model with an `ecocost` id in `models.json` also has an EcoCost page (`models/<model-slug>/ecocost/`), an Astro
 page too (`src/pages/models/[model]/ecocost/index.astro`, sections in `src/components/language/model-ecocost/`). It is
 filled from `models.json` and `language/_src/models-ecocost.json` (written by `scripts/fetch_model_ecocost.py`) through

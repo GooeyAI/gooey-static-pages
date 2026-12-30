@@ -32,7 +32,7 @@ TOKENS = site_paths.SRC / "styles" / "tokens.css"
 SKIP = {TOKENS}
 
 # Page layout values: column widths and fluid section spacing. The server's set has nothing for them.
-LAYOUT = {"--maxw", "--pad-x", "--pad-y", "--site-header-h", "--section-space", "--column-gap"}
+LAYOUT = {"--maxw", "--pad-x", "--pad-y", "--site-header-h", "--section-space", "--column-gap", "--cols"}
 
 # A page's hero starts 80px from the top of the page, under the fixed MegaMenu.
 HERO_TOP = "hero top, deliberately 80px from the page top; past the 24px top of the scale"

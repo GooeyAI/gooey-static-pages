@@ -311,7 +311,7 @@
     ],
     "images": 13,
     "links": 2,
-    "words": 882
+    "words": 876
   },
   "models/claude-fable-5-2/swahili": {
     "headings": [
@@ -407,6 +407,44 @@
     "links": 15,
     "words": 798
   },
+  "models/claude-sonnet-5/swahili": {
+    "headings": [
+      "h1: Claude Sonnet 5 in Swahili: Accuracy, Speed & Cost.",
+      "h2: How Claude Sonnet 5 compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted by the provider",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with Claude Sonnet 5"
+    ],
+    "images": 12,
+    "links": 15,
+    "words": 807
+  },
+  "models/deepseek-v4-1-flash/swahili": {
+    "headings": [
+      "h1: DeepSeek V4.1 Flash in Swahili: Accuracy, Speed & Cost.",
+      "h2: How DeepSeek V4.1 Flash compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted by the provider",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with DeepSeek V4.1 Flash"
+    ],
+    "images": 11,
+    "links": 14,
+    "words": 813
+  },
   "models/deepseek-v4/ecocost": {
     "headings": [
       "h1: DeepSeek V4 Carbon footprint, energy and water use",
@@ -481,6 +519,25 @@
     "images": 11,
     "links": 14,
     "words": 758
+  },
+  "models/deepseek-v4/swahili": {
+    "headings": [
+      "h1: DeepSeek V4 in Swahili: Accuracy, Speed & Cost.",
+      "h2: How DeepSeek V4 compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted by the provider",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with DeepSeek V4"
+    ],
+    "images": 11,
+    "links": 14,
+    "words": 760
   },
   "models/ergo-1-0/swahili": {
     "headings": [
@@ -576,6 +633,25 @@
     "links": 15,
     "words": 763
   },
+  "models/gemini-3-1-pro/swahili": {
+    "headings": [
+      "h1: Gemini 3.1 Pro in Swahili: Accuracy, Speed & Cost.",
+      "h2: How Gemini 3.1 Pro compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted by the provider",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with Gemini 3.1 Pro"
+    ],
+    "images": 11,
+    "links": 15,
+    "words": 769
+  },
   "models/gemini-3-7-flash/ecocost": {
     "headings": [
       "h1: Gemini 3.7 Flash Carbon footprint, energy and water use",
@@ -631,6 +707,25 @@
     "images": 12,
     "links": 15,
     "words": 824
+  },
+  "models/gemini-3-7-flash/swahili": {
+    "headings": [
+      "h1: Gemini 3.7 Flash in Swahili: Accuracy, Speed & Cost.",
+      "h2: How Gemini 3.7 Flash compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted by the provider",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with Gemini 3.7 Flash"
+    ],
+    "images": 12,
+    "links": 15,
+    "words": 807
   },
   "models/gpt-5-6-sol/ecocost": {
     "headings": [
@@ -708,6 +803,25 @@
     "images": 12,
     "links": 15,
     "words": 792
+  },
+  "models/gpt-5-6-sol/swahili": {
+    "headings": [
+      "h1: GPT-5.6 Sol in Swahili: Accuracy, Speed & Cost.",
+      "h2: How GPT-5.6 Sol compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted with zero data retention",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with GPT-5.6 Sol"
+    ],
+    "images": 12,
+    "links": 15,
+    "words": 786
   },
   "models/gpt-6-3-astra/swahili": {
     "headings": [
@@ -821,6 +935,25 @@
     "images": 10,
     "links": 14,
     "words": 730
+  },
+  "models/kimi-k3/swahili": {
+    "headings": [
+      "h1: Kimi K3 in Swahili: Accuracy, Speed & Cost.",
+      "h2: How Kimi K3 compares in Swahili",
+      "h2: Against the top 3",
+      "h2: Sample answers",
+      "h2: Where you can run it",
+      "h3: Hosted by the provider",
+      "h3: In-region or sovereign cloud",
+      "h3: Self-hosted on your own servers",
+      "h2: What it costs the planet",
+      "h3: At your volume",
+      "h2: Frequently asked questions",
+      "h2: Build a Swahili agent with Kimi K3"
+    ],
+    "images": 10,
+    "links": 14,
+    "words": 737
   },
   "research": {
     "headings": [
