@@ -65,6 +65,9 @@
         --action-on-primary: var(--gy-white);
         --action-hover: var(--gy-ink-muted);
         --line-soft: var(--gy-line-soft);
+        /* GAIDS line/default and line/strong: the small Button's edge at rest and on hover. */
+        --line-default: rgb(209, 211, 217);
+        --line-strong: rgb(140, 143, 153);
         /* Secondary ink as a control edge: >=6.3:1 on the page's neutral surfaces. */
         --control-edge: var(--gy-ink-muted);
         --focus-ring: var(--gy-ink-muted);
@@ -74,6 +77,7 @@
         --space-4: 16px;
         --space-5: 20px;
         --space-6: 24px;
+        --radius-tiny: 4px;
         --radius-small: 8px;
         --radius-big: 16px;
         --radius-full: 50%;
@@ -85,6 +89,7 @@
         --section-space: clamp(48px, 6vw, 80px);
         --column-gap: clamp(32px, 5vw, 64px);
         --control-height: 36px;
+        --control-height-small: 28px;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-header-h) + var(--space-6)); }
@@ -206,22 +211,6 @@
       .section-num + .eyebrow { display: inline; }
       .section-side-image { margin: var(--space-6) 0 0; border-radius: var(--radius-big); overflow: hidden; background: var(--bg-panel); }
       .section-side-image img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center; }
-      .impact-carousel { margin: var(--space-6) 0 0; border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); }
-      .carousel-viewport { position: relative; aspect-ratio: 1; overflow: hidden; touch-action: pan-y; }
-      .carousel-slide { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: var(--space-4); opacity: 0; visibility: hidden; }
-      .carousel-slide.active { opacity: 1; visibility: visible; }
-      .carousel-slide img,.carousel-slide video { width: 100%; height: 100%; object-fit: contain; }
-      .carousel-image-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius-big) var(--radius-big) 0 0; background: transparent; cursor: zoom-in; }
-      .image-viewer { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); color: var(--text-primary); }
-      .image-viewer::backdrop { background: rgb(0 0 0 / 75%); }
-      .image-viewer-close { display: flex; margin-left: auto; margin-bottom: var(--space-3); cursor: pointer; }
-      .image-viewer img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 180px); object-fit: contain; }
-      .image-viewer p { margin: var(--space-3) 0 0; font-size: var(--text-body); }
-      html:has(.image-viewer[open]) { overflow: hidden; }
-      .carousel-caption { min-height: 66px; margin: 0; padding: var(--space-3) var(--space-4); color: var(--text-secondary); font-size: var(--text-body); border-top: 1px solid var(--line-soft); }
-      .impact-carousel .impact-grid { margin: 0; border-top: 1px solid var(--line-soft); }
-      .impact-carousel .impact-grid .impact { display: none; padding: var(--space-4); border-top: 0; }
-      .impact-carousel .impact-grid .impact.active { display: grid; }
       .carousel-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2); border-top: 1px solid var(--line-soft); }
       .carousel-arrow { min-width: var(--control-height); min-height: var(--control-height); border: 1px solid var(--control-edge); border-radius: var(--radius-small); background: var(--bg-page); color: var(--text-primary); font: 500 var(--text-body)/1.2 var(--gy-font-sans); cursor: pointer; }
       .carousel-arrow:hover { background: var(--bg-panel); }
@@ -250,15 +239,9 @@
       .technology-list { max-width: 80ch; margin: 0 0 var(--space-5); padding-left: var(--space-6); }
       .technology-list li { margin-bottom: var(--space-3); padding-left: var(--space-1); }
       .technology-list li:last-child { margin-bottom: 0; }
-      .impact-grid { margin-top: var(--space-6); }
-      .impact { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--line-soft); }
-      .impact:last-child { padding-bottom: 0; }
-      .impact h3 { margin: 0; font-size: var(--text-reading); }
-      .impact p { margin: 0; color: var(--text-primary); font-size: var(--text-body); }
-      .impact a { justify-self: start; min-height: var(--space-6); margin-top: var(--space-1); font-size: var(--text-body); font-weight: 600; }
       .case-study-table { margin-top: var(--space-6); border-top: 1px solid var(--line-soft); }
       .case-study-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: var(--space-6); padding: var(--space-6) 0; border-bottom: 1px solid var(--line-soft); }
-      .case-study-row:last-child { border-bottom: 0; padding-bottom: 0; }
+      .case-study-row:last-of-type { border-bottom: 0; padding-bottom: 0; }
       .case-study-media { margin: 0; }
       .case-study-media > a { display: block; }
       .case-study-media img { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-small); background: var(--bg-panel); object-fit: cover; }
@@ -275,8 +258,16 @@
       .commitment p { max-width: 80ch; margin: 0 0 var(--space-6); color: var(--text-primary); font-size: var(--text-reading); }
       .commitment .eyebrow { color: var(--text-secondary); font-size: var(--text-meta); margin-bottom: var(--space-3); }
       .bottom-ctas { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-3); }
-      .bottom-cta { min-height: 28px; padding: var(--space-1) var(--space-2); font-size: var(--text-meta); }
-      .bottom-cta strong { font-weight: 600; }
+      /* GAIDS Button size=small: 28 tall, 0/8 padding, 4 gap, radius/tiny, Meta label (Inter Medium 12).
+         Secondary hover darkens the edge to line/strong; primary hover lays 20% white over the ink. */
+      .bottom-cta { height: var(--control-height-small); min-height: 0; padding: 0 var(--space-2); gap: var(--space-1); border-color: var(--line-default); border-radius: var(--radius-tiny); font-size: var(--text-meta); font-weight: 500; white-space: nowrap; }
+      .bottom-cta strong { font-weight: inherit; }
+      .bottom-cta:hover { background: var(--bg-page); border-color: var(--line-strong); }
+      .bottom-cta.primary { border-color: var(--action-primary); }
+      .bottom-cta.primary:hover { background: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)) var(--action-primary); border-color: transparent; }
+      .btn-github .github-mark { display: none; }
+      .principle-icon { display: none; }
+      .case-study-controls { display: none; }
       .site-footer { padding: var(--space-6) 0; background: var(--bg-panel); border-top: 1px solid var(--line-soft); }
       .foot { display: flex; align-items: center; gap: var(--space-6); }
       .foot img { width: 116px; }
@@ -289,19 +280,54 @@
         .founder-letter blockquote p { margin-bottom: var(--space-5); }
         .founder-collage { width: 75%; max-width: 300px; aspect-ratio: auto; }
         .badge-card { justify-self: start; }
-        .section-side-image, .impact-carousel { max-width: 400px; }
-        .prose .impact-carousel { margin-bottom: 0; }
-        .carousel-image-open, .impact-carousel .carousel-caption { display: none; }
+        .section-side-image { max-width: 400px; }
         .section-grid > div, .founder-letter > div { min-width: 0; }
       }
       @media (max-width: 520px) {
         .site-header { padding: 0 18px; }
         .site-header .login-btn { padding: 8px 15px; }
-        .actions { flex-direction: column; }
-        .btn { width: 100%; }
+        /* Hero: no eyebrow, a two-line title, and the three CTAs on one row as GAIDS small Buttons
+           (the same as the closing CTAs), with GitHub as an icon-secondary Button. */
+        .hero .eyebrow { display: none; }
+        /* At the default text size the vw term sets it (about 33.6px at 375) and the title stays on two
+           lines from 320 up. The 1.75rem floor follows the reader's text-size setting, so with larger text
+           the title grows with the body and wraps to a third line instead of staying fixed. */
+        h1 { font-size: clamp(1.75rem, 0.25rem + 7.9vw, 2.1875rem); }
+        /* One row from 320 up; on narrower screens or with larger text the last button wraps. */
+        .actions { gap: var(--space-2); }
+        .actions .btn { height: var(--control-height-small); min-height: 0; padding: 0 var(--space-2); gap: var(--space-1); border-color: var(--line-default); border-radius: var(--radius-tiny); font-size: var(--text-meta); font-weight: 500; white-space: nowrap; }
+        .actions .btn strong { font-weight: inherit; }
+        .actions .btn:hover { background: var(--bg-page); border-color: var(--line-strong); }
+        .actions .btn.primary { border-color: var(--action-primary); }
+        .actions .btn.primary:hover { background: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)) var(--action-primary); border-color: transparent; }
+        .actions .btn-github { flex: none; width: var(--control-height-small); padding: 0; }
+        .btn-github .github-mark { display: block; }
+        .btn-github .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        /* Founder letter: Sean centred, collage left out. */
+        .founder-media { align-items: center; text-align: center; }
+        .founder-portrait { margin-inline: auto; }
+        .founder-collage { display: none; }
+        /* Recognition and beliefs: cards in a row that scrolls sideways, running to the screen edges.
+           Each card is 42% wide, so the third one peeks in at the right. */
+        .recognition, .principles { display: flex; gap: var(--space-3); margin: var(--space-6) calc(-1 * var(--pad-x)) 0; padding: 0 var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
+        .recognition::-webkit-scrollbar, .principles::-webkit-scrollbar { display: none; }
+        /* The beliefs row has no links, so on phones it takes focus itself (set in the script) to be
+           scrolled with the arrow keys; the ring sits inside because the row runs to the screen edges. */
+        .principles:focus-visible { outline-offset: -2px; }
+        .recognition > div, .principle { flex: 0 0 42%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); scroll-snap-align: start; }
+        .principle-label { display: flex; align-items: baseline; gap: var(--space-2); }
+        .principle-icon { display: block; width: var(--space-4); color: var(--text-secondary); font-size: var(--space-4); text-align: center; }
+        /* Case studies: one card at a time (image, controls, then its text), as the carousel was. */
+        .case-study-table.has-carousel { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line-soft); border-radius: var(--radius-big); background: var(--bg-page); touch-action: pan-y; }
+        .has-carousel .case-study-row { display: none; }
+        .has-carousel .case-study-row.active { display: contents; }
+        .has-carousel .case-study-media { order: 1; }
+        .has-carousel .case-study-media img { border-radius: 0; }
+        .has-carousel .case-study-media figcaption { display: none; }
+        .has-carousel .case-study-controls { display: flex; order: 2; }
+        .has-carousel .case-study-copy { order: 3; padding: var(--space-4); border-top: 1px solid var(--line-soft); }
         .case-study-row { grid-template-columns: 1fr; }
         .bottom-ctas { flex-direction: column; align-items: flex-start; }
-        .recognition > div { grid-template-columns: 1fr; gap: var(--space-1); }
         .foot { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
         h1 { overflow-wrap: anywhere; }
       }
@@ -327,7 +353,7 @@
             <p class="hero-dek">Gooey.AI is proud to be certified as a <a href="https://www.digitalpublicgoods.net/r/gooeyai" target="_blank" rel="noopener">Digital Public Good</a> by the <a href="https://www.digitalpublicgoods.net/" target="_blank" rel="noopener">Digital Public Goods Alliance</a>. This recognition reflects our commitment to building AI that is accessible, adaptable, sovereign, inclusive and builds on the best work of all of us.</p>
             <div class="actions">
               <a class="btn" href="https://gooey.ai"><strong>Build with Gooey.AI</strong></a>
-              <a class="btn" href="https://github.com/GooeyAI" target="_blank" rel="noopener">Gooey.AI on Github ↗</a>
+              <a class="btn btn-github" href="https://github.com/GooeyAI" target="_blank" rel="noopener" title="Gooey.AI on GitHub"><svg class="github-mark" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="btn-label">Gooey.AI on GitHub <span aria-hidden="true">↗</span></span></a>
               <a class="btn primary" href="https://gooey.ai/contact#book-demo"><strong>Talk with Us</strong></a>
             </div>
           </div>
@@ -467,9 +493,9 @@
             <h2>AI should be open, accessible and built for everyone.</h2>
             <p class="lede">We are building the infrastructure that enables organisations, communities and innovators to create AI applications that speak their languages, understand their contexts and address their needs.</p>
             <div class="principles">
-              <article class="principle"><b>01</b><h3>Open by design</h3></article>
-              <article class="principle"><b>02</b><h3>Locally relevant</h3></article>
-              <article class="principle"><b>03</b><h3>Shared for impact</h3></article>
+              <article class="principle"><span class="principle-label"><i class="fa-regular fa-lock-open principle-icon" aria-hidden="true"></i><b>01</b></span><h3>Open by design</h3></article>
+              <article class="principle"><span class="principle-label"><i class="fa-regular fa-location-dot principle-icon" aria-hidden="true"></i><b>02</b></span><h3>Locally relevant</h3></article>
+              <article class="principle"><span class="principle-label"><i class="fa-regular fa-hand-holding-heart principle-icon" aria-hidden="true"></i><b>03</b></span><h3>Shared for impact</h3></article>
             </div>
           </div>
         </div>
@@ -494,11 +520,6 @@
         <small>© 2026 Gooey.AI · Recognised as a Digital Public Good in the Open Software category.</small>
       </div>
     </footer>
-    <dialog class="image-viewer" aria-label="Full image view" aria-describedby="image-viewer-caption">
-      <button class="btn image-viewer-close" type="button" autofocus>Close ✕</button>
-      <img alt="" />
-      <p id="image-viewer-caption"></p>
-    </dialog>
     <script>
       (function () {
         var header = document.getElementById("siteHeader");
@@ -513,91 +534,104 @@
         onScroll();
       })();
 
+      // Phones: the case studies become one card at a time, with arrows, dots and swiping.
+      // The CSS (max-width: 520px, .has-carousel) does the layout; wider screens keep the list.
       (function () {
-        var carousel = document.querySelector(".impact-carousel");
-        if (!carousel) return;
-        var slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
-        var dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
-        var caption = carousel.querySelector(".carousel-caption");
-        var grid = document.querySelector(".impact-grid");
-        var impacts = grid ? Array.from(grid.querySelectorAll(".impact")) : [];
+        var table = document.querySelector(".case-study-table");
+        if (!table) return;
+        var rows = Array.prototype.slice.call(table.querySelectorAll(".case-study-row"));
+        if (rows.length < 2) return;
         var index = 0;
-        var show = function (next) {
-          slides[index].classList.remove("active");
-          if (impacts[index]) impacts[index].classList.remove("active");
+        var controls = document.createElement("div");
+        controls.className = "carousel-controls case-study-controls";
+        // Text arrows, not icon-font glyphs, so the controls still read if Font Awesome fails to load.
+        var button = function (className, label, glyph) {
+          var el = document.createElement("button");
+          el.type = "button";
+          el.className = className;
+          el.setAttribute("aria-label", label);
+          if (glyph) el.innerHTML = '<span aria-hidden="true">' + glyph + "</span>";
+          controls.appendChild(el);
+          return el;
+        };
+        var prev = button("carousel-arrow prev", "Previous case study", "←");
+        var dots = rows.map(function (row, i) {
+          var dot = button("carousel-dot", "Show case study " + (i + 1) + " of " + rows.length + ": " + row.querySelector("h3").textContent);
+          dot.setAttribute("aria-pressed", "false");
+          dot.addEventListener("click", function () { show(i); });
+          return dot;
+        });
+        var next = button("carousel-arrow next", "Next case study", "→");
+        var show = function (i) {
+          rows[index].classList.remove("active");
           dots[index].classList.remove("active");
           dots[index].setAttribute("aria-pressed", "false");
-          var oldVideo = slides[index].querySelector("video");
-          if (oldVideo) oldVideo.pause();
-          index = (next + slides.length) % slides.length;
-          slides[index].classList.add("active");
+          index = (i + rows.length) % rows.length;
+          rows[index].classList.add("active");
           dots[index].classList.add("active");
           dots[index].setAttribute("aria-pressed", "true");
-          if (impacts[index]) impacts[index].classList.add("active");
-          caption.textContent = slides[index].dataset.caption;
-          var video = slides[index].querySelector("video");
-          if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-            video.play().catch(function () {});
         };
-        carousel.querySelector(".prev").addEventListener("click", function () { show(index - 1); });
-        carousel.querySelector(".next").addEventListener("click", function () { show(index + 1); });
-        dots.forEach(function (dot, i) { dot.addEventListener("click", function () { show(i); }); });
+        prev.addEventListener("click", function () { show(index - 1); });
+        next.addEventListener("click", function () { show(index + 1); });
+        table.appendChild(controls);
+        table.classList.add("has-carousel");
+        show(0);
 
-        // Tablet and phone: the columns stack, so move the carousel to where the
-        // case studies were and show the active slide's case study under its
-        // controls (below them, so the arrows don't move when the text length changes).
-        if (grid && impacts.length === slides.length) {
-          impacts[0].classList.add("active");
-          var carouselHome = carousel.parentNode;
-          var gridHome = grid.parentNode;
-          var stacked = matchMedia("(max-width: 991.98px)");
-          var place = function () {
-            if (stacked.matches) {
-              gridHome.insertBefore(carousel, grid);
-              carousel.appendChild(grid);
-              grid.setAttribute("aria-live", "polite");
-            } else {
-              gridHome.appendChild(grid);
-              carouselHome.appendChild(carousel);
-              grid.removeAttribute("aria-live");
-            }
-          };
-          place();
-          stacked.addEventListener("change", place);
-        }
+        // APG carousel roles, on phones only: the table is a named region described as a carousel,
+        // and each case study is a group described as a slide. Wider screens keep a plain list.
+        var phone = matchMedia("(max-width: 520px)");
+        var setRoles = function () {
+          if (phone.matches) {
+            table.setAttribute("role", "region");
+            table.setAttribute("aria-roledescription", "carousel");
+            table.setAttribute("aria-live", "polite");
+            rows.forEach(function (row, i) {
+              row.setAttribute("role", "group");
+              row.setAttribute("aria-roledescription", "slide");
+              row.setAttribute("aria-label", (i + 1) + " of " + rows.length);
+            });
+          } else {
+            ["role", "aria-roledescription", "aria-live"].forEach(function (name) { table.removeAttribute(name); });
+            rows.forEach(function (row) {
+              ["role", "aria-roledescription", "aria-label"].forEach(function (name) { row.removeAttribute(name); });
+            });
+          }
+        };
+        setRoles();
+        phone.addEventListener("change", setRoles);
 
-        // Swipe between slides on touch screens.
-        var viewport = carousel.querySelector(".carousel-viewport");
         var startX = null, startY = 0;
-        viewport.addEventListener("touchstart", function (event) {
-          if (event.touches.length !== 1) { startX = null; return; }
+        table.addEventListener("touchstart", function (event) {
+          if (!phone.matches || event.touches.length !== 1) { startX = null; return; }
           startX = event.touches[0].clientX;
           startY = event.touches[0].clientY;
         }, { passive: true });
-        viewport.addEventListener("touchend", function (event) {
+        table.addEventListener("touchend", function (event) {
           if (startX === null) return;
           var dx = event.changedTouches[0].clientX - startX;
           var dy = event.changedTouches[0].clientY - startY;
           startX = null;
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
         }, { passive: true });
-        var viewer = document.querySelector(".image-viewer");
-        var fullImage = viewer.querySelector("img");
-        var fullCaption = viewer.querySelector("p");
-        carousel.querySelectorAll(".carousel-image-open").forEach(function (button) {
-          button.addEventListener("click", function () {
-            var image = button.parentNode.querySelector("img");
-            fullImage.src = image.currentSrc || image.src;
-            fullImage.alt = image.alt;
-            fullCaption.textContent = button.closest(".carousel-slide").dataset.caption;
-            viewer.showModal();
-          });
-        });
-        viewer.querySelector("button").addEventListener("click", function () { viewer.close(); });
-        viewer.addEventListener("click", function (event) {
-          var bounds = viewer.getBoundingClientRect();
-          if (event.target === viewer && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) viewer.close();
-        });
+      })();
+
+      // Phones: the beliefs row scrolls sideways but holds no links, so it takes focus itself and
+      // keyboard and switch users can scroll it with the arrow keys. Wider screens show it whole.
+      (function () {
+        var row = document.querySelector(".principles");
+        if (!row) return;
+        var phone = matchMedia("(max-width: 520px)");
+        var setFocusable = function () {
+          if (phone.matches) {
+            row.setAttribute("tabindex", "0");
+            row.setAttribute("role", "region");
+            row.setAttribute("aria-label", "What we believe");
+          } else {
+            ["tabindex", "role", "aria-label"].forEach(function (name) { row.removeAttribute(name); });
+          }
+        };
+        setFocusable();
+        phone.addEventListener("change", setFocusable);
       })();
     </script>
   </body>
