@@ -1,0 +1,37 @@
+{
+  "slug": "amharic",
+  "lang": "Amharic",
+  "country": "Ethiopia",
+  "code": "amh",
+  "snapshot": "2026-12-24",
+  "models": [
+    "Claude Fable 5.2",
+    "GPT-6.3 Astra",
+    "Ergo 1.0",
+    "Kimi K3.1 Pro"
+  ],
+  "knowledge": [
+    [
+      "farmer-health-guide.pdf",
+      "PDF · 2.4 MB · Amharic"
+    ],
+    [
+      "crop-calendar.pdf",
+      "PDF · 1.1 MB · English"
+    ]
+  ],
+  "sovereign_models": [
+    "DeepSeek V4",
+    "Kimi K3",
+    "DeepSeek V4.1 Flash 1214",
+    "Kimi K3.1 Pro",
+    "Ergo 1.0"
+  ],
+  "sovereign_speech": [
+    "Omnilingual",
+    "Intron",
+    "Gemini Transcribe",
+    "ElevenLabs",
+    "Mansa"
+  ]
+}

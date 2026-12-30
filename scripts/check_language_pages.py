@@ -26,6 +26,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_language_pages as build  # noqa: E402
+import language_boards  # noqa: E402
 from site_header import HEADER_CSS  # noqa: E402
 
 LANG = build.LANG
@@ -72,6 +73,14 @@ def check(slug: str) -> list[str]:
             problems.append(f"{rel}: model {missing!r} is missing from {registry} in language/assets/language-page.js")
     for missing in sorted(speech - dict_keys("SPEECH_FILES")):
         problems.append(f"{rel}: speech engine {missing!r} is missing from SPEECH_FILES in language/assets/language-page.js")
+
+    boards = language_boards.load(json.loads((build.SRC / slug / "page.json").read_text()))
+    if boards:
+        for name in [t["name"] for t in boards["text"] + boards["native_audio"]]:
+            problems += [f"{rel}: model {name!r} is missing from {registry} in language/assets/language-page.js"
+                         for registry in ("LOGO_FILES", "MAKERS") if name not in dict_keys(registry)]
+        problems += [f"{rel}: speech engine {s['name']!r} is missing from {registry} in language/assets/language-page.js"
+                     for registry in ("SPEECH_FILES", "SPEECH_NAMES") for s in boards["speech"] if s["name"] not in dict_keys(registry)]
 
     # 4. images referenced by the page exist (<base href="/language/"> makes them relative to language/)
     for ref in sorted(set(re.findall(r'(?:src|href)="((?:assets|data)/[^"?#]+)"', actual))):

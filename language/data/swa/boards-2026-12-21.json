@@ -1,0 +1,105 @@
+{
+ "snapshot": "2026-12-21",
+ "questions": 184,
+ "pairs_tested": 42,
+ "note": "speech: mean word error rate per recording, in percent (llm_wer forgives spelling and number variants and is the one the Index uses). text: mean answer score (semantic similarity, 0-100) over every speech engine. native_audio: the model answers the recording itself; answer score only.",
+ "speech": [
+  {
+   "name": "Intron",
+   "wer": 3.3,
+   "llm_wer": 2.66,
+   "recordings": 184
+  },
+  {
+   "name": "Gemini Transcribe",
+   "wer": 5.01,
+   "llm_wer": 2.05,
+   "recordings": 184
+  },
+  {
+   "name": "ElevenLabs",
+   "wer": 5.26,
+   "llm_wer": 2.02,
+   "recordings": 184
+  },
+  {
+   "name": "MAI Transcribe",
+   "wer": 5.51,
+   "llm_wer": 1.71,
+   "recordings": 184
+  },
+  {
+   "name": "Omnilingual",
+   "wer": 6.92,
+   "llm_wer": 2.85,
+   "recordings": 184
+  },
+  {
+   "name": "Mansa",
+   "wer": 14.39,
+   "llm_wer": 8.66,
+   "recordings": 184
+  },
+  {
+   "name": "GPT Transcribe",
+   "wer": 17.81,
+   "llm_wer": 11.27,
+   "recordings": 184
+  }
+ ],
+ "text": [
+  {
+   "name": "Claude Fable 5.2",
+   "answers": 75.56,
+   "recordings": 1288
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "answers": 73.53,
+   "recordings": 1288
+  },
+  {
+   "name": "Kimi K3.1 Pro",
+   "answers": 69.71,
+   "recordings": 1288
+  },
+  {
+   "name": "Ergo 1.0",
+   "answers": 69.0,
+   "recordings": 1288
+  },
+  {
+   "name": "MiniMax M4",
+   "answers": 67.43,
+   "recordings": 1288
+  },
+  {
+   "name": "DeepSeek V4.1 Flash 1214",
+   "answers": 65.31,
+   "recordings": 1288
+  }
+ ],
+ "native_audio": [
+  {
+   "name": "GPT-6.3 Astra",
+   "answers": 74.2,
+   "recordings": 184,
+   "time": 7.275,
+   "cost_usd_per_1000": 41.41,
+   "run": "https://gooey.ai/agent/?run_id=hw4ksaxtgb5v&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+  },
+  {
+   "name": "Gemini 4 Neon",
+   "answers": 71.86,
+   "recordings": 184,
+   "time": 11.123,
+   "cost_usd_per_1000": 42.55,
+   "run": "https://gooey.ai/agent/?run_id=nrqwo5xmku28&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+  }
+ ],
+ "strongest_left_out": {
+  "name": "Kimi K3.1 Pro + ElevenLabs",
+  "index": 76.75,
+  "rank": 21
+ }
+}

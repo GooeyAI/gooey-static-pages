@@ -3,6 +3,7 @@
           <div class="lab-head-row">
             <div class="sec-head">
               <h2 id="labs-title">{{labs_title}}</h2>
+              <p>Labs whose models run in our Hausa leaderboard.</p>
             </div>
             <div class="carousel-controls" id="labControls" hidden>
               <span class="carousel-count" aria-live="polite">1 of 1</span>
@@ -25,14 +26,15 @@
                 <a class="lab-btn" href="https://gooey.ai/new/?text=Build+Hausa+WhatsApp+bot+with+Intron" data-cta="language-intron-card" target="_blank" rel="noopener noreferrer">Build agent with Intron</a>
               </div>
               <div class="lab-points">
-                  <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-language.svg" alt="" width="14" height="14" /></span><div><strong>Language switching</strong><span>Kinyarwanda, English and French in one model</span></div></div>
+                  <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-language.svg" alt="" width="14" height="14" /></span><div><strong>Language switching</strong><span>Handles several languages in one model</span></div></div>
                   <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-globe.svg" alt="" width="14" height="14" /></span><div><strong>57 languages</strong><span>500+ accents, from Kinyarwanda to Zulu</span></div></div>
                   <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-mic-legend.svg" alt="" width="14" height="14" /></span><div><strong>Live speech in and out</strong><span>Streaming recognition and text to speech</span></div></div>
                   <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-lock.svg" alt="" width="14" height="14" /></span><div><strong>Can run offline</strong><span>Sahara v2 served 2,000+ clinic consultations</span></div></div>
                   <div class="lab-point"><span class="lab-icon"><img src="assets/kinyarwanda/icon-landmark.svg" alt="" width="14" height="14" /></span><div><strong>Proven in Rwanda</strong><span>Irembo piloted it on 10,000+ requests</span></div></div>
               </div>
               <div class="lab-rank">
-                <div class="lab-rank-head"><span>In our leaderboard</span><span>6 of 13 chains</span></div>
+                <div class="lab-rank-head"><span>Word error rate</span><span>{{lab_wer}}</span></div>
+                <div class="lab-rank-head"><span>In our leaderboard</span><span>{{lab_chains}}</span></div>
                 <ul id="labRank"></ul>
                 <div class="lab-rank-key"><span><i class="sw sov"></i>Sovereign-deployable</span><span><i class="sw"></i>Private API</span></div>
               </div>

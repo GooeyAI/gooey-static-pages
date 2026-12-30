@@ -19,5 +19,25 @@
       "crop-calendar.pdf",
       "PDF · 1.1 MB · English"
     ]
+  ],
+  "sovereign_models": [
+    "DeepSeek V4",
+    "Kimi K3",
+    "DeepSeek V4.1 Flash",
+    "Kimi K3.1 Pro",
+    "Ergo 1.0",
+    "DeepSeek V4.1 Flash 1214"
+  ],
+  "sovereign_speech": [
+    "Omnilingual",
+    "Intron",
+    "GPT Transcribe",
+    "Gemini Transcribe",
+    "MAI Transcribe",
+    "ElevenLabs",
+    "Mansa"
+  ],
+  "also_tested": [
+    "DeepSeek V4.1 Flash 1214"
   ]
 }

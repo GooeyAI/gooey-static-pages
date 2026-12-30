@@ -229,7 +229,7 @@ def write_samples(out, rows, wf, lang, args):
             "questionNumber": int(q), "category": section.split(" - ")[-1] if " - " in section else section,
             "audioUrl": url, "audioDurationSeconds": round(dur, 3),
             "transcript": r["Question_Target"], "questionEnglish": r["Question_Source"],
-            "answer": r[column(rows, chain, name, "Output Text", lang)],
+            "answer": r[column(rows, chain, name, "Output Text", lang)].replace("**", ""),   # the cards show plain text
             "expertAnswer": r["reference_answer"], "score": round(float(r[score_col]) * 100),
             "runtimeSeconds": float(r[column(rows, chain, name, "Run Time", lang)]),
             "runUrl": r[column(rows, chain, name, "Run URL", lang)]})

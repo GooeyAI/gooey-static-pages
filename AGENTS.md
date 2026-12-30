@@ -134,6 +134,20 @@ all share one layout so that twenty of them stay identical. Their
 - A model or speech engine the shared script doesn't know yet (logo, maker, label size,
   ring colour) is added once to `language-page.js`; the check tells you what is missing.
 
+A language with leaderboard data (`language/data/<code>/boards-<snapshot>.json`, Hausa, Swahili and Amharic so far) gets the newer
+leaderboard layout: `language/_src/body-boards.tmpl` and `language/assets/language-boards.css`, filled by
+`scripts/language_boards.py`. It adds the speech recognition, word error rate, text model and native audio boards, and
+computes the "Which chain should you pick?" cards, so it needs no `picks.frag`. Write the data file with
+`python3 scripts/build_language_boards.py <evaluation run folder> <slug>`, and give `page.json` a `boards_intro` and a
+`wer_example` (a real recording and what one recognizer heard; the build checks the words that differ; mark a difference
+`forgiven` only when `llm_wer.csv` lists it for that recording). Add
+`--rerun "<old model>=<evaluator.csv>"` when a model was evaluated again later on another version. These pages show each
+speech model by its own name ("ElevenLabs Scribe v3"), from `SPEECH_NAMES` in `language-page.js`; the data files keep the
+short engine name. The chain wording follows the data: every pair of the top models, or the best-scoring pairs of all
+those tested. Chains whose cost is an estimate are named under the charts and never shown as the cheapest. Set `"review_pending": true` while
+speakers are still checking a language's transcripts: the boards then don't say its questions are linguist-reviewed. Boards the
+evaluation did not run, such as live voice calls, are left out rather than filled with sample values.
+
 Each language also has an `ai-agent` page (`language/<slug>/ai-agent/`), generated from
 `language/_src/agent.tmpl`, `language/_src/<slug>/agent.json` and the shared
 `language/assets/language-agent.{css,js}`. Its illustrations are `language/assets/ai-agent/hero.*` and
