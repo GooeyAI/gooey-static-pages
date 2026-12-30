@@ -69,6 +69,13 @@
     margin: 0 auto;
     padding: 80px var(--pad-x) var(--gooey-space-6);
   }
+  .hero-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--gooey-space-6);
+    border-radius: var(--gooey-radius-lg);
+  }
   .hero-dek {
     font-family: var(--gooey-font-heading);
     font-style: italic;
@@ -137,8 +144,7 @@
   }
   .gallery img {
     width: 100%;
-    height: 320px;
-    object-fit: cover;
+    height: auto;
     display: block;
     border-radius: var(--gooey-radius-lg);
     border: 1px solid var(--gooey-line-soft);
@@ -151,9 +157,6 @@
   @media (max-width: 900px) {
     .overview-grid {
       grid-template-columns: 1fr;
-    }
-    .gallery img {
-      height: 260px;
     }
   }
   /* ---------- roundtable ---------- */
