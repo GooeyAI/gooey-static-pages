@@ -545,12 +545,25 @@
         color: var(--gy-ink-muted);
         text-wrap: pretty;
       }
+      @media (min-width: 600px) and (max-width: 1200px) {
+        .partner-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
       .cards img.plogo {
         height: 56px;
         width: auto;
         max-width: 180px;
         object-fit: contain;
         align-self: flex-start;
+      }
+      .cards img.plogo-rca {
+        height: 62px;
+        margin-block: -3px;
+      }
+      .cards img.plogo-gooey {
+        transform: scale(0.8);
+        transform-origin: left center;
       }
       .cards .bignum {
         font-family: var(--gy-font-serif);
@@ -846,7 +859,7 @@
       <section class="reveal">
         <div class="wrap">
           <h2 class="sec-title">Partners</h2>
-          <div class="cards">
+          <div class="cards partner-cards">
             <div>
               <img
                 class="plogo"
@@ -868,7 +881,15 @@
             </div>
             <div>
               <img
-                class="plogo"
+                class="plogo plogo-rca"
+                src="images/royal-college-of-art.png"
+                alt="Royal College of Art"
+              />
+              <h3>Royal College of Art</h3>
+            </div>
+            <div>
+              <img
+                class="plogo plogo-gooey"
                 src="assets/gooey-logo.png"
                 alt="Gooey.AI"
               />
