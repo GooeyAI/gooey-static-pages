@@ -10,7 +10,7 @@ described in section 5. Every page uses `src/layouts/BaseLayout.astro`.
 `npm run build` (Astro; Node version in `.nvmrc`) builds the pages into `dist/`,
 copies `public/` there, and copies the runtime assets, data and share images from
 `language/` and `models/`.
-The Astro build is not live yet: the cutover and rollback steps are in `docs/astro-migration.md`.
+Cloudflare Pages builds and publishes `dist/`. See README.md for how the proxy serves it.
 
 Checks of what the site serves read `dist/`, so run `npm ci` once, then
 `npm run build` before running them.
@@ -223,7 +223,7 @@ figures (`language/assets/ecocost-format.js`) as the Python does, so change both
 `scripts/test_calculations.py`, which also tests the pages' other figures.
 
 Links between the page kinds are relative paths, so `check_links.py` can verify them.
-`language/assets/language-links.js` rewrites them to `gooey.ai` URLs when a page is served through the proxy.
+The same-origin base in `BaseLayout` keeps navigation on the current host.
 `check_language_pages.py` also fails if a generated page is not linked from another one, or lacks the links it
 should have (model page to its language page and agent page; language page to its agent page, speech-to-text
 page and every model page; speech-to-text page to its language page and agent page; model page to its EcoCost page and

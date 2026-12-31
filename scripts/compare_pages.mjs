@@ -177,6 +177,24 @@ async function load(context, server, route, slash) {
   } else if (!header.includes(`Hi, ${USER}`)) {
     problems.push("the proxy swapped >Login< somewhere other than the header");
   }
+  if (
+    await page.evaluate(
+      () => new URL(document.baseURI).origin !== location.origin,
+    )
+  )
+    problems.push("the page base sends internal links off the proxy origin");
+  if (route === "research") {
+    const papers = await page
+      .locator('main a[href^="papers/"]')
+      .evaluateAll((links) => links.map((a) => a.href));
+    if (
+      !papers.length ||
+      papers.some((url) => !url.startsWith(server.proxy + "/research/papers/"))
+    )
+      problems.push(
+        "hosted paper links must stay under /research/papers/ on the proxy",
+      );
+  }
   const leaving = await page.evaluate(() =>
     [...document.querySelectorAll('a[href^="#"]')]
       .filter((a) => a.href.split("#")[0] !== location.href.split("#")[0])

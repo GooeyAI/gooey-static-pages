@@ -24,6 +24,8 @@ jobs:
       - name: Check types
         run: npm run check
       # Checks of what the site serves (links, header, share images, sitemap, routes) read dist/.
+      - name: Check CDN asset URLs and same-origin navigation
+        run: node --test scripts/test_asset_urls.mjs
       - name: Build the site
         run: npm run build
       - name: Check Gooey URL route clashes

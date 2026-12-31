@@ -9,8 +9,7 @@ CI runs on every PR.
 
 Each folder in `src/pages/` maps to a URL path. `npm run build` (Astro) copies `public/` into `dist/`, the site root,
 as it is, builds the pages (`src/pages/`), and adds `language/` and `models/` (the generated
-pages' assets, data and share images, kept at the repo root). The Astro build is not live yet: until the cutover
-([steps and rollback](docs/astro-migration.md)), production still deploys the repo root of `master`, with no build step.
+pages' assets, data and share images, kept at the repo root). Cloudflare runs `npm run build` and publishes `dist/`.
 
 ```
 gooey-static-pages/
@@ -53,8 +52,8 @@ here. The server's `CLOUDFLARE_PAGES_URL` setting names the host it reads. For a
 2. Any other path with a file extension gets a 308 redirect to the same path on `pages.dev`.
 3. Any other path is a page (`/` is `index`). It is fetched from `pages.dev`, following redirects (`pages.dev` redirects
    `/route` to `/route/`); a 4xx or 5xx becomes a 404. In the HTML:
-   - the first `<!-- GOOEY-BASE-HREF -->` becomes `<base href="<final pages.dev URL>" />`, followed by the app's Google
-     tag. `language/assets/language-links.js` records CTA clicks only where that tag defines `gtag`;
+   - the first `<!-- GOOEY-BASE-HREF -->` is a legacy marker for the app's Google tag.
+     `language/assets/language-links.js` records CTA clicks only where that tag defines `gtag`;
    - for a logged-in user, the first `>Login<` becomes `>Hi, <name><` (their first name, or else email or phone number).
 
    Nothing else changes, and the address bar keeps the gooey.ai URL.
@@ -65,11 +64,11 @@ section.
 So every built page must:
 
 - be `<route>/index.html` in `dist/` (Astro's `build.format: 'directory'`);
-- have `<!-- GOOEY-BASE-HREF -->` in its `<head>`, before any stylesheet, script or asset reference (`BaseLayout` does);
-- use relative or root-absolute (`/_astro/…`, `/fonts/…`) asset URLs. The browser uses the first `<base>` only.
-  Top-level pages have just the proxy's, so both kinds load from `pages.dev`, relative ones from the page's folder.
-  Generated pages (`/language`, `/models`, `/research/papers`) put their own (`/language/`, `/models/` or `/research/`)
-  before the placeholder, so their links stay on gooey.ai and their files load through the 308;
+- keep the analytics marker after the same-origin `<base>` in `BaseLayout`. The base is the route folder
+  (or the shared parent for nested pages), so links work on both `/research` and `/research/`;
+- use relative or root-absolute URLs for local assets. On Cloudflare, Astro uses `CF_PAGES_URL` for generated
+  images and `scripts/asset-urls.mjs` for static media, scripts and stylesheets. Local builds work without it.
+  Resources loaded by client scripts or CSS can still use the proxy's file redirect;
 - carry the MegaMenu, whose Login button is the first `>Login<` in the page (`scripts/check_site_header.py`);
 - keep in-page links on the page: `href="#id"` would resolve against `<base>`, so `BaseLayout` gives it the page's URL.
 

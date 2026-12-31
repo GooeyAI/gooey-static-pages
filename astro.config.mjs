@@ -1,10 +1,13 @@
 // @ts-check
-import { cpSync } from 'node:fs';
+import { cpSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
 import { paperMarkdown } from './src/lib/paper-markdown.mjs';
+import { assetUrls } from './scripts/asset-urls.mjs';
 
+// Each Pages preview serves its own assets. Local builds stay self-contained.
+const cdn = process.env.CF_PAGES_URL && new URL(process.env.CF_PAGES_URL).origin;
 const repo = new URL('./', import.meta.url);
 
 // language/ and models/ stay at the repo root: their assets, data and share images are copied into the build as they
@@ -25,6 +28,13 @@ const generatedPages = {
       for (const folder of ['language', 'models']) {
         cpSync(new URL(folder, repo), new URL(folder, dir), { recursive: true, filter: (src) => !skip(src) });
       }
+      if (cdn) {
+        const cwd = fileURLToPath(dir);
+        for (const path of globSync('**/index.html', { cwd })) {
+          const page = new URL(path, dir);
+          writeFileSync(page, assetUrls(readFileSync(page, 'utf8'), cdn));
+        }
+      }
     },
   },
 };
@@ -33,7 +43,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   // Each page carries its own CSS, as the hand-written pages always have: no /_astro/*.css to fetch through the proxy.
-  build: { format: 'directory', inlineStylesheets: 'always' },
+  build: { assetsPrefix: cdn, format: 'directory', inlineStylesheets: 'always' },
   // Ported pages keep their markup as written; collapsing whitespace can move inline elements.
   compressHTML: false,
   integrations: [generatedPages],
