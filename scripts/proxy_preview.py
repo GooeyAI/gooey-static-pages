@@ -15,7 +15,7 @@ Then open http://127.0.0.1:8787/<route>, as you would open gooey.ai/<route>. It 
          content type has no "xml";
       2. any other path with a file extension gets a 308 to the CDN;
       3. any other path is fetched from the CDN, following redirects; a non-2xx answer becomes a 404. The first
-         <!-- GOOEY-BASE-HREF --> becomes <base href="<final CDN URL>" /> followed by a stand-in for the Google tag
+         <!-- GOOEY-BASE-HREF --> becomes a stand-in for the Google tag
          that records each gtag() call in window.__gtagCalls, and with --user the first >Login< becomes >Hi, <name><.
          The query string is dropped, as the real proxy does.
 
@@ -135,10 +135,10 @@ class Proxy(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             return self.end_headers()
 
-        status, _, body, final_url = fetch(cdn_url, {"Cache-Control": "no-cache"})
+        status, _, body, _ = fetch(cdn_url, {"Cache-Control": "no-cache"})
         if not 200 <= status < 400:
             return self.send_error(404)
-        html = body.decode("utf-8").replace(PLACEHOLDER, f'<base href="{final_url}" />{GTAG}', 1)
+        html = body.decode("utf-8").replace(PLACEHOLDER, GTAG, 1)
         if self.user:
             html = html.replace(">Login<", f">Hi, {self.user}<", 1)
         self.respond(status, "text/html; charset=utf-8", html.encode("utf-8"))

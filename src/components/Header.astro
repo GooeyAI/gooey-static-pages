@@ -7,7 +7,7 @@
 // signed-in visitor sees "Hi, <name>" there. Figma's account menu and phone account sheet are
 // left out: the proxy sends nothing else about the user.
 //
-// Icons are root-absolute (/mega-menu/…) and resolve against the <base href> origin, like /fonts/ and /_astro/.
+// Icons are root-absolute (/mega-menu/…) and get the Pages origin at build time.
 import { Image } from "astro:assets";
 import MegaLink from "./MegaLink.astro";
 import { BOOK_DEMO, HOME, LOGIN, PANELS, PRICING } from "../data/mega-menu";

@@ -1,7 +1,7 @@
 /* Base rules for every page built with BaseLayout. A page's own <style> comes after and wins ties;
    on /language and /models, language/assets/*.css comes before, so this file wins them.
    Elements (html, body, img) get only what all hand-written pages set the same way.
-   /fonts/ is root-absolute: through gooey.ai it resolves against the pages.dev origin of the injected <base>. */
+   /fonts/ is root-absolute: the proxy redirects the font request to Pages. */
 @font-face {
   font-family: "Domine";
   src:
