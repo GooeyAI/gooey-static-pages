@@ -364,12 +364,25 @@
     color: var(--gooey-ink-muted);
     text-wrap: pretty;
   }
+  @media (min-width: 600px) and (max-width: 1200px) {
+    .partner-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
   .cards img.plogo {
     height: 56px;
     width: auto;
     max-width: 180px;
     object-fit: contain;
     align-self: flex-start;
+  }
+  .cards img.plogo-rca {
+    height: 62px;
+    margin-block: calc(var(--gooey-space-3) / -4);
+  }
+  .cards img.plogo-gooey {
+    transform: scale(0.8);
+    transform-origin: left center;
   }
   .cards .bignum {
     font-family: var(--gooey-font-heading);
