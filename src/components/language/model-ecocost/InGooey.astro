@@ -1,0 +1,78 @@
+---
+// "EcoCost in Gooey": the run panel's screenshot with numbered points. On narrow screens the points scroll sideways and
+// language/assets/model-ecocost.js highlights the current one's area on the screenshot: data-spot is its left, top,
+// width and height, in % of the picture. The page is the same for every model.
+const pins = [
+  { left: "50%", top: "21%" },
+  { left: "2%", top: "41%" },
+  { left: "2%", top: "54%" },
+  { left: "2%", top: "82%" },
+];
+const steps = [
+  {
+    spot: "3,1.5,94.7,17.2",
+    title: "EcoCost next to the price",
+    text: "Each run shows CO₂e with its likely range, beside what it cost.",
+  },
+  {
+    spot: "3,20.7,94.7,7.8",
+    title: "One slider for your volume",
+    text: "Scale a single turn up to a million to see cost and EcoCost together.",
+  },
+  {
+    spot: "3,38,94.7,20.7",
+    title: "Equivalents people know",
+    text: "A tree’s CO₂ uptake, water, and hours of an LED bulb.",
+  },
+  {
+    spot: "3,68.3,94.7,25",
+    title: "Where it ran",
+    text: "The region, its grid mix and its carbon intensity per kWh.",
+  },
+  {
+    spot: "3,96.2,19.6,3.8",
+    title: "How sure we are",
+    text: "A confidence label and a link to how it is estimated.",
+  },
+];
+---
+
+<section class="mo-section" aria-labelledby="gooey-title">
+  <div class="container">
+    <h2 id="gooey-title">EcoCost in Gooey</h2>
+    <div class="mo-gooey">
+      <figure class="mo-shot">
+        <img
+          src="../language/assets/models/ecocost-run-dialog.png"
+          alt="Gooey.AI's Run Cost and Environment Impact panel: total cost, EcoCost with its range, a conversation-turns slider, CO₂e, water and LED-bulb equivalents, the region's grid mix and a confidence label"
+          width="608"
+          height="593"
+          loading="lazy"
+          decoding="async"
+        />
+        {pins.map((pin, i) => (
+          <span class="mo-pin" style={`left:${pin.left};top:${pin.top}`}>
+            {i + 1}
+          </span>
+        ))}
+        <span class="mo-spot" aria-hidden="true"></span>
+      </figure>
+      <ol class="mo-steps">
+        {steps.map((s) => (
+          <li data-spot={s.spot}>
+            <b>{s.title}</b>
+            <span>{s.text}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="mo-dots" aria-hidden="true"></div>
+      <a
+        class="mo-link mo-try"
+        href="../ecocost/"
+        data-cta="model-ecocost-try-ecocost"
+      >
+        Try EcoCost on your own run →
+      </a>
+    </div>
+  </div>
+</section>

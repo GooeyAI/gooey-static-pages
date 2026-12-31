@@ -1,0 +1,341 @@
+{
+  "model": "Claude Sonnet 5",
+  "modelSlug": "claude-sonnet-5",
+  "slug": "kinyarwanda",
+  "lang": "Kinyarwanda",
+  "updated": "Aug 30, 2026",
+  "questions": 24,
+  "n": 5,
+  "rank": 3,
+  "speech": "Intron",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/25qs-kinyarwanda-audio-to-text-benchmark-kimi-k3-gemini-31-pro-gpt-56-sol-claude-sonnet-5-deepseek-v4-w-omnilingual-intron-7j0hktpptk0f/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Claude Sonnet 5 in Kinyarwanda: Accuracy, Speed &amp; Cost</title>\n    <meta name=\"description\" content=\"How Claude Sonnet 5 does on spoken Kinyarwanda questions: score 87 out of 100 (#3 of 5 models), 8.8 s response, and it cannot be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/\" />\n    <meta property=\"og:title\" content=\"Claude Sonnet 5 in Kinyarwanda: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Claude Sonnet 5 does on spoken Kinyarwanda questions: score 87 out of 100 (#3 of 5 models), 8.8 s response, and it cannot be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/claude-sonnet-5/kinyarwanda/og-00197d3f5a.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Claude Sonnet 5 in Kinyarwanda: Kinyarwanda Index 87 out of 100, #3 of 5 models, with a 8.8 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Claude Sonnet 5 in Kinyarwanda: Kinyarwanda Index 87 out of 100, #3 of 5 models, with a 8.8 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/\", \"url\": \"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/\", \"name\": \"Claude Sonnet 5 in Kinyarwanda: Accuracy, Speed & Cost\", \"description\": \"How Claude Sonnet 5 does on spoken Kinyarwanda questions: score 87 out of 100 (#3 of 5 models), 8.8 s response, and it cannot be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/claude-sonnet-5/kinyarwanda/og-00197d3f5a.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Kinyarwanda\", \"alternateName\": \"Ikinyarwanda\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Kinyarwanda\", \"item\": \"https://gooey.ai/language/kinyarwanda/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Claude Sonnet 5\", \"item\": \"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/claude-sonnet-5/kinyarwanda/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Claude Sonnet 5 at Kinyarwanda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, Claude Sonnet 5 with Intron speech recognition scores 87 out of 100 on the Kinyarwanda questions, #3 of 5 models. It answers in 8.8 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Claude Sonnet 5 understand Kinyarwanda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Claude Sonnet 5 scored 87 out of 100 on spoken Kinyarwanda questions with Intron, #3 of 5 models; DeepSeek V4 scored 92.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Claude Sonnet 5 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Claude Sonnet 5 is only available from Anthropic’s cloud. The best chain you can host yourself is DeepSeek V4 + Omnilingual (score 92).\"}}, {\"@type\": \"Question\", \"name\": \"What does Claude Sonnet 5 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its estimated footprint is 4.9 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Kinyarwanda",
+    "model": "Claude Sonnet 5",
+    "samples": {
+      "totalQuestions": 24,
+      "samples": [
+        {
+          "questionNumber": 3,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/f51c98dc-8f29-11f0-b9e2-02420a0001fa/Generic_Q5_RW_B05.m4a.wav",
+          "audioDurationSeconds": 4.66425,
+          "transcript": "ni uruhe rurimi rwemewe n'amategeko muri kenya",
+          "questionEnglish": "What is the official language of Kenya?",
+          "answer": "English and Swahili are the official languages of Kenya.",
+          "expertAnswer": "English and Swahili",
+          "score": 100,
+          "runtimeSeconds": 8.3,
+          "runUrl": "https://gooey.ai/agent/?run_id=p29woh5e3xmj&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 11,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/2f2ecd18-8f2c-11f0-b8b7-02420a0001f9/Generic_Q14_RW_B06.opus.wav",
+          "audioDurationSeconds": 7.017813,
+          "transcript": "kuvuga igihugu kimwe mu bihugu bihana imbibi na kenya",
+          "questionEnglish": "Name any one of Kenya’s neighboring countries.",
+          "answer": "Uganda is one country that borders Kenya.",
+          "expertAnswer": "Uganda, Tanzania, Somalia, Ethiopia, or South Sudan",
+          "score": 100,
+          "runtimeSeconds": 8.63,
+          "runUrl": "https://gooey.ai/agent/?run_id=4yaf0h0xkfh2&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 18,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/50f07fe0-8f2d-11f0-ab14-02420a0001fa/Generic_Q22_RW_B10.m4a.wav",
+          "audioDurationSeconds": 8.554688,
+          "transcript": "ni he hantu ndangamateka mu majyaruguru ya kenya haboneka ibimenyetso by'inkomoko n'ihindagurika rya muntu",
+          "questionEnglish": "Which major archaeological site in northern Kenya provides evidence of early human evolution?",
+          "answer": "The Turkana Basin (Lake Turkana region) in northern Kenya, known for fossil evidence of human origin and evolution.",
+          "expertAnswer": "Koobi Fora",
+          "score": 40,
+          "runtimeSeconds": 8.98,
+          "runUrl": "https://gooey.ai/agent/?run_id=dbs6mwr1pjhk&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "Claude Sonnet 5",
+      "logo": "logo-claude",
+      "speech": "Intron",
+      "speechLogo": "logo-intron"
+    },
+    "volume": {
+      "subject": {
+        "co2e": 4.900833333333334,
+        "waterL": 0.06510416666666667,
+        "energyKwh": 0.0133625
+      },
+      "ref": {
+        "label": "DeepSeek V4 + Omnilingual",
+        "co2e": 12.325000000000001,
+        "waterL": 0.16429166666666667,
+        "energyKwh": 0.03234166666666667
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Muraho! Umwana wanjye",
+        "afite umuriro. Nkore iki?"
+      ],
+      "sub": [
+        "Hello! My child has a fever.",
+        "What should I do?"
+      ],
+      "time": "0:12",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+    "maker": "Anthropic",
+    "kind": "Proprietary model",
+    "month": "August 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "87",
+      "time": "8.8 s",
+      "timeRank": "#4 of 5",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "about average",
+    "contrast": "and",
+    "speedWord": "among the slowest",
+    "time": "8.8",
+    "timeRank": 4,
+    "phone": "inside",
+    "cost": null,
+    "selfHost": {
+      "label": "DeepSeek V4 + Omnilingual",
+      "score": 92,
+      "points": 5,
+      "dir": "higher"
+    },
+    "prev": null,
+    "chips": [
+      "Phone-ready, under 10 s",
+      "5 points below the leader"
+    ]
+  },
+  "table": [
+    {
+      "model": "Claude Sonnet 5",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": null,
+      "rank": 3,
+      "sov": false,
+      "score": "87",
+      "scoreSub": "#3 of 5",
+      "scoreBest": false,
+      "time": "8.8 s",
+      "timeSub": "#4 of 5",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "DeepSeek V4",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "href": "deepseek-v4/kinyarwanda/",
+      "rank": 1,
+      "sov": true,
+      "score": "92",
+      "scoreSub": "↑ 5",
+      "scoreBest": true,
+      "time": "7.1 s",
+      "timeSub": "↓ 1.7 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/kinyarwanda/",
+      "rank": 2,
+      "sov": false,
+      "score": "90",
+      "scoreSub": "↑ 3",
+      "scoreBest": false,
+      "time": "8.9 s",
+      "timeSub": "↑ 0.1 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-5-6-sol/kinyarwanda/",
+      "rank": 4,
+      "sov": false,
+      "score": "85",
+      "scoreSub": "↓ 2",
+      "scoreBest": false,
+      "time": "6.9 s",
+      "timeSub": "↓ 1.9 s",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Rwanda",
+    "maker": "Anthropic",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "Claude Sonnet 5 + Intron",
+    "score": 87,
+    "host": {
+      "href": "deepseek-v4/kinyarwanda/",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "label": "DeepSeek V4 + Omnilingual",
+      "score": 92
+    }
+  },
+  "planet": {
+    "chain": "Claude Sonnet 5 + Intron",
+    "ref": "DeepSeek V4 + Omnilingual",
+    "covered": {
+      "co2e": "4.9",
+      "low": "1.6",
+      "high": "13.2",
+      "position": "28",
+      "confidence": "low",
+      "water": "65",
+      "energy": "13",
+      "treeMinutes": "123",
+      "ledMinutes": "80",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Claude Sonnet 5 at Kinyarwanda?",
+      "a": "As of August 2026, Claude Sonnet 5 with Intron speech recognition scores 87 out of 100 on the Kinyarwanda questions, #3 of 5 models. It answers in 8.8 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Claude Sonnet 5 understand Kinyarwanda?",
+      "a": "Partly. Claude Sonnet 5 scored 87 out of 100 on spoken Kinyarwanda questions with Intron, #3 of 5 models; DeepSeek V4 scored 92.",
+      "open": false
+    },
+    {
+      "q": "Can I run Claude Sonnet 5 on my own servers?",
+      "a": "No. Claude Sonnet 5 is only available from Anthropic’s cloud. The best chain you can host yourself is DeepSeek V4 + Omnilingual (score 92).",
+      "open": false
+    },
+    {
+      "q": "What does Claude Sonnet 5 cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its estimated footprint is 4.9 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "claude-sonnet-5/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "claude-sonnet-5/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "claude-sonnet-5/ecocost/"
+  }
+}

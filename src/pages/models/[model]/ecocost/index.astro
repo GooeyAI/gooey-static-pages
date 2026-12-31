@@ -1,0 +1,159 @@
+---
+// /models/<model>/ecocost/ on the shared chrome ("<model> Carbon footprint, energy and water use"). Its data is
+// src/data/prepared/model-ecocost/<model>.json, written by scripts/prepare_pages.py from ecocost_parts() in
+// scripts/build_model_ecocost.py. Each section is a component in src/components/language/model-ecocost/.
+import type { ComponentProps } from "astro/types";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { scriptJson } from "../../../../lib/script-json";
+import Faq from "../../../../components/language/Faq.astro";
+import LanguageFooter from "../../../../components/language/LanguageFooter.astro";
+import Calculation from "../../../../components/language/model-ecocost/Calculation.astro";
+import Cta from "../../../../components/language/model-ecocost/Cta.astro";
+import Hero from "../../../../components/language/model-ecocost/Hero.astro";
+import InGooey from "../../../../components/language/model-ecocost/InGooey.astro";
+import Languages from "../../../../components/language/model-ecocost/Languages.astro";
+import Tiles from "../../../../components/language/model-ecocost/Tiles.astro";
+import Use from "../../../../components/language/model-ecocost/Use.astro";
+import Where from "../../../../components/language/model-ecocost/Where.astro";
+
+type Shared =
+  | "model"
+  | "maker"
+  | "turn"
+  | "manyPlaces"
+  | "sameEnergy"
+  | "methodVersion"
+  | "totals"
+  | "grid"
+  | "confidence";
+interface Prepared {
+  model: string;
+  modelSlug: string;
+  maker: string;
+  methodVersion: string;
+  turn: string;
+  manyPlaces: boolean;
+  sameEnergy: boolean;
+  links: { agent: string; api: string; leaderboard: string };
+  seo: string;
+  config: unknown;
+  totals: ComponentProps<typeof Hero>["totals"];
+  grid: ComponentProps<typeof Use>["grid"];
+  confidence: ComponentProps<typeof Use>["confidence"];
+  hero: Omit<ComponentProps<typeof Hero>, Shared | "agentUrl" | "carbon">;
+  tiles: Omit<ComponentProps<typeof Tiles>, Shared>;
+  use: Omit<ComponentProps<typeof Use>, Shared | "places">;
+  where: Omit<ComponentProps<typeof Where>, Shared>;
+  calculation: Omit<ComponentProps<typeof Calculation>, Shared>;
+  languages: ComponentProps<typeof Languages>["languages"];
+  faq: ComponentProps<typeof Faq>["items"];
+  footer: Omit<ComponentProps<typeof LanguageFooter>, "title">;
+}
+
+export function getStaticPaths() {
+  const files = import.meta.glob<Prepared>(
+    "../../../../data/prepared/model-ecocost/*.json",
+    { eager: true, import: "default" },
+  );
+  return Object.values(files).map((p) => ({
+    params: { model: p.modelSlug },
+    props: { p },
+  }));
+}
+
+const { p } = Astro.props as { p: Prepared };
+const places = { manyPlaces: p.manyPlaces, sameEnergy: p.sameEnergy };
+const config = `window.MODEL_ECOCOST = ${scriptJson(p.config)};`;
+---
+
+<BaseLayout
+  route={`models/${p.modelSlug}/ecocost`}
+  base="/models/"
+  seo={p.seo}
+  bodyClass="mo-page"
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="../language/assets/language-page.css"
+  />
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="../language/assets/model-ecocost.css"
+  />
+  <main id="main" class="mo">
+    <Hero
+      model={p.model}
+      maker={p.maker}
+      {...places}
+      totals={p.totals}
+      confidence={p.confidence.level}
+      agentUrl={p.links.agent}
+      carbon={p.use.carbon}
+      {...p.hero}
+    >
+      <Tiles model={p.model} {...p.tiles} />
+    </Hero>
+
+    <Use
+      model={p.model}
+      turn={p.turn}
+      {...places}
+      totals={p.totals}
+      places={p.where.places.map((place) => place.label)}
+      grid={p.grid}
+      confidence={p.confidence}
+      {...p.use}
+    />
+
+    <Where model={p.model} turn={p.turn} {...p.where} />
+
+    <InGooey />
+
+    <Calculation
+      model={p.model}
+      manyPlaces={p.manyPlaces}
+      methodVersion={p.methodVersion}
+      confidence={p.confidence.reason}
+      grid={p.grid}
+      {...p.calculation}
+    />
+
+    <Languages
+      model={p.model}
+      leaderboard={p.links.leaderboard}
+      languages={p.languages}
+    />
+
+    <Faq
+      class="mo-section mo-faq"
+      title={`${p.model} EcoCost: frequently asked questions`}
+      items={p.faq}
+    />
+
+    <Cta
+      model={p.model}
+      bestLanguage={p.languages[0]?.lang}
+      agentUrl={p.links.agent}
+      api={p.links.api}
+    />
+  </main>
+  <LanguageFooter
+    slot="footer"
+    title={`${p.model} in other languages`}
+    label={`${p.model} in other languages`}
+    assets="../language/assets/"
+    {...p.footer}
+  />
+  <Fragment slot="footer-note">
+    Gooey Language Index v1.0 · EcoCost method {p.methodVersion} · With support
+    from the Gates Foundation · Email me when {p.model} results change
+  </Fragment>
+  <Fragment slot="after-footer">
+    <script is:inline set:html={config} />
+    <script is:inline src="../language/assets/ecocost-format.js"></script>
+    <script is:inline src="../language/assets/model-ecocost.js"></script>
+    <script is:inline src="../language/assets/language-links.js"></script>
+  </Fragment>
+</BaseLayout>

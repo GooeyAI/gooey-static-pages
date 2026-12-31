@@ -1,0 +1,126 @@
+<!-- system architecture -->
+<section class="reveal">
+  <div class="wrap">
+    <h2 class="sec-title">System architecture</h2>
+    <div class="prose muted">
+      <p>
+        The proposed architecture connects source data to estimates
+        through five stages. Its shared principles are transparency,
+        confidence, documented methodology, energy data that accounts
+        for region, and eco-cost breakdowns for individual models.
+      </p>
+    </div>
+    <ul class="pills">
+      <li class="pill">Transparency</li>
+      <li class="pill">Confidence</li>
+      <li class="pill">Documented methodology</li>
+      <li class="pill">Region-aware energy data</li>
+      <li class="pill">Per-model eco-cost breakdowns</li>
+    </ul>
+
+    <div class="figure-grid">
+      <figure class="figure">
+        <img
+          src="images/ecocost-architecture.webp"
+          width="2000"
+          height="1123"
+          loading="lazy"
+          alt="Eco-cost labeling architecture in five stages: source data from research papers, data centers, and model providers; curation by human contributors, research agents, and providers; the open source repository and estimation engine; the API contract that tools send inputs to and get eco-cost estimates back from; and product interfaces such as the Gooey.AI run label, dashboards, chat interfaces, and partner apps"
+        />
+      </figure>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <div>
+          <h3>Source data</h3>
+          <p>
+            Inputs include academic research, industry reports,
+            websites and blogs, operational data and efficiency metrics
+            from data centers, and public disclosures from hyperscalers
+            and model providers. Example sources include Epoch AI,
+            nScale, Google, Anthropic, and OpenAI.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <div>
+          <h3>Curation and contributions</h3>
+          <p>
+            Human contributors can review data, update methodologies,
+            and validate results. Research agents run daily and automate
+            collection and analysis across the web. Providers can
+            directly submit environmental data, regional information,
+            and infrastructure details.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <div>
+          <h3>Open source repository and estimation engine</h3>
+          <p>
+            The first version is live:
+            <a href="https://github.com/GooeyAI/ecocost">GooeyAI/ecocost</a>
+            on GitHub, installable with <a href="https://pypi.org/project/ecocost/"><code>pip install ecocost</code></a>.
+            It is community-maintained and open to pull requests, and it
+            contains:
+          </p>
+          <ul>
+            <li>
+              Methodology documentation covering the calculation, the
+              sources behind every default, and calibration against
+              published measurements. Similar to epoch.ai, we estimate each model's token usage in seconds consumed on an H100 GPU equivalent. From this, we calculate the water, energy, and carbon required to produce a token at a datacenter, using the nation's energy grid as an approximation when first-hand data is not available.
+            </li>
+            <li>
+              Calculator logic that converts tokens into compute, energy,
+              carbon, and water.
+            </li>
+            <li>
+              An open knowledge base of models, providers, grid regions,
+              and hardware. Every value has a source and an evidence tier:
+              published, derived, or assumed.
+            </li>
+            <li>
+              A likely range and a worst case for every figure.
+            </li>
+            <li>
+              Versioning. Every result records the method version that
+              produced it.
+            </li>
+          </ul>
+          <p>
+            Planned additions include research agents that gather new
+            data and automated checks for anomalies.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">04</span>
+        <div>
+          <h3>API contract</h3>
+          <p>
+            A standard interface lets tools submit information about an
+            AI request and receive environmental estimates. See the
+            contract below.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-n">05</span>
+        <div>
+          <h3>Product interfaces</h3>
+          <p>
+            AI products such as Gooey.AI, environmental dashboards, chat interfaces, and
+            partner applications display the estimates. Users
+            could explore and compare impact, track usage, and expand a
+            label to see model-level details such as tokens, usage,
+            cost, eco-costs, and confidence.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,869 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/pages/sovereignty.css";
+import Hero from "../../components/sovereignty/Hero.astro";
+import HardBenchmarks from "../../components/sovereignty/HardBenchmarks.astro";
+import DataGaps from "../../components/sovereignty/DataGaps.astro";
+import SharedDatasets from "../../components/sovereignty/SharedDatasets.astro";
+import DeployableModels from "../../components/sovereignty/DeployableModels.astro";
+import ModelActors from "../../components/sovereignty/ModelActors.astro";
+import Recommendations from "../../components/sovereignty/Recommendations.astro";
+import ModelBias from "../../components/sovereignty/ModelBias.astro";
+import DistributedTraining from "../../components/sovereignty/DistributedTraining.astro";
+import SmallModels from "../../components/sovereignty/SmallModels.astro";
+import Workflows from "../../components/sovereignty/Workflows.astro";
+import FarmersStory from "../../components/sovereignty/FarmersStory.astro";
+import References from "../../components/sovereignty/References.astro";
+---
+
+<BaseLayout route="sovereignty">
+  <script
+    slot="head"
+    is:inline
+    src="https://kit.fontawesome.com/8af9787bd5.js"
+    crossorigin="anonymous"
+  ></script>
+  <Fragment slot="before-header">
+    <div class="progress">
+      <i id="progbar"></i>
+    </div>
+  </Fragment>
+  <!-- prettier-ignore -->
+  <main id="main">
+
+    <Hero />
+
+    <!-- ===================== SCROLLYTELLING ===================== -->
+
+    <div class="scrolly scrolly-abstract">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="art-abstract">
+            <div id="globeDockAnchor" aria-hidden="true"></div>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-abstract"
+          data-vis="art-abstract"
+          data-section="Abstract"
+        >
+          <span class="step-eyebrow">Abstract</span>
+          <p class="lead">
+            Middle power nations trail the US &amp; China in AI compute and talent but together we can
+            thrive with <b>sovereign AI</b> that is <b>beneficial to local communities and businesses;
+            reflective of our languages, culture, and productivity needs; not extractive, surveilled
+            nor suspendable</b> by other nations; and <b>open</b> to democratize expertise and achieve
+            autonomy through choice.
+</p>
+<p>
+            We argue middle powers - including India, UK and the nations of Europe, SE Asia, Africa,
+            Latin America - should cooperate to <b>shape AI benchmarks</b>; <b>publish representative
+            datasets</b> to improve both private and open source models; work to <b>commoditize models</b>
+            by mandating standards, supporting locally deployable models and architecting for
+            swappability; <b>spread AI impactful workflows</b> that advance SDGs and empower every
+            nation.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-img-slide">
+      <section
+        class="step step-img-slide"
+        id="section-overview"
+        data-vis="img-overview"
+        data-section="Overview"
+      >
+        <figure class="step-img-slide-figure">
+          <img
+            src="images/image42.png"
+            alt="How Middle Powers Cooperate for AI Sovereignty — infographic summarizing AI sovereignty goals and recommendations"
+          />
+        </figure>
+        <div class="stage-meta">
+          <b class="step-count">01</b> / <span class="step-total">30</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="scrolly scrolly-01 scrolly-text-wide">
+      <div class="col-text">
+        <section
+          class="step step-text-cols"
+          id="section-sovereign-desire"
+          data-vis="img-desire"
+          data-section="The sovereign desire"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">01</span> The sovereign desire</span
+          >
+          <h2>The sovereign desire</h2>
+          <div class="step-text-cols-grid">
+            <p>
+              Amidst the global AI race, middle powers face immense pressure to
+              forge their own digital destiny. The risk is concrete: rising
+              integration and ubiquity of AI in private and public infrastructure
+              implies that systems running local businesses, schools, hospitals,
+              banks, and government services will be trained on non-local norms
+              and languages; susceptible to be repriced, surveilled, or suspended
+              by foreign governments and corporations. With the June 2026 US
+              directive suspending access to Anthropic's latest Claude Fable 5 and
+              Mythos models to all foreign nationals, this is no longer a distant
+              reality. Frontier model capabilities are increasingly viewed as
+              national security assets, framed not as software but strategic
+              infrastructure. Increasingly, dependence on a foreign AI ecosystem
+              means inviting structural vulnerability.
+            </p>
+            <p>
+              For middle powers, AI sovereignty thus has never been more urgent.
+              We argue that the path forward is not what some political rhetoric
+              suggests: complete self-sufficiency across the entire AI value chain
+              — energy, chips, infrastructure, models and applications. That path
+              is neither economically realistic, desirable nor necessary.
+            </p>
+          </div>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-02">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="chart-dc">
+            <div class="chartwrap">
+              <div class="chart-brand">
+                <img
+                  src="https://www.google.com/s2/favicons?domain=epoch.ai&amp;sz=32"
+                  width="22"
+                  height="22"
+                  alt=""
+                /><span
+                  >US Frontier Data Centers ·
+                  <a href="https://epoch.ai" target="_blank" rel="noopener"
+                    >Epoch.AI</a
+                  ></span
+                >
+              </div>
+              <div class="chart-legend" id="dcLegend"></div>
+              <svg
+                class="csvg"
+                id="dcChart"
+                viewBox="0 0 760 560"
+                role="img"
+                aria-label="Frontier data center cost scatter"
+              ></svg>
+            </div>
+            <figcaption>
+              Build cost vs. operational date, bubble ≈ power. Hover any
+              project. Cost figures are public estimates.
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="chart-pub">
+            <div class="chartwrap">
+              <div class="chart-brand">
+                <img
+                  src="https://www.google.com/s2/favicons?domain=oecd.ai&amp;sz=32"
+                  width="22"
+                  height="22"
+                  alt=""
+                /><span
+                  >AI publications by country ·
+                  <a href="https://oecd.ai" target="_blank" rel="noopener"
+                    >OECD</a
+                  ></span
+                >
+              </div>
+              <div class="chart-legend" id="pubLegend"></div>
+              <svg
+                class="csvg"
+                id="pubChart"
+                viewBox="0 0 760 520"
+                role="img"
+                aria-label="AI publications by country"
+              ></svg>
+            </div>
+            <figcaption>
+              Share of the world's AI publications (%), 2016–2026. Click a
+              country to toggle.
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-wright">
+            <img
+              src="images/image1.png"
+              alt="Nonzero: The Logic of Human Destiny by Robert Wright"
+            />
+            <figcaption>
+              Robert Wright, <i>Nonzero: The Logic of Human Destiny</i>.
+            </figcaption>
+          </figure>
+  
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-outgunned"
+          data-vis="chart-dc"
+          data-section="Current AI Landscape"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">02</span> Current AI Landscape</span
+          >
+          <h2>But let's face it. We're outgunned.</h2>
+          <p>
+            Let's look at the numbers. When it comes to
+            <a
+              href="https://epoch.ai/data/data-centers?view=graph&tab=cost&colorCategorization=primaryUser"
+              target="_blank"
+              rel="noopener"
+              >compute spend</a
+            >
+            — the energy, real estate, chips and data centers driving AI — the
+            US and China are orders of magnitude ahead of any other country.
+          </p>
+          <p>
+            The single largest planned US site — Microsoft's Fairwater Wisconsin
+            (3,328&nbsp;MW, primary user OpenAI) — alone rivals the entire
+            national AI budget of most middle powers.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          data-vis="chart-pub"
+          data-section="Current AI Landscape"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">02</span> Current AI Landscape</span
+          >
+          <p>
+            AI talent &amp; research is similarly concentrated; China and the US
+            are expected to publish more than half of all AI papers in 2026,
+            with the 27 EU nations publishing 11.3% and India at 8.4%.
+          </p>
+          <p>
+            A 2026 Economist
+            <a
+              href="https://www.economist.com/interactive/science-and-technology/2026/03/25/china-is-winning-the-ai-talent-race"
+              target="_blank"
+              rel="noopener"
+              >report</a
+            >
+            reveals that Chinese organisations account for 37% of world's
+            leading AI researchers, with U.S. organisations trailing with a
+            close 32%.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          data-vis="img-wright"
+          data-section="Current AI Landscape"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">02</span> Current AI Landscape</span
+          >
+          <p>
+            And from this collective but under-resourced stance, we recall
+            Robert Wright.
+          </p>
+          <div class="pull pull-wright">
+            <p>
+              "<span class="wright-red">Zero-sum threats</span>
+              create<br /><span class="wright-teal"
+                >non-zero-sum incentives</span
+              >."
+            </p>
+            <div class="by">— Robert Wright, <i>Nonzero</i></div>
+          </div>
+          <p>
+            While independent nations may not be able to effectively compete and
+            sway the AI market, like-minded coordinated states can. Instead of
+            building walled gardens, middle power nations can work together on
+            shared infrastructure and standards, to help create digital
+            foundations that build on everyone's progress.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-hscroll scrolly-03" id="hscroll-goals">
+      <div
+        class="hscroll-header step"
+        id="section-goals"
+        data-vis="hcards-goals"
+        data-section="Our goals"
+      >
+        <span class="step-eyebrow"><span class="n">03</span> Our goals</span>
+        <h2>Our goals for AI sovereignty</h2>
+        <p>Four properties define sovereign AI worth building. It must be:</p>
+      </div>
+
+
+
+      <div class="hscroll-pin">
+        <div class="hscroll-track" aria-label="Goals — scroll horizontally">
+          <article class="hcard">
+            <img
+              src="images/image13.png"
+              alt="Beneficial to local citizens, communities, and businesses"
+            />
+            <h3>Beneficial to local citizens, communities, and businesses</h3>
+            <p>
+              Sovereign AI must benefit each nation's people, society and
+              economy, while mitigating harms and risks.
+            </p>
+          </article>
+          <article class="hcard">
+            <img
+              src="images/image6.png"
+              alt="Reflective of local languages, culture, and productivity needs"
+            />
+            <h3>
+              Reflective of local languages, culture, and productivity needs
+            </h3>
+            <p>
+              Sovereign AI must not only speak the languages of each nation, but
+              also reflect its broader visual, audio and cultural traditions. It
+              must enhance the productivity needs of a nation. A model that can
+              solve English coding challenges, but can't provide reasonable
+              farming advice in Indic languages when 65% of
+              <a
+                href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1939473&amp;reg=3&amp;lang=2"
+                target="_blank"
+                rel="noopener"
+                >Indians work in agriculture</a
+              >
+              and related industries, by definition can't be very useful to most
+              Indians.
+            </p>
+          </article>
+          <article class="hcard">
+            <img
+              src="images/image17.png"
+              alt="Not extractive, surveilled nor suspendable by other nations"
+            />
+            <h3>Not extractive, surveilled nor suspendable by other nations</h3>
+            <p>
+              The greatest productivity leap of this century cannot come with a
+              foreign tax on every digital interaction to the powers that
+              dominated the last one. Sovereign AI implies freedom from citizen
+              conversations being subject to
+              <a
+                href="https://www.bbc.co.uk/news/articles/ckge8zkr0d2o"
+                target="_blank"
+                rel="noopener"
+                >foreign surveillance</a
+              >
+              and government communication tools that can't be suspended with
+              geopolitical shifts (see EU prosecutor
+              <a
+                href="https://www.euractiv.com/news/international-criminal-court-to-ditch-microsoft-office-for-european-open-source-alternative/"
+                target="_blank"
+                rel="noopener"
+                >Karim Khan's suspended Microsoft Office account</a
+              >). Sovereign telecommunications can be a guide here too; nations
+              don't pay US or Chinese companies to connect every domestic phone
+              call. We should demand the same of AI.
+            </p>
+          </article>
+          <article class="hcard">
+            <img
+              src="images/image46.png"
+              alt="World map showing AI workflows and expertise spreading across Germany, Nigeria, Kenya, India, Indonesia, and Brazil"
+            />
+            <h3>Impactful with benefits and expertise that can easily spread</h3>
+            <p>
+              Finally, sovereign AI must push forward each country's and the
+              <a href="https://sdgs.un.org/goals" target="_blank" rel="noopener"
+                >UN's Sustainable Development Goals</a
+              >. And when we find AI hardware, software and solutions that work
+              responsibly and sustainably, they should easily spread, with each
+              country able to quickly learn from and sell new AI products to
+              each other.
+            </p>
+          </article>
+        </div>
+      </div>
+      <div class="hscroll-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="scrolly scrolly-quote">
+      <section
+        class="step step-quote"
+        id="section-cooperate"
+        data-vis="art-levers"
+        data-section="How they cooperate"
+      >
+      
+        <h2>So how do middle powers cooperate for AI sovereignty?</h2>
+        <div class="stage-meta">
+          <b class="step-count">01</b> / <span class="step-total">30</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="scrolly scrolly-04">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+        
+          <figure class="figlayer" data-vis="art-scoreboard">
+            <div class="artbox"></div>
+          </figure>
+          <figure class="figlayer" data-vis="chart-gemini">
+            <div class="chartwrap bench-chart-wrap">
+              <div class="bench-chart-head">
+                <div class="chart-brand">
+                  <img
+                    src="https://www.google.com/s2/favicons?domain=deepmind.google&amp;sz=32"
+                    width="22"
+                    height="22"
+                    alt=""
+                  /><span
+                    >Gemini 3.5 Flash benchmarks ·
+                    <a
+                      href="https://deepmind.google/models/gemini/flash/#performance"
+                      target="_blank"
+                      rel="noopener"
+                      >Google DeepMind</a
+                    ></span
+                  >
+                </div>
+                <div class="bench-chips" id="geminiBenchChips"></div>
+              </div>
+              <div class="bench-panels" id="geminiBenchPanels"></div>
+            </div>
+            <figcaption>
+              Benchmarks showcased by Gemini 3.5 Flash on release ·
+              <a
+                href="https://deepmind.google/models/gemini/flash/#performance"
+                target="_blank"
+                rel="noopener"
+                >Google DeepMind</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="chart-glm">
+            <div class="chartwrap bench-chart-wrap">
+              <div class="bench-chart-head">
+                <div class="chart-brand">
+                  <img
+                    src="assets/zhipu-logo.svg"
+                    width="22"
+                    height="22"
+                    alt=""
+                  /><span
+                    >GLM 5.2 benchmarks ·
+                    <a
+                      href="https://docs.z.ai/guides/llm/glm-5.2"
+                      target="_blank"
+                      rel="noopener"
+                      >Z.ai</a
+                    ></span
+                  >
+                </div>
+                <div class="bench-chips" id="glmBenchChips"></div>
+              </div>
+              <div class="bench-panels" id="glmBenchPanels"></div>
+            </div>
+            <figcaption>
+              Benchmarks showcased by GLM 5.2 on release ·
+              <a
+                href="https://docs.z.ai/guides/llm/glm-5.2"
+                target="_blank"
+                rel="noopener"
+                >Z.ai</a
+              >
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-bench">
+            <img
+              src="images/image22.png"
+              alt="Benchmark opportunity for middle powers — agriculture and local productivity"
+            />
+          </figure>
+          <figure class="figlayer" data-vis="img-culture7">
+            <div class="culture-stack">
+              <img
+                src="images/image26.png"
+                alt="Van Gogh landscape vs Kamala Harris in the style of Van Gogh (DALL·E 3)"
+              />
+              <img
+                src="images/image27.png"
+                alt="Madhubani painting vs Kamala Harris in the style of a Madhubani painting"
+              />
+            </div>
+          </figure>
+          <figure class="figlayer" data-vis="img-culture8">
+            <img
+              src="images/image36.gif"
+              alt="Indian miniature-style painting — two women in traditional dress riding a motorcycle past a street scene"
+            />
+            <figcaption>
+              Dataset → fine-tuned image model → custom video —
+              <a
+                href="https://gooey.ai/beyondbias"
+                target="_blank"
+                rel="noopener"
+                >gooey.ai/beyondbias</a
+              >
+            </figcaption>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-benchmarks"
+          data-vis="chart-gemini"
+          data-section="1 · Shape Benchmarks"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 01</span> Shape Benchmarks</span
+          >
+          <h2>Influence the AI benchmarks</h2>
+          <p>
+            What gets measured, gets built. Every AI lab is pouring billions
+            into topping an ever-evolving and frankly highly geeky set of
+            benchmarks attempting to evaluate which AI model beats the others.
+          </p>
+          <div class="pull">
+            <p>
+              "My engineers will work 25 hours per day to score a tenth of a
+              point higher on a popular eval."
+            </p>
+            <div class="by">
+              —
+              <a href="mailto:dorukc@google.com" target="_blank" rel="noopener"
+                >Doruk Caner</a
+              >, Director at DeepMind
+            </div>
+          </div>
+          <p>
+            Popular AI benchmarks published by model makers as a proof of their
+            AI supremacy tend to reflect the fields that produce AI engineers
+            and over-index on arcane knowledge.
+          </p>
+        </section>
+
+        <HardBenchmarks />
+
+        <section
+          class="step"
+          id="section-datasets"
+          data-vis="img-dataset-trio"
+          data-vis-desktop="img-culture7"
+          data-section="2 · Publish  Datasets"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">Lever 02</span> Publish Datasets</span
+          >
+          <h2>Publish representative datasets</h2>
+          <p>
+            All AI models are reflections of their training datasets. AI model
+            makers trained their models on
+            <a href="https://commoncrawl.org/" target="_blank" rel="noopener"
+              >much of the Internet</a
+            >. Hence, the cultures, languages and nations that dominated the
+            imagery, text and increasingly video of the early 2020s Internet are
+            those that AI now generates for everyone.
+          </p>
+          <p>
+            The problem that arises is one of continued cultural and economic
+            hegemony manifested in AI model performance along three axes.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-dataset-axes-wrap">
+      <div class="col-text">
+        <DataGaps />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-dataset-areas-wrap">
+      <div class="col-text">
+        <SharedDatasets />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-deployable-wrap">
+      <div class="col-text">
+        <DeployableModels />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-deployable-actors-wrap">
+      <div class="col-text">
+        <ModelActors />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-swap-wrap">
+      <div class="col-text">
+        <Recommendations />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-bias-wrap">
+      <div class="col-text">
+        <ModelBias />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-diloco-wrap">
+      <div class="col-text">
+        <DistributedTraining />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-rec-hardware-wrap">
+      <div class="col-text">
+        <SmallModels />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-text-wide" id="section-workflows-wrap">
+      <div class="col-text">
+        <Workflows />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-05">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="img-landscape">
+            <img
+              src="images/image3.png"
+              alt="The Agriculture AI Landscape (Figure 8)"
+            />
+            <figcaption>
+              <b>Figure 8.</b> An Overview of the Agriculture AI landscape.
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-dg">
+            <img
+              src="images/image23.png"
+              alt="Digital Green impact: 17% income increase; 4.1M farmers reached"
+            />
+            <figcaption>
+              Digital Green's impact: +17% farmer income, cost down from
+              $35→$3.50, 4.1M farmers reached (70% women).
+            </figcaption>
+          </figure>
+          <figure class="figlayer" data-vis="img-chat">
+            <img
+              src="images/image7.png"
+              alt="Farmer.CHAT WhatsApp exchange"
+            />
+            <figcaption>
+              A real Farmer.CHAT exchange — grounded, cited advice by text or
+              voice, in the user's language.
+            </figcaption>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-sdg"
+          data-vis="img-landscape"
+          data-section="Spread impactful AI recipes"
+        >
+          <span class="step-eyebrow"
+            ><span class="n">05</span> Spread impactful AI recipes</span
+          >
+          <h2>From models to shared workflows that move SDGs</h2>
+          <p>
+            Sovereignty should not stop at national capacity. It should improve
+            the speed at which useful AI spreads among public-interest
+            organizations. This is where open-source infrastructure and reusable
+            AI workflows matter.
+          </p>
+          <p>
+            At <a href="https://www.youtube.com/watch?v=8cHAskVN8Nc" target="_blank" rel="noopener">Gooey.AI</a>, we think of an AI workflow as a human-readable recipe:
+            prompts, model choices, tools, APIs, knowledge documents, analytics,
+            and importantly bespoke evaluations bundled around a real use case.
+            A workflow can be easily inspected, improved, forked, translated,
+            and redeployed.
+          </p>
+          <p>
+            That matters because the best AI solutions for global impact must be
+            patterns that spread. If a farmer advisory workflow works in one
+            region, another organization should be able to inspect it, adapt it
+            to local crops and languages, test it against local benchmarks, and
+            deploy it through WhatsApp, SMS, voice, or web.
+          </p>
+        </section>
+
+        <section
+          class="step"
+          id="section-farmers"
+          data-vis="img-dg"
+          data-section="Sidebar · Farmers"
+        >
+          <span class="step-eyebrow"
+            ><i class="fa-regular fa-bookmark"></i> Sidebar · A story of farmers
+            and AI</span
+          >
+          <h2>"We built in a day what we'd worked on for three months"</h2>
+          <p>
+            <b
+              ><a
+                href="https://help.gooey.ai/farmerchat"
+                target="_blank"
+                rel="noopener"
+                >Farmer.Chat</a
+              ></b
+            >
+            is one example of what this looks like in practice. Built from the
+            wisdom of thousands of
+            <a href="https://digitalgreen.org/" target="_blank" rel="noopener"
+              >Digital Green</a
+            >'s farmer
+            <a
+              href="https://www.youtube.com/user/digitalgreenorg"
+              target="_blank"
+              rel="noopener"
+              >videos</a
+            >, farmers can ask a multilingual WhatsApp or Android bot questions
+            by text or voice, upload photos of ailing plants and receive answers
+            in their language.
+          </p>
+        </section>
+
+        <FarmersStory />
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-conclusion">
+      <div class="media" aria-hidden="false">
+        <div class="stage">
+          <figure class="figlayer" data-vis="art-conclusion">
+            <div class="lever-grid" aria-label="Four levers for AI sovereignty">
+              <article class="lg-card">
+                <i class="fa-regular fa-ruler"></i>
+                <h3>Shape benchmarks</h3>
+                <p>around each country’s languages and domain-specific needs.</p>
+              </article>
+              <article class="lg-card">
+                <i class="fa-regular fa-database"></i>
+                <h3>Publish datasets</h3>
+                <p>
+                  that make underrepresented cultures visible and drive the next wave of productivity for everyone.
+                </p>
+              </article>
+              <article class="lg-card">
+                <i class="fa-regular fa-microchip"></i>
+                <h3>Commoditize models</h3>
+                <p>through standards, abstraction, local deployability & swappability.</p>
+              </article>
+              <article class="lg-card">
+                <i class="fa-regular fa-diagram-project"></i>
+                <h3>Spread impactful AI recipes</h3>
+                <p>that every nation can adapt.</p>
+              </article>
+            </div>
+          </figure>
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-conclusion"
+          data-vis="art-conclusion"
+          data-section="Conclusion"
+        >
+          <span class="step-eyebrow">Conclusion</span>
+          <h2>Sovereignty through cooperation</h2>
+          <p>
+            AI sovereignty is not digging a moat around national AI systems. It
+            is about ensuring that AI is beneficial, reflective, non-extractive,
+            and open enough to spread.
+          </p>
+          <p>
+            Middle powers need to cooperate where cooperation creates leverage:
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <div class="scrolly scrolly-finale" id="section-finale-wrap">
+      <div class="col-text">
+        <section
+          class="step"
+          id="section-finale"
+          data-vis="art-final"
+          data-section="Conclusion"
+        >
+          <span class="step-eyebrow">Conclusion</span>
+          <p>
+            The future of AI will not only be decided in frontier labs and data
+            centers. It will also be decided in classrooms, clinics, farms,
+            public agencies, cultural institutions, and civil society
+            organizations that ask a more grounded question:
+          </p>
+          <h2 style="font-style: italic; color: var(--gooey-ink)">
+            "Does this AI help our people, in our language, on our terms?"
+          </h2>
+          <p
+            style="font-family: var(--gooey-font-heading); font-size: var(--gooey-text-xl); color: var(--gooey-teal-700)"
+          >
+            That is the sovereignty worth building.
+          </p>
+         
+
+          <p>
+            <i>Inspired to turn these ideas into action? Get in touch at
+            <a href="mailto:research@gooey.ai">research@gooey.ai</a></i>.
+          </p>
+
+          <div class="stage-meta">
+            <b class="step-count">01</b> / <span class="step-total">30</span>
+          </div>
+        </section>
+      </div>
+    </div>
+    <!-- ===================== FOOTER ===================== -->
+    </main>
+  <Fragment slot="footer">
+    <References />
+  </Fragment>
+  <Fragment slot="footer-note">
+    How Middle Powers Cooperate for AI Sovereignty
+  </Fragment>
+  <Fragment slot="after-footer">
+    <div class="tip" id="tip" role="tooltip"></div>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <script is:inline src="art.js"></script>
+    <script is:inline src="globe.js"></script>
+    <script is:inline src="sovereignty.js"></script>
+  </Fragment>
+</BaseLayout>

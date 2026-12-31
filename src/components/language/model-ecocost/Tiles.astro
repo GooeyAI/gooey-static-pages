@@ -1,0 +1,107 @@
+---
+// The hero's tiles: Intelligence, Speed and Price from Artificial Analysis, each only when language/_src/models.json has
+// it, and where the model is made. Under them, where the figures come from.
+import type { ComponentProps } from "astro/types";
+import Icon from "../Icon.astro";
+
+interface Props {
+  model: string;
+  aaUrl: string | null;
+  intelligence: string | null;
+  speed: string | null;
+  priceOut: string | null;
+  priceIn: string | null;
+  madeIn: { country: string; place?: string } | null;
+  /** The tiles whose figures are Artificial Analysis's: "Speed and price". */
+  fromAa: { names: string; plural: boolean } | null;
+}
+const { model, aaUrl, intelligence, speed, priceOut, priceIn, madeIn, fromAa } =
+  Astro.props;
+
+interface Tile {
+  icon: ComponentProps<typeof Icon>["name"];
+  name: string;
+  value: string | null;
+  note: string;
+  aa: boolean;
+}
+const tiles: Tile[] = [];
+// Artificial Analysis can list a model and publish no Intelligence Index for it: the tile says so.
+if (intelligence || aaUrl) {
+  tiles.push({
+    icon: "brain",
+    name: "Intelligence",
+    value: intelligence,
+    note: intelligence ? "AA index" : "No AA index yet",
+    aa: true,
+  });
+}
+if (speed) {
+  tiles.push({
+    icon: "stopwatch",
+    name: "Speed",
+    value: speed,
+    note: "tokens/sec",
+    aa: true,
+  });
+}
+if (priceOut) {
+  tiles.push({
+    icon: "coin",
+    name: "Price",
+    value: priceOut,
+    note: priceIn ? `per 1M out, ${priceIn} in` : "per 1M out",
+    aa: true,
+  });
+}
+if (madeIn) {
+  tiles.push({
+    icon: "globe",
+    name: "Made in",
+    value: madeIn.country,
+    note: madeIn.place ?? "",
+    aa: false,
+  });
+}
+const unrated = aaUrl && !intelligence;
+---
+
+{tiles.length > 0 && (
+  <div class="mo-tiles" style={`--n:${tiles.length}`}>
+    {tiles.map((t) => (
+      <div class="mo-tile">
+        <span>
+          <Icon name={t.icon} />
+          {t.name}
+        </span>
+        <b>{t.value ?? <em class="mo-na">Not rated</em>}</b>
+        <small>
+          {t.note}
+          {t.aa && aaUrl && (
+            <>
+              ·{" "}
+              <a
+                href={aaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Artificial Analysis"
+                aria-label="Artificial Analysis (opens in a new tab)"
+              >
+                AA ↗
+              </a>
+            </>
+          )}
+        </small>
+      </div>
+    ))}
+  </div>
+)}
+{(fromAa || unrated) && (
+  <p class="mo-note">
+    {fromAa &&
+      `${fromAa.names} ${fromAa.plural ? "are" : "is"} from Artificial Analysis.`}
+    {unrated &&
+      `Artificial Analysis has not published an Intelligence Index for ${model}.`}
+    EcoCost uses the sources in How we calculate EcoCost.
+  </p>
+)}

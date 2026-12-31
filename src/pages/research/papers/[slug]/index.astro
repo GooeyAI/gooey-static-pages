@@ -1,0 +1,440 @@
+---
+// A research paper, /research/papers/<slug>/. Its text and details are src/content/papers/<slug>.md; its search tags are
+// src/data/prepared/papers/<slug>.json, written by scripts/prepare_pages.py. Figures are in public/research/papers/<slug>/.
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+
+interface Props {
+  paper: CollectionEntry<"papers">;
+  seo: string;
+}
+
+export async function getStaticPaths() {
+  const prepared = Object.values(
+    import.meta.glob<{ slug: string; seo: string }>(
+      "../../../../data/prepared/papers/*.json",
+      { eager: true, import: "default" },
+    ),
+  );
+  return (await getCollection("papers")).map((paper) => {
+    const seo = prepared.find((p) => p.slug === paper.id)?.seo;
+    if (!seo) {
+      throw new Error(
+        `src/data/prepared/papers/${paper.id}.json is missing: run python3 scripts/prepare_pages.py`,
+      );
+    }
+    return { params: { slug: paper.id }, props: { paper, seo } };
+  });
+}
+
+const { paper, seo } = Astro.props;
+const { title, status, pdf, authors, abstract, meta } = paper.data;
+const { Content, headings } = await render(paper);
+const contents = [
+  { slug: "abstract", text: "Abstract" },
+  ...headings.filter((heading) => heading.depth === 2),
+];
+---
+
+<BaseLayout route={`research/papers/${paper.id}`} base="/research/" seo={seo}>
+  <script
+    slot="head"
+    is:inline
+    src="https://kit.fontawesome.com/8af9787bd5.js"
+    crossorigin="anonymous"
+  ></script>
+  <style is:global>
+    :root {
+      --toolbar-h: calc(var(--gooey-control-height) + var(--gooey-space-2));
+      --below-bars: calc(
+        var(--site-header-h) + var(--toolbar-h) + var(--gooey-space-6)
+      );
+    }
+    html {
+      scroll-padding-top: var(--below-bars);
+    }
+    body {
+      margin: 0;
+      background: var(--gooey-white);
+    }
+    .paper a {
+      color: var(--gooey-teal-700);
+      text-decoration: none;
+    }
+    .paper a:hover {
+      text-decoration: underline;
+    }
+    .paper a:focus-visible {
+      outline: 2px solid var(--gooey-teal-700);
+      outline-offset: 2px;
+    }
+
+    /* ---------- toolbar, below the site header ---------- */
+    .paper-toolbar {
+      position: sticky;
+      top: var(--site-header-h);
+      z-index: 5;
+      margin-top: var(--site-header-h);
+      border-bottom: 1px solid var(--gooey-line-soft);
+      background: var(--gooey-white);
+      font-size: var(--gooey-text-md);
+    }
+    .paper-toolbar > div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gooey-space-4);
+      min-height: var(--toolbar-h);
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .paper-toolbar a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gooey-space-2);
+      padding: var(--gooey-space-2) var(--gooey-space-3);
+      border-radius: var(--gooey-radius-xs);
+      color: var(--gooey-ink);
+      font-weight: var(--gooey-weight-medium);
+    }
+    .paper-toolbar a:hover {
+      background: var(--gooey-surface-100);
+      text-decoration: none;
+    }
+    .paper-toolbar .back {
+      margin-left: calc(-1 * var(--gooey-space-3));
+    }
+    .paper-toolbar .back i {
+      font-size: var(--gooey-text-xs);
+    }
+    .paper-toolbar .status {
+      display: flex;
+      align-items: center;
+      gap: var(--gooey-space-2);
+      padding: var(--gooey-space-1) 0;
+      color: var(--gooey-ink-meta);
+    }
+    .paper-toolbar .sep {
+      color: var(--gooey-line-default);
+    }
+    .paper-toolbar .pdf {
+      margin-right: calc(-1 * var(--gooey-space-3));
+      font-size: var(--gooey-text-sm);
+      color: var(--gooey-ink-muted);
+    }
+
+    /* ---------- layout ---------- */
+    .paper-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gooey-space-6);
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: var(--gooey-space-6) var(--pad-x);
+    }
+    .paper-contents {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-3);
+      padding-bottom: var(--gooey-space-5);
+      border-bottom: 1px solid var(--gooey-line-soft);
+      font-size: var(--gooey-text-sm);
+      line-height: var(--gooey-leading-normal);
+    }
+    .paper-contents a {
+      color: var(--gooey-ink);
+      text-wrap: pretty;
+    }
+    .paper-contents a.active {
+      color: var(--gooey-teal-700);
+    }
+    @media (min-width: 992px) {
+      .paper-columns {
+        grid-template-columns: 212px minmax(0, 1fr);
+        align-items: start;
+      }
+      .paper-contents {
+        position: sticky;
+        top: var(--below-bars);
+        padding: 0 var(--gooey-space-5) 0 0;
+        border-right: 1px solid var(--gooey-line-soft);
+        border-bottom: 0;
+      }
+    }
+    .paper-label {
+      margin: 0;
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-xs);
+      font-weight: var(--gooey-weight-medium);
+      line-height: var(--gooey-leading-normal);
+      letter-spacing: var(--gooey-tracking-caps);
+      text-transform: uppercase;
+      color: var(--gooey-ink-meta);
+    }
+
+    /* ---------- title and authors ---------- */
+    .paper article {
+      max-width: 760px;
+      font-family: var(--gooey-font-heading);
+      font-size: var(--gooey-text-base);
+      line-height: var(--gooey-leading-normal);
+      text-wrap: pretty;
+      overflow-wrap: break-word; /* long DOIs on phones */
+    }
+    .paper-title {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-6);
+      margin-bottom: var(--gooey-space-6);
+    }
+    .paper-title h1 {
+      margin: 0;
+      font-size: var(--gooey-text-hero);
+      font-weight: var(--gooey-weight-semibold);
+      line-height: var(--gooey-leading-tight);
+    }
+    .paper-title ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gooey-space-2) var(--gooey-space-6);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-md);
+    }
+    .paper-title li {
+      display: flex;
+      flex-direction: column;
+    }
+    .paper-title .affiliation {
+      color: var(--gooey-ink-meta);
+    }
+
+    /* ---------- abstract ---------- */
+    .paper .paper-abstract {
+      padding: var(--gooey-space-5);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-surface-100);
+      gap: var(--gooey-space-4);
+      margin-bottom: var(--gooey-space-5);
+    }
+    .paper-abstract dl {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-3);
+      margin: 0;
+      padding-top: var(--gooey-space-4);
+      border-top: 1px solid var(--gooey-line-soft);
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-md);
+    }
+    .paper-abstract dt {
+      display: inline;
+      margin-right: var(--gooey-space-1);
+    }
+    .paper-abstract dd {
+      display: inline;
+      margin: 0;
+      color: var(--gooey-teal-700);
+    }
+
+    /* ---------- the paper's text, from Markdown ---------- */
+    .paper section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-5);
+    }
+    .paper-text section {
+      padding: var(--gooey-space-6) 0;
+    }
+    .paper-text h2,
+    .paper-text h3 {
+      margin: 0;
+      font-size: var(--gooey-text-lg);
+      font-weight: var(--gooey-weight-semibold);
+      line-height: var(--gooey-leading-tight);
+    }
+    .paper-text h2:has(.secnum) {
+      font-size: var(--gooey-text-xl);
+    }
+    .paper-text .secnum {
+      margin-right: var(--gooey-space-1);
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-lg);
+      color: var(--gooey-ink-meta);
+    }
+    .paper-text h2.ruled {
+      padding-top: var(--gooey-space-6);
+      border-top: 1px solid var(--gooey-line-soft);
+    }
+    .paper-text h3 {
+      margin: var(--gooey-space-2) 0 calc(-1 * var(--gooey-space-1));
+      line-height: var(--gooey-leading-normal);
+    }
+    .paper article p {
+      margin: 0;
+    }
+    .paper-text ul,
+    .paper-text ol {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-4);
+      margin: 0;
+      padding-left: var(--gooey-space-6);
+    }
+    /* the references: [1], [2], ... */
+    .paper-text ol {
+      padding: 0;
+      list-style: none;
+      counter-reset: reference;
+    }
+    .paper-text ol li {
+      position: relative;
+      padding-left: calc(var(--gooey-space-4) * 2);
+      counter-increment: reference;
+    }
+    .paper-text ol li::before {
+      content: "[" counter(reference) "]";
+      position: absolute;
+      left: 0;
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-sm);
+      color: var(--gooey-ink-meta);
+    }
+    .paper figure {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-3);
+      margin: var(--gooey-space-3) 0;
+    }
+    .paper figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-md);
+    }
+    .paper figcaption {
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-sm);
+      color: var(--gooey-ink-muted);
+    }
+    .paper blockquote {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gooey-space-3);
+      margin: 0;
+      padding: var(--gooey-space-5);
+      border: 1px solid var(--gooey-line-soft);
+      border-radius: var(--gooey-radius-lg);
+      background: var(--gooey-surface-100);
+    }
+    .paper cite {
+      font-family: var(--gooey-font-ui);
+      font-size: var(--gooey-text-sm);
+      font-style: normal;
+      color: var(--gooey-ink-meta);
+    }
+    @media (min-width: 768px) {
+      .paper .paper-abstract,
+      .paper blockquote {
+        padding: var(--gooey-space-6);
+      }
+    }
+  </style>
+
+  <main id="main" class="paper">
+    <div class="paper-toolbar">
+      <div>
+        <a class="back" href="./">
+          <i class="fa-regular fa-arrow-left" aria-hidden="true"></i>
+          <span>Gooey.AI Research</span>
+        </a>
+        <div class="status">
+          <span>{status}</span>
+          <span class="sep" aria-hidden="true">
+            /
+          </span>
+          <a class="pdf" href={pdf} target="_blank" rel="noopener">
+            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+            <span>PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper-columns">
+      <nav class="paper-contents" aria-labelledby="contents">
+        <div id="contents" class="paper-label">
+          Contents
+        </div>
+        {contents.map(({ slug, text }) => (
+          <a href={`#${slug}`}>{text}</a>
+        ))}
+      </nav>
+
+      <article>
+        <header class="paper-title">
+          <h1>{title}</h1>
+          <ul>
+            {authors.map(({ name, affiliation, email }) => (
+              <li>
+                <span>{name}</span>
+                <span class="affiliation">{affiliation}</span>
+                {email && <a href={`mailto:${email}`}>{email}</a>}
+              </li>
+            ))}
+          </ul>
+        </header>
+
+        <section class="paper-abstract">
+          <h2 id="abstract" class="paper-label">
+            Abstract
+          </h2>
+          <p>{abstract}</p>
+          <dl>
+            {Object.entries(meta).map(([label, value]) => (
+              <div>
+                <dt class="paper-label">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div class="paper-text">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <Fragment slot="footer-note">Gooey.AI Research</Fragment>
+  <script slot="after-footer" is:inline>
+    // Mark the contents entries of the sections in view: between the bars and 30% of the way down the window.
+    const links = new Map(
+      [...document.querySelectorAll(".paper-contents a")].map((a) => [
+        a.hash.slice(1),
+        a,
+      ]),
+    );
+    const belowBars = getComputedStyle(
+      document.documentElement,
+    ).scrollPaddingTop;
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach(({ target, isIntersecting }) =>
+          links
+            .get(target.querySelector("h2").id)
+            .classList.toggle("active", isIntersecting),
+        ),
+      { rootMargin: `-${belowBars} 0px -70% 0px` },
+    );
+    document
+      .querySelectorAll(".paper section")
+      .forEach((section) => observer.observe(section));
+  </script>
+</BaseLayout>

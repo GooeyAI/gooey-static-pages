@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/pages/rural-journalism.css";
+import About from "../../components/rural-journalism/About.astro";
+import Approach from "../../components/rural-journalism/Approach.astro";
+import Infrastructure from "../../components/rural-journalism/Infrastructure.astro";
+import Resources from "../../components/rural-journalism/Resources.astro";
+import Partners from "../../components/rural-journalism/Partners.astro";
+---
+
+<BaseLayout route="rural-journalism">
+  <Fragment slot="before-header">
+    <div class="progress">
+      <i id="progbar"></i>
+    </div>
+  </Fragment>
+  <main id="main">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>AI Journalism Fellowship</h1>
+          <p class="lead">Beyond AI literacy. Towards AI agency.</p>
+          <div class="topics">
+            <span class="chip">Participatory AI</span>
+            <span class="chip">Linguistic Equity</span>
+            <span class="chip">Media Futures</span>
+          </div>
+          <p class="body-large">
+            The AI Journalism Fellowship brings together journalists,
+            researchers, technologists and media practitioners to explore how
+            artificial intelligence can be shaped by the communities it serves.
+          </p>
+        </div>
+        <figure class="media-frame hero-collage">
+          <img
+            src="assets/aijf/roundtable-laptop.jpg"
+            style="object-position:center 40%"
+            alt="Four fellows and facilitators gathered around a laptop at the in-person roundtable"
+          />
+          <img
+            src="assets/aijf/roundtable-laptop-closeup.jpg"
+            alt="A participant holding up a laptop showing the Shaping AI workshop page"
+          />
+        </figure>
+      </div>
+    </header>
+
+    <section class="intro-panel">
+      <div class="wrap section-grid">
+        <div>
+          <span class="section-index">00 / Overview</span>
+        </div>
+        <div class="prose">
+          <p>
+            An initiative by <strong>Gooey.AI</strong>, supported by{" "}
+            <strong>Jaaga</strong> and <strong>Goethe-Institut</strong>, the
+            programme commenced with a two-day, in-person roundtable involving
+            journalists and media practitioners from Chambal Media and Video
+            Volunteers, followed by a three-month fellowship in collaboration
+            with Chambal Media.
+          </p>
+          <p>
+            The fellowship brought together rural women journalists from the
+            hinterlands of northern India, drawing on their situated knowledge,
+            linguistic diversity, lived experiences and editorial practices to
+            inform the development of AI technologies.
+          </p>
+          <p>
+            It positioned grassroots journalists not merely as users of emerging
+            technologies, but as active contributors to their design,
+            development and evaluation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <About />
+
+    <Approach />
+
+    <Infrastructure />
+
+    <Resources />
+
+    <section class="future">
+      <div class="wrap">
+        <span class="section-index">05 / Future</span>
+        <div class="future-grid">
+          <div class="future-text">
+            <h2>Towards a More Inclusive AI Future</h2>
+            <p class="future-quote">
+              The future of AI in journalism should not be determined by
+              technology companies alone. It must also be shaped by the people
+              who document, interpret and communicate the complexities of our
+              world.
+            </p>
+            <p class="future-copy">
+              By centring the knowledge, languages and professional practices of
+              rural women journalists from the Global South, the fellowship
+              seeks to establish pathways towards more equitable, culturally
+              responsive and participatory technological futures.
+            </p>
+          </div>
+          <figure class="media-frame future-photo">
+            <img
+              src="assets/aijf/roundtable-future.jpg"
+              alt="Participants and facilitators gathered around a table, discussing and working together at the roundtable"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <Partners />
+  </main>
+  <p class="case-study-note" id="case-study">
+    Case study coming soon.
+  </p>
+  <Fragment slot="footer-note">
+    AI Journalism Fellowship · Participatory AI · Linguistic Equity · Media
+    Futures
+  </Fragment>
+  <Fragment slot="after-footer">
+    <script is:inline>
+      // Reading progress bar.
+      const bar = document.getElementById("progbar");
+      addEventListener(
+        "scroll",
+        () => {
+          const h = document.documentElement;
+          bar.style.width =
+            (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+        },
+        { passive: true },
+      );
+    </script>
+  </Fragment>
+</BaseLayout>

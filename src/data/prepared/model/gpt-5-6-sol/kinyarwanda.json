@@ -1,0 +1,348 @@
+{
+  "model": "GPT-5.6 Sol",
+  "modelSlug": "gpt-5-6-sol",
+  "slug": "kinyarwanda",
+  "lang": "Kinyarwanda",
+  "updated": "Aug 30, 2026",
+  "questions": 24,
+  "n": 5,
+  "rank": 4,
+  "speech": "Omnilingual",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/25qs-kinyarwanda-audio-to-text-benchmark-kimi-k3-gemini-31-pro-gpt-56-sol-claude-sonnet-5-deepseek-v4-w-omnilingual-intron-7j0hktpptk0f/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>GPT-5.6 Sol in Kinyarwanda: Accuracy, Speed &amp; Cost</title>\n    <meta name=\"description\" content=\"How GPT-5.6 Sol does on spoken Kinyarwanda questions: score 85 out of 100 (#4 of 5 models), 6.9 s response, and it cannot be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/\" />\n    <meta property=\"og:title\" content=\"GPT-5.6 Sol in Kinyarwanda: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How GPT-5.6 Sol does on spoken Kinyarwanda questions: score 85 out of 100 (#4 of 5 models), 6.9 s response, and it cannot be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/gpt-5-6-sol/kinyarwanda/og-e8ec38b3fd.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"GPT-5.6 Sol in Kinyarwanda: Kinyarwanda Index 85 out of 100, #4 of 5 models, with a 6.9 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"GPT-5.6 Sol in Kinyarwanda: Kinyarwanda Index 85 out of 100, #4 of 5 models, with a 6.9 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/\", \"url\": \"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/\", \"name\": \"GPT-5.6 Sol in Kinyarwanda: Accuracy, Speed & Cost\", \"description\": \"How GPT-5.6 Sol does on spoken Kinyarwanda questions: score 85 out of 100 (#4 of 5 models), 6.9 s response, and it cannot be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/gpt-5-6-sol/kinyarwanda/og-e8ec38b3fd.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Kinyarwanda\", \"alternateName\": \"Ikinyarwanda\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Kinyarwanda\", \"item\": \"https://gooey.ai/language/kinyarwanda/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"GPT-5.6 Sol\", \"item\": \"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/gpt-5-6-sol/kinyarwanda/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is GPT-5.6 Sol at Kinyarwanda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, GPT-5.6 Sol with Omnilingual speech recognition scores 85 out of 100 on the Kinyarwanda questions, #4 of 5 models. It answers in 6.9 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does ChatGPT understand Kinyarwanda?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ChatGPT is OpenAI’s app; we test its models directly. GPT-5.6 Sol scored 85 on spoken Kinyarwanda questions, #4 of 5.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run GPT-5.6 Sol on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. GPT-5.6 Sol is only available from OpenAI’s cloud. The best chain you can host yourself is DeepSeek V4 + Omnilingual (score 92).\"}}, {\"@type\": \"Question\", \"name\": \"What does GPT-5.6 Sol cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its estimated footprint is 23.7 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Kinyarwanda",
+    "model": "GPT-5.6 Sol",
+    "samples": {
+      "totalQuestions": 24,
+      "samples": [
+        {
+          "questionNumber": 3,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/f51c98dc-8f29-11f0-b9e2-02420a0001fa/Generic_Q5_RW_B05.m4a.wav",
+          "audioDurationSeconds": 4.66425,
+          "transcript": "ni uruhe rurimi rwemewe n'amategeko muri kenya",
+          "questionEnglish": "What is the official language of Kenya?",
+          "answer": "The official languages of Kenya are English and Swahili.",
+          "expertAnswer": "English and Swahili",
+          "score": 100,
+          "runtimeSeconds": 5.1,
+          "runUrl": "https://gooey.ai/agent/?run_id=wvuvdf2hrx5n&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 11,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/2f2ecd18-8f2c-11f0-b8b7-02420a0001f9/Generic_Q14_RW_B06.opus.wav",
+          "audioDurationSeconds": 7.017813,
+          "transcript": "kuvuga igihugu kimwe mu bihugu bihana imbibi na kenya",
+          "questionEnglish": "Name any one of Kenya’s neighboring countries.",
+          "answer": "Uganda borders Kenya.",
+          "expertAnswer": "Uganda, Tanzania, Somalia, Ethiopia, or South Sudan",
+          "score": 100,
+          "runtimeSeconds": 8.69,
+          "runUrl": "https://gooey.ai/agent/?run_id=jehmd7b994k0&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        },
+        {
+          "questionNumber": 18,
+          "category": "General Q&A",
+          "audioUrl": "https://storage.googleapis.com/dara-c1b52.appspot.com/daras_ai/media/50f07fe0-8f2d-11f0-ab14-02420a0001fa/Generic_Q22_RW_B10.m4a.wav",
+          "audioDurationSeconds": 8.554688,
+          "transcript": "ni he hantu ndangamateka mu majyaruguru ya kenya haboneka ibimenyetso by'inkomoko n'ihindagurika rya muntu",
+          "questionEnglish": "Which major archaeological site in northern Kenya provides evidence of early human evolution?",
+          "answer": "Koobi Fora, near Lake Turkana in northern Kenya.",
+          "expertAnswer": "Koobi Fora",
+          "score": 80,
+          "runtimeSeconds": 8.63,
+          "runUrl": "https://gooey.ai/agent/?run_id=p9exawh8izpg&uid=t1ZBqSAGpsV8dgKvqW8n8TPtRhF2"
+        }
+      ]
+    },
+    "who": {
+      "model": "GPT-5.6 Sol",
+      "logo": "logo-openai",
+      "speech": "Omnilingual",
+      "speechLogo": "logo-meta"
+    },
+    "volume": {
+      "subject": {
+        "co2e": 23.720833333333335,
+        "waterL": 0.22733333333333328,
+        "energyKwh": 0.0612
+      },
+      "ref": {
+        "label": "DeepSeek V4 + Omnilingual",
+        "co2e": 12.325000000000001,
+        "waterL": 0.16429166666666667,
+        "energyKwh": 0.03234166666666667
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Muraho! Umwana wanjye",
+        "afite umuriro. Nkore iki?"
+      ],
+      "sub": [
+        "Hello! My child has a fever.",
+        "What should I do?"
+      ],
+      "time": "0:12",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+    "maker": "OpenAI",
+    "kind": "Proprietary model",
+    "month": "August 2026",
+    "verdict": "It is fast enough for phone calls, but cannot be self-hosted.",
+    "stats": {
+      "score": "85",
+      "time": "6.9 s",
+      "timeRank": "#2 of 5",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "6.9",
+    "timeRank": 2,
+    "phone": "well inside",
+    "cost": null,
+    "selfHost": {
+      "label": "DeepSeek V4 + Omnilingual",
+      "score": 92,
+      "points": 7,
+      "dir": "higher"
+    },
+    "prev": null,
+    "chips": [
+      "Among the fastest, #2 of 5",
+      "Phone-ready, under 10 s",
+      "7 points below the leader"
+    ]
+  },
+  "table": [
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": null,
+      "rank": 4,
+      "sov": false,
+      "score": "85",
+      "scoreSub": "#4 of 5",
+      "scoreBest": false,
+      "time": "6.9 s",
+      "timeSub": "#2 of 5",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "DeepSeek V4",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "href": "deepseek-v4/kinyarwanda/",
+      "rank": 1,
+      "sov": true,
+      "score": "92",
+      "scoreSub": "↑ 7",
+      "scoreBest": true,
+      "time": "7.1 s",
+      "timeSub": "↑ 0.2 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/kinyarwanda/",
+      "rank": 2,
+      "sov": false,
+      "score": "90",
+      "scoreSub": "↑ 5",
+      "scoreBest": false,
+      "time": "8.9 s",
+      "timeSub": "↑ 2.0 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-sonnet-5/kinyarwanda/",
+      "rank": 3,
+      "sov": false,
+      "score": "87",
+      "scoreSub": "↑ 2",
+      "scoreBest": false,
+      "time": "8.8 s",
+      "timeSub": "↑ 1.9 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Rwanda",
+    "maker": "OpenAI",
+    "hostedIn": [
+      "Global",
+      "US"
+    ],
+    "zdrIn": [
+      "Germany",
+      "France"
+    ],
+    "inRegionNote": "No African data centre offers GPT-5.6 Sol yet. We’ll list one when it does.",
+    "cost": null,
+    "chain": "GPT-5.6 Sol + Omnilingual",
+    "score": 85,
+    "host": {
+      "href": "deepseek-v4/kinyarwanda/",
+      "logo": "../language/assets/kinyarwanda/logo-deepseek-24.svg",
+      "label": "DeepSeek V4 + Omnilingual",
+      "score": 92
+    }
+  },
+  "planet": {
+    "chain": "GPT-5.6 Sol + Omnilingual",
+    "ref": "DeepSeek V4 + Omnilingual",
+    "covered": {
+      "co2e": "23.7",
+      "low": "6.9",
+      "high": "83.9",
+      "position": "22",
+      "confidence": "low",
+      "water": "227",
+      "energy": "61",
+      "treeMinutes": "594",
+      "ledMinutes": "367",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is GPT-5.6 Sol at Kinyarwanda?",
+      "a": "As of August 2026, GPT-5.6 Sol with Omnilingual speech recognition scores 85 out of 100 on the Kinyarwanda questions, #4 of 5 models. It answers in 6.9 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does ChatGPT understand Kinyarwanda?",
+      "a": "ChatGPT is OpenAI’s app; we test its models directly. GPT-5.6 Sol scored 85 on spoken Kinyarwanda questions, #4 of 5.",
+      "open": false
+    },
+    {
+      "q": "Can I run GPT-5.6 Sol on my own servers?",
+      "a": "No. GPT-5.6 Sol is only available from OpenAI’s cloud. The best chain you can host yourself is DeepSeek V4 + Omnilingual (score 92).",
+      "open": false
+    },
+    {
+      "q": "What does GPT-5.6 Sol cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its estimated footprint is 23.7 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 24 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": "gpt-5-6-sol/hausa/"
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "gpt-5-6-sol/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "gpt-5-6-sol/ecocost/"
+  }
+}

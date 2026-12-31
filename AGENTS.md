@@ -2,11 +2,20 @@
 
 This is a small set of static marketing/position pages (see README.md for
 the deploy model — Cloudflare Pages, served through gooey.ai via a proxy).
-Each top-level folder (`sovereignty/`, `research/`, `ecocost/`, ...) is one
-page, hand-written as a single self-contained `index.html`. There's no
-build step, no bundler, no JS framework — pages are edited directly.
+Each top-level page (`sovereignty`, `rural-journalism`, `ecocost`, ...) is
+`src/pages/<name>/index.astro`, served at `/<name>`; its images, scripts and other
+assets are in `public/<name>/`. A large page keeps its CSS in `src/styles/pages/<name>.css`, imported after
+`BaseLayout`, and its long sections in `src/components/<name>/`. The generated routes under `/language/` are
+described in section 5. Every page uses `src/layouts/BaseLayout.astro`.
+`npm run build` (Astro; Node version in `.nvmrc`) builds the pages into `dist/`,
+copies `public/` there, and copies the runtime assets, data and share images from
+`language/` and `models/`.
+The Astro build is not live yet: the cutover and rollback steps are in `docs/astro-migration.md`.
 
-Six things have already gone wrong once in this repo and are easy to get
+Checks of what the site serves read `dist/`, so run `npm ci` once, then
+`npm run build` before running them.
+
+Seven things have already gone wrong once in this repo and are easy to get
 wrong again, so they're enforced by scripts instead of just written down
 here:
 
@@ -33,6 +42,7 @@ external — must actually resolve.
 Before opening a PR that adds or edits a page, run:
 
 ```bash
+npm run build
 python3 scripts/check_links.py --base origin/master
 ```
 
@@ -60,9 +70,13 @@ checked strictly (as CI does on pushes to master).
 This runs in CI on every PR (`.github/workflows/checks.yml`) — but run it
 yourself first, it's faster than waiting on CI.
 
+Write an in-page link as `href="#id"`. It would resolve against the page's `<base>` and leave the page, so `BaseLayout`
+gives it the page's own URL.
+`scripts/compare_pages.mjs --check-only` fails if one still leaves the page, or has no target.
+
 ## 3. A new page's Gooey URL must not clash with an existing route
 
-Creating a top-level folder does not guarantee that its matching Gooey URL is
+Creating a page folder in `src/pages/` does not guarantee that its matching Gooey URL is
 available. Gooey application routes — including profiles, workflows, and other
 pages — take precedence over the static-page proxy. For example, a new
 `lokalibrary/` folder cannot appear at `gooey.ai/lokalibrary` if that URL is
@@ -71,6 +85,7 @@ already assigned to a profile.
 **Before opening a PR that adds or renames a top-level page**, run:
 
 ```bash
+npm run build
 python3 scripts/check_route_clashes.py
 ```
 
@@ -84,76 +99,98 @@ been chosen. Never infer that a route is free merely because its raw
 
 This runs in CI on every PR (`.github/workflows/checks.yml`).
 
-## 4. The header (logo + title + Login button) must look identical on every page
+## 4. Every page carries the MegaMenu, kept in one place
 
-It didn't, until this file existed: sovereignty, research, and ecocost each
-had their own slightly different header CSS (different position, button
-shape, button color). `scripts/site_header.py` is now the single canonical
-copy of that header's HTML and CSS. Every page still embeds its own literal
-copy — there's no shared include, because each page is served standalone
-through the gooey.ai proxy — but the copies must be byte-identical (aside
-from each page's own `<span class="h-title">` text).
+The header is the **MegaMenu** (the Figma file "MegaMenu"): `src/components/Header.astro`, through `BaseLayout`, with its
+content in `src/data/mega-menu.ts`.
 
-**Adding a new top-level page:** copy `HEADER_HTML`/`HEADER_CSS` from
-`scripts/site_header.py` into the new page verbatim (substituting the
-page's title), give the page's `:root` a `--pad-x: clamp(20px, 4vw, 60px);`
-and `--site-header-h: 60px;`, wire up a scroll listener that toggles
-`.scrolled` on `#siteHeader` (see the comment at the bottom of
-`scripts/site_header.py` for the four-line version), and add the page to
-`PAGES` in that same file.
+The gooey.ai proxy replaces the first `>Login<` in a page with `>Hi, <first name><`. On the MegaMenu that is the Login
+button in the bar, shown at every width, so a signed-in visitor sees "Hi, <name>" there. Nothing before `<Header />` may
+contain `>Login<`, and the button stays on one line (`<!-- prettier-ignore -->`): Prettier would split its text.
 
-**Changing the header design on purpose:** edit `HEADER_CSS`/`HEADER_HTML`
-in `scripts/site_header.py` first, then paste the result into every page
-listed in `PAGES`.
+**Adding a new top-level page:** create `src/pages/<name>/index.astro` on `BaseLayout` (see
+`src/pages/digital-public-good/index.astro`): it brings the MegaMenu, the footer, the tokens and the SEO tags. Put the
+page's assets in `public/<name>/`, including `assets/gooey-logo-horizontal.png`, which the footer loads relative to the
+page. Put each content column in `max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad-x)` (Bootstrap's `.container`
+steps, from `tokens.css`), and the text after "© 2026 Gooey.AI —" in the `footer-note` slot (it may hold links). After
+`npm run build`, run `python3 scripts/check_content.py --update` and commit `scripts/testdata/content.json`.
 
-Either way, verify with:
+**Changing the MegaMenu:** edit `src/data/mega-menu.ts` (links and copy) or `src/components/Header.astro` (layout and
+behaviour). Its icons are Figma's exports in `public/mega-menu/`, unedited; its photos are in
+`src/assets/mega-menu/` and resized at build time. Every link must resolve (section 2).
+
+Verify with:
 
 ```bash
+npm run build
 python3 scripts/check_site_header.py
 ```
 
-This also runs in CI on every PR.
+It fails if a page lacks the MegaMenu or its Login button isn't the first `>Login<`. This also runs in CI on every PR.
 
 ## 5. `/language/<name>` pages are generated — don't edit their HTML
 
-The language evaluation pages (`language/kinyarwanda/`, `swahili/`, `kikuyu/`, ...)
-all share one layout so that twenty of them stay identical. Their
-`index.html` is **generated**; hand edits are overwritten and fail CI.
+The language evaluation pages (`language/kinyarwanda/`, `swahili/`, `kikuyu/`, ...) share one Astro route and set of
+section components. Each language is **one content file** plus its data; no page has HTML of its own.
 
+- `/language/<slug>/` is an Astro page: `src/pages/language/[slug]/index.astro` on `BaseLayout` (MegaMenu, shared
+  footer), a list of sections, each a component in `src/components/language/hub/` (`Hero`, `Leaderboard` with
+  `Chart`, `Picks`, `Tradeoff`, `Chains`, `Labs`, `Samples`, `More`, `WorkWithUs`). Every value it shows (numbers,
+  chart positions, FAQ answers, SEO tags) is computed by `scripts/build_language_pages.py` (`hub_parts`) and written
+  to `src/data/prepared/language/<slug>.json` by `python3 scripts/prepare_pages.py`. Commit that JSON;
+  `prepare_pages.py --check` fails in CI when it is stale.
+- The prepared JSON in `src/data/prepared/{language,ai-agent,speech-to-text,model}/` is data, not HTML: values used across
+  the page (`lang`, `updated`, `links`, ...), then one entry per section in page order, typed by its component's props.
+  Python computes and formats values (scores like `"7.1"`, chart positions, which card is selected); wording and markup
+  live in the components. To change what a section says or how it looks, edit its component or stylesheet; to change
+  a number, edit the source data or its Python computation. The only existing HTML values are FAQ questions and
+  answers (`scripts/language_faq.py` generates them with links; `Faq.astro` inserts them with `set:html`) and `seo`
+  (head tags from `scripts/seo.py`, rendered by `BaseLayout`). Don't add HTML strings to the JSON. Keep text next to an
+  `{expression}` inside an inline element on one line with `<!-- prettier-ignore -->`: Prettier's line breaks can
+  become visible spaces.
+- Shared components in `src/components/language/`: `Icon.astro` and `Flag.astro` (the model and EcoCost pages' line
+  icons and region flags), `Faq.astro`, `LanguageFooter.astro` (the footer's other languages,
+  from `language_list`), `VoiceNote.astro` (the hub and speech-to-text hero voice note, played by `initVoiceNote` in
+  `language/assets/language-samples.js`; its waveform is `WAVE` in `build_language_pages.py`, which the model pages
+  use too), and `Art.astro` (an illustration or its labelled placeholder).
 - Layout/CSS: `language/assets/language-page.css`. Charts, table, scatter, samples:
   `language/assets/language-page.js`. Change these once and every page follows.
-- One language: `language/_src/<slug>/` (`page.json` plus `picks.frag`, `featured.frag`,
-  `faq.json`). FAQ layout is shared in `language/_src/faq.tmpl`; `scripts/language_faq.py`
-  generates the standard questions and answers from benchmark data and verified dataset
-  context in `faq.json` (not manually maintained answers or hosting claims). The shared
-  evaluation-method answer includes a clinical-safety caveat on every language page.
-  Numbers come from `language/data/<code>/` (summary CSV, pricing and
-  EcoCost JSON), so counts and charts can't disagree with the data.
-- Shared page skeleton: `language/_src/body.tmpl`. Footer language list:
-  `language/_src/languages.json`.
-- A model or speech engine the shared script doesn't know yet (logo, maker, label size,
-  ring colour) is added once to `language-page.js`; the check tells you what is missing.
+- One language: `language/_src/languages/<slug>.json`: names, hero, chart settings, `picks` (the "Which chain
+  should you pick?" columns: title, icon and the chain for Voice calls and for WhatsApp), `labs` (ids from
+  `language/_src/labs.json`), and the `faq`, `agent` and `stt` blocks. `scripts/language_faq.py` generates the
+  standard questions and answers from benchmark data and the verified dataset context in `faq` (not manually
+  maintained answers or hosting claims). The shared evaluation-method answer includes a clinical-safety caveat on
+  every language page. Numbers come from `language/data/<code>/` (evaluation, pricing and EcoCost JSON), so counts
+  and charts can't disagree with the data.
+- Footer language list: `language/_src/languages.json`.
+- A model or speech engine the pages don't know yet (logo, maker, short name, label size, ring colour) is added once
+  to `language/_src/registry.json`; the check tells you what is missing. A model is sovereign-deployable when
+  `models.json` marks it `open`, a speech engine when the registry gives it `self_host`.
+- A language that arrives from `master` in the old layout (`language/_src/<slug>/` with `page.json`, `.frag` files
+  and so on) is converted with `python3 scripts/convert_language.py <slug>`.
 
-Each language also has an `ai-agent` page (`language/<slug>/ai-agent/`), generated from
-`language/_src/agent.tmpl`, `language/_src/<slug>/agent.json` and the shared
+Each language also has an `ai-agent` page (`language/<slug>/ai-agent/`), an Astro page
+(`src/pages/language/[slug]/ai-agent/index.astro`, sections in `src/components/language/ai-agent/`) filled from the
+content file's `agent` block (through `agent_parts` and `prepare_pages.py`, like the language page) and the shared
 `language/assets/language-agent.{css,js}`. Its illustrations are `language/assets/ai-agent/hero.*` and
 `channel.*` (webp, jpg or png); a labelled placeholder shows until they exist.
 
-A language can also have a `speech-to-text` page (`language/<slug>/speech-to-text/`), generated from
-`language/_src/stt.tmpl`, `language/_src/<slug>/stt.json` (which recognizers to show, the chain whose runs supply
-each one's transcripts, the API preset, and wording) and the shared `language/assets/language-stt.{css,js}`. Card
-text, averages and FAQ numbers are computed from the language's data. Its hero reuses the language page's voice
-note (`language/_src/voice-note.frag`, played by `initVoiceNote` in `language/assets/language-samples.js`), and its
+A language can also have a `speech-to-text` page (`language/<slug>/speech-to-text/`), an Astro page
+(`src/pages/language/[slug]/speech-to-text/index.astro`, sections in `src/components/language/speech-to-text/`)
+filled from the content file's `stt` block (which recognizers to show, the chain whose runs supply each one's
+transcripts, the API preset, and wording) through `stt_parts` and `prepare_pages.py`. Its shared stylesheet and
+script are `language/assets/language-stt.{css,js}`. Card facts, averages and FAQ numbers are computed from the
+language's data. Its hero reuses the language page's voice note (`VoiceNote.astro`), and its
 "Sample transcriptions" player uses the language page's sample questions (`samples.json`) and the sample cards'
-audio player (`renderTranscriptPlayer`, same file): pick a voice note and a recognizer, and its transcript appears as
-the clip plays. What each recognizer heard is saved by
+audio player (`renderTranscriptPlayer` in `language/assets/language-samples.js`): pick a voice note and a
+recognizer, and its transcript appears as the clip plays. What each recognizer heard is saved by
 `python3 scripts/fetch_language_transcripts.py [slug]` to `language/data/<code>/transcripts-<snapshot>.json`; the
-expert transcript is `Prompt_Target` in `evaluation-latest.csv`, and the build compares the two word by word. Its step-1 illustration is
+expert transcript is the question's `target` in `evaluation-<snapshot>.json`, and the build compares the two word by word. Its step-1 illustration is
 `language/assets/speech-to-text/step1.*` (webp, jpg or png); a labelled placeholder shows until it exists. The
-language page's "Speech to text" card links to it once `stt.json` exists, and shows "Results coming soon" until then.
+language page's "Speech to text" card links to it once the `stt` block exists, and shows "Results coming soon" until then.
 
 Every link to a Gooey.AI run or workflow must be the specific one, never a generic page like `gooey.ai/bulk/`
-or `gooey.ai/speech/`; ask the team for it. `hero.bulk_url` in `page.json` is the language's own evaluation
+or `gooey.ai/speech/`; ask the team for it. `hero.bulk_url` in the content file is the language's own evaluation
 run, and the build fails if it is generic. The chains table links each chain to the saved workflow the
 evaluation ran, listed in `language/data/<code>/workflows-<snapshot>.json` by
 `python3 scripts/fetch_language_workflows.py [slug]` (re-run it when the evaluation run changes). A workflow
@@ -161,27 +198,44 @@ edited after the evaluation (`retitled`) links to the evaluation's own run of it
 model that was scored.
 
 Each model has a page per language (`models/<model-slug>/<language-slug>/`, e.g.
-`models/gpt-5-6-sol/kinyarwanda/`), generated from `language/_src/model.tmpl` and
-`language/_src/models.json` (maker, open weights, hosting regions, optional previous version) plus the
-language's data, with `language/assets/language-model.{css,js}`. `models/` is its own top-level route, so it needs
-`models/assets/gooey-logo.png` for the shared header, and gooey.ai must proxy it like `language`.
-A model page's "What changed since <previous model>" section (`language/_src/model-changed.tmpl`) appears only when
-`models.json` lists the model it replaced (`replaces`) and an archived snapshot of the language (`page.json`
-`archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
+`models/gpt-5-6-sol/kinyarwanda/`), an Astro page (`src/pages/models/[model]/[language]/index.astro`, sections in
+`src/components/language/model/`) filled from `language/_src/models.json` (maker, open weights, hosting regions,
+optional previous version) and the language's data, through `model_parts` in `scripts/build_model_pages.py` and
+`prepare_pages.py` (`src/data/prepared/model/<model>/<language>.json`), with `language/assets/language-model.{css,js}`.
+`models/` is its own top-level route, so it needs `models/assets/gooey-logo-horizontal.png` for the footer, and
+gooey.ai must proxy it like `language`. A model page's "What changed since <previous model>" section (`Changed.astro`)
+appears only when `models.json` lists the model it replaced (`replaces`) and an archived snapshot of the language (the
+content file's `archive`) ran that model on the same questions; otherwise it is left out. See the docstring of
 `scripts/build_model_pages.py`.
+
+Seven Swahili model pages whose models the current evaluation left out are kept as they were published:
+`src/pages/models/<model>/swahili/index.astro` (GPT-5.6 Sol, Claude Sonnet 5, Gemini 3.1 Pro, Gemini 3.7 Flash, Kimi K3,
+DeepSeek V4, DeepSeek V4.1 Flash) hold their HTML, tags and data on the shared layout. No script writes them. If an
+evaluation includes one of these models again, delete its file: it would hide the generated page at the same address.
+
+Each model with an `ecocost` id in `models.json` also has an EcoCost page (`models/<model-slug>/ecocost/`), an Astro
+page too (`src/pages/models/[model]/ecocost/index.astro`, sections in `src/components/language/model-ecocost/`). It is
+filled from `models.json` and `language/_src/models-ecocost.json` (written by `scripts/fetch_model_ecocost.py`) through
+`ecocost_parts` in `scripts/build_model_ecocost.py` and `prepare_pages.py`
+(`src/data/prepared/model-ecocost/<model>.json`), with `language/assets/model-ecocost.{css,js}`. Its slider formats
+figures (`language/assets/ecocost-format.js`) as the Python does, so change both together. Both pass
+`scripts/testdata/ecocost_format.json`, through `scripts/test_ecocost_format.mjs` (`node --test`) and
+`scripts/test_calculations.py`, which also tests the pages' other figures.
 
 Links between the page kinds are relative paths, so `check_links.py` can verify them.
 `language/assets/language-links.js` rewrites them to `gooey.ai` URLs when a page is served through the proxy.
 `check_language_pages.py` also fails if a generated page is not linked from another one, or lacks the links it
 should have (model page to its language page and agent page; language page to its agent page, speech-to-text
-page and every model page; speech-to-text page to its language page and agent page).
+page and every model page; speech-to-text page to its language page and agent page; model page to its EcoCost page and
+back).
 
 After any of those change:
 
 ```bash
-python3 scripts/build_language_pages.py     # rewrite the pages
+python3 scripts/prepare_pages.py            # rewrite these pages' prepared JSON
 python3 scripts/build_og_images.py          # render any share image whose card changed
-python3 scripts/check_language_pages.py     # fail if a page is stale or off-template
+npm run build
+python3 scripts/check_language_pages.py     # fail if a page is missing, or has a broken link or asset
 python3 scripts/check_og_images.py          # fail if a page's share image is missing
 ```
 
@@ -192,19 +246,40 @@ language page). Each page's 1200x630 share card is drawn from its own numbers an
 `og-<hash>.jpg`; the hash changes when the card does, so a page can't point at a stale image without CI failing.
 Titles are kept to 60 characters and descriptions to 120-155, the lengths Google shows in full; the build fails
 outside those limits. Each page kind lists its wordings fullest first with shorter fallbacks (`seo.fit`), and a
-research paper's `description` is written in `scripts/papers_content.py`.
+research paper's `description` is written in `src/content/papers/<slug>.md`.
 `build_og_images.py` needs Pillow and a Chromium-family browser (set `OG_BROWSER` to choose one).
+
+A research paper (`/research/papers/<slug>/`) is one Markdown file, `src/content/papers/<slug>.md`: details in TOML
+front matter (checked by `src/content.config.ts`), text in the body. `src/lib/paper-markdown.mjs` turns its figures,
+quotations and section numbers into HTML, `src/pages/research/papers/[slug]/index.astro` is the page, and
+`scripts/build_papers.py` computes its search tags for `prepare_pages.py`. README.md says how to write and add one.
+
+**Raw evaluation CSVs are private: never commit one here.** `language/` is served, and this repo is public. They live in
+a separate private repo, `GooeyAI/language-eval`, as `<language>/<YYYY-MM-DD>.csv`, one file per evaluation, never
+overwritten. A script run locally turns one into `language/data/<code>/evaluation-<date>.json`, which holds the scores
+and only the questions the pages show; everything here, CI included, reads that JSON. `check_language_pages.py` fails
+if a CSV is under `language/`, for example after merging a branch that still has them.
+
+After changing a language's sample questions or `hero.voice.question`, run
+`python3 scripts/import_evaluation.py ../language-eval/<language>/<date>.csv` again. It keeps the scores already
+published for that date (`--rescore` recomputes them). It stops on a blank or non-numeric score or run time.
+`scripts/test_import_evaluation.py` tests it.
+
+To add a new evaluation of a language that has pages: commit its CSV to `language-eval`, run step 1 below with it,
+then in the content file set `snapshot` and `updated`, and add the old evaluation to `archive`. Then run the commands
+above and `python3 scripts/check_content.py --update`, and commit `scripts/testdata/content.json` with the rest.
 
 To add a language:
 
-1. `python3 scripts/build_language_data.py --csv <evaluator.csv> --code <xxx> --lang <Name> --country <ISO> --date <YYYY-MM-DD> --samples 3,9,14`
-   writes `language/data/<xxx>/` (summary, pricing, EcoCost, sample cards) from the evaluator CSV
-   and the public run pages it links to. Ask the team for the language's bulk evaluation run URL, set it as
-   `hero.bulk_url` in `page.json`, then run `python3 scripts/fetch_language_workflows.py <slug>`.
-2. Copy an existing `language/_src/<slug>/`, edit its wording and chart settings (`page.json`, the `.frag` files,
-   and `agent.json` for the ai-agent page), then build.
-3. Register its pages (language, ai-agent and, if it has `stt.json`, speech-to-text) in `PAGES` in `scripts/site_header.py` and add the language's name to
-   `language/_src/languages.json` if it isn't there.
+1. `python3 scripts/build_language_data.py --csv ../language-eval/<language>/<YYYY-MM-DD>.csv --code <xxx> --lang <Name> --samples 3,9,14`
+   writes `language/data/<xxx>/` (evaluation, pricing and EcoCost JSON, sample cards) from the evaluator CSV
+   and the public run pages it links to.
+2. Copy an existing `language/_src/languages/<slug>.json` to `<new slug>.json` and edit its wording, chart settings,
+   `picks`, `labs` and `agent` block. Ask the team for the language's bulk evaluation run URL and set it as
+   `hero.bulk_url`, then run `python3 scripts/fetch_language_workflows.py <slug>`.
+3. Add the language's name to `language/_src/languages.json` if it isn't there (the footer's language list).
+4. Run the commands above (`prepare_pages.py`, `build_og_images.py`, `npm run build`), then
+   `python3 scripts/check_content.py --update`, and commit what they write, `scripts/testdata/content.json` included.
 
 ## 6. Every page's title, description and share image come from one place
 
@@ -213,37 +288,88 @@ share card) are written by `scripts/seo.py` for every page, so they follow the s
 most 60 characters, descriptions of 120-155, and a share card rendered from the page's own content.
 
 - **Generated pages** (`/language`, `/models`, `/research/papers`) get them from their builders (see section 5).
-- **Hand-written pages** keep their HTML, but the block of tags at the top of `<head>`, between
-  `<!-- SEO: generated ... -->` and `<!-- /SEO -->`, is written from `scripts/static_seo.json`. Edit the JSON, not
-  the block. **A new top-level page must get an entry there**; the check fails until it has one.
+- **Top-level pages** get them from `scripts/static_seo.json`: `build_static_seo.py` writes the tags to
+  `src/data/seo.json`, and `src/components/Seo.astro` renders them. Edit the config, not `seo.json`. **A new top-level
+  page must get an entry there**; the check fails until it has one.
 
 After changing a page's entry, title, numbers or share picture:
 
 ```bash
-python3 scripts/build_static_seo.py         # rewrite the hand-written pages' tags
+python3 scripts/build_static_seo.py         # rewrite src/data/seo.json
 python3 scripts/build_og_images.py          # render any share card that changed
 python3 scripts/build_static_seo.py --check # fail if a page's tags are stale or missing
+npm run build
 python3 scripts/check_og_images.py          # fail if a page's share image is missing
 ```
 
 Both checks run in CI.
 
-`pages-sitemap.xml` lists every page at its canonical gooey.ai URL, with the page's own `dateModified` as
+`public/pages-sitemap.xml` lists every page at its canonical gooey.ai URL, with the page's own `dateModified` as
 `<lastmod>` (no date is guessed). It is generated by `python3 scripts/build_sitemap.py`, which finds pages by
-walking the repo, so **re-run it after adding, removing or rebuilding a page**; CI fails (`--check`) if it is stale,
+walking the built site (`dist/`), so **run `npm run build` and then re-run it after adding, removing or rebuilding a
+page**; CI fails (`--check`) if it is stale,
 or if a page's canonical URL is missing or doesn't match its folder. gooey.ai's own sitemap belongs to the Gooey
 app (gooey-server), which should list this file.
+
+## 7. Every colour, font, size and space comes from a design token
+
+The design system is gooey-server's: the `--gooey-*` tokens of the main Gooey.AI app. `src/styles/tokens.css` holds the
+same set under the same names; `docs/design-tokens.md` says where the two still differ. Pages drifted apart when each
+wrote its own hex values and pixel sizes, so whenever you write or change CSS:
+
+- **Use a `--gooey-*` token for every colour, font family, font size, font weight, line height, letter spacing, border
+  radius and spacing** (margin, padding, gap, inset, top/right/bottom/left): `color: var(--gooey-ink)`,
+  `gap: var(--gooey-space-3)`, `font-size: var(--gooey-text-md)`, `font-weight: var(--gooey-weight-semibold)`,
+  `line-height: var(--gooey-leading-tight)`, `border-radius: var(--gooey-radius-xs)`. Never a hex, `rgb()`,
+  `hsl()`, colour name, or a px/rem/em value for any of those. `0`, `auto` and percentages are fine.
+- **If no token fits, stop and ask.** Don't write the raw value, don't round to the nearest token without saying so,
+  and don't add a token on your own. Say which token is closest and what the design asked for.
+- **Don't invent or redefine tokens.** A token is added to `tokens.css` only once the team agrees: with gooey-server's
+  exact name and value if the server has it, otherwise in the file's "only on these pages" block and in
+  `docs/design-tokens.md`. A page never redefines a token (`:root { --gooey-ink: ... }`) or keeps a scale of its own
+  (`--space-2: 8px`). It may alias a token for a role (`--text-primary: var(--gooey-ink)`) and keep layout values
+  the server has no token for (`--maxw`, `--section-space`; the list is `LAYOUT` in `scripts/check_tokens.py`).
+- **Don't resolve an "open" token yourself.** Where gooey-server and this repo disagree, `tokens.css` keeps this
+  repo's value and says "open"; the decision is the team's.
+- Widths, heights, border widths, breakpoints and durations aren't tokens.
+
+```bash
+python3 scripts/check_tokens.py
+```
+
+It checks every stylesheet (`src/styles/pages/` included), `<style>` block and `style=""` in `src/` (no build needed),
+and fails on a raw value or on a `var(--gooey-*)` that `tokens.css` doesn't define, the MegaMenu's included. The
+generated pages' stylesheets in `language/assets/` aren't on tokens yet and aren't checked: when you edit one, use
+the tokens its own `:root` already defines and add no new raw values. Colours and SVG label sizes in a page's scripts
+(sovereignty's charts) aren't checked either. A value with no token goes in the script's
+`EXCEPTIONS`, with its reason, only after the team has decided it. This runs in CI on every PR.
+
+`scripts/check_css.py` fails when the same CSS rule body (3 or more declarations) is in two files, in `src/` or
+`language/assets/`. Shared rules go in `src/styles/global.css`. `BASELINE` in the script is the repeats still left:
+after removing one, lower it.
 
 ## Before opening a PR for a new or edited page
 
 1. Before making any change, run `git status` and `git pull --ff-only` as
    described above.
-2. `python3 scripts/check_route_clashes.py`
-3. `python3 scripts/check_links.py --base origin/master`
-4. `python3 scripts/check_site_header.py` (if the page has the shared header)
+2. `npm ci` (once), `npm run check` (types) and `npm run build`: the checks below that read pages read `dist/`
+3. `python3 scripts/check_route_clashes.py`
+4. `python3 scripts/check_links.py --base origin/master`
+5. `python3 scripts/check_site_header.py` (every page has a header)
+   `python3 scripts/check_tokens.py` (any change to CSS under `src/`)
+   `python3 scripts/check_css.py` (any change to CSS)
    `python3 scripts/check_language_pages.py` and `python3 scripts/test_language_faq.py`
    (for `/language/<name>` pages, or any change to `language/_src/` or `scripts/language_faq.py`)
+   `python3 scripts/check_content.py` and `python3 scripts/test_check_content.py` (every page): the first fails when
+   a page loses a heading, or more than 5% of its words, links or images, or a page is added or removed. If that
+   is what you meant, run it with `--update` and commit `scripts/testdata/content.json`, whose diff shows what went.
    `python3 scripts/build_static_seo.py --check`, `python3 scripts/check_og_images.py` and
    `python3 scripts/build_sitemap.py --check` (every page)
-5. Actually load the page in a browser and check it — these scripts catch
-   drift and dead links, not visual regressions.
+   `node scripts/compare_pages.mjs --check-only` (also in CI), and `python3 scripts/compare_tree.py` to see which
+   served files your change touched (not in CI)
+   `npx prettier --write <files>` for each file you changed in `src/` or `scripts/*.mjs` that was already formatted
+   (`npx prettier --check` on the old version tells you), and every new file. Don't format `src/data/`, which scripts
+   write, and don't run `npm run format`: much of `src/` isn't formatted yet, so it would reformat files you didn't touch.
+6. Actually load the page in a browser and check it — these scripts catch
+   drift and dead links, not visual regressions. `python3 scripts/proxy_preview.py dist` serves the build the way
+   gooey.ai does.

@@ -14,7 +14,7 @@
 }
 .model h1,
 .model h2 {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -60,8 +60,8 @@
 }
 .model h1 {
   margin-top: 28px;
-  font-size: 40px;
-  line-height: 48px;
+  font-size: var(--gooey-text-hero);
+  line-height: 1.2;
 }
 .md-lead {
   margin-top: 14px;
@@ -129,7 +129,7 @@ img.md-art {
 .md-stat b {
   display: block;
   margin-top: 8px;
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 48px;
   font-weight: 400;
   letter-spacing: -0.96px;
@@ -822,7 +822,7 @@ img.md-art {
 }
 .md-eco-big b {
   color: var(--md-green);
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 48px;
   font-weight: 400;
   letter-spacing: -0.96px;
@@ -1109,6 +1109,17 @@ img.md-eco-art {
 .model .faq-list details:not([open]) summary::after {
   transform: rotate(135deg);
 }
+/* The FAQ keeps its 760px measure on the model pages. */
+.model .faq {
+  width: 760px;
+  margin-inline: max(var(--pad-x), calc((100% - 1032px) / 2));
+  padding-inline: 0;
+}
+@media (max-width: 1100px) {
+  .model .faq {
+    width: auto;
+  }
+}
 .model .faq h2 {
   margin-bottom: 20px;
 }
@@ -1191,10 +1202,6 @@ img.md-eco-art {
   }
 }
 @media (max-width: 640px) {
-  .model h1 {
-    font-size: 30px;
-    line-height: 36px;
-  }
   .model h2 {
     font-size: 26px;
   }

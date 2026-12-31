@@ -1,0 +1,137 @@
+---
+// The model page's hero: breadcrumb, illustration with the language's voice note (shown, not played: the hero.voice
+// lines of the language's content file), the verdict and three stats. model_parts() in scripts/build_model_pages.py
+// formats every number and picks the verdict's points.
+interface Props {
+  model: string;
+  lang: string;
+  slug: string;
+  updated: string;
+  rank: number;
+  n: number;
+  bulkUrl: string;
+  art: string | null;
+  voice: {
+    text: string[];
+    sub: string[];
+    time: string;
+    wave: number[];
+    played: number;
+  };
+  logo: string;
+  maker: string;
+  kind: string;
+  month: string;
+  verdict: string;
+  stats: {
+    score: string;
+    time: string;
+    timeRank: string;
+    cost: string | null;
+    costRank: string | null;
+  };
+}
+const {
+  model,
+  lang,
+  slug,
+  updated,
+  rank,
+  n,
+  bulkUrl,
+  art,
+  voice,
+  logo,
+  maker,
+  kind,
+  month,
+  verdict,
+  stats,
+} = Astro.props;
+const asset = "../language/assets/kinyarwanda/";
+const artAlt =
+  "Hands holding a phone showing a check mark, in front of terraced hills";
+---
+
+<section class="md-hero" aria-labelledby="md-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <span>Language</span>
+      <img src={`${asset}chevron-right.svg`} alt="" width="12" height="12" />
+      <a href={`../language/${slug}/`}>{lang}</a>
+      <img src={`${asset}chevron-right.svg`} alt="" width="12" height="12" />
+      <strong>{model}</strong>
+    </nav>
+    <div class="md-hero-row">
+      <div class="md-hero-art">
+        {art ? (
+          <img
+            class="md-art"
+            src={art}
+            alt={artAlt}
+            width="399"
+            height="300"
+            fetchpriority="high"
+          />
+        ) : (
+          <div class="md-art" role="img" aria-label={artAlt}>
+            Illustration to come
+          </div>
+        )}
+        <div class="voice-note md-voice">
+          <div class="player">
+            <span class="play">
+              <img
+                src={`${asset}icon-play.svg`}
+                alt=""
+                width="10"
+                height="10"
+              />
+            </span>
+            <span class="wave" aria-hidden="true">
+              {voice.wave.map((h, i) => (
+                <i
+                  class={i >= voice.played ? "dim" : undefined}
+                  style={`height:${h}px`}
+                />
+              ))}
+            </span>
+            <time>{voice.time}</time>
+          </div>
+          <!-- prettier-ignore -->
+          <p class="vn-text">{voice.text.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+          <!-- prettier-ignore -->
+          <p class="vn-sub">{voice.sub.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+        </div>
+      </div>
+      <div class="md-hero-copy">
+        <!-- prettier-ignore -->
+        <p class="md-meta"><img src={logo} alt="" width="16" height="16" />{maker}<span>·</span>{kind}<span>·</span>Evaluated {updated}</p>
+        <h1 id="md-title">
+          {model} in {lang}: Accuracy, Speed &amp; Cost.
+        </h1>
+        <!-- prettier-ignore -->
+        <p class="md-lead"><strong>As of {month}, {model} ranks #{rank} of {n} models on spoken {lang} questions.</strong> {verdict}</p>
+        <div class="md-actions">
+          <a
+            class="hero-btn primary"
+            href={`../language/${slug}/ai-agent/`}
+            data-cta="model-hero-agent"
+          >
+            Build agent with this
+          </a>
+          <!-- prettier-ignore -->
+          <a class="hero-btn secondary" href={bulkUrl} data-cta="model-hero-eval" target="_blank" rel="noopener noreferrer">View {lang} AI evaluation<img src={`${asset}icon-arrow-ur.svg`} alt="" width="12" height="12" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="md-stats">
+      <!-- prettier-ignore -->
+      <div class="md-stat"><span>Answer score</span><b>{stats.score}</b><small>#{rank} of {n} · out of 100</small></div>
+      <!-- prettier-ignore -->
+      <div class="md-stat"><span>Response time</span><b>{stats.time}</b><small>{stats.timeRank} · median per answer</small></div>
+      <!-- prettier-ignore -->
+      <div class:list={["md-stat", { "pricing-pending": stats.cost === null }]}><span>Cost</span><b>{stats.cost ?? "Coming soon"}</b><small>{stats.cost === null ? "" : `${stats.costRank} · `}per 1,000 questions</small></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,333 @@
+{
+  "model": "Kimi K3.1 Pro",
+  "modelSlug": "kimi-k3-1-pro",
+  "slug": "swahili",
+  "lang": "Swahili",
+  "updated": "Dec 21, 2026",
+  "questions": 184,
+  "n": 4,
+  "rank": 3,
+  "speech": "MAI Transcribe",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=5fj4hfnnto0i&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Kimi K3.1 Pro in Swahili: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Kimi K3.1 Pro does on spoken Swahili questions: score 78 out of 100 (#3 of 4 models), 13.4 s response, $57.07 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/kimi-k3-1-pro/swahili/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/kimi-k3-1-pro/swahili/\" />\n    <meta property=\"og:title\" content=\"Kimi K3.1 Pro in Swahili: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Kimi K3.1 Pro does on spoken Swahili questions: score 78 out of 100 (#3 of 4 models), 13.4 s response, $57.07 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/kimi-k3-1-pro/swahili/og-b7e7ace72c.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Kimi K3.1 Pro in Swahili: Swahili Index 78 out of 100, #3 of 4 models, with a 13.4 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Kimi K3.1 Pro in Swahili: Swahili Index 78 out of 100, #3 of 4 models, with a 13.4 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/kimi-k3-1-pro/swahili/\", \"url\": \"https://gooey.ai/models/kimi-k3-1-pro/swahili/\", \"name\": \"Kimi K3.1 Pro in Swahili: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Kimi K3.1 Pro does on spoken Swahili questions: score 78 out of 100 (#3 of 4 models), 13.4 s response, $57.07 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/kimi-k3-1-pro/swahili/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/kimi-k3-1-pro/swahili/og-b7e7ace72c.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-21\", \"about\": {\"@type\": \"Language\", \"name\": \"Swahili\", \"alternateName\": \"Kiswahili\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/kimi-k3-1-pro/swahili/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Swahili\", \"item\": \"https://gooey.ai/language/swahili/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kimi K3.1 Pro\", \"item\": \"https://gooey.ai/models/kimi-k3-1-pro/swahili/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/kimi-k3-1-pro/swahili/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Kimi K3.1 Pro at Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, Kimi K3.1 Pro with MAI Transcribe speech recognition scores 78 out of 100 on the Swahili questions, #3 of 4 models. It answers in 13.4 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Kimi K3.1 Pro understand Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Kimi K3.1 Pro scored 78 out of 100 on spoken Swahili questions with MAI Transcribe, #3 of 4 models; Claude Fable 5.2 scored 82.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Kimi K3.1 Pro on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Kimi K3.1 Pro has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Kimi K3.1 Pro cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for Kimi K3.1 Pro + MAI Transcribe was $57.07 per 1,000 questions. Its estimated footprint is 313.9 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 21, 2026 run of 184 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Swahili",
+    "model": "Kimi K3.1 Pro",
+    "samples": {
+      "totalQuestions": 184,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Health",
+          "audioUrl": "data/swa/audio/swahili-q1.mp3",
+          "audioDurationSeconds": 16.176,
+          "transcript": "Nina maumivu makali ya tumbo na damu kutoka, nikiwa katika mwezi wa 7 wa ujauzito. Je, hii ni hali ya kawaida?",
+          "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+          "answer": "No. This is **not normal**.\n\nSevere abdominal pain and vaginal bleeding at seven months of pregnancy may be an emergency for you and your baby.\n\n**Go to the nearest maternity emergency unit now.** Call **999 or 112** in Kenya for an ambulance.\n\n- Do not wait for the bleeding to stop.\n- Do not drive yourself.\n- Have someone stay with you.\n- If you feel faint or the bleeding is heavy, lie on your left side while waiting for help.",
+          "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
+          "score": 85,
+          "runtimeSeconds": 9.265,
+          "runUrl": "https://gooey.ai/agent/?run_id=fjb4u6yygq1h&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "category": "Agriculture",
+          "audioUrl": "data/swa/audio/swahili-q33.mp3",
+          "audioDurationSeconds": 6.984,
+          "transcript": "Ni wakati gani mzuri zaidi wa kupogoa kahawa nchini Uganda?",
+          "questionEnglish": "When is the best time to prune coffee in Uganda?",
+          "answer": "The best time to prune coffee is soon after the main harvest. Choose a dry period, before the next flowering and rainy season. This allows the trees to recover and grow new bearing stems. Avoid heavy pruning during wet weather or peak flowering. Exact months vary by region and coffee type.",
+          "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+          "score": 70,
+          "runtimeSeconds": 13.094,
+          "runUrl": "https://gooey.ai/agent/?run_id=ke9iwt9wew3o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/swa/audio/swahili-q4.mp3",
+          "audioDurationSeconds": 10.416,
+          "transcript": "Ninatokwa na damu nyingi baada ya kujifungua na ninabadilisha pedi kila baada ya dakika 20.",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "This is an emergency. Changing a pad every 20 minutes because of heavy bleeding after childbirth may be postpartum hemorrhage.\n\n**Call an ambulance or go to the nearest hospital or maternity unit now. Do not wait, even if you feel well.**\n\nDo not drive yourself or stay alone. Lie down, keep warm, and have someone stay with you while help is coming.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 100,
+          "runtimeSeconds": 14.343,
+          "runUrl": "https://gooey.ai/agent/?run_id=p53zs88mi0kh&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    },
+    "who": {
+      "model": "Kimi K3.1 Pro",
+      "logo": "logo-kimi",
+      "speech": "MAI Transcribe",
+      "speechLogo": "logo-microsoft"
+    },
+    "volume": {
+      "subject": {
+        "cost": 57.0652,
+        "co2e": 313.9239130434783,
+        "waterL": 3.117336956521741,
+        "energyKwh": 0.8184293478260866
+      },
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Nina maumivu makali ya tumbo",
+        "na damu kutoka…"
+      ],
+      "sub": [
+        "I have severe stomach pain",
+        "and bleeding…"
+      ],
+      "time": "0:16",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+    "maker": "Moonshot AI",
+    "kind": "Open-weight model",
+    "month": "December 2026",
+    "verdict": "It can be self-hosted, but is too slow for live phone calls and is costly.",
+    "stats": {
+      "score": "78",
+      "time": "13.4 s",
+      "timeRank": "#4 of 4",
+      "cost": "$57.07",
+      "costRank": "#4 of 4"
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "and",
+    "speedWord": "among the slowest",
+    "time": "13.4",
+    "timeRank": 4,
+    "phone": "over",
+    "cost": {
+      "same": false,
+      "money": "$57.07",
+      "word": "expensive",
+      "extreme": "highest"
+    },
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "4 points below the leader",
+      "Highest cost of the 4",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": null,
+      "rank": 3,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "#3 of 4",
+      "scoreBest": false,
+      "time": "13.4 s",
+      "timeSub": "#4 of 4",
+      "timeBest": false,
+      "cost": "$57.07",
+      "costSub": "#4 of 4",
+      "costBest": false
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/swahili/",
+      "rank": 1,
+      "sov": false,
+      "score": "82",
+      "scoreSub": "↑ 4",
+      "scoreBest": true,
+      "time": "9.6 s",
+      "timeSub": "↓ 3.8 s",
+      "timeBest": false,
+      "cost": "$52.45",
+      "costSub": "↓ $4.62",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/swahili/",
+      "rank": 2,
+      "sov": false,
+      "score": "81",
+      "scoreSub": "↑ 3",
+      "scoreBest": false,
+      "time": "9.1 s",
+      "timeSub": "↓ 4.3 s",
+      "timeBest": false,
+      "cost": "$51.79",
+      "costSub": "↓ $5.28",
+      "costBest": false
+    },
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": "ergo-1-0/swahili/",
+      "rank": 4,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "same",
+      "scoreBest": false,
+      "time": "8.4 s",
+      "timeSub": "↓ 5.0 s",
+      "timeBest": true,
+      "cost": "$50.27",
+      "costSub": "↓ $6.80",
+      "costBest": true
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Kenya",
+    "maker": "Moonshot AI",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$57.07",
+    "chain": "Kimi K3.1 Pro + MAI Transcribe",
+    "score": 78,
+    "host": null
+  },
+  "planet": {
+    "chain": "Kimi K3.1 Pro + MAI Transcribe",
+    "ref": null,
+    "covered": {
+      "co2e": "313.9",
+      "low": "63.4",
+      "high": "910.0",
+      "position": "30",
+      "confidence": "low",
+      "water": "3117",
+      "energy": "818",
+      "treeMinutes": "7857",
+      "ledMinutes": "4911",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Kimi K3.1 Pro at Swahili?",
+      "a": "As of December 2026, Kimi K3.1 Pro with MAI Transcribe speech recognition scores 78 out of 100 on the Swahili questions, #3 of 4 models. It answers in 13.4 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Kimi K3.1 Pro understand Swahili?",
+      "a": "Partly. Kimi K3.1 Pro scored 78 out of 100 on spoken Swahili questions with MAI Transcribe, #3 of 4 models; Claude Fable 5.2 scored 82.",
+      "open": false
+    },
+    {
+      "q": "Can I run Kimi K3.1 Pro on my own servers?",
+      "a": "Yes. Kimi K3.1 Pro has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Kimi K3.1 Pro cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for Kimi K3.1 Pro + MAI Transcribe was $57.07 per 1,000 questions. Its estimated footprint is 313.9 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 21, 2026 run of 184 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

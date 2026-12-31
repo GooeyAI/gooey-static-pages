@@ -1,0 +1,73 @@
+<section class="block reveal">
+  <div class="wrap">
+    <h2 class="sec-title">General Q&amp;A Evaluations</h2>
+    <p class="sec-sub">
+      August 2026 evaluations show strong but language-specific results
+      across East African speech AI. Top accuracy reached 95% for
+      Swahili, 92% for Kinyarwanda, and 86% for Kikuyu, with the fastest
+      configurations responding in roughly 5.8–6.7 seconds. Swahili
+      performed strongly with a general multimodal model, while
+      Kinyarwanda and Kikuyu benefited from different model and
+      speech-recognition combinations—showing why each low-resource
+      language needs its own evaluation rather than a one-size-fits-all
+      benchmark.
+    </p>
+    <a
+      class="btn secondary"
+      href="https://docs.google.com/document/d/e/2PACX-1vSAghjRv8whtvZQnt_G9wl5CjyWQbhtanExzJD4JPkRT59_lKKL-NaeyCcNZskrhHMBhGE4rPIDhCtq/pub"
+      target="_blank"
+      rel="noopener noreferrer"
+      >Read the paper →</a
+    >
+    <h3 class="sec-title" style="margin-top: var(--gooey-space-6)">East African Languages</h3>
+    <div class="eval-tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="East African language results">
+        <button class="tab-button" id="east-africa-tab-kinyarwanda" role="tab" aria-selected="true" aria-controls="east-africa-panel-kinyarwanda">Kinyarwanda</button>
+        <button class="tab-button" id="east-africa-tab-swahili" role="tab" aria-selected="false" aria-controls="east-africa-panel-swahili" tabindex="-1">Swahili</button>
+        <button class="tab-button" id="east-africa-tab-kikuyu" role="tab" aria-selected="false" aria-controls="east-africa-panel-kikuyu" tabindex="-1">Kikuyu</button>
+      </div>
+      <div class="tab-panel" id="east-africa-panel-kinyarwanda" role="tabpanel" aria-labelledby="east-africa-tab-kinyarwanda">
+        <iframe
+          class="eval-chart-frame"
+          src="charts/general/kinyarwanda/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Kinyarwanda evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Kinyarwanda chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/kinyarwanda-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>DeepSeek V4 + Omni achieved the highest accuracy while maintaining relatively low latency at 0.92 and ~7.1s. Kimi K3 + Omni was fastest at ~6.7s, but its accuracy was lower at 0.78.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/25qs-kinyarwanda-audio-to-text-benchmark-kimi-k3-gemini-31-pro-gpt-56-sol-claude-sonnet-5-deepseek-v4-w-omnilingual-intron-7j0hktpptk0f/" target="_blank" rel="noopener noreferrer">Kinyarwanda evaluation →</a>
+      </div>
+      <div class="tab-panel" id="east-africa-panel-swahili" role="tabpanel" aria-labelledby="east-africa-tab-swahili" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/general/swahili/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Swahili evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Swahili chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/swahili-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Gemini 3.1 Pro was the clear leader for Swahili, achieving both the highest semantic accuracy and lowest response latency at 0.95 and ~5.8s. It delivered the strongest speed–accuracy balance of every configuration tested.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/24qs-swahili-audio-to-text-benchmark-deepseek-v4-gemini-37-flash-gpt-56-sol-claude-sonnet-5-kimi-k3-gemini-31-pro-w-omnilingual-intron-gpt-transcribe-rm8ch4x5217y/" target="_blank" rel="noopener noreferrer">Swahili evaluation →</a>
+      </div>
+      <div class="tab-panel" id="east-africa-panel-kikuyu" role="tabpanel" aria-labelledby="east-africa-tab-kikuyu" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/general/kikuyu/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Kikuyu evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Kikuyu chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/kikuyu-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Gemini 3.1 Pro + Kikuyu Whisper v2 was most accurate at 0.86 and ~9.5s. Gemini 3.7 Flash + Whisper v2 offered a strong balance at 0.82 and ~7.1s, while Claude + Whisper v2 was fastest at 0.63 and ~6.3s.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/25qs-kikuyu-audio-to-text-benchmark-claude-sonnet-5-gpt-56-sol-deepseek-v4-gemini-31-pro-kimi-k3-gemini-37-flash-w-omnilingual-kikuyu-whisper-v2-g10xcrobgrvl/" target="_blank" rel="noopener noreferrer">Kikuyu evaluation →</a>
+      </div>
+    </div>
+  </div>
+</section>

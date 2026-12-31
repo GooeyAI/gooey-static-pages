@@ -1,0 +1,145 @@
+<section class="block reveal">
+  <div class="wrap">
+    <h2 class="sec-title">Health Related AI Evaluations</h2>
+    <p class="sec-sub">
+      These dated benchmark snapshots compare the specific speech and
+      language models available when each evaluation was run. Across
+      health audio questions in Pakistani and Nigerian languages, the
+      strongest model chain varied by language: higher-accuracy systems
+      often suited WhatsApp and asynchronous messaging, while faster
+      chains were better candidates for live voice services.
+    </p>
+
+    <h3 class="sec-title">Pakistani and Nigerian Languages</h3>
+    <div class="eval-tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Pakistani language results">
+        <button class="tab-button" id="pakistan-tab-urdu" role="tab" aria-selected="true" aria-controls="pakistan-panel-urdu">Urdu</button>
+        <button class="tab-button" id="pakistan-tab-pashto" role="tab" aria-selected="false" aria-controls="pakistan-panel-pashto" tabindex="-1">Pashto</button>
+        <button class="tab-button" id="pakistan-tab-sindhi" role="tab" aria-selected="false" aria-controls="pakistan-panel-sindhi" tabindex="-1">Sindhi</button>
+      </div>
+      <div class="tab-panel" id="pakistan-panel-urdu" role="tabpanel" aria-labelledby="pakistan-tab-urdu">
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/urdu/2026-04-28.html"
+          loading="lazy"
+          title="Interactive Urdu evaluation accuracy and latency chart from 28 April 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Urdu chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/urdu-2026-04-28@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>GPT-5.5 + Omni and Gemini 3.1 Flash-Lite + Omni shared the highest accuracy at 0.72. Flash-Lite + Omni offered the strongest speed–accuracy balance at ~9.6s, while the standalone Flash-Lite model was fastest overall at ~6.2s but less accurate.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-urdu-audio-to-text-benchmark-gemini-31-pro-gemini-31-flash-lite-gemma-4-26b-gpt-55-gpt-oss-120b-gpt-realtime-15-kimi-k26-omnilingual-ix6nst9mnmkv/" target="_blank" rel="noopener noreferrer">Urdu evaluation →</a>
+      </div>
+      <div class="tab-panel" id="pakistan-panel-pashto" role="tabpanel" aria-labelledby="pakistan-tab-pashto" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/pashto/2026-04-28.html"
+          loading="lazy"
+          title="Interactive Pashto evaluation accuracy and latency chart from 28 April 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Pashto chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/pashto-2026-04-28@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>GPT-5.5 + Omni achieved the highest accuracy at 0.71 with 14.09s median latency. Gemini 3.1 Flash-Lite + Omni offered a stronger real-time balance at 0.53 accuracy and 8.04s, while standalone Flash-Lite was fastest at 6.01s but substantially less accurate.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-pashto-audio-to-text-benchmark-gemini-31-pro-gemini-31-flash-lite-gemma-4-26b-gpt-55-gpt-oss-120b-gpt-realtime-15-kimi-k26-omnilingual-curmz28zmku3/" target="_blank" rel="noopener noreferrer">Pashto evaluation →</a>
+      </div>
+      <div class="tab-panel" id="pakistan-panel-sindhi" role="tabpanel" aria-labelledby="pakistan-tab-sindhi" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/sindhi/2026-05-14.html"
+          loading="lazy"
+          title="Interactive Sindhi evaluation accuracy and latency chart from 14 May 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Sindhi chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/sindhi-2026-05-14@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>GPT-5.5 + Omni achieved the highest accuracy at 0.73 with 11.95s median latency. Gemini 3.1 Pro and its Omni configuration followed at 0.69 accuracy, while Gemini 3.1 Flash-Lite + Omni offered the strongest real-time balance at 0.55 accuracy and 7.28s.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-sindhi-audio-to-text-benchmark-gemini-31-pro-gemini-31-flash-lite-gemma-4-26b-gpt-55-gpt-oss-120b-gpt-realtime-15-kimi-k26-omnilingual-noghet7fzozt/" target="_blank" rel="noopener noreferrer">Sindhi evaluation →</a>
+      </div>
+    </div>
+
+    <h3 class="sec-title" style="margin-top: var(--gooey-space-6)">Nigerian languages</h3>
+    <div class="eval-tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Nigerian language results">
+        <button class="tab-button" id="nigeria-tab-hausa" role="tab" aria-selected="true" aria-controls="nigeria-panel-hausa">Hausa</button>
+        <button class="tab-button" id="nigeria-tab-fulfulde" role="tab" aria-selected="false" aria-controls="nigeria-panel-fulfulde" tabindex="-1">Nigerian Fulfulde</button>
+        <button class="tab-button" id="nigeria-tab-igbo" role="tab" aria-selected="false" aria-controls="nigeria-panel-igbo" tabindex="-1">Igbo</button>
+        <button class="tab-button" id="nigeria-tab-yoruba" role="tab" aria-selected="false" aria-controls="nigeria-panel-yoruba" tabindex="-1">Yoruba</button>
+        <button class="tab-button" id="nigeria-tab-pidgin" role="tab" aria-selected="false" aria-controls="nigeria-panel-pidgin" tabindex="-1">Pidgin</button>
+      </div>
+      <div class="tab-panel" id="nigeria-panel-hausa" role="tabpanel" aria-labelledby="nigeria-tab-hausa">
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/hausa/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Hausa evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Hausa chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/hausa-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Gemini 3.1 Pro achieved the highest accuracy at 0.71 while maintaining lower latency than most configurations at ~16.3s. Claude Sonnet 5 + Omni was fastest at ~13.6s, but its accuracy was considerably lower at 0.5.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-hausa-audio-to-text-benchmark-deepseek-v4-gpt-56-sol-claude-sonnet-5-gemini-37-flash-kimi-k3-gemini-31-pro-w-omnilingual-intron-2k5hpkl1mo2r/" target="_blank" rel="noopener noreferrer">Hausa evaluation →</a>
+      </div>
+      <div class="tab-panel" id="nigeria-panel-fulfulde" role="tabpanel" aria-labelledby="nigeria-tab-fulfulde" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/fulfulde/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Nigerian Fulfulde evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Nigerian Fulfulde chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/fulfulde-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Gemini 3.7 Flash + Omni achieved the highest accuracy while delivering nearly the lowest latency, making it the strongest overall configuration at 0.59 and ~15.5s. Claude Sonnet 5 + Omni was marginally faster, but its accuracy fell to 0.23.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-fulfulde-audio-to-text-benchmark-kimi-k3-gemini-37-flash-gpt-56-sol-deepseek-v4-gemini-31-pro-claude-sonnet-5-w-omnilingual-intron-0roaemlvm9np/" target="_blank" rel="noopener noreferrer">Nigerian Fulfulde evaluation →</a>
+      </div>
+      <div class="tab-panel" id="nigeria-panel-igbo" role="tabpanel" aria-labelledby="nigeria-tab-igbo" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/igbo/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Igbo evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Igbo chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/igbo-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Kimi K3 + Intron achieved the highest accuracy at 0.55 and ~23s. GPT 5.6 Sol + Omni followed closely at 0.51 while delivering the lowest latency at ~14.9s, making it the strongest speed–accuracy trade-off.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-igbo-audio-to-text-benchmark-kimi-k3-claude-sonnet-5-gpt-56-sol-gemini-31-pro-gemini-37-flash-deepseek-v4-w-omnilingual-intron-4f4h5uuk78nc/" target="_blank" rel="noopener noreferrer">Igbo evaluation →</a>
+      </div>
+      <div class="tab-panel" id="nigeria-panel-yoruba" role="tabpanel" aria-labelledby="nigeria-tab-yoruba" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/yoruba/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Yoruba evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Yoruba chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/yoruba-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Gemini 3.1 Pro achieved the highest accuracy by a clear margin while maintaining moderate latency at 0.61 and ~17.2s. Claude Sonnet 5 + Omni was fastest at ~13.9s, but its accuracy was substantially lower at 0.27.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-yoruba-audio-to-text-benchmark-kimi-k3-gemini-31-pro-gpt-56-sol-claude-sonnet-5-gemini-37-flash-deepseek-v4-w-omnilingual-intron-064g2jq4gbsc/" target="_blank" rel="noopener noreferrer">Yoruba evaluation →</a>
+      </div>
+      <div class="tab-panel" id="nigeria-panel-pidgin" role="tabpanel" aria-labelledby="nigeria-tab-pidgin" hidden>
+        <iframe
+          class="eval-chart-frame"
+          src="charts/health/pidgin/2026-08-30.html"
+          loading="lazy"
+          title="Interactive Nigerian Pidgin evaluation accuracy and latency chart from 30 August 2026"
+        ></iframe>
+        <div class="chart-tools" aria-label="Nigerian Pidgin chart resources">
+          <span>Hover over a model to inspect its accuracy and latency.</span>
+          <a href="images/graphs/pidgin-2026-08-30@2x.png" target="_blank" rel="noopener">View PNG</a>
+        </div>
+        <p>Kimi K3 + Intron achieved the highest accuracy at 0.75 and ~22.2s. Kimi K3 + Omni followed closely with lower latency at 0.71 and ~18.8s. Claude Sonnet 5 + Omni was fastest at ~16.2s with 0.62 accuracy.</p>
+        <a class="btn primary eval-link" href="https://gooey.ai/bulk/30qs-pidgin-audio-to-text-benchmark-deepseek-v4-claude-sonnet-5-gpt-56-sol-gemini-37-flash-kimi-k3-gemini-31-pro-w-omnilingual-intron-cpoxepuzzizv/" target="_blank" rel="noopener noreferrer">Pidgin evaluation →</a>
+      </div>
+    </div>
+  </div>
+</section>

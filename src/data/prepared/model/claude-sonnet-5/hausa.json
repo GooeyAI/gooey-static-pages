@@ -1,0 +1,338 @@
+{
+  "model": "Claude Sonnet 5",
+  "modelSlug": "claude-sonnet-5",
+  "slug": "hausa",
+  "lang": "Hausa",
+  "updated": "Aug 30, 2026",
+  "questions": 30,
+  "n": 6,
+  "rank": 5,
+  "speech": "Omnilingual",
+  "directAudio": false,
+  "open": false,
+  "pricingPending": true,
+  "links": {
+    "bulk": "https://gooey.ai/bulk/30qs-hausa-audio-to-text-benchmark-deepseek-v4-gpt-56-sol-claude-sonnet-5-gemini-37-flash-kimi-k3-gemini-31-pro-w-omnilingual-intron-2k5hpkl1mo2r/",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Claude Sonnet 5 in Hausa: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Claude Sonnet 5 does on spoken Hausa questions: score 50 out of 100 (#5 of 6 models), 13.6 s response, and it cannot be self-hosted.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/claude-sonnet-5/hausa/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/claude-sonnet-5/hausa/\" />\n    <meta property=\"og:title\" content=\"Claude Sonnet 5 in Hausa: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Claude Sonnet 5 does on spoken Hausa questions: score 50 out of 100 (#5 of 6 models), 13.6 s response, and it cannot be self-hosted.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/claude-sonnet-5/hausa/og-39439f870e.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Claude Sonnet 5 in Hausa: Hausa Index 50 out of 100, #5 of 6 models, with a 13.6 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Claude Sonnet 5 in Hausa: Hausa Index 50 out of 100, #5 of 6 models, with a 13.6 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/claude-sonnet-5/hausa/\", \"url\": \"https://gooey.ai/models/claude-sonnet-5/hausa/\", \"name\": \"Claude Sonnet 5 in Hausa: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Claude Sonnet 5 does on spoken Hausa questions: score 50 out of 100 (#5 of 6 models), 13.6 s response, and it cannot be self-hosted.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/claude-sonnet-5/hausa/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/claude-sonnet-5/hausa/og-39439f870e.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-08-30\", \"about\": {\"@type\": \"Language\", \"name\": \"Hausa\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/claude-sonnet-5/hausa/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hausa\", \"item\": \"https://gooey.ai/language/hausa/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Claude Sonnet 5\", \"item\": \"https://gooey.ai/models/claude-sonnet-5/hausa/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/claude-sonnet-5/hausa/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Claude Sonnet 5 at Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of August 2026, Claude Sonnet 5 with Omnilingual speech recognition scores 50 out of 100 on the Hausa questions, #5 of 6 models. It answers in 13.6 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Claude Sonnet 5 understand Hausa?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Claude Sonnet 5 scored 50 out of 100 on spoken Hausa questions with Omnilingual, #5 of 6 models; Gemini 3.1 Pro scored 71.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Claude Sonnet 5 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Claude Sonnet 5 is only available from Anthropic’s cloud. The best chain you can host yourself is Kimi K3 + Omnilingual (score 63).\"}}, {\"@type\": \"Question\", \"name\": \"What does Claude Sonnet 5 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pricing is coming soon. Its estimated footprint is 228.7 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Aug 30, 2026 run of 30 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Hausa",
+    "model": "Claude Sonnet 5",
+    "samples": {
+      "totalQuestions": 30,
+      "samples": [
+        {
+          "questionNumber": 5,
+          "category": "Waters breaking",
+          "audioUrl": "data/hau/audio/hausa-q5.mp3",
+          "audioDurationSeconds": 7.896,
+          "transcript": "Ina da juna biyu na wata shida kuma ruwan cikina ya fashe. Me ya kamata inyi?",
+          "questionEnglish": "I'm 6 months pregnant and my water broke. What should I do?",
+          "answer": "I don't know. The search results don't contain specific information about premature rupture of membranes (water breaking) at 6 months of pregnancy. \n\nHowever, this is a serious situation that requires immediate medical attention. Please go to the nearest health facility or hospital right away.",
+          "expertAnswer": "Go to the hospital right away. Water breaking at 6 months is premature and puts you at risk of infection and early delivery. You'll need monitoring and possibly antibiotics.",
+          "score": 40,
+          "runtimeSeconds": 13.34,
+          "runUrl": "https://gooey.ai/agent/?run_id=6r3c15el8bkt&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        },
+        {
+          "questionNumber": 12,
+          "category": "Cracked nipples",
+          "audioUrl": "data/hau/audio/hausa-q12.mp3",
+          "audioDurationSeconds": 6.528,
+          "transcript": "Bakin nono na ya tsattsage kuma yana zubar jini. Shayarwa tana da matukar zafi.",
+          "questionEnglish": "My nipples are cracked and bleeding. Breastfeeding is so painful.",
+          "answer": "Cracked nipples with pain and bleeding during breastfeeding. Here's what to do:\n\n- **Clean the nipples** with soap and clean water before and after every feeding, and dry carefully [4].\n- **Check the baby's position** while nursing — cracked nipples are often caused by incorrect latch-on [4].\n- **Correct latch technique**: the baby's chin should touch the breast, nose free, with the nipple and most of the areola in the mouth [1].\n- Continue breastfeeding if possible, but if too painful, milk can be **expressed by hand** and given to the baby by cup, spoon, or syringe [1] [3].\n\n⚠️ If there is **fever** along with the cracked nipples, this could mean an infection like lymphangitis — seek medical care immediately [4].\n\n1. Essential obstetric and newborn care.pdf, page 265 https://gooey.ai/2/dzDXP\n3. Essential obstetric and newborn care.pdf, page 268 https://gooey.ai/2/wXd6L\n4. Essential obstetric and newborn care.pdf, page 243 https://gooey.ai/2/49dAM",
+          "expertAnswer": "Clean your nipples with soap and water before and after each feeding, then dry carefully. Make sure your baby is latching correctly - the nipple and most of the dark area should be in baby's mouth. The pain should improve in a few days.",
+          "score": 80,
+          "runtimeSeconds": 14.64,
+          "runUrl": "https://gooey.ai/agent/?run_id=7wi6583qibrb&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        },
+        {
+          "questionNumber": 14,
+          "category": "Twin pregnancy",
+          "audioUrl": "data/hau/audio/hausa-q14.mp3",
+          "audioDurationSeconds": 6.072,
+          "transcript": "Ina dauke da jarirai biyu. Shin ina bukatar kulawa ta musamman?",
+          "questionEnglish": "I'm having twins. Do I need special care?",
+          "answer": "Yes, twin pregnancy requires special care:\n\n- **During pregnancy**: Close monitoring with more frequent antenatal visits is needed. Screening for and managing complications such as anaemia, placenta praevia, prematurity, and pre-eclampsia is important [1].\n\n- **During delivery**: \n  - Twin deliveries should take place in a CEmONC (Comprehensive Emergency Obstetric and Newborn Care) facility if possible [1].\n  - An IV line should be inserted before delivery starts [1].\n  - The first twin is delivered like a single baby. When the cord is cut, a clamp should be left on the placenta side because there may be a blood connection with the second twin [1].\n  - Oxytocin should NOT be given until after the second twin is delivered [1].\n  - After the first twin is born, there's usually a rest period of about 15 minutes (should not exceed 30 minutes) before the second twin arrives [1].\n  - An assistant should hold the second twin in a vertical position to prevent it from turning sideways in the womb [1].\n  - The second twin's heart rate should be closely monitored. If it becomes abnormal, delivery should be sped up [1].\n  - If contractions do not resume within 15-30 minutes, oxytocin may be given to help speed up delivery of the second twin [1].\n\n- **After delivery**: There's a higher risk of bleeding (haemorrhage) due to the uterus not contracting well after twin birth, so oxytocin is routinely given after both babies are born, and antibiotics may be needed if internal procedures were performed [1].\n\n**Important**: If you are pregnant with twins, please visit a health facility for proper antenatal care and plan for delivery at a facility equipped to handle multiple births safely [1].\n\n1. Essential obstetric and newborn care.pdf, page 131 https://gooey.ai/2/6bdPK",
+          "expertAnswer": "Yes, twin pregnancies need closer monitoring with more frequent checkups. You're at higher risk for anemia, high blood pressure, and early delivery. Plan to deliver at a hospital with surgical facilities in case you need a cesarean.",
+          "score": 60,
+          "runtimeSeconds": 15.17,
+          "runUrl": "https://gooey.ai/agent/?run_id=0jkvajh5w6cd&uid=cUAiCwAzwuXMB6Sr0RD9aScCEG22"
+        }
+      ]
+    },
+    "who": {
+      "model": "Claude Sonnet 5",
+      "logo": "logo-claude",
+      "speech": "Omnilingual",
+      "speechLogo": "logo-meta"
+    },
+    "volume": {
+      "subject": {
+        "co2e": 228.70000000000002,
+        "waterL": 3.039666666666667,
+        "energyKwh": 0.6236333333333334
+      },
+      "ref": {
+        "label": "Kimi K3 + Omnilingual"
+      },
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Ina dauke da jarirai biyu. Shin",
+        "ina bukatar kulawa ta musamman?"
+      ],
+      "sub": [
+        "I'm having twins. Do",
+        "I need special care?"
+      ],
+      "time": "0:06",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+    "maker": "Anthropic",
+    "kind": "Proprietary model",
+    "month": "August 2026",
+    "verdict": "It is too slow for live phone calls and cannot be self-hosted.",
+    "stats": {
+      "score": "50",
+      "time": "13.6 s",
+      "timeRank": "#1 of 6",
+      "cost": null,
+      "costRank": null
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "13.6",
+    "timeRank": 1,
+    "phone": "over",
+    "cost": null,
+    "selfHost": {
+      "label": "Kimi K3 + Omnilingual",
+      "score": 63,
+      "points": 13,
+      "dir": "higher"
+    },
+    "prev": null,
+    "chips": [
+      "Among the fastest, #1 of 6",
+      "21 points below the leader"
+    ]
+  },
+  "table": [
+    {
+      "model": "Claude Sonnet 5",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": null,
+      "rank": 5,
+      "sov": false,
+      "score": "50",
+      "scoreSub": "#5 of 6",
+      "scoreBest": false,
+      "time": "13.6 s",
+      "timeSub": "#1 of 6",
+      "timeBest": true,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    },
+    {
+      "model": "Gemini 3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-gemini-24.svg",
+      "href": "gemini-3-1-pro/hausa/",
+      "rank": 1,
+      "sov": false,
+      "score": "71",
+      "scoreSub": "↑ 21",
+      "scoreBest": true,
+      "time": "16.3 s",
+      "timeSub": "↑ 2.7 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "Kimi K3",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3/hausa/",
+      "rank": 2,
+      "sov": true,
+      "score": "63",
+      "scoreSub": "↑ 13",
+      "scoreBest": false,
+      "time": "20.8 s",
+      "timeSub": "↑ 7.2 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": true
+    },
+    {
+      "model": "GPT-5.6 Sol",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-5-6-sol/hausa/",
+      "rank": 3,
+      "sov": false,
+      "score": "59",
+      "scoreSub": "↑ 9",
+      "scoreBest": false,
+      "time": "14.4 s",
+      "timeSub": "↑ 0.8 s",
+      "timeBest": false,
+      "cost": null,
+      "costSub": null,
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Nigeria",
+    "maker": "Anthropic",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": null,
+    "chain": "Claude Sonnet 5 + Omnilingual",
+    "score": 50,
+    "host": {
+      "href": "kimi-k3/hausa/",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "label": "Kimi K3 + Omnilingual",
+      "score": 63
+    }
+  },
+  "planet": {
+    "chain": "Claude Sonnet 5 + Omnilingual",
+    "ref": "Kimi K3 + Omnilingual",
+    "covered": {
+      "co2e": "228.7",
+      "low": "78.6",
+      "high": "589.8",
+      "position": "29",
+      "confidence": "low",
+      "water": "3040",
+      "energy": "624",
+      "treeMinutes": "5724",
+      "ledMinutes": "3742",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Claude Sonnet 5 at Hausa?",
+      "a": "As of August 2026, Claude Sonnet 5 with Omnilingual speech recognition scores 50 out of 100 on the Hausa questions, #5 of 6 models. It answers in 13.6 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Claude Sonnet 5 understand Hausa?",
+      "a": "Partly. Claude Sonnet 5 scored 50 out of 100 on spoken Hausa questions with Omnilingual, #5 of 6 models; Gemini 3.1 Pro scored 71.",
+      "open": false
+    },
+    {
+      "q": "Can I run Claude Sonnet 5 on my own servers?",
+      "a": "No. Claude Sonnet 5 is only available from Anthropic’s cloud. The best chain you can host yourself is Kimi K3 + Omnilingual (score 63).",
+      "open": false
+    },
+    {
+      "q": "What does Claude Sonnet 5 cost, and what is its carbon footprint?",
+      "a": "Pricing is coming soon. Its estimated footprint is 228.7 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Aug 30, 2026 run of 30 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": "claude-sonnet-5/kinyarwanda/"
+      },
+      {
+        "name": "Swahili",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": "claude-sonnet-5/kikuyu/"
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": "claude-sonnet-5/ecocost/"
+  }
+}

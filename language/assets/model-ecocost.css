@@ -1,6 +1,6 @@
 /* /models/<model>/ecocost/ (a model's EcoCost page), Figma "Language pages", frame "Model page", node 1312:3233.
-   Loaded after language-page.css, which gives the tokens, fonts, header, crumbs and footer; everything here is
-   scoped to main.mo. Written by scripts/build_model_ecocost.py. */
+   Loaded after language-page.css, which gives the tokens, fonts, crumbs and FAQ rows; everything here is scoped to
+   main.mo. The markup is in src/components/language/model-ecocost/. */
 
 .mo-page {
   --green: #00665c;
@@ -23,7 +23,7 @@
   letter-spacing: 0;
 }
 .mo h2 {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
@@ -205,7 +205,7 @@
   color: var(--green);
 }
 .mo-big b {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 48px;
   font-weight: 400;
   line-height: 1.2;
@@ -266,8 +266,8 @@
 .mo h1 {
   display: flex;
   flex-direction: column;
-  font-family: var(--gy-font-serif);
-  font-size: 48px;
+  font-family: var(--gooey-font-heading);
+  font-size: var(--gooey-text-hero);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -306,7 +306,7 @@
   font-weight: 500;
 }
 .mo-tile b {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 44px;
   font-weight: 400;
   line-height: 1.2;
@@ -509,7 +509,7 @@
   gap: 6px;
 }
 .mo-eco-v b {
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 32px;
   font-weight: 400;
   line-height: 1.2;
@@ -581,7 +581,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-family: var(--gy-font-sans);
+  font-family: var(--gooey-font-ui);
   font-size: 14px;
   font-weight: 600;
 }
@@ -860,7 +860,7 @@
   line-height: 1.4;
 }
 .mo-box h3 {
-  font-family: var(--gy-font-sans);
+  font-family: var(--gooey-font-ui);
   font-size: 14px;
   font-weight: 600;
 }
@@ -904,7 +904,7 @@
 }
 
 /* FAQ: the language pages' .faq-list rows, at this page's width */
-.mo-faq {
+.mo-faq .container {
   max-width: 760px;
 }
 
@@ -969,14 +969,14 @@
   grid-column: 3;
   align-self: center;
   margin-right: 20px;
-  font-family: var(--gy-font-serif);
+  font-family: var(--gooey-font-heading);
   font-size: 28px;
   font-weight: 400;
 }
 .mo-lang-list b small {
   margin-left: 2px;
   color: var(--text-secondary);
-  font-family: var(--gy-font-sans);
+  font-family: var(--gooey-font-ui);
   font-size: 12px;
 }
 .mo-rank,
@@ -1190,10 +1190,6 @@
 @media (max-width: 560px) {
   .mo {
     gap: 72px;
-  }
-  .mo h1 {
-    font-size: 28px;
-    line-height: 36px;
   }
   .mo h1 span {
     margin-top: 0;

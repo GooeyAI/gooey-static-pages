@@ -1,0 +1,152 @@
+---
+// /models/<model>/<language>/ on the shared chrome ("<model> in <language>: Accuracy, Speed & Cost"). Its data is
+// src/data/prepared/model/<model>/<language>.json, written by scripts/prepare_pages.py from model_parts() in
+// scripts/build_model_pages.py. Each section is a component in src/components/language/model/.
+import type { ComponentProps } from "astro/types";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { scriptJson } from "../../../../lib/script-json";
+import Faq from "../../../../components/language/Faq.astro";
+import LanguageFooter from "../../../../components/language/LanguageFooter.astro";
+import Changed from "../../../../components/language/model/Changed.astro";
+import Compare from "../../../../components/language/model/Compare.astro";
+import Cta from "../../../../components/language/model/Cta.astro";
+import Hero from "../../../../components/language/model/Hero.astro";
+import Planet from "../../../../components/language/model/Planet.astro";
+import Run from "../../../../components/language/model/Run.astro";
+import Samples from "../../../../components/language/model/Samples.astro";
+import Table from "../../../../components/language/model/Table.astro";
+
+type Shared =
+  "model" | "lang" | "slug" | "updated" | "rank" | "n" | "questions";
+interface Prepared {
+  model: string;
+  modelSlug: string;
+  slug: string;
+  lang: string;
+  updated: string;
+  questions: number;
+  n: number;
+  rank: number;
+  speech: string;
+  directAudio: boolean;
+  open: boolean;
+  pricingPending: boolean;
+  links: { bulk: string; docsEval: string; contact: string; api: string };
+  seo: string;
+  config: unknown;
+  hero: Omit<ComponentProps<typeof Hero>, Shared | "bulkUrl">;
+  compare: Omit<ComponentProps<typeof Compare>, Shared | "score" | "open">;
+  table: ComponentProps<typeof Table>["columns"];
+  changed: Omit<
+    ComponentProps<typeof Changed>,
+    Shared | "pricingPending"
+  > | null;
+  run: Omit<ComponentProps<typeof Run>, "model" | "open" | "contact">;
+  planet: Omit<ComponentProps<typeof Planet>, "pricingPending">;
+  faq: ComponentProps<typeof Faq>["items"];
+  footer: Omit<ComponentProps<typeof LanguageFooter>, "title"> & {
+    ecocost: string | null;
+  };
+}
+
+export function getStaticPaths() {
+  const files = import.meta.glob<Prepared>(
+    "../../../../data/prepared/model/*/*.json",
+    { eager: true, import: "default" },
+  );
+  return Object.values(files).map((p) => ({
+    params: { model: p.modelSlug, language: p.slug },
+    props: { p },
+  }));
+}
+
+const { p } = Astro.props as { p: Prepared };
+const page = {
+  model: p.model,
+  lang: p.lang,
+  slug: p.slug,
+  updated: p.updated,
+  rank: p.rank,
+  n: p.n,
+  questions: p.questions,
+};
+const { ecocost, ...footer } = p.footer;
+const config = `window.MODEL_PAGE = ${scriptJson(p.config)};`;
+---
+
+<BaseLayout
+  route={`models/${p.modelSlug}/${p.slug}`}
+  base="/models/"
+  seo={p.seo}
+>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="../language/assets/language-page.css"
+  />
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="../language/assets/language-model.css"
+  />
+  <main id="main" class="model">
+    <Hero {...page} bulkUrl={p.links.bulk} {...p.hero} />
+
+    <Compare
+      {...page}
+      score={p.hero.stats.score}
+      open={p.open}
+      {...p.compare}
+    />
+
+    <Table {...page} links={p.links} columns={p.table} />
+
+    <Samples
+      model={p.model}
+      questions={p.questions}
+      speech={p.speech}
+      directAudio={p.directAudio}
+    />
+
+    {p.changed && (
+      <Changed {...page} pricingPending={p.pricingPending} {...p.changed} />
+    )}
+
+    <Run model={p.model} open={p.open} contact={p.links.contact} {...p.run} />
+
+    <Planet pricingPending={p.pricingPending} {...p.planet} />
+
+    <Faq class="md-section md-faq" items={p.faq} />
+
+    <Cta
+      model={p.model}
+      lang={p.lang}
+      slug={p.slug}
+      speech={p.speech}
+      api={p.links.api}
+    />
+  </main>
+  <LanguageFooter
+    slot="footer"
+    title={`${p.model} in other languages`}
+    label={`${p.model} in other languages`}
+    assets="../language/assets/"
+    {...footer}
+  >
+    {ecocost && (
+      <li class="lang-all">
+        <a href={ecocost}>{p.model} EcoCost</a>
+      </li>
+    )}
+  </LanguageFooter>
+  <Fragment slot="footer-note">
+    Gooey Language Index v1.0 · Source chart, {p.updated} · With support from
+    the Gates Foundation · Email me when {p.model}’s {p.lang} results change
+  </Fragment>
+  <Fragment slot="after-footer">
+    <script is:inline set:html={config} />
+    <script is:inline src="../language/assets/language-samples.js"></script>
+    <script is:inline src="../language/assets/language-model.js"></script>
+    <script is:inline src="../language/assets/language-links.js"></script>
+  </Fragment>
+</BaseLayout>

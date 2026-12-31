@@ -1,36 +1,8 @@
-// Interactions for the /models/<model>/ecocost/ pages (HTML from scripts/build_model_ecocost.py): the EcoCost
+// Interactions for the /models/<model>/ecocost/ pages (src/components/language/model-ecocost/): the EcoCost
 // section's conversation-turns slider (1 to 1M, log scale) and region picker rescale the three tiles and the formula.
-// Figures are per turn in window.MODEL_ECOCOST and are formatted exactly as the build formats them.
+// Figures are per turn in window.MODEL_ECOCOST and are written with ecocost-format.js.
 const O = window.MODEL_ECOCOST;
-const UNITS = {
-  carbon: [[1e-3, "mg"], [1, "g"], [1e3, "kg"], [1e6, "t"]],
-  energy: [[1e-3, "mWh"], [1, "Wh"], [1e3, "kWh"], [1e6, "MWh"]],
-  water: [[1, "mL"], [1e3, "L"], [1e6, "m³"]],
-};
 const TREE_G_PER_HOUR = 21000 / 8760, LED_W = 10;
-
-const num = v => (v >= 10 ? Math.round(v).toLocaleString("en-US") : (Math.round(v * 10) / 10).toFixed(1));
-function amount(v, kind) {
-  let [f, u] = UNITS[kind][0];
-  for (const [ff, uu] of UNITS[kind]) if (v >= ff * 0.9995) [f, u] = [ff, uu];
-  return num(v / f) + " " + u;
-}
-const span = (lo, hi, kind, sep = " – ") => {
-  const a = amount(lo, kind), z = amount(hi, kind);
-  return a === z ? a : a + sep + z;
-};
-function duration(h) {
-  if (h < 1) return Math.max(1, Math.round(h * 60)) + " min";
-  if (h < 48) return h >= 1.05 ? num(h) + " hours" : "1 hour";
-  if (h < 24 * 365) return num(h / 24) + " days";
-  return num(h / 24 / 365) + " years";
-}
-function durationSpan(lo, hi) {
-  const a = duration(lo), z = duration(hi);
-  if (a === z) return a;
-  const [na, ua] = a.split(/ (.*)/), [, uz] = z.split(/ (.*)/);
-  return ua === uz ? na + " to " + z : a + " to " + z;
-}
 
 const range = document.getElementById("moTurns");
 const out = document.getElementById("moTurnsOut");
@@ -123,15 +95,12 @@ if (steps && shot && shot.querySelector(".mo-spot") && document.querySelector(".
   items.forEach((li, k) => li.addEventListener("click", () => {
     if (!narrow.matches) return;
     show(k);
-    steps.scrollTo({ left: li.offsetLeft - items[0].offsetLeft, behavior: "smooth" });
+    // CSS can't stop a script's smooth scroll
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    steps.scrollTo({ left: li.offsetLeft - items[0].offsetLeft, behavior });
   }));
   const reset = () => { spot.removeAttribute("style"); active = -1; sync(); };
   narrow.addEventListener("change", reset);
   window.addEventListener("resize", () => { if (narrow.matches) { active = -1; sync(); } });
   if (img.complete) sync(); else img.addEventListener("load", sync);
 }
-
-const header = document.getElementById("siteHeader");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 220);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();

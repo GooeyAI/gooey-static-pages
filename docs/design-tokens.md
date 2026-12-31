@@ -1,0 +1,157 @@
+# Design tokens
+
+The design system is gooey-server's: the `:root` block of `--gooey-*` tokens that the main Gooey.AI app uses.
+`src/styles/tokens.css` carries the same set under the same names, so a value means the same thing in both repos. Its
+first block is the server's set, in the server's order; the second holds tokens only these pages have.
+
+How to use them is in AGENTS.md, section 7, and `scripts/check_tokens.py` enforces it on every page built with Astro.
+
+## Where this repo doesn't match gooey-server yet
+
+Already taken from gooey-server, where no page changed visibly: `--gooey-radius-md` and `--gooey-radius-lg` (12px and
+16px; digital-public-good's cards moved to `--gooey-radius-lg` to stay 16px), and `--gooey-danger` in place of this
+repo's unused `--gooey-red`.
+
+Nothing below has been changed: each keeps this repo's current value, so no page looks different. Each needs a
+decision. Use counts are `var(--gooey-*)` references in the page sources, as counted
+before the generated pages moved to Astro.
+
+### A. Same name, different value
+
+| Token | Here | gooey-server | Used here |
+|---|---|---|---|
+| `--gooey-surface-200` | `#f1eeea`, warm, continues 50 and 100 | `#f1f2f4`, cool grey | ecocost (1), language CSS (1) |
+| `--gooey-font-ui`, `--gooey-font-heading` | Inter / Domine, then system fonts | Inter / Domine, then basiercircle (the app's old face) | everywhere; differs only if Inter or Domine fail to load |
+
+### B. Same job, different value
+
+| Job | Here | gooey-server |
+|---|---|---|
+| Card corners | digital-public-good's cards, panels and images: `--gooey-radius-lg`, 16px (7) | cards `--gooey-radius-md`, 12px; panels `--gooey-radius-lg`, 16px |
+| Brand teal | `--gooey-teal-700` `#00998a`: ecocost (11), sovereignty (13), lokalibrary (9), research (5), papers (3 each). `--gooey-teal-800` `#00766b`: research (1). The language pages' `--gooey-teal` `#007f73` (2) | `--gooey-brand` `#027d70` |
+| Backdrop | digital-public-good's image viewer: `rgb(0 0 0 / 75%)` | `--gooey-scrim` `rgb(10 16 33 / 30%)` (the app drawer's) |
+| Control height | digital-public-good's buttons: 36px | `--gooey-control-height` 40px (the server's comment puts its top-bar controls at 36) |
+
+### C. Tokens only these pages have
+
+Add each to gooey-server's set, or replace it with one of the server's?
+
+| Token | Value | Used |
+|---|---|---|
+| `--gooey-ink-soft` | `rgb(90, 98, 117)` | 18: sovereignty (13), research (2), ecocost, language-evaluation, footer |
+| `--gooey-ink-meta` | `rgb(99, 99, 99)` | 46: sovereignty (7), ecocost, research, lokalibrary (2 each), language-evaluation, papers (8 each) |
+| `--gooey-white` | `#fff` | 31, on every hand-written page, the language CSS, the papers and digital-public-good |
+| `--gooey-surface-150` | `rgb(244, 241, 238)` | nowhere |
+| `--gooey-surface-300` | `rgb(235, 231, 226)` | research (1) |
+| `--gooey-teal-700`, `--gooey-teal-800` | see B | |
+| `--gooey-blue` | `rgb(120, 158, 214)` here; `#3430b8` / `#3531bc` on the language pages | language CSS (5). Already open for the designer |
+| `--gooey-blue-soft`, `--gooey-blue-tint` | `rgb(184, 212, 238)`, `rgb(235, 242, 251)` | sovereignty (1 each) |
+| `--gooey-green` | `rgb(34, 167, 93)` | nowhere |
+| `--gooey-text-hero` | 36px on phones, 48px above 640px | every page's h1 (the 48px and 36px the language pages already used); the server's largest step is 32px |
+| `--gooey-shadow-sm`, `--gooey-shadow-md` | `0 0 16px 0` at 10% and 12% black | sovereignty (1, md) |
+| `--gooey-teal`, `--gooey-mint`, `--gooey-yellow`, `--gooey-lilac` | `#007f73`, `#d8f7ee`, `#ffcf26`, `#e1dcff` | language CSS only (2, 1, 2, 0) |
+
+### D. Values with no token (the exceptions in `scripts/check_tokens.py`)
+
+| Where | Value | Why it has no token |
+|---|---|---|
+| Footer | `padding: 54px var(--pad-x) 64px`, `margin-top: 32px`, `padding-top: 22px` | sovereignty's footer spacing; the space scale stops at 24px, and 22px is off the 4px step |
+| digital-public-good | `gap: 32px` (stacked columns on tablets) | past the 24px top of the space scale |
+| digital-public-good | `--control-height: 36px`, image viewer backdrop | see B |
+| lokalibrary, language-evaluation, ecocost, research, sovereignty, rural-journalism | hero top padding `80px` | the hero starts 80px from the page top on every ported page (decided 2026-12-16); past the 24px top of the scale |
+| language-evaluation | theory timeline: indent 64/48px, line at 19/15px, icons at -64/-48px | icon, line and indent must line up, so they stay exact (decided 2026-12-16) |
+| language-evaluation | lightbox close button at `-18px`/`-14px` | it sits on the image's corner; kept exact |
+
+Extending the scale on the server's own rule (4px a step: `--gooey-space-8` 32px, `--gooey-space-14` 56px,
+`--gooey-space-16` 64px; a `--gooey-text-3xl`) would be a change to the server's set too.
+
+### E. Pages that override the shared values
+
+`language/assets/language-page.css` redefines ink, ink-muted, ink-soft, line-default, line-soft, surface-50/100/200,
+blue and blue-soft with its own Figma frame's values (`#111522`, `#646a76`, ...). Already decided: those pages adopt
+the shared values.
+
+### F. Not on tokens yet
+
+- **The generated language and model pages' stylesheets** (`language/assets/`) keep their own `:root` copy of the
+  tokens they use, and about 100 raw colours beside them.
+- **Colours and SVG label sizes in page scripts** (sovereignty's charts, `art.js` and globe): chart colours are the
+  model makers' own, and label sizes are in each chart's viewBox units.
+
+### G. Colours rounded to the nearest token (Phase 3, decided 2026-12-16)
+
+The ported pages had colours with no token. Each now uses the nearest one:
+
+| Was | Now |
+|---|---|
+| `#7fe7db` | `--gooey-blue-soft` |
+| `#8a2d1c` | `--gooey-danger` |
+| `#f0c2b8` | `--gooey-line-default` |
+| `#fdf4f2` | `--gooey-surface-100` |
+| `#e6edf3` | `--gooey-blue-tint` |
+| `rgb(113, 117, 128)` | `--gooey-ink-meta` |
+| `rgb(35, 40, 55)` | `--gooey-ink` |
+| `rgb(42, 40, 186)` | `--gooey-ink-muted` |
+| `#e6f4f1` (EcoCost award card, master's #91) | `--gooey-ok-wash` |
+| `#171b1b` (behind LokaLibrary's roundtable photos, master's #88) | `--gooey-ink` |
+| ink, white or teal at an alpha; black at an alpha | `color-mix(in srgb, var(--gooey-*) N%, transparent)`, black as ink |
+| `0 0 16px 0 rgba(0, 0, 0, .12)` | `--gooey-shadow-md` |
+| `#e84a3a` (sovereignty's Wright quote, Phase 5) | `--gooey-danger` |
+| `#008b7d` (the same quote) | `--gooey-teal-700` |
+| `rgb(232, 240, 248)` (Hausa chart background) | `--gooey-blue-tint` |
+| `#b9c0d4`, `#9aa3bd` (chart tooltip), `#b7bfce`, `#aeb6c9` (rural-journalism borders) | `--gooey-line-strong` |
+| `#111a31`, `#050810` (rural-journalism's dark frames) | `--gooey-ink` |
+| `#33405e` (their border) | `--gooey-ink-muted` |
+| `#e3e6ed` (text on ink) | `--gooey-line-soft` |
+
+## The MegaMenu (Figma "MegaMenu") against these tokens
+
+The MegaMenu (`src/components/Header.astro`, `src/components/MegaLink.astro`) uses only `--gooey-*` tokens. Its
+Figma file uses the design system's own variable names, several of which this repo spells differently or values
+differently. Where no token has Figma's value, the nearest token is used (decided 2026-12-14); each such case is
+listed so the designer can settle it. "Exact" means the token has Figma's value.
+
+| Figma variable | Figma value | Token used | |
+|---|---|---|---|
+| text/primary, action/primary, icon/primary | `#0a1021` | `--gooey-ink` | exact |
+| bg/page, action/on-primary | `#fffefd` | `--gooey-bg-page` | exact |
+| bg/panel | `#f7f5f2` | `--gooey-surface-100` | exact |
+| bg/surface | `#fbfaf8` | `--gooey-surface-50` | exact |
+| bg/selected (open menu item) | `#eae7e3` | `--gooey-row-selected` | exact |
+| bg/hover (no variable in Figma either) | `#f0eeeb` | `--gooey-surface-200` `#f1eeea` | rounded |
+| text/secondary | `#565a66` | `--gooey-ink-muted` `#4b587a` | **conflict**: gooey-server calls ink-muted text/secondary, with another value; bluer and darker |
+| text/tertiary (eyebrows) | `#717580` | `--gooey-ink-soft` `#5a6275` | rounded, darker |
+| line/soft | `#e0e1e5` | `--gooey-line-soft` `#e6e6e6` | **conflict**: same name, lighter here |
+| line/default | `#d1d3d9` | `--gooey-line-default` `#d9d9d9` | **conflict**: same name, lighter here |
+| brand/blue (CTA links) | `#2f2db5` | `--gooey-blue` `#789ed6` | rounded; **fails contrast** (2.7:1 on white) until `--gooey-blue` is settled (section C). The CTA arrows are Figma's exported icons and stay `#2f2db5` |
+| bg/scrim at 35% (dimmed page) | `#0a1021` at about 17.5% | `--gooey-scrim` (30%) | rounded, darker |
+| Elevation/3 Overlay (panels) | `0 1px 5px` at 10% | `--gooey-shadow-sm` (`0 0 16px` at 10%) | rounded, softer and wider |
+| radius-sm "regular" (cards) | 12px | `--gooey-radius-md` | exact (Figma's radius-sm is 12; here radius-sm is 10) |
+| Heading/H3 (phone group labels) | 18px | `--gooey-text-lg` (20px) | rounded: 16 and 20 are equally near; the larger was taken |
+| eyebrow letter-spacing | 0.72px (0.06em) | `--gooey-tracking-caps` (0.04em) | rounded |
+| gap after the logo | 32px | `--gooey-space-6` (24px) | rounded: the scale stops at 24 |
+| panel padding, top and bottom | 32px | `--gooey-space-6` (24px) | rounded: panels are 16px shorter |
+| gap between links, and title to description | 2px | `--gooey-space-1` (4px) | rounded: 0 and 4 are equally near; the larger was taken |
+
+Also different from the Figma frames, and why:
+
+- **Phone layout below 1080px**, not Figma's 992: the desktop bar needs about 1052px, and Figma draws only 1440 and 390.
+- **Signed in**, the Login button shows "Hi, <name>": the proxy swaps the button's exact text
+  "Login" (so not Figma's "Log in"). Figma's account menu, phone account sheet and signed-in drawer card are left out
+  (decided 2026-12-16). The button is in the phone bar too, since the proxy swaps only one "Login" per page, so the
+  phone drawer ends with Book a demo alone. Book a demo stays visible when signed in.
+- **Left out**: "Model pages" and "Model leaderboards" (no live page yet). Company's "Offices" column, until the
+  team settles which locations and entities to list. "Language pages" links to `/language-evaluation/` until its
+  page exists.
+- **Links**: Agent Builder goes to `gooey.ai/agent/`, where Figma's `/copilot` redirects. Community is gooey.ai's
+  Discord invite, "Talk to the research team" is the contact page; Figma gives no URL for either. Book a demo
+  opens in a new tab: the contact page's demo form redirects to Google Calendar's booking page.
+- **Figma's own inconsistency**, followed as drawn: phone group rows are 60px (the component note says 56).
+- **The phone menu alternatives** on the "Mobile options" page (drill-in, in place) are undecided; this is the
+  accordion from the "Mega menu" page.
+
+## Keeping in step with gooey-server
+
+Nothing syncs the two repos. When gooey-server's tokens change, copy the change into the first block of
+`src/styles/tokens.css` (keeping this repo's value, marked "open", where the two differ), update this list, and run
+`python3 scripts/check_tokens.py`.

@@ -1,0 +1,335 @@
+{
+  "model": "Ergo 1.0",
+  "modelSlug": "ergo-1-0",
+  "slug": "swahili",
+  "lang": "Swahili",
+  "updated": "Dec 21, 2026",
+  "questions": 184,
+  "n": 4,
+  "rank": 4,
+  "speech": "MAI Transcribe",
+  "directAudio": false,
+  "open": true,
+  "pricingPending": false,
+  "links": {
+    "bulk": "https://gooey.ai/eval/?run_id=5fj4hfnnto0i&uid=fm165fOmucZlpa5YHupPBdcvDR02",
+    "docsEval": "https://docs.gooey.ai/speech-and-language/how-to-use-asr/how-to-create-language-evaluation-for-asr",
+    "contact": "https://gooey.ai/contact/",
+    "api": "https://gooey.ai/api/"
+  },
+  "seo": "    <title>Ergo 1.0 in Swahili: Accuracy, Speed &amp; Cost | Gooey.AI</title>\n    <meta name=\"description\" content=\"How Ergo 1.0 does on spoken Swahili questions: score 78 out of 100 (#4 of 4 models), 8.4 s response, $50.27 per 1,000 questions.\" />\n    <link rel=\"canonical\" href=\"https://gooey.ai/models/ergo-1-0/swahili/\" />\n    <meta name=\"robots\" content=\"max-image-preview:large\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"Gooey.AI\" />\n    <meta property=\"og:url\" content=\"https://gooey.ai/models/ergo-1-0/swahili/\" />\n    <meta property=\"og:title\" content=\"Ergo 1.0 in Swahili: Accuracy, Speed &amp; Cost\" />\n    <meta property=\"og:description\" content=\"How Ergo 1.0 does on spoken Swahili questions: score 78 out of 100 (#4 of 4 models), 8.4 s response, $50.27 per 1,000 questions.\" />\n    <meta property=\"og:image\" content=\"https://gooey-static-pages.pages.dev/models/ergo-1-0/swahili/og-81bf0cdd14.jpg\" />\n    <meta property=\"og:image:type\" content=\"image/jpeg\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:image:alt\" content=\"Ergo 1.0 in Swahili: Swahili Index 78 out of 100, #4 of 4 models, with a 8.4 s median reply.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:image:alt\" content=\"Ergo 1.0 in Swahili: Swahili Index 78 out of 100, #4 of 4 models, with a 8.4 s median reply.\" />\n    <link rel=\"icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad67680a9b0bee5776fa97_gooey-ico-2.png\" />\n    <link rel=\"apple-touch-icon\" href=\"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\" />\n    <meta name=\"theme-color\" content=\"#ffffff\" />\n    <script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"Organization\", \"@id\": \"https://gooey.ai/#organization\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"https://cdn.prod.website-files.com/6864c89c210135e40bbd6674/68ad688f8931b3329a5b2083_webclip.png\"}}, {\"@type\": \"WebPage\", \"@id\": \"https://gooey.ai/models/ergo-1-0/swahili/\", \"url\": \"https://gooey.ai/models/ergo-1-0/swahili/\", \"name\": \"Ergo 1.0 in Swahili: Accuracy, Speed & Cost | Gooey.AI\", \"description\": \"How Ergo 1.0 does on spoken Swahili questions: score 78 out of 100 (#4 of 4 models), 8.4 s response, $50.27 per 1,000 questions.\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"Gooey.AI\", \"url\": \"https://gooey.ai/\"}, \"publisher\": {\"@id\": \"https://gooey.ai/#organization\"}, \"breadcrumb\": {\"@id\": \"https://gooey.ai/models/ergo-1-0/swahili/#breadcrumb\"}, \"primaryImageOfPage\": {\"@type\": \"ImageObject\", \"url\": \"https://gooey-static-pages.pages.dev/models/ergo-1-0/swahili/og-81bf0cdd14.jpg\", \"width\": 1200, \"height\": 630}, \"dateModified\": \"2026-12-21\", \"about\": {\"@type\": \"Language\", \"name\": \"Swahili\", \"alternateName\": \"Kiswahili\"}}, {\"@type\": \"BreadcrumbList\", \"@id\": \"https://gooey.ai/models/ergo-1-0/swahili/#breadcrumb\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://gooey.ai/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Language evaluations\", \"item\": \"https://gooey.ai/language-evaluation/\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Swahili\", \"item\": \"https://gooey.ai/language/swahili/\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ergo 1.0\", \"item\": \"https://gooey.ai/models/ergo-1-0/swahili/\"}]}, {\"@type\": \"FAQPage\", \"@id\": \"https://gooey.ai/models/ergo-1-0/swahili/#faq\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How good is Ergo 1.0 at Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As of December 2026, Ergo 1.0 with MAI Transcribe speech recognition scores 78 out of 100 on the Swahili questions, #4 of 4 models. It answers in 8.4 seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Does Ergo 1.0 understand Swahili?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. Ergo 1.0 scored 78 out of 100 on spoken Swahili questions with MAI Transcribe, #4 of 4 models; Claude Fable 5.2 scored 82.\"}}, {\"@type\": \"Question\", \"name\": \"Can I run Ergo 1.0 on my own servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Ergo 1.0 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.\"}}, {\"@type\": \"Question\", \"name\": \"What does Ergo 1.0 cost, and what is its carbon footprint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Gooey.AI the observed charge for Ergo 1.0 + MAI Transcribe was $50.27 per 1,000 questions. Its estimated footprint is 166.6 g CO₂e per 1,000 questions for the language-model step (confidence: low).\"}}, {\"@type\": \"Question\", \"name\": \"How often are these results updated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The numbers on this page come from the Dec 21, 2026 run of 184 questions. We update the page when we re-run the benchmark.\"}}]}]}</script>\n",
+  "config": {
+    "lang": "Swahili",
+    "model": "Ergo 1.0",
+    "samples": {
+      "totalQuestions": 184,
+      "samples": [
+        {
+          "questionNumber": 1,
+          "category": "Health",
+          "audioUrl": "data/swa/audio/swahili-q1.mp3",
+          "audioDurationSeconds": 16.176,
+          "transcript": "Nina maumivu makali ya tumbo na damu kutoka, nikiwa katika mwezi wa 7 wa ujauzito. Je, hii ni hali ya kawaida?",
+          "questionEnglish": "I'm having severe stomach pain and bleeding in my 7th month. Is this normal?",
+          "answer": "No. Severe abdominal pain and bleeding in the seventh month of pregnancy are **not normal** and can be dangerous for you and your baby.\n\n**Go to the nearest hospital maternity unit immediately, or call an ambulance/local emergency services now.** Do not wait for the bleeding to stop. If possible, ask someone to stay with you and help you get there.",
+          "expertAnswer": "No, this is not normal and could be very serious. Sudden severe pain with bleeding in late pregnancy can mean the placenta is separating early. Go to a hospital immediately - this is an emergency for you and your baby.",
+          "score": 85,
+          "runtimeSeconds": 9.316,
+          "runUrl": "https://gooey.ai/agent/?run_id=fwmust4ksz6n&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 33,
+          "category": "Agriculture",
+          "audioUrl": "data/swa/audio/swahili-q33.mp3",
+          "audioDurationSeconds": 6.984,
+          "transcript": "Ni wakati gani mzuri zaidi wa kupogoa kahawa nchini Uganda?",
+          "questionEnglish": "When is the best time to prune coffee in Uganda?",
+          "answer": "The best time is **just after the main harvest**, in dry weather and before the next rains start. In many parts of Uganda, this is around **January to March**, depending on your region and coffee type.\n\nAvoid pruning during wet weather because it increases the risk of fungal disease.",
+          "expertAnswer": "Coffee should be pruned at the end of the main crop harvest each year. For robusta coffee, this is in March-April for Central, Eastern and Mid-Northern Uganda.\n In Masaka, Western and S. Western regions, the main crop harvest ends in July so pruning can be done in August-September.\n \n However, in case some branches are affected by pests and diseases, they should be pruned immediately to control the outbreak.",
+          "score": 70,
+          "runtimeSeconds": 11.599,
+          "runUrl": "https://gooey.ai/agent/?run_id=l7yboga7ln4o&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        },
+        {
+          "questionNumber": 4,
+          "category": "Health",
+          "audioUrl": "data/swa/audio/swahili-q4.mp3",
+          "audioDurationSeconds": 10.416,
+          "transcript": "Ninatokwa na damu nyingi baada ya kujifungua na ninabadilisha pedi kila baada ya dakika 20.",
+          "questionEnglish": "I'm bleeding heavily after delivery and changing pads every 20 minutes.",
+          "answer": "**This is an emergency. It could be postpartum hemorrhage.** Call an ambulance now—in Kenya, **999 or 112**—or have someone take you to the nearest hospital emergency or maternity unit immediately.\n\nDo not drive yourself. Do not wait for the bleeding to stop. Lie down, keep warm, and do not stay alone.\n\nIf you feel dizzy, faint, confused, short of breath, or your heart is racing, tell the emergency operator immediately.",
+          "expertAnswer": "This is a serious emergency. Heavy bleeding after birth that soaks through pads every 20-30 minutes is too much. Get medical help immediately - call for assistance or go to the health facility now.",
+          "score": 85,
+          "runtimeSeconds": 8.793,
+          "runUrl": "https://gooey.ai/agent/?run_id=acluutdapvsm&uid=fm165fOmucZlpa5YHupPBdcvDR02"
+        }
+      ]
+    },
+    "who": {
+      "model": "Ergo 1.0",
+      "logo": "logo-ergo",
+      "speech": "MAI Transcribe",
+      "speechLogo": "logo-microsoft"
+    },
+    "volume": {
+      "subject": {
+        "cost": 50.2717,
+        "co2e": 166.57663043478257,
+        "waterL": 1.6543586956521745,
+        "energyKwh": 0.4342554347826088
+      },
+      "ref": null,
+      "perMonth": 50000
+    }
+  },
+  "hero": {
+    "art": "../language/assets/models/hero.webp",
+    "voice": {
+      "text": [
+        "Nina maumivu makali ya tumbo",
+        "na damu kutoka…"
+      ],
+      "sub": [
+        "I have severe stomach pain",
+        "and bleeding…"
+      ],
+      "time": "0:16",
+      "wave": [
+        4,
+        8,
+        14,
+        10,
+        18,
+        12,
+        8,
+        16,
+        20,
+        14,
+        9,
+        6,
+        12,
+        18,
+        14,
+        8,
+        5,
+        10,
+        15,
+        9,
+        6,
+        4,
+        8,
+        12
+      ],
+      "played": 9
+    },
+    "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+    "maker": "Amazon",
+    "kind": "Open-weight model",
+    "month": "December 2026",
+    "verdict": "It is fast enough for phone calls, is the cheapest of the 4 and can be self-hosted.",
+    "stats": {
+      "score": "78",
+      "time": "8.4 s",
+      "timeRank": "#1 of 4",
+      "cost": "$50.27",
+      "costRank": "#1 of 4"
+    }
+  },
+  "compare": {
+    "level": "below average",
+    "contrast": "but",
+    "speedWord": "among the fastest",
+    "time": "8.4",
+    "timeRank": 1,
+    "phone": "inside",
+    "cost": {
+      "same": false,
+      "money": "$50.27",
+      "word": "cheap",
+      "extreme": "lowest"
+    },
+    "selfHost": null,
+    "prev": null,
+    "chips": [
+      "Among the fastest, #1 of 4",
+      "Phone-ready, under 10 s",
+      "4 points below the leader",
+      "Lowest cost of the 4",
+      "Open weights"
+    ]
+  },
+  "table": [
+    {
+      "model": "Ergo 1.0",
+      "logo": "../language/assets/kinyarwanda/logo-ergo.svg",
+      "href": null,
+      "rank": 4,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "#4 of 4",
+      "scoreBest": false,
+      "time": "8.4 s",
+      "timeSub": "#1 of 4",
+      "timeBest": true,
+      "cost": "$50.27",
+      "costSub": "#1 of 4",
+      "costBest": true
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "logo": "../language/assets/kinyarwanda/logo-claude.svg",
+      "href": "claude-fable-5-2/swahili/",
+      "rank": 1,
+      "sov": false,
+      "score": "82",
+      "scoreSub": "↑ 4",
+      "scoreBest": true,
+      "time": "9.6 s",
+      "timeSub": "↑ 1.2 s",
+      "timeBest": false,
+      "cost": "$52.45",
+      "costSub": "↑ $2.18",
+      "costBest": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "logo": "../language/assets/kinyarwanda/logo-openai-24.svg",
+      "href": "gpt-6-3-astra/swahili/",
+      "rank": 2,
+      "sov": false,
+      "score": "81",
+      "scoreSub": "↑ 3",
+      "scoreBest": false,
+      "time": "9.1 s",
+      "timeSub": "↑ 0.7 s",
+      "timeBest": false,
+      "cost": "$51.79",
+      "costSub": "↑ $1.52",
+      "costBest": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "logo": "../language/assets/kinyarwanda/logo-kimi.svg",
+      "href": "kimi-k3-1-pro/swahili/",
+      "rank": 3,
+      "sov": false,
+      "score": "78",
+      "scoreSub": "same",
+      "scoreBest": false,
+      "time": "13.4 s",
+      "timeSub": "↑ 5.0 s",
+      "timeBest": false,
+      "cost": "$57.07",
+      "costSub": "↑ $6.80",
+      "costBest": false
+    }
+  ],
+  "changed": null,
+  "run": {
+    "country": "Kenya",
+    "maker": "Amazon",
+    "hostedIn": [],
+    "zdrIn": [],
+    "inRegionNote": null,
+    "cost": "$50.27",
+    "chain": "Ergo 1.0 + MAI Transcribe",
+    "score": 78,
+    "host": null
+  },
+  "planet": {
+    "chain": "Ergo 1.0 + MAI Transcribe",
+    "ref": null,
+    "covered": {
+      "co2e": "166.6",
+      "low": "33.4",
+      "high": "484.4",
+      "position": "30",
+      "confidence": "low",
+      "water": "1654",
+      "energy": "434",
+      "treeMinutes": "4169",
+      "ledMinutes": "2606",
+      "art": "../language/assets/models/ecocost.webp"
+    },
+    "reason": "The public run records for this chain contain no EcoCost result."
+  },
+  "faq": [
+    {
+      "q": "How good is Ergo 1.0 at Swahili?",
+      "a": "As of December 2026, Ergo 1.0 with MAI Transcribe speech recognition scores 78 out of 100 on the Swahili questions, #4 of 4 models. It answers in 8.4 seconds.",
+      "open": true
+    },
+    {
+      "q": "Does Ergo 1.0 understand Swahili?",
+      "a": "Partly. Ergo 1.0 scored 78 out of 100 on spoken Swahili questions with MAI Transcribe, #4 of 4 models; Claude Fable 5.2 scored 82.",
+      "open": false
+    },
+    {
+      "q": "Can I run Ergo 1.0 on my own servers?",
+      "a": "Yes. Ergo 1.0 has open weights, so you can host it yourself, together with an open speech model such as Omnilingual.",
+      "open": false
+    },
+    {
+      "q": "What does Ergo 1.0 cost, and what is its carbon footprint?",
+      "a": "On Gooey.AI the observed charge for Ergo 1.0 + MAI Transcribe was $50.27 per 1,000 questions. Its estimated footprint is 166.6 g CO₂e per 1,000 questions for the language-model step (confidence: low).",
+      "open": false
+    },
+    {
+      "q": "How often are these results updated?",
+      "a": "The numbers on this page come from the Dec 21, 2026 run of 184 questions. We update the page when we re-run the benchmark.",
+      "open": false
+    }
+  ],
+  "footer": {
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "flag": "rw",
+        "href": null
+      },
+      {
+        "name": "Hausa",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Yoruba",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Igbo",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Nigerian Pidgin",
+        "flag": "ng",
+        "href": null
+      },
+      {
+        "name": "Kikuyu",
+        "flag": "ke",
+        "href": null
+      },
+      {
+        "name": "Amharic",
+        "flag": "et",
+        "href": null
+      },
+      {
+        "name": "Hindi",
+        "flag": "in",
+        "href": null
+      },
+      {
+        "name": "Urdu",
+        "flag": "pk",
+        "href": null
+      }
+    ],
+    "all": "All 37 languages",
+    "newLanguageUrl": null,
+    "ecocost": null
+  }
+}

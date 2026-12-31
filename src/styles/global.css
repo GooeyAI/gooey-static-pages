@@ -1,0 +1,105 @@
+/* Base rules for every page built with BaseLayout. A page's own <style> comes after and wins ties;
+   on /language and /models, language/assets/*.css comes before, so this file wins them.
+   Elements (html, body, img) get only what all hand-written pages set the same way.
+   /fonts/ is root-absolute: through gooey.ai it resolves against the pages.dev origin of the injected <base>. */
+@font-face {
+  font-family: "Domine";
+  src:
+    url("/fonts/Domine-VariableFont_wght.ttf") format("truetype-variations"),
+    url("/fonts/Domine-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  /* an in-page link stops below the sticky header, not under it */
+  scroll-padding-top: calc(var(--site-header-h) + var(--gooey-space-6));
+}
+body {
+  color: var(--gooey-ink);
+  font-family: var(--gooey-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+}
+/* the skip link and reading progress bar sit above the MegaMenu (z-index 100) */
+.skip-link {
+  position: absolute;
+  left: var(--gooey-space-3);
+  top: -100%;
+  z-index: 101;
+  padding: var(--gooey-space-2) var(--gooey-space-4);
+  background: var(--gooey-ink);
+  color: var(--gooey-white);
+  border-radius: var(--gooey-radius-xs);
+  font-size: var(--gooey-text-md);
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus-visible {
+  top: var(--gooey-space-2);
+}
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 101;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gooey-teal-700);
+  transition: width 90ms linear;
+}
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--pad-x);
+}
+h2.sec-title {
+  font-family: var(--gooey-font-heading);
+  font-weight: var(--gooey-weight-regular);
+  font-size: var(--gooey-text-xl);
+  line-height: var(--gooey-leading-tight);
+  margin: 0 0 var(--gooey-space-5);
+}
+@media (min-width: 992px) {
+  h2.sec-title {
+    font-size: var(--gooey-text-2xl);
+  }
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--gooey-text-sm);
+  font-weight: var(--gooey-weight-medium);
+  padding: var(--gooey-space-2) var(--gooey-space-4);
+  border-radius: var(--gooey-radius-pill);
+  border: 1px solid var(--gooey-line-default);
+  color: var(--gooey-ink-muted);
+  background: var(--gooey-surface-50);
+}
+/* No motion for a visitor who asks for none; !important because page CSS comes later. Near zero, not none, so an
+   animation or transition that reveals something still ends with it shown. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

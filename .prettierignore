@@ -1,0 +1,18 @@
+# Prettier formats src/ and the Node scripts only. Everything else is ignored: the hand-written pages in public/
+# (build_static_seo.py rewrites their SEO blocks), the generated language/ and models/ pages (byte-checked against
+# their builder), the build, and the review notes.
+/*
+!/src/
+!/scripts/
+/scripts/*
+!/scripts/*.mjs
+
+# Written by scripts; formatting them would make the scripts' --check fail.
+/src/data/seo.json
+
+# Moved unchanged from under the page's <!-- prettier-ignore -->, which does not reach imported files: formatting adds
+# visible spaces.
+/src/components/sovereignty/
+
+# Pages kept with the HTML they were published with; formatting adds visible spaces.
+/src/pages/models/*/swahili/

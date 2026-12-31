@@ -1,0 +1,76 @@
+---
+// "How <model> compares in <language>": where the model ranks on score and speed, its cost (once pricing is out),
+// whether it can be self-hosted, the model it replaced (when models.json says so and an archived run has it), and the
+// chips. The words chosen by a threshold ("below average", "among the fastest", "well inside") come from model_parts()
+// in scripts/build_model_pages.py.
+interface Props {
+  model: string;
+  lang: string;
+  questions: number;
+  score: string;
+  rank: number;
+  n: number;
+  open: boolean;
+  level: string;
+  contrast: string;
+  speedWord: string;
+  time: string;
+  timeRank: number;
+  phone: string;
+  cost: {
+    same: boolean;
+    money: string;
+    word: string;
+    extreme: string | null;
+  } | null;
+  selfHost: {
+    label: string;
+    score: number;
+    points: number;
+    dir: string;
+  } | null;
+  prev: {
+    name: string;
+    change: string;
+    seconds: string;
+    speed: string;
+  } | null;
+  chips: string[];
+}
+const {
+  model,
+  lang,
+  questions,
+  score,
+  rank,
+  n,
+  open,
+  level,
+  contrast,
+  speedWord,
+  time,
+  timeRank,
+  phone,
+  cost,
+  selfHost,
+  prev,
+  chips,
+} = Astro.props;
+---
+
+<section class="md-section" aria-labelledby="compare-title">
+  <div class="container">
+    <h2 id="compare-title">
+      How {model} compares in {lang}
+    </h2>
+    <!-- prettier-ignore -->
+    <p class="md-p"><strong>{model}</strong> is <strong>{level}</strong> in {lang} accuracy (score {score}, #{rank} of {n} models) {contrast} <strong>{speedWord}</strong>: it answers in <strong>{time} seconds</strong>, #{timeRank} of {n} and {phone} the 10-second limit for phone calls. {cost && (cost.same ? <>Every model was charged the same, about <strong>{cost.money}</strong> per 1,000 questions. </> : <>It is <strong>{cost.word}</strong> at about <strong>{cost.money}</strong> per 1,000 questions{cost.extreme && `, the ${cost.extreme} of the ${n}`}. </>)}{open ? <>It <strong>can be self-hosted</strong>: its weights are open.</> : selfHost ? <>It <strong>cannot be self-hosted</strong>. The best self-hostable chain, <strong>{selfHost.label}</strong>, scores {selfHost.score}, {selfHost.points} points {selfHost.dir}.</> : <>It <strong>cannot be self-hosted</strong>, and no chain we tested can.</>}</p>
+    <!-- prettier-ignore -->
+    {prev && <p class="md-p2">Compared with <strong>{prev.name}</strong>, which it replaced, {model} is <strong>{prev.change}</strong> on the same {questions} questions and answers <strong>{prev.seconds} seconds {prev.speed}</strong>.</p>}
+    <div class="md-chips">
+      {chips.map((chip) => (
+        <span>{chip}</span>
+      ))}
+    </div>
+  </div>
+</section>

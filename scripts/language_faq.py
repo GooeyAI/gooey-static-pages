@@ -11,7 +11,7 @@ PRICING_COMING_SOON = True
 
 def pricing_pending(page: dict) -> bool:
     """Whether this language shows cost as "Coming soon": yes while PRICING_COMING_SOON is on, unless its
-    page.json sets "show_pricing": true (a language whose pricing snapshot holds real run charges)."""
+    content file sets "show_pricing": true (a language whose pricing snapshot holds real run charges)."""
     return PRICING_COMING_SOON and not page.get("show_pricing")
 
 CLINICAL_SAFETY_CAVEAT = (
@@ -119,7 +119,7 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
                       + (f" {escape(join_names(estimated))} {'is' if len(estimated) == 1 else 'are'} estimated until "
                          f"{'its' if len(estimated) == 1 else 'their'} recorded charges are added." if estimated else "")))
 
-    # page.json "index_method" overrides how the Index is described, for a language whose Index is not plain
+    # The content file's "index_method" overrides how the Index is described, for a language whose Index is not plain
     # semantic similarity (Swahili: 75% semantic similarity + 25% transcript accuracy).
     index_method = page.get("index_method") or (
         "is the mean semantic-similarity score between a workflow’s answers and the reference answers, scaled from 0 to 100")
@@ -160,11 +160,3 @@ def faq_items(page: dict, rows: list, pricing: dict, eco: dict, editorial: dict,
                       eco_answer + "Speech recognition and direct-audio inference are excluded, and missing estimates are not zero; "
                       "these data cannot establish the lowest-impact complete voice workflow."))
     return items
-
-
-def render_faq(template: str, items: list[tuple[str, str]]) -> str:
-    if not items:
-        return ""
-    # Preserve the existing native, keyboard-accessible details interaction and styling.
-    markup = "\n".join(f"            <details open><summary>{q}</summary><p>{answer}</p></details>" for q, answer in items)
-    return template.replace("{{faq_items}}", markup).rstrip("\n")

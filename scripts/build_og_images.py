@@ -5,8 +5,8 @@
     python3 scripts/build_og_images.py --force    # re-render every card
 
 Each page's card is described by the page builders through scripts/seo.py (og_image), and saved next to the page's
-index.html as og-<hash>.jpg. Run this after build_language_pages.py or build_papers.py whenever a page's numbers,
-title or picture change; check_og_images.py (in CI) fails until you do.
+index.html as og-<hash>.jpg. Run this after prepare_pages.py whenever a page's numbers, title or picture
+change; check_og_images.py (in CI) fails until you do.
 
 Needs Pillow and a Chromium-family browser (Chrome, Brave, Edge, Chromium, or Playwright's). Set OG_BROWSER to the
 browser's executable to pick one. Inter is loaded from Google Fonts, so it needs the network.
@@ -24,6 +24,7 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import seo  # noqa: E402
+import site_paths  # noqa: E402
 
 BROWSERS = [  # Playwright's Chrome for Testing first: it has no first-run screens to hang a headless run
     *sorted(glob.glob(os.path.expanduser("~/Library/Caches/ms-playwright/chromium-*/chrome-mac*/*.app/Contents/MacOS/*")),
@@ -47,21 +48,27 @@ def browser() -> str:
 
 def cards() -> dict[pathlib.Path, dict]:
     """Build every generated page in memory (nothing is written), which registers each page's card."""
-    import build_language_pages
-    import build_papers
     import build_static_seo
-    build_language_pages.all_pages()
+    import prepare_pages
+    for pages in prepare_pages.KINDS.values():
+        pages()
     build_static_seo.pages()
-    for paper in build_papers.PAPERS:
-        if (build_papers.RESEARCH / "pdf" / f"{paper['slug']}.pdf").exists():
-            build_papers.build_page(paper)
     return dict(seo.CARDS)
 
 
-def render(card: dict, out: pathlib.Path, exe: str, scratch: pathlib.Path) -> None:
+def site_view(at: pathlib.Path) -> str:
+    """The site's folders under one folder, as symlinks, as a file:// URL. A card names its images by their served
+    paths, but the repo keeps the hand-written pages in public/ and the generated ones at its root."""
+    at.mkdir()
+    for folder in [*site_paths.PUBLIC.iterdir(), *(site_paths.REPO / f for f in site_paths.AT_REPO_ROOT)]:
+        (at / folder.name).symlink_to(folder)
+    return at.as_uri() + "/"
+
+
+def render(card: dict, out: pathlib.Path, exe: str, scratch: pathlib.Path, site: str) -> None:
     from PIL import Image
     src, png = scratch / "card.html", scratch / "card.png"
-    src.write_text(seo.card_html(card, seo.ROOT.as_uri() + "/"), encoding="utf-8")
+    src.write_text(seo.card_html(card, site), encoding="utf-8")
     png.unlink(missing_ok=True)
     subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
                     "--no-first-run", "--no-default-browser-check", "--disable-extensions",
@@ -81,15 +88,16 @@ def main(argv: list[str]) -> int:
     if todo:
         exe = browser()
         with tempfile.TemporaryDirectory() as tmp:
+            site = site_view(pathlib.Path(tmp) / "site")
             for out in sorted(todo):
-                render(wanted[out], out, exe, pathlib.Path(tmp))
-                print(f"wrote {out.relative_to(seo.ROOT)} ({out.stat().st_size // 1024} KB)")
+                render(wanted[out], out, exe, pathlib.Path(tmp), site)
+                print(f"wrote {out.relative_to(site_paths.REPO)} ({out.stat().st_size // 1024} KB)")
     # a page whose card changed points at a new file; remove the one it replaced
     for folder in {p.parent for p in wanted}:
         for old in folder.glob("og-*.jpg"):
             if old not in wanted:
                 old.unlink()
-                print(f"deleted {old.relative_to(seo.ROOT)}")
+                print(f"deleted {old.relative_to(site_paths.REPO)}")
     print(f"ok: {len(wanted)} share image(s), {len(todo)} rendered")
     return 0
 

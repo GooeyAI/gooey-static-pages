@@ -28,7 +28,8 @@ import json
 import pathlib
 import re
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+import site_paths
+
 SITE = "https://gooey.ai/"
 ASSETS = "https://gooey-static-pages.pages.dev/"
 # gooey.ai's own icons (the marketing site's Webflow CDN), so a shared or bookmarked page looks like the rest of gooey.ai
@@ -146,14 +147,11 @@ def breadcrumbs(path: str, trail: list[tuple[str, str | None]]) -> dict:
         {"@type": "ListItem", "position": i + 1, "name": n, "item": link or u} for i, (n, link) in enumerate(trail)]}
 
 
-def faq(path: str, body: str) -> list[dict]:
-    """FAQPage from the page's own FAQ section (<section id="faq">, one <details> per question), so the structured
-    data can never say something the page doesn't. A question whose answer is a "coming soon" placeholder is left out."""
-    m = re.search(r'<section[^>]*\bid="faq".*?</section>', body, re.S)
-    if not m:
-        return []
+def faq_page(path: str, items: list[tuple[str, str]]) -> list[dict]:
+    """FAQPage from the question and answer pairs (HTML) the page shows, without the answers that are a "coming soon"
+    placeholder."""
     pairs = []
-    for q, a in re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", m.group(0), re.S):
+    for q, a in items:
         if "pricing-pending" in a:
             continue
         pairs.append({"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}})
@@ -378,7 +376,7 @@ def board_html(card: dict, root: str) -> str:
 
 
 def card_html(card: dict, root: str) -> str:
-    """The card as a standalone HTML page; root is the repo folder as a file:// URL ending in '/'."""
+    """The card as a standalone HTML page; root is a folder laid out like the served site, as a file:// URL ending in '/'."""
     if (card.get("visual") or {}).get("kind") in BOARD_KINDS:
         return board_html(card, root)
     v = card.get("visual")
@@ -436,7 +434,7 @@ def og_image(path: str, card: dict, alt: str) -> tuple[str, str]:
     if card.get("wall"):
         files += card["wall"]["logos"] + card["wall"]["marks"]
     for f in files:
-        h.update((ROOT / f).read_bytes())
+        h.update(site_paths.source(f).read_bytes())
     rel = f"{path.strip('/')}/og-{h.hexdigest()[:10]}.jpg"
-    CARDS[ROOT / rel] = card
+    CARDS[site_paths.source(rel)] = card
     return ASSETS + rel, alt

@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/lokalibrary.css';
+import Hero from '../../components/lokalibrary/Hero.astro';
+import Overview from '../../components/lokalibrary/Overview.astro';
+import Roundtable from '../../components/lokalibrary/Roundtable.astro';
+import KeyAspects from '../../components/lokalibrary/KeyAspects.astro';
+import Vision from '../../components/lokalibrary/Vision.astro';
+---
+<BaseLayout route="lokalibrary">
+  <script slot="head" is:inline src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>
+  <Fragment slot="before-header">
+    <div class="progress"><i id="progbar"></i></div>
+  </Fragment>
+    <main id="main">
+      <Hero />
+
+      <Overview />
+
+      <!-- partners -->
+      <section class="reveal">
+        <div class="wrap">
+          <h2 class="sec-title">Partners</h2>
+          <div class="cards partner-cards">
+            <div>
+              <img
+                class="plogo"
+                src="images/karnataka-emblem.svg"
+                alt="Emblem of Karnataka"
+              />
+              <h3>
+                Rural Development and Panchayat Raj Department, Government of
+                Karnataka
+              </h3>
+            </div>
+            <div>
+              <img
+                class="plogo"
+                src="images/goethe-institut.svg"
+                alt="Goethe-Institut"
+              />
+              <h3>Goethe-Institut India</h3>
+            </div>
+            <div>
+              <img
+                class="plogo plogo-rca"
+                src="images/royal-college-of-art.png"
+                alt="Royal College of Art"
+              />
+              <h3>Royal College of Art</h3>
+            </div>
+            <div>
+              <img
+                class="plogo plogo-gooey"
+                src="assets/gooey-logo.png"
+                alt="Gooey.AI"
+              />
+              <h3>Gooey.AI</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Roundtable />
+
+      <KeyAspects />
+
+      <Vision />
+
+      <!-- timeline & outputs -->
+      <section class="reveal">
+        <div class="wrap">
+          <h2 class="sec-title">Timeline &amp; outputs</h2>
+          <div class="prose muted">
+            <p>
+              A 3-month pilot program with 31 Fellows across
+              districts — combining online AI foundations, workshops, hands-on
+              assignments, and the development of the Beyond Bias AI Library
+              of Commons. Librarians can expect to dedicate approximately 10
+              hours per week to workshops, learning activities, and
+              assignments throughout the program.
+            </p>
+          </div>
+          <div class="cards" style="margin-top: var(--gooey-space-6)">
+            <div>
+              <span class="bignum">31</span>
+              <h3>Fellows</h3>
+            </div>
+            <div>
+              <span class="bignum">10</span>
+              <h3>Unique datasets</h3>
+            </div>
+            <div>
+              <span class="bignum">5</span>
+              <h3>Short films</h3>
+            </div>
+            <div>
+              <i class="ic fa-regular fa-books" aria-hidden="true"></i>
+              <h3>AI Library of Commons</h3>
+              <p>Open repository of community-created datasets and works.</p>
+            </div>
+            <div>
+              <i class="ic fa-regular fa-monitor-waveform" aria-hidden="true"></i>
+              <h3>Public online showcase</h3>
+              <p>Celebrating the fellows&rsquo; work and the commons.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- get involved -->
+      <section class="reveal">
+        <div class="wrap">
+          <h2 class="sec-title">Get involved</h2>
+          <div class="cta-grid">
+            <div class="cta-card primary">
+              <i class="ic fa-regular fa-envelope" aria-hidden="true"></i>
+              <h3>Email us</h3>
+              <p>Tell us how you&rsquo;d like to contribute, or ask a question.</p>
+              <a
+                class="cta-btn"
+                href="mailto:research@gooey.ai?subject=LokaLibrary%20%E2%80%94%20I%27d%20like%20to%20get%20involved"
+                >research@gooey.ai</a
+              >
+            </div>
+            <div class="cta-card primary">
+              <i class="ic fa-regular fa-compass" aria-hidden="true"></i>
+              <h3>Explore Gooey.AI</h3>
+              <p>
+                Try the low-code, multilingual AI tools the fellows use to
+                create and publish in their own languages.
+              </p>
+              <a class="cta-btn" href="https://gooey.ai/explore">Gooey.AI</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- footer -->
+    </main>
+  <Fragment slot="footer-note">Get in touch at <a href="mailto:research@gooey.ai">research@gooey.ai</a>.</Fragment>
+  <Fragment slot="after-footer">
+    <script is:inline>
+      // Reading progress bar.
+      (function () {
+        var bar = document.getElementById("progbar");
+        if (!bar) return;
+        var onScroll = function () {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+        };
+        addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+
+      // Fade sections in as they scroll into view.
+      (function () {
+        var els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window) || !els.length) {
+          els.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+        els.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+    </script>
+    <script is:inline>
+      document.querySelectorAll('.roundtable-carousel').forEach((carousel) => {
+        const track = carousel.querySelector('.carousel-track');
+        const slides = [...track.children];
+        const controls = carousel.querySelector('.carousel-controls');
+        const dotsContainer = carousel.querySelector('.carousel-dots');
+        const count = carousel.querySelector('.carousel-count');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let current = 0;
+        let target = 0;
+        let scrollTimer;
+
+        const goTo = (index) => {
+          target = (index + slides.length) % slides.length;
+          track.scrollTo({
+            left: target * track.clientWidth,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth',
+          });
+        };
+        const dots = slides.map((slide, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'carousel-dot';
+          button.setAttribute('aria-label', `Show photo ${index + 1}: ${slide.querySelector('figcaption').textContent}`);
+          button.setAttribute('aria-controls', track.id);
+          button.addEventListener('click', () => goTo(index));
+          dotsContainer.append(button);
+          return button;
+        });
+        const update = () => {
+          current = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+          target = current;
+          dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === current)));
+          count.textContent = `${current + 1} / ${slides.length}`;
+        };
+        carousel.querySelectorAll('[data-direction]').forEach((button) => {
+          button.addEventListener('click', () => goTo(target + Number(button.dataset.direction)));
+        });
+        carousel.addEventListener('keydown', (event) => {
+          const actions = { ArrowLeft: target - 1, ArrowRight: target + 1, Home: 0, End: slides.length - 1 };
+          if (!(event.key in actions)) return;
+          event.preventDefault();
+          goTo(actions[event.key]);
+        });
+        if ('onscrollend' in track) {
+          track.addEventListener('scrollend', update);
+        } else {
+          track.addEventListener('scroll', () => {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(update, 200);
+          }, { passive: true });
+        }
+        // Height changes (e.g. a caption wrapping) must not interrupt navigation.
+        let width = track.clientWidth;
+        new ResizeObserver(() => {
+          if (track.clientWidth === width) return;
+          width = track.clientWidth;
+          track.scrollTo({ left: current * width, behavior: 'instant' });
+        }).observe(track);
+        controls.hidden = false;
+        update();
+      });
+    </script>
+  </Fragment>
+</BaseLayout>

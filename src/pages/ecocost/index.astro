@@ -1,0 +1,627 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/ecocost.css';
+import Hero from '../../components/ecocost/Hero.astro';
+import Problem from '../../components/ecocost/Problem.astro';
+import Coalition from '../../components/ecocost/Coalition.astro';
+import InProduct from '../../components/ecocost/InProduct.astro';
+import Playground from '../../components/ecocost/Playground.astro';
+import Architecture from '../../components/ecocost/Architecture.astro';
+import ApiContract from '../../components/ecocost/ApiContract.astro';
+import NeedHelp from '../../components/ecocost/NeedHelp.astro';
+import GetInvolved from '../../components/ecocost/GetInvolved.astro';
+---
+<BaseLayout route="ecocost">
+  <script slot="head" is:inline src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>
+  <Fragment slot="before-header">
+    <div class="progress"><i id="progbar"></i></div>
+  </Fragment>
+    <main id="main">
+
+    <Hero />
+
+    <Problem />
+
+    <Coalition />
+
+    <InProduct />
+
+    <Playground />
+
+    <Architecture />
+
+    <ApiContract />
+
+    <NeedHelp />
+
+    <GetInvolved />
+
+    <!-- footer -->
+    </main>
+  <Fragment slot="footer-note">A proposal from <a href="https://gooey.ai/">Gooey.AI</a>. Code on <a href="https://github.com/GooeyAI/ecocost">GitHub</a>. Get in touch at <a href="mailto:research@gooey.ai">research@gooey.ai</a>.</Fragment>
+  <Fragment slot="after-footer">
+    <script is:inline>
+      // Reading progress bar.
+      (function () {
+        var bar = document.getElementById("progbar");
+        if (!bar) return;
+        var onScroll = function () {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+        };
+        addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+
+      // Spotlight: click (or Enter/Space on) a figure to see it full screen.
+      // Click anywhere, press Escape, or use the close button to dismiss.
+      (function () {
+        var imgs = document.querySelectorAll("figure.figure img");
+        if (!imgs.length) return;
+        var box = document.createElement("div");
+        box.className = "spotlight";
+        box.hidden = true;
+        box.setAttribute("role", "dialog");
+        box.setAttribute("aria-modal", "true");
+        box.setAttribute("aria-label", "Enlarged image");
+        box.innerHTML =
+          '<button class="spotlight-close" type="button" aria-label="Close">' +
+          '<i class="fa-regular fa-xmark" aria-hidden="true"></i></button>' +
+          "<img alt='' />";
+        document.body.appendChild(box);
+        var big = box.querySelector("img");
+        var closeBtn = box.querySelector(".spotlight-close");
+        var lastFocus = null;
+        var open = function (img) {
+          lastFocus = img;
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          box.hidden = false;
+          document.body.classList.add("spotlight-on");
+          requestAnimationFrame(function () {
+            box.classList.add("open");
+          });
+          closeBtn.focus();
+        };
+        var close = function () {
+          if (box.hidden) return;
+          box.classList.remove("open");
+          box.hidden = true;
+          document.body.classList.remove("spotlight-on");
+          if (lastFocus) lastFocus.focus();
+        };
+        imgs.forEach(function (img) {
+          img.tabIndex = 0;
+          img.setAttribute("role", "button");
+          img.setAttribute("aria-haspopup", "dialog");
+          img.addEventListener("click", function () {
+            open(img);
+          });
+          img.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open(img);
+            }
+          });
+        });
+        box.addEventListener("click", close);
+        addEventListener("keydown", function (e) {
+          if (e.key === "Escape") close();
+        });
+      })();
+
+      // Load YouTube only when the talk is played. Without JS, or with a
+      // modified click, the link opens it on YouTube.
+      (function () {
+        var link = document.getElementById("talkPlay");
+        if (!link) return;
+        link.addEventListener("click", function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          var frame = document.createElement("iframe");
+          frame.src =
+            "https://www.youtube-nocookie.com/embed/Xz9rfc0BYpM?autoplay=1";
+          frame.title = "Sean Blagsvedt presents EcoCost at NeurIPS 2026";
+          frame.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allowFullscreen = true;
+          link.replaceWith(frame);
+          frame.focus();
+        });
+      })();
+
+      // Play the EcoCost video (muted) only while it is on screen, so it isn't
+      // downloaded until needed. The control bar is hidden: click, Space or Enter
+      // pauses and resumes, and a visitor's own pause is respected. The controls
+      // stay when autoplay can't run (reduced motion, no JS, or blocked).
+      (function () {
+        var video = document.getElementById("ecocostVideo");
+        if (
+          !video ||
+          !("IntersectionObserver" in window) ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        var sound = document.getElementById("ecocostSound");
+        var onScreen = false;
+        var userPaused = false;
+        var play = function () {
+          video.play().catch(function (err) {
+            if (err.name !== "NotAllowedError") return;
+            if (!video.muted) {
+              // Some browsers won't resume with sound without a new click.
+              video.muted = true;
+              play();
+              return;
+            }
+            video.controls = true;
+            sound.hidden = true;
+          });
+        };
+        var toggle = function () {
+          if (video.controls) return; // the native controls handle it
+          userPaused = !video.paused;
+          if (userPaused) video.pause();
+          else play();
+        };
+        sound.addEventListener("click", function () {
+          video.muted = !video.muted;
+          if (!video.muted && video.paused) {
+            userPaused = false;
+            play();
+          }
+        });
+        video.addEventListener("volumechange", function () {
+          sound.setAttribute(
+            "aria-label",
+            video.muted ? "Turn sound on" : "Turn sound off",
+          );
+          sound.firstElementChild.className =
+            "fa-regular " + (video.muted ? "fa-volume-xmark" : "fa-volume");
+        });
+        sound.hidden = false;
+        video.controls = false;
+        video.tabIndex = 0;
+        video.title = "Click to pause or play";
+        video.style.cursor = "pointer";
+        video.addEventListener("click", toggle);
+        video.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          if (video.controls) return;
+          e.preventDefault();
+          toggle();
+        });
+        new IntersectionObserver(
+          function (entries) {
+            onScreen = entries[entries.length - 1].isIntersecting;
+            if (!onScreen) video.pause();
+            else if (!userPaused) play();
+          },
+          { threshold: 0.25 },
+        ).observe(video);
+      })();
+
+      // Product carousel (same behaviour as the one on /lokalibrary).
+      (function () {
+        var carousel = document.querySelector(".carousel");
+        if (!carousel) return;
+        var track = carousel.querySelector(".carousel-track");
+        var slides = Array.from(track.children);
+        var dotsBox = carousel.querySelector(".carousel-dots");
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        var current = 0;
+        var target = 0;
+        var timer;
+        var goTo = function (i) {
+          target = (i + slides.length) % slides.length;
+          track.scrollTo({
+            left: target * track.clientWidth,
+            behavior: reduced.matches ? "instant" : "smooth",
+          });
+        };
+        var dots = slides.map(function (slide, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "carousel-dot";
+          b.setAttribute(
+            "aria-label",
+            "Show slide " + (i + 1) + ": " +
+              slide.querySelector("figcaption").textContent.trim().replace(/\s+/g, " "),
+          );
+          b.setAttribute("aria-controls", track.id);
+          b.addEventListener("click", function () {
+            goTo(i);
+          });
+          dotsBox.append(b);
+          return b;
+        });
+        var update = function () {
+          current = target = Math.max(
+            0,
+            Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)),
+          );
+          dots.forEach(function (d, i) {
+            d.setAttribute("aria-current", String(i === current));
+          });
+        };
+        carousel.querySelectorAll("[data-direction]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            goTo(target + Number(b.dataset.direction));
+          });
+        });
+        carousel.addEventListener("keydown", function (e) {
+          var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          goTo(target + d);
+        });
+        track.addEventListener(
+          "scroll",
+          function () {
+            clearTimeout(timer);
+            timer = setTimeout(update, 120);
+          },
+          { passive: true },
+        );
+        var width = track.clientWidth;
+        if ("ResizeObserver" in window)
+          new ResizeObserver(function () {
+            if (track.clientWidth === width) return;
+            width = track.clientWidth;
+            track.scrollTo({ left: current * width, behavior: "instant" });
+          }).observe(track);
+        carousel.querySelector(".carousel-controls").hidden = false;
+        update();
+      })();
+
+      // Fade sections in as they scroll into view.
+      (function () {
+        var els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window) || !els.length) {
+          els.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+        els.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+    </script>
+
+    <script is:inline>
+      // API playground. Loads Pyodide and the published ecocost wheel on first
+      // approach, then calls estimate() on every form change. Bump
+      // ECOCOST_VERSION together with the example figures quoted on this page.
+      (function () {
+        var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
+        var ECOCOST_VERSION = "0.2.14";
+
+        var root = document.getElementById("playground");
+        var form = document.getElementById("pgForm");
+        if (!root || !form) return;
+        var box = root.querySelector(".pg");
+        var statusEl = document.getElementById("pgStatus");
+        var resultEl = document.getElementById("pgResult");
+        var snippetEl = document.getElementById("pgSnippet");
+
+        var MIX_COLORS = {
+          hydro: "#3b82c4",
+          wind: "#2bb39a",
+          solar: "#f2b632",
+          nuclear: "#8b6fd1",
+          geothermal: "#c9733b",
+          biomass: "#7fb24a",
+          gas: "#e8913a",
+          oil: "#8a7f72",
+          coal: "#4a4a4a",
+          other: "#bdbdbd",
+        };
+
+        var PY = [
+          "import json",
+          "import ecocost",
+          "from ecocost import estimate",
+          "from ecocost.loader import get_kb",
+          "from ecocost.display import format_grams, format_wh, format_ml",
+          "kb = get_kb()",
+          "def pg_catalog():",
+          "    return json.dumps({",
+          "        'version': ecocost.__version__,",
+          "        'models': [{'id': m.id, 'label': m.label, 'creator': m.creator} for m in kb.models.values()],",
+          "        'providers': [{'id': p.id, 'label': p.label} for p in kb.providers.values()],",
+          "        'regions': [{'id': r.id, 'label': r.label} for r in kb.regions.values()],",
+          "    })",
+          "def pg_run(args):",
+          "    a = json.loads(args)",
+          "    try:",
+          "        r = estimate(a['model'], provider=a['provider'] or None, region=a['region'] or None,",
+          "                     input_tokens=a['input_tokens'], output_tokens=a['output_tokens'],",
+          "                     cached_input_tokens=a['cached_input_tokens'])",
+          "    except (LookupError, ValueError, TypeError) as e:",
+          "        return json.dumps({'error': str(e)})",
+          "    c, e, w = r['carbon'], r['energy'], r['water']",
+          "    fmt = {",
+          "        'carbon': format_grams(c['value']),",
+          "        'carbon_range': format_grams(c['min']) + ' – ' + format_grams(c['max']),",
+          "        'energy': format_wh(e['value']),",
+          "        'energy_range': format_wh(e['min']) + ' – ' + format_wh(e['max']),",
+          "        'water': format_ml(w['value']),",
+          "        'water_dc': format_ml(w['data_center']['value']),",
+          "        'water_pp': format_ml(w['power_plant']['value']),",
+          "        'region_label': kb.regions[r['grid']['region']].label if r['grid']['region'] in kb.regions else r['grid']['region'],",
+          "    }",
+          "    return json.dumps({'result': r, 'fmt': fmt}, default=str)",
+        ].join("\n");
+
+        var py = null;
+        var booting = false;
+
+        function setStatus(text, isError) {
+          statusEl.hidden = false;
+          statusEl.classList.toggle("error", !!isError);
+          statusEl.textContent = "";
+          if (!isError) {
+            var spin = document.createElement("i");
+            spin.className = "fa-regular fa-spinner-third fa-spin";
+            spin.setAttribute("aria-hidden", "true");
+            statusEl.appendChild(spin);
+          }
+          var span = document.createElement("span");
+          span.textContent = text;
+          statusEl.appendChild(span);
+        }
+
+        function loadScript(src) {
+          return new Promise(function (resolve, reject) {
+            var s = document.createElement("script");
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = function () {
+              reject(new Error("Couldn't load " + src));
+            };
+            document.head.appendChild(s);
+          });
+        }
+
+        function fillSelect(sel, items, current, groupBy) {
+          sel.textContent = "";
+          var keep = sel.name === "region" || sel.name === "provider";
+          if (keep) {
+            var none = document.createElement("option");
+            none.value = "";
+            none.textContent =
+              sel.name === "region" ? "Provider's sites" : "Don't know (infer it)";
+            sel.appendChild(none);
+          }
+          var parent = sel;
+          var lastGroup = null;
+          items.forEach(function (it) {
+            if (groupBy && it[groupBy] !== lastGroup) {
+              lastGroup = it[groupBy];
+              parent = document.createElement("optgroup");
+              parent.label = lastGroup;
+              sel.appendChild(parent);
+            }
+            var o = document.createElement("option");
+            o.value = it.id;
+            o.textContent = it.label + (groupBy ? "" : " (" + it.id + ")");
+            parent.appendChild(o);
+          });
+          sel.value = current;
+        }
+
+        async function boot() {
+          if (booting) return;
+          booting = true;
+          try {
+            setStatus("Loading Python in your browser (about 10 MB, once)…");
+            await loadScript(PYODIDE_URL + "pyodide.js");
+            py = await loadPyodide({ indexURL: PYODIDE_URL });
+            setStatus("Installing ecocost " + ECOCOST_VERSION + "…");
+            await py.loadPackage(["micropip", "pyyaml"]);
+            await py
+              .pyimport("micropip")
+              .install("ecocost==" + ECOCOST_VERSION);
+            py.runPython(PY);
+            var cat = JSON.parse(py.globals.get("pg_catalog")());
+            var models = cat.models.slice().sort(function (a, b) {
+              return (
+                a.creator.localeCompare(b.creator) ||
+                a.label.localeCompare(b.label)
+              );
+            });
+            fillSelect(form.model, models, form.model.value, "creator");
+            fillSelect(form.provider, cat.providers, form.provider.value);
+            fillSelect(form.region, cat.regions, form.region.value);
+            Array.prototype.forEach.call(form.elements, function (el) {
+              el.disabled = false;
+            });
+            box.setAttribute("aria-busy", "false");
+            run();
+          } catch (err) {
+            console.error(err);
+            setStatus(
+              "The playground couldn't load in this browser. You can run the same estimate locally with: pip install ecocost",
+              true,
+            );
+          }
+        }
+
+        function args() {
+          var n = function (el) {
+            var v = parseInt(el.value, 10);
+            return isNaN(v) ? 0 : v;
+          };
+          return {
+            model: form.model.value,
+            provider: form.provider.value,
+            region: form.region.value,
+            input_tokens: n(form.input_tokens),
+            output_tokens: n(form.output_tokens),
+            cached_input_tokens: n(form.cached_input_tokens),
+          };
+        }
+
+        function renderSnippet(a) {
+          var lines = ["from ecocost import estimate", "", "estimate("];
+          lines.push('    "' + a.model + '",');
+          if (a.provider) lines.push('    provider="' + a.provider + '",');
+          if (a.region) lines.push('    region="' + a.region + '",');
+          lines.push("    input_tokens=" + a.input_tokens + ",");
+          lines.push("    output_tokens=" + a.output_tokens + ",");
+          if (a.cached_input_tokens)
+            lines.push("    cached_input_tokens=" + a.cached_input_tokens + ",");
+          lines.push(")");
+          snippetEl.textContent = lines.join("\n");
+        }
+
+        function sig(x) {
+          return Number(Number(x).toPrecision(2)).toLocaleString("en-US", {
+            maximumFractionDigits: 10,
+          });
+        }
+        function seconds(s) {
+          return s >= 60 ? sig(s / 60) + " min" : sig(s) + " s";
+        }
+
+        function setField(name, text) {
+          resultEl.querySelector('[data-f="' + name + '"]').textContent = text;
+        }
+
+        function render(r, fmt) {
+          setField("carbon", fmt.carbon + " CO₂e");
+          setField("carbon_range", "likely " + fmt.carbon_range);
+          setField("energy", fmt.energy);
+          setField("energy_range", "likely " + fmt.energy_range + " at the meter");
+          setField("water", fmt.water);
+          setField(
+            "water_split",
+            fmt.water_dc + " cooling · " + fmt.water_pp + " power plants",
+          );
+          setField("compute", seconds(r.compute.value));
+          setField(
+            "compute_range",
+            "likely " + seconds(r.compute.min) + " – " + seconds(r.compute.max),
+          );
+
+
+          var g = r.grid;
+          setField("grid_label", fmt.region_label);
+          setField(
+            "grid_intensity",
+            Math.round(g.carbon_intensity.value) +
+              " gCO₂e/kWh (" +
+              Math.round(g.carbon_intensity.min) +
+              "–" +
+              Math.round(g.carbon_intensity.max) +
+              ") · " +
+              g.data_year,
+          );
+          var mix = Object.keys(g.mix)
+            .map(function (k) {
+              return [k, g.mix[k]];
+            })
+            .sort(function (a, b) {
+              return b[1] - a[1];
+            });
+          var bar = document.getElementById("pgMix");
+          var legend = document.getElementById("pgLegend");
+          bar.textContent = "";
+          legend.textContent = "";
+          mix.forEach(function (m) {
+            var color = MIX_COLORS[m[0]] || MIX_COLORS.other;
+            var seg = document.createElement("span");
+            seg.style.width = m[1] * 100 + "%";
+            seg.style.background = color;
+            bar.appendChild(seg);
+            if (m[1] < 0.01) return;
+            var li = document.createElement("li");
+            var dot = document.createElement("i");
+            dot.style.background = color;
+            li.appendChild(dot);
+            li.appendChild(
+              document.createTextNode(
+                m[0].charAt(0).toUpperCase() +
+                  m[0].slice(1) +
+                  " " +
+                  Math.round(m[1] * 100) +
+                  "%",
+              ),
+            );
+            legend.appendChild(li);
+          });
+
+          document.getElementById("pgJson").textContent = JSON.stringify(
+            r,
+            null,
+            2,
+          );
+        }
+
+        function run() {
+          var a = args();
+          renderSnippet(a);
+          if (!py) return;
+          var out = JSON.parse(py.globals.get("pg_run")(JSON.stringify(a)));
+          if (out.error) {
+            setStatus(out.error, true);
+            resultEl.hidden = true;
+            return;
+          }
+          statusEl.hidden = true;
+          render(out.result, out.fmt);
+          resultEl.hidden = false;
+        }
+
+        var timer = null;
+        form.addEventListener("input", function () {
+          clearTimeout(timer);
+          timer = setTimeout(run, 120);
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+        });
+        document.getElementById("pgCopy").addEventListener("click", function () {
+          var btn = this;
+          navigator.clipboard.writeText(snippetEl.textContent).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () {
+              btn.textContent = "Copy";
+            }, 1500);
+          });
+        });
+
+        renderSnippet(args());
+        // Start loading shortly before the section scrolls into view.
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              if (entries.some(function (e) { return e.isIntersecting; })) {
+                io.disconnect();
+                boot();
+              }
+            },
+            { rootMargin: "600px 0px" },
+          );
+          io.observe(root);
+        } else {
+          boot();
+        }
+      })();
+    </script>
+  </Fragment>
+</BaseLayout>

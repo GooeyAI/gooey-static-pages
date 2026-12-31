@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/language-evaluation.css';
+import Overview from '../../components/language-evaluation/Overview.astro';
+import HealthEvaluations from '../../components/language-evaluation/HealthEvaluations.astro';
+import QaEvaluations from '../../components/language-evaluation/QaEvaluations.astro';
+import TheoryOfChange from '../../components/language-evaluation/TheoryOfChange.astro';
+---
+<BaseLayout route="language-evaluation">
+    <main id="main">
+      <header class="hero" id="top">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <h1>Low-Resource Language Evaluations</h1>
+            <p class="dek">
+              Do frontier AI models actually understand underrepresented
+              languages?
+            </p>
+          </div>
+          <figure class="hero-workflow">
+            <img
+              src="images/language-evaluation-workflow.png"
+              alt="Workflow showing local-language audio questions moving through speech recognition, transcription, an LLM, answer generation, evaluation against a golden answer, and semantic similarity scoring"
+              width="1776"
+              height="592"
+            />
+          </figure>
+        </div>
+      </header>
+
+      <Overview />
+
+      <section class="block reveal" aria-labelledby="partners-title">
+        <div class="wrap">
+          <h2 class="sec-title" id="partners-title">Partners</h2>
+          <div class="partner-logos">
+            <a
+              href="https://gooey.ai/gates-foundation"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit the Gates Foundation partnership page"
+            >
+              <img
+                class="partner-logo gates-foundation"
+                src="images/partners/gates-foundation.png"
+                alt="Gates Foundation"
+                width="464"
+                height="53"
+              />
+            </a>
+            <a
+              href="https://clearglobal.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit CLEAR Global"
+            >
+              <img
+                class="partner-logo clear-global"
+                src="images/partners/clear-global.png"
+                alt="CLEAR Global"
+                width="335"
+                height="115"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <HealthEvaluations />
+
+      <QaEvaluations />
+
+      <TheoryOfChange />
+
+    </main>
+  <Fragment slot="footer">
+        <div class="ack">
+          <h3>Acknowledgements &amp; thanks to</h3>
+          <ul>
+            <li>
+              <a href="https://gooey.ai/gates-foundation" target="_blank" rel="noopener noreferrer"
+                ><b>Gates Foundation</b></a
+              >
+            </li>
+            <li>
+              <a href="https://clearglobal.org/" target="_blank" rel="noopener noreferrer"
+                ><b>CLEAR Global</b></a
+              >
+            </li>
+          </ul>
+
+          <div class="refs">
+            <h3>References</h3>
+            <ol class="ref-list">
+              <li>
+                Gooey.AI. <i>State of the Art of AI Understanding for Low-Resource Languages</i>.
+                <a
+                  href="https://docs.google.com/document/d/e/2PACX-1vSAghjRv8whtvZQnt_G9wl5CjyWQbhtanExzJD4JPkRT59_lKKL-NaeyCcNZskrhHMBhGE4rPIDhCtq/pub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Read the paper</a
+                >
+              </li>
+            </ol>
+          </div>
+
+        </div>
+  </Fragment>
+  <Fragment slot="footer-note">Low-Resource Language Evaluations</Fragment>
+  <Fragment slot="after-footer">
+    <dialog class="image-lightbox" id="imageLightbox" aria-labelledby="imageLightboxCaption">
+      <div class="image-lightbox-inner">
+        <button class="image-lightbox-close" type="button" aria-label="Close image">&times;</button>
+        <img src="" alt="" />
+        <p class="image-lightbox-caption" id="imageLightboxCaption"></p>
+      </div>
+    </dialog>
+    <script is:inline>
+      document.querySelectorAll("[data-tabs]").forEach(function (tabs) {
+        var buttons = Array.from(tabs.querySelectorAll('[role="tab"]'));
+        var panels = Array.from(tabs.querySelectorAll('[role="tabpanel"]'));
+
+        function activate(button, focus) {
+          buttons.forEach(function (item) {
+            var selected = item === button;
+            item.setAttribute("aria-selected", String(selected));
+            item.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach(function (panel) {
+            panel.hidden = panel.id !== button.getAttribute("aria-controls");
+          });
+          if (focus) button.focus();
+        }
+
+        buttons.forEach(function (button, index) {
+          button.addEventListener("click", function () {
+            activate(button, false);
+          });
+          button.addEventListener("keydown", function (event) {
+            var next = index;
+            if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+            else if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = buttons.length - 1;
+            else return;
+            event.preventDefault();
+            activate(buttons[next], true);
+          });
+        });
+      });
+
+      (function () {
+        var phases = document.querySelector(".theory-phases");
+        var progress = document.querySelector(".theory-timeline-progress");
+        if (!phases || !progress) return;
+
+        var updateProgress = function () {
+          var rect = phases.getBoundingClientRect();
+          var viewportMarker = window.innerHeight * 0.52;
+          var amount = (viewportMarker - rect.top) / rect.height;
+          amount = Math.max(0, Math.min(1, amount));
+          progress.style.transform = "scaleY(" + amount + ")";
+        };
+
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("resize", updateProgress);
+        updateProgress();
+      })();
+
+      (function () {
+        var lightbox = document.getElementById("imageLightbox");
+        if (!lightbox || typeof lightbox.showModal !== "function") return;
+        var image = lightbox.querySelector("img");
+        var caption = lightbox.querySelector(".image-lightbox-caption");
+        var closeButton = lightbox.querySelector(".image-lightbox-close");
+        var opener = null;
+
+        document.querySelectorAll(".theory-card-image").forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            event.preventDefault();
+            opener = link;
+            var thumbnail = link.querySelector("img");
+            image.src = link.href;
+            image.alt = thumbnail ? thumbnail.alt : "";
+            caption.textContent = link.closest(".theory-card").querySelector("h4").textContent;
+            document.body.classList.add("lightbox-open");
+            lightbox.showModal();
+          });
+        });
+
+        var closeLightbox = function () {
+          lightbox.close();
+        };
+
+        closeButton.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) closeLightbox();
+        });
+        lightbox.addEventListener("close", function () {
+          document.body.classList.remove("lightbox-open");
+          image.removeAttribute("src");
+          if (opener) opener.focus();
+          opener = null;
+        });
+      })();
+
+      (function () {
+        var elements = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window) || !elements.length) {
+          elements.forEach(function (element) {
+            element.classList.add("is-visible");
+          });
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+        );
+
+        elements.forEach(function (element) {
+          observer.observe(element);
+        });
+      })();
+    </script>
+  </Fragment>
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+// "How we calculate EcoCost": one conversation turn worked through from tokens to carbon and water, the inputs with
+// their evidence and sources, how confidence is set, what the estimate covers and when it was checked.
+interface Props {
+  model: string;
+  manyPlaces: boolean;
+  methodVersion: string;
+  confidence: string;
+  grid: { low: string; lowPlace: string; high: string; highPlace: string };
+  tokensIn: string;
+  tokensOut: number;
+  gpuSeconds: string;
+  /** Energy estimated from the model's size, not measured on a similar model. */
+  fromModelSize: boolean;
+  energy: string;
+  overhead: string;
+  pue: string;
+  carbon: string;
+  water: string;
+  provider: string | null;
+  inputs: {
+    name: string;
+    value: string;
+    tier: 1 | 2 | 3;
+    evidence: string;
+    source: string;
+    sourceLabel: string;
+  }[];
+  provenance: {
+    checked: boolean;
+    date: string | null;
+    draft: boolean;
+    recheckBy: string | null;
+  };
+}
+const {
+  model,
+  manyPlaces,
+  methodVersion,
+  confidence,
+  grid,
+  tokensIn,
+  tokensOut,
+  gpuSeconds,
+  fromModelSize,
+  energy,
+  overhead,
+  pue,
+  carbon,
+  water,
+  provider,
+  inputs,
+  provenance,
+} = Astro.props;
+const steps = [
+  {
+    name: "Tokens",
+    value: `${tokensIn} in + ${tokensOut} out`,
+    text: "one conversation turn",
+    green: false,
+  },
+  {
+    name: "H100-seconds",
+    value: `${gpuSeconds} s`,
+    text: fromModelSize
+      ? "2 FLOPs per active parameter per token, at assumed utilisation"
+      : "measured energy per output token, on a similar model",
+    green: false,
+  },
+  {
+    name: "Energy at the meter",
+    value: energy,
+    text: `× ~700 W × serving overhead ${overhead} × PUE ${pue}`,
+    green: false,
+  },
+  {
+    name: "Carbon",
+    value: `${carbon} CO₂e`,
+    text: manyPlaces
+      ? `× grid intensity, ${grid.low} g (${grid.lowPlace}) to ${grid.high} g (${grid.highPlace}) per kWh`
+      : `× grid intensity, ${grid.low} g per kWh`,
+    green: true,
+  },
+  {
+    name: "Water",
+    value: water,
+    text: "data-centre cooling + power-plant water",
+    green: true,
+  },
+];
+const history = [
+  provenance.date &&
+    `${provenance.checked ? "Checked" : "Drafted"} ${provenance.date}`,
+  provenance.draft ? "Draft" : "Reviewed",
+  provenance.recheckBy && `Recheck by ${provenance.recheckBy}`,
+  `Method ${methodVersion}`,
+].filter(Boolean);
+---
+
+<section class="mo-section" id="method" aria-labelledby="method-title">
+  <div class="container">
+    <h2 id="method-title">How we calculate EcoCost</h2>
+    <ol class="mo-pipeline">
+      {steps.map((s) => (
+        <li>
+          <small>{s.name}</small>
+          <b class={s.green ? "green" : undefined}>{s.value}</b>
+          <span>{s.text}</span>
+        </li>
+      ))}
+    </ol>
+    <!-- prettier-ignore -->
+    <p class="mo-note">One turn of {model}{provider && `, run by ${provider}`}. The totals above are this × 1,000 turns.</p>
+    <div class="mo-table-scroll">
+      <table class="mo-table">
+        <thead>
+          <tr>
+            <th scope="col">Input</th>
+            <th scope="col">Value for {model}</th>
+            <th scope="col">Evidence</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {inputs.map((r) => (
+            <tr>
+              <th scope="row">{r.name}</th>
+              <td>{r.value}</td>
+              <td>
+                <span class={`mo-tier t${r.tier}`}>{r.evidence}</span>
+              </td>
+              <td>
+                <a href={r.source} target="_blank" rel="noopener noreferrer">
+                  {r.sourceLabel} ↗
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="mo-boxes">
+      <div class="mo-box">
+        <h3>How confidence is set</h3>
+        <p>
+          Divide the top of the likely carbon range by the bottom. Under 2 is
+          high, 2 to 5 medium, above 5 low.
+        </p>
+        <p>
+          <b>This model: {confidence}</b>
+        </p>
+      </div>
+      <div class="mo-box">
+        <h3>What it covers</h3>
+        <p>
+          Inference only: no training, network or user devices. Grid carbon is
+          location-based, so renewable certificates don’t lower it. GPU
+          manufacturing (embodied carbon) is included, spread over the chips’
+          lifetime.
+        </p>
+      </div>
+    </div>
+    <div class="mo-method-foot">
+      <p>{history.join(" · ")}</p>
+      <!-- prettier-ignore -->
+      <span><a class="mo-link" href="https://github.com/GooeyAI/ecocost" target="_blank" rel="noopener noreferrer">Open-source code ↗</a><a class="mo-link" href="../ecocost/">Full methodology at gooey.ai/ecocost →</a></span>
+    </div>
+  </div>
+</section>

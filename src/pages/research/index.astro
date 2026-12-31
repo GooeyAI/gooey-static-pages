@@ -1,0 +1,552 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/research.css';
+import Vision from '../../components/research/Vision.astro';
+import research from '../../data/research.json';
+import { scriptJson as json } from '../../lib/script-json';
+
+const papers = await getCollection('papers');
+const paperPages = Object.fromEntries(
+  papers.map(({ id, data }) => [id, { page: `papers/${id}/`, pdf: data.pdf }]),
+);
+---
+<BaseLayout route="research">
+  <script slot="head" is:inline src="https://kit.fontawesome.com/8af9787bd5.js" crossorigin="anonymous"></script>
+    <main id="main">
+
+    <!-- hero -->
+    <header class="hero">
+      <div>
+        <h1 class="lockup">
+          <img class="mark" src="assets/gooey-robot.png" alt="" />
+          <img class="wordmark" src="assets/gooey-wordmark.png" alt="Gooey.AI" />
+          <span class="rule" aria-hidden="true"></span>
+          <span class="section">Research</span>
+        </h1>
+      </div>
+      <div class="hero-side">
+        <p class="hero-lede">
+          Research at the intersection of AI infrastructure, human-centered
+          design, and global impact. Built with communities, for communities.
+        </p>
+      </div>
+    </header>
+
+    <!-- papers -->
+    <section>
+      <div class="wrap">
+        <div class="papers-head">
+          <h2 class="sec-title">Papers and presentations</h2>
+          <span class="showing" id="showing"></span>
+        </div>
+        <ul class="chips" id="chips"></ul>
+        <ul class="paper-list" id="paperList"></ul>
+      </div>
+    </section>
+
+    <Vision />
+
+    <!-- focus areas -->
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Focus areas</h2>
+        <div class="focus" id="focus"></div>
+      </div>
+    </section>
+
+    <!-- profiles -->
+    <section>
+      <div class="wrap">
+        <h2 class="sec-title">Profiles</h2>
+        <div class="profiles" id="profiles"></div>
+      </div>
+    </section>
+
+    <!-- featured articles -->
+    <section class="articles-sec">
+      <div class="wrap">
+        <h2 class="sec-title">Featured articles</h2>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+    </main>
+  <Fragment slot="footer-note">Gooey.AI Research</Fragment>
+  <Fragment slot="after-footer">
+    <!-- Content snapshot from the Google Sheet, from src/data/research.json. Regenerate with scripts/sync_research.py. -->
+    <script type="application/json" id="research-data" is:inline set:html={json(research)} />
+    <!-- Paper pages, from src/content/papers/. -->
+    <script is:inline set:html={`const PAPER_PAGES = ${json(paperPages, 2)};`} />
+    <script is:inline>
+      /* =====================================================================
+         CONTENT — baked in, no network at page load
+         ---------------------------------------------------------------------
+         The papers, articles and profiles below are a local copy of the
+         Google Sheet, inlined into this file. The page never contacts Google
+         when a visitor loads it.
+
+         To pull new content from the sheet:      scripts/sync_research.py
+         That rewrites research/data/*.csv and src/data/research.json, which
+         the page renders into the JSON block above; commit and push them like
+         any other change.
+         ===================================================================== */
+      const DATA = (() => {
+        try {
+          return JSON.parse(
+            document.getElementById("research-data").textContent,
+          );
+        } catch (err) {
+          console.error("[research] could not read inlined content:", err);
+          return { papers: [], articles: [], profiles: [] };
+        }
+      })();
+
+
+      /* A paper row finds its page by slug: the Sheet's `slug` column, or one
+         derived from the title when that cell is blank. Must stay in step with
+         slugify() in scripts/build_papers.py. */
+      const slugify = (title) =>
+        String(title || "")
+          .replace(/&/g, " and ")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+
+      /* "All" links in the Featured Articles card headers, by column name. */
+      const COLUMN_LINKS = {
+        Medium: "https://medium.com/@seanb",
+        "Gooey Blog": "https://blog.gooey.ai/",
+      };
+      const COLUMN_ICONS = {
+        Medium: ["fa-brands fa-medium", "📰"],
+        "Gooey Blog": ["fa-regular fa-pen-nib", "✍️"],
+        "Events & Press": ["fa-regular fa-microphone", "🎙️"],
+      };
+      const TAG_ICONS = {
+        All: ["fa-regular fa-layer-group", "🗂️"],
+        Culture: ["fa-regular fa-masks-theater", "🎭"],
+        Education: ["fa-regular fa-graduation-cap", "🎓"],
+        Language: ["fa-regular fa-language", "🌐"],
+        India: ["fa-regular fa-location-dot", "📍"],
+      };
+      const FOCUS_AREAS = [
+        ["fa-regular fa-people-group", "👥", "Participatory AI"],
+        ["fa-regular fa-lightbulb", "💡", "AI Literacy &amp; Public Understanding"],
+        ["fa-regular fa-palette", "🎨", "Creative &amp; Cultural AI Technologies"],
+        ["fa-regular fa-language", "🌐", "Multilingual &amp; Accessible AI"],
+        ["fa-regular fa-scale-balanced", "⚖️", "Societal Impacts of AI"],
+      ];
+
+      /* ---------------- helpers ---------------- */
+      const esc = (s) =>
+        String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      const citationHtml = (s) =>
+        esc(s).replace(
+          /(https?:\/\/[^\s]+)/g,
+          '<a href="$1" target="_blank" rel="noopener">$1</a>',
+        );
+
+      /* Sheet content is editable by everyone at Gooey, so never trust a URL:
+         allow only http(s) links and same-folder relative image paths. */
+      const safeUrl = (u) => {
+        const v = String(u ?? "").trim();
+        if (!v) return "";
+        if (/^https?:\/\//i.test(v)) return v;
+        return "";
+      };
+      const safeImg = (u) => {
+        const v = String(u ?? "").trim();
+        if (!v) return "";
+        if (/^https?:\/\//i.test(v)) return v;
+        if (/^(images|assets)\/[\w./-]+$/i.test(v)) return v;
+        return "";
+      };
+      const safePdf = (u) => {
+        const v = String(u ?? "").trim();
+        if (!v) return "";
+        if (/^https?:\/\//i.test(v)) return v;
+        if (/^pdf\/[\w./-]+\.pdf$/i.test(v)) return v;
+        return "";
+      };
+      const isHidden = (v) =>
+        /^(y|yes|true|1|x|hide|hidden)$/i.test(String(v ?? "").trim());
+
+      const icon = (pair, cls) => {
+        if (!pair) return "";
+        const [fa, emoji] = pair;
+        return `<i class="ic ${esc(fa)}${cls ? " " + cls : ""}" data-emoji="${esc(
+          emoji,
+        )}" aria-hidden="true"></i>`;
+      };
+
+      /* ---------------- papers ---------------- */
+      let PAPERS = [],
+        activeTag = "All";
+
+      /* Citations are deliberately local rather than Sheet-backed: only these
+         two NeurIPS papers currently expose the Cite interaction. */
+      const PAPER_CITATIONS = {
+        "Rural Journalists as Co-Designers: A Case Study of the AI Journalism Fellowship":
+          "Prasad, A., Singh, I., Blagsvedt, S., & Aggarwal, D. (2026). Rural journalists as co-designers: A case study of the AI Journalism Fellowship. GlobalSouthAI Affinity Event, NeurIPS 2026.",
+        "The Case for Eco-cost Labelling of AI Inference":
+          "Blagsvedt, S., Choudhary, M., Aggarwal, D., Prasad, A., & Singh, I. (2026). The case for eco-cost labelling of AI inference. GlobalSouthAI Affinity Event, NeurIPS 2026.",
+        "Shaping AI: Ethics, Power and Responsibility":
+          "Prasad, A., Singh, I., & Simmons, T. (2026). Shaping AI: Ethics, power and responsibility. Art of Research Conference 2026, Aalto University, Espoo, Finland.",
+        "Beyond Bias: Participatory Design for Inclusive AI":
+          "Prasad, A., Singh, I., & Simmons, T. (2026). Beyond bias: Participatory design for inclusive AI [Poster presentation]. Inclusive AI Lab, Data Care Festival 2026, Utrecht, Netherlands.",
+        "Beyond Bias: Participatory & Reflective Approaches to Cultural AI":
+          "Prasad, A., Singh, I., & Simmons, T. (2026). Beyond Bias: Participatory and Reflective Approaches to Cultural AI. arXiv. https://doi.org/10.48550/arXiv.2609.05102",
+        "Chapter 17.3 in the State of AI Ethics Report, Volume 8":
+          "Prasad, A., & Singh, I. (2026). Who Gets to Shape AI? Building Coalitions for Underrepresented Communities. In The State of AI Ethics Report (Volume 8): Power, Fracture, Resistance. Montreal AI Ethics Institute (MAIEI). https://doi.org/10.5281/zenodo.23666309",
+      };
+      /* A title can keep its established destination while the adjacent PDF
+         button points to a newer, direct paper file. */
+      const PAPER_TITLE_LINKS = {
+        "Rural Journalists as Co-Designers: A Case Study of the AI Journalism Fellowship":
+          "https://drive.google.com/file/d/1c91CzINAsiyGHIHWGvCHlbMO0_vBid4q/view?usp=sharing",
+        "The Case for Eco-cost Labelling of AI Inference":
+          "https://drive.google.com/file/d/1hqV-U01IhLOCdqCo9xA_6As35fEFUJYy/view?usp=sharing",
+        "Chapter 17.3 in the State of AI Ethics Report, Volume 8":
+          "https://montrealethics.ai/wp-content/uploads/2026/11/STATE-OF-AI-ETHICS-REPORT_VOLUME-8_2026_FINAL.pdf",
+        "Beyond Bias: Participatory & Reflective Approaches to Cultural AI":
+          "https://arxiv.org/pdf/2609.05102",
+      };
+
+      function paperTags(p) {
+        return String(p.tags || "")
+          .split(/[,;|]/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+      }
+
+      function renderChips() {
+        const tags = [];
+        PAPERS.forEach((p) =>
+          paperTags(p).forEach((t) => {
+            if (!tags.includes(t)) tags.push(t);
+          }),
+        );
+        const all = ["All", ...tags.sort((a, b) => a.localeCompare(b))];
+        document.getElementById("chips").innerHTML = all
+          .map(
+            (t) =>
+              `<li><button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${
+                t === activeTag
+              }">${icon(TAG_ICONS[t] || ["fa-regular fa-tag", "🏷️"])}<span>${esc(
+                t,
+              )}</span></button></li>`,
+          )
+          .join("");
+        document.querySelectorAll(".chip").forEach((b) =>
+          b.addEventListener("click", () => {
+            activeTag = b.dataset.tag;
+            renderChips();
+            renderPapers();
+          }),
+        );
+      }
+
+      function renderPapers() {
+        const shown =
+          activeTag === "All"
+            ? PAPERS
+            : PAPERS.filter((p) => paperTags(p).includes(activeTag));
+
+        document.getElementById("showing").textContent = PAPERS.length
+          ? activeTag === "All"
+            ? `Showing all ${PAPERS.length}`
+            : `Showing ${shown.length} of ${PAPERS.length}`
+          : "";
+
+        const list = document.getElementById("paperList");
+        const orgLogos = (p) => {
+          const orgs = String(p.orgs || "")
+            .toLowerCase()
+            .split(/[,;|\s]+/)
+            .filter(Boolean);
+          const all = !orgs.length;
+          let s = "";
+          if (all || orgs.includes("gooey"))
+            s += `<img src="assets/gooey-robot.png" alt="Gooey.AI" />`;
+          if (all || orgs.includes("rca"))
+            s += `<img src="images/orgs/rca.png" alt="Royal College of Art" />`;
+          return s ? `<span class="paper-orgs">${s}</span>` : "";
+        };
+        if (!shown.length) {
+          list.innerHTML = `<li class="empty">No papers tagged "${esc(
+            activeTag,
+          )}" yet.</li>`;
+          return;
+        }
+
+        list.innerHTML = shown
+          .map((p) => {
+            const where = [p.venue, p.date].filter(Boolean).join(" · ");
+            const logo = safeImg(p.logo);
+            const noteUrl = safeUrl(p.note_url);
+            /* A paper with a hosted page links to the page; otherwise fall back to its pdf_url so the title stays clickable. */
+            const entry =
+              PAPER_PAGES[(p.slug || "").trim() || slugify(p.title)] || null;
+            const pdf = safePdf(p.pdf_url) || (entry ? entry.pdf : "");
+            const page =
+              safePdf(PAPER_TITLE_LINKS[p.title]) ||
+              (entry ? entry.page : safePdf(p.pdf_url));
+            const citation = PAPER_CITATIONS[p.title] || "";
+            const citationId = citation
+              ? `citation-${slugify(p.title)}`
+              : "";
+            const note = p.note
+              ? noteUrl
+                ? `<a class="paper-note" href="${esc(
+                    noteUrl,
+                  )}" target="_blank" rel="noopener">${esc(p.note)}</a>`
+                : `<span class="paper-note">${esc(p.note)}</span>`
+              : "";
+            return `<li class="paper">
+              <div class="paper-meta">
+                 ${
+                   p.type
+                     ? `<span class="paper-type">${
+                         p.type.toLowerCase() === "runner-up"
+                           ? '<i class="fa-regular fa-trophy" aria-hidden="true"></i>'
+                           : ""
+                       }${esc(p.type)}</span>`
+                     : ""
+                 }
+                ${where ? `<span class="paper-where">${esc(where)}</span>` : ""}
+                ${
+                  logo
+                    ? `<div class="paper-logo" role="img" style="background-image:url('${esc(
+                        logo,
+                      )}')"></div>`
+                    : ""
+                }
+                ${note}
+              </div>
+              <div class="paper-body">
+                <div class="paper-titlerow">
+                  <h3 class="paper-title">${
+                    page
+                      ? `<a href="${esc(page)}">${esc(p.title)}</a>`
+                      : esc(p.title)
+                  }</h3>
+                  <div class="paper-actions">
+                    ${
+                      pdf
+                        ? `<a class="pdf-btn" href="${esc(
+                            pdf,
+                          )}" target="_blank" rel="noopener">${icon([
+                            "fa-regular fa-file-pdf",
+                            "📄",
+                          ])}<span>PDF</span></a>`
+                        : ""
+                    }
+                    ${
+                      citation
+                        ? `<button class="cite-btn" type="button" aria-expanded="false" aria-controls="${esc(
+                            citationId,
+                          )}">${icon([
+                            "fa-regular fa-quote-right",
+                            "❞",
+                          ])}<span>Cite</span></button>`
+                        : ""
+                    }
+                  </div>
+                </div>
+                ${
+                  citation
+                    ? `<div class="citation-panel" id="${esc(
+                        citationId,
+                      )}" hidden><p>${citationHtml(
+                        citation,
+                      )}</p><button class="copy-citation" type="button" data-citation="${esc(
+                        citation,
+                      )}">Copy citation</button></div>`
+                    : ""
+                }
+                ${p.blurb ? `<p class="paper-blurb">${esc(p.blurb)}</p>` : ""}
+                ${
+                  p.authors
+                    ? `<div class="paper-authors">${orgLogos(p)}<span class="paper-authornames">${esc(
+                        p.authors,
+                      )}</span></div>`
+                    : ""
+                }
+              </div>
+            </li>`;
+          })
+          .join("");
+
+        list.querySelectorAll(".cite-btn").forEach((button) => {
+          button.addEventListener("click", () => {
+            const panel = document.getElementById(
+              button.getAttribute("aria-controls"),
+            );
+            const willOpen = button.getAttribute("aria-expanded") !== "true";
+            button.setAttribute("aria-expanded", String(willOpen));
+            panel.hidden = !willOpen;
+          });
+        });
+
+        list.querySelectorAll(".copy-citation").forEach((button) => {
+          button.addEventListener("click", async () => {
+            const citation = button.dataset.citation || "";
+            try {
+              await navigator.clipboard.writeText(citation);
+            } catch (e) {
+              const area = document.createElement("textarea");
+              area.value = citation;
+              area.style.position = "fixed";
+              area.style.opacity = "0";
+              document.body.appendChild(area);
+              area.select();
+              document.execCommand("copy");
+              area.remove();
+            }
+            button.textContent = "Copied";
+            window.setTimeout(() => {
+              button.textContent = "Copy citation";
+            }, 1600);
+          });
+        });
+      }
+
+      /* ---------------- profiles ---------------- */
+      function renderProfiles(rows) {
+        const initials = (n) =>
+          String(n)
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w) => w[0] || "")
+            .join("")
+            .toUpperCase();
+
+        document.getElementById("profiles").innerHTML = rows
+          .map((r) => {
+            const photo = safeImg(r.photo);
+            const url = safeUrl(r.link_url);
+            const label = r.link_label || "Profile";
+            return `<div class="profile">
+              ${
+                photo
+                  ? `<div class="avatar" role="img" aria-label="${esc(
+                      r.name,
+                    )}" style="background-image:url('${esc(photo)}')"></div>`
+                  : `<div class="avatar avatar-fallback" aria-hidden="true">${esc(
+                      initials(r.name),
+                    )}</div>`
+              }
+              <div class="profile-body">
+                <h3>${esc(r.name)}</h3>
+                <p class="role">${esc(r.role)}</p>
+                ${
+                  url
+                    ? `<a class="plink" href="${esc(
+                        url,
+                      )}" target="_blank" rel="noopener">${icon([
+                        "fa-regular fa-graduation-cap",
+                        "🎓",
+                      ])}<span>${esc(label)}</span></a>`
+                    : ""
+                }
+              </div>
+            </div>`;
+          })
+          .join("");
+      }
+
+      /* ---------------- featured articles ---------------- */
+      function renderArticles(rows) {
+        const cols = [];
+        rows.forEach((r) => {
+          const c = r.column || "Other";
+          let g = cols.find((x) => x.name === c);
+          if (!g) cols.push((g = { name: c, items: [] }));
+          g.items.push(r);
+        });
+
+        document.getElementById("cards").innerHTML = cols
+          .map((c) => {
+            const all = COLUMN_LINKS[c.name];
+            return `<div class="card">
+              <div class="card-head">
+                <span class="label">
+                  ${icon(COLUMN_ICONS[c.name] || ["fa-regular fa-newspaper", "📰"])}
+                  <h3>${esc(c.name)}</h3>
+                </span>
+                ${
+                  all
+                    ? `<a class="all" href="${esc(
+                        all,
+                      )}" target="_blank" rel="noopener">All</a>`
+                    : ""
+                }
+              </div>
+              <ul>
+                ${c.items
+                  .map((it) => {
+                    const u = safeUrl(it.url);
+                    const inner = `<span class="title">${esc(
+                      it.title,
+                    )}</span><span class="meta">${esc(it.meta)}</span>`;
+                    return `<li>${
+                      u
+                        ? `<a href="${esc(
+                            u,
+                          )}" target="_blank" rel="noopener">${inner}</a>`
+                        : `<span>${inner}</span>`
+                    }</li>`;
+                  })
+                  .join("")}
+              </ul>
+            </div>`;
+          })
+          .join("");
+      }
+
+      function renderFocus() {
+        document.getElementById("focus").innerHTML = FOCUS_AREAS.map(
+          ([fa, em, label]) =>
+            `<div>${icon([fa, em])}<h3>${label}</h3></div>`,
+        ).join("");
+      }
+
+      /* Font Awesome kit can fail (offline, blocked) — swap in emoji if the
+         glyphs never render. */
+      function faFallback() {
+        const probe = document.querySelector("i.ic");
+        if (!probe) return;
+        const fam = getComputedStyle(probe, "::before").fontFamily || "";
+        if (/font awesome/i.test(fam)) return;
+        document.querySelectorAll("i.ic[data-emoji]").forEach((el) => {
+          el.textContent = el.dataset.emoji;
+          el.className = el.className.replace(/fa-[\w-]+/g, "").trim();
+          el.style.fontStyle = "normal";
+        });
+      }
+
+      /* ---------------- boot ---------------- */
+      (function init() {
+        renderFocus();
+
+        PAPERS = (DATA.papers || []).filter(
+          (p) => p.title && !isHidden(p.hidden),
+        );
+        renderChips();
+        renderPapers();
+        renderProfiles(
+          (DATA.profiles || []).filter((r) => r.name && !isHidden(r.hidden)),
+        );
+        renderArticles(
+          (DATA.articles || []).filter((r) => r.title && !isHidden(r.hidden)),
+        );
+
+        setTimeout(faFallback, 1200);
+      })();
+    </script>
+  </Fragment>
+</BaseLayout>

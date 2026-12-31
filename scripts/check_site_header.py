@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
-"""Verify every page's header still matches the canonical one in site_header.py.
+"""Verify every page carries the MegaMenu (src/components/Header.astro, through BaseLayout).
 
+    npm run build
     python3 scripts/check_site_header.py
 
-Run this before opening a PR that touches a page's header, or that adds a
-new page. It fails (with a diff) if a page's `.site-header` CSS or markup no
-longer matches scripts/site_header.py — that file is the single source of
-truth for what the header/button look like, precisely so they can't drift
-apart the way sovereignty/research/ecocost once did.
-
-If you're intentionally changing the header design: edit site_header.py
-first, copy the new HEADER_CSS/HEADER_HTML into every page listed in
-PAGES, then re-run this script to confirm they match.
+It reads every page in dist/. Each must have the menu, and the menu's Login button must hold the first ">Login<" in the
+page: the gooey.ai proxy turns the first one into "Hi, <name>". (Prettier can split that text over lines; Header.astro
+keeps the button on one line with <!-- prettier-ignore -->.)
 """
 
 from __future__ import annotations
@@ -20,57 +15,32 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_header import HEADER_CSS, HEADER_HTML, PAGES  # noqa: E402
+import site_paths  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = site_paths.built()
+MEGA_HEADER = 'id="megaHeader"'
+LOGIN_BUTTON = '<span class="mega-login-text">Login</span>'
 
 
-def check(rel_path: str, title: str) -> list[str]:
-    page = ROOT / rel_path
+def check_page(rel: str, text: str) -> list[str]:
     problems = []
-    if not page.exists():
-        return [f"{rel_path}: file is missing (remove it from PAGES in scripts/site_header.py?)"]
-
-    text = page.read_text(encoding="utf-8")
-
-    if HEADER_CSS not in text:
-        problems.append(
-            f"{rel_path}: .site-header CSS doesn't match scripts/site_header.py's HEADER_CSS "
-            "(a rule was added, removed, or edited)"
-        )
-
-    expected_html = HEADER_HTML.format(title=title)
-    if expected_html not in text:
-        problems.append(
-            f"{rel_path}: header markup doesn't match scripts/site_header.py's HEADER_HTML "
-            f"for title {title!r} (check the <header id=\"siteHeader\"> block)"
-        )
-
+    if MEGA_HEADER not in text:
+        problems.append(f"{rel}: has no MegaMenu ({MEGA_HEADER} from src/components/Header.astro); build it on BaseLayout")
+    button_at = text.find(LOGIN_BUTTON)
+    if button_at == -1 or text.find(">Login<") != button_at + LOGIN_BUTTON.index(">Login<"):
+        problems.append(f"{rel}: the first \">Login<\" must be the MegaMenu's Login button ({LOGIN_BUTTON}): the "
+                        "gooey.ai proxy swaps the first one for the user's name")
     return problems
 
 
 def main() -> int:
-    problems = []
-    for rel_path, title in PAGES.items():
-        problems.extend(check(rel_path, title))
-
-    # Catch pages that use the shared header but were never added to PAGES.
-    known = {ROOT / p for p in PAGES}
-    for candidate in sorted(ROOT.glob("*/index.html")):
-        if candidate in known:
-            continue
-        if 'id="siteHeader"' in candidate.read_text(encoding="utf-8"):
-            problems.append(
-                f"{candidate.relative_to(ROOT)}: has a #siteHeader but isn't listed in "
-                "PAGES in scripts/site_header.py — add it so this check covers it"
-            )
-
+    pages = sorted(ROOT.rglob("index.html"))
+    problems = [p for page in pages
+                for p in check_page(page.relative_to(ROOT).as_posix(), page.read_text(encoding="utf-8"))]
     if problems:
-        for p in problems:
-            print(p)
+        print("\n".join(problems))
         return 1
-
-    print(f"ok: {len(PAGES)} page header(s) match scripts/site_header.py")
+    print(f"ok: {len(pages)} page(s) carry the MegaMenu")
     return 0
 
 

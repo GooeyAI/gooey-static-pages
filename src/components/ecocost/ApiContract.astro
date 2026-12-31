@@ -1,0 +1,131 @@
+<!-- proposed api contract -->
+<section class="reveal">
+  <div class="wrap">
+    <h2 class="sec-title">API contract</h2>
+    <div class="prose muted">
+      <p>
+        The ecocost library has one function, <code>estimate()</code>. It
+        takes the details of a single request and returns eco-cost
+        estimates. The example values below come from ecocost 0.2.14
+        (method 0.3.0) for GPT-4o on OpenAI's API with 700 input and 300
+        output tokens. To estimate a run that uses several models, call it
+        once per model and add up the results. See the
+        <a href="https://github.com/GooeyAI/ecocost/blob/main/API.md"
+          >full API reference</a
+        >, or <a href="#playground">try it above</a>.
+      </p>
+    </div>
+
+    <h3 class="tbl-head">Inputs from AI tools</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Example or purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Model</td>
+            <td>
+              <code>gpt-4o</code>. Provider-specific model ids resolve to
+              the same model.
+            </td>
+          </tr>
+          <tr>
+            <td>Token counts</td>
+            <td>
+              Input tokens (700), output tokens (300), and cached input
+              tokens (optional)
+            </td>
+          </tr>
+          <tr>
+            <td>Provider</td>
+            <td>
+              <code>openai</code>. Optional: ecocost can infer it from the
+              endpoint URL or, for closed models, from the model's vendor.
+            </td>
+          </tr>
+          <tr>
+            <td>Grid region</td>
+            <td>
+              Optional. A grid id such as <code>US-VA</code> or
+              <code>FR</code>, if you know where the request ran.
+              Otherwise ecocost uses the provider's known sites.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="tbl-head">Estimates returned to tools</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Example or purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Carbon</td>
+            <td>
+              0.099 g CO₂e (likely 0.025–0.37 g). Split into operational
+              emissions, from generating the electricity, and embodied
+              emissions, from manufacturing the hardware.
+            </td>
+          </tr>
+          <tr>
+            <td>Energy</td>
+            <td>0.26 Wh at the data center meter (likely 0.075–0.88 Wh)</td>
+          </tr>
+          <tr>
+            <td>Water</td>
+            <td>
+              0.95 ml consumed (likely 0.15–6.1 ml): 0.06 ml for data
+              center cooling and 0.89 ml at the power plant
+            </td>
+          </tr>
+          <tr>
+            <td>H100-equivalent compute time</td>
+            <td>0.79 seconds (likely 0.25–2.2 s)</td>
+          </tr>
+          <tr>
+            <td>Region and grid energy mix</td>
+            <td>
+              US, 373 g CO₂e per kWh (195–591 across OpenAI's candidate
+              sites). Largest source: natural gas (40%).
+            </td>
+          </tr>
+          <tr>
+            <td>Worst case</td>
+            <td>
+              The same figures with every input set to its extreme at
+              once
+            </td>
+          </tr>
+          <tr>
+            <td>Provenance</td>
+            <td>
+              Review status of each model, provider, region, and hardware
+              record used
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="tbl-head">Displaying the results</h3>
+    <div class="prose muted">
+      <p>
+        The compact example label combines carbon, water, energy, and
+        compute time. An expanded view would add the assumptions and
+        context needed to interpret those figures, including region,
+        grid energy mix, and the likely range, with optional
+        detail by model.
+      </p>
+    </div>
+  </div>
+</section>
