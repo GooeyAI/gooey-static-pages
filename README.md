@@ -43,7 +43,7 @@ gooey-static-pages/
 ## How gooey.ai serves a page
 
 The site is hosted at `https://gooey-static-pages.pages.dev`, and visitors reach it as `gooey.ai/<route>` through
-`serve_static_file` in [`GooeyAI/gooey-server` `routers/static_pages.py`](https://github.com/GooeyAI/gooey-server/blob/master/routers/static_pages.py).
+`serve_static_file` in [`GooeyAI/GooeyAI` `routers/static_pages.py`](https://github.com/GooeyAI/GooeyAI/blob/master/routers/static_pages.py).
 `recipe_or_handle_or_static` (`routers/root.py`) calls it last, so a workflow page or profile handle wins over a page
 here. The server's `CLOUDFLARE_PAGES_URL` setting names the host it reads. For a path that no Gooey route matched:
 
